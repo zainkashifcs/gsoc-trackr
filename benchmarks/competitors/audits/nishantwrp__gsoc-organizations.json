@@ -1,0 +1,107 @@
+{
+  "repo": "nishantwrp/gsoc-organizations",
+  "commit": "2c8e7f3399ded2b374eecf1de4d68835394fcb4e",
+  "licence": "GPL-3.0",
+  "audited_at": "2026-12-26T00:53:18Z",
+  "kind": "The best-known GSoC organisation directory: a static Next.js site (gsocorganizations.dev) and a free JSON API covering 2016-2026.",
+  "ran": true,
+  "how_run": "WSL sandbox, copy with Linux line endings, Node 26.15.1: vitest run; node scripts/validate-data.js; node scripts/generate-data.js; next build (needs network for Google fonts); compared its yearly counts with the official archive API; fetched the live site and API (HTTP 200).",
+  "gsoc_specific": true,
+  "cells": {
+    "F1": {"status": "absent", "evidence": "grep -rniE 'predict|probab|forecast' src scripts api/*.js -> 0 relevant hits", "note": "Several predictors use its API as their input."},
+    "F2": {"status": "absent", "evidence": "grep -rliIE 'confidence' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F3": {"status": "absent", "evidence": "grep -rliIE 'backtest|calibrat|brier' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F4": {"status": "observed", "evidence": "node scripts/generate-data.js -> organizations.json: Zulip years ['2016', ..., '2026'] with projects per year; next build -> 514 organisation pages", "note": "The page shows a projects-per-year chart (source read; page built)."},
+    "F5": {"status": "absent", "evidence": "grep -rliIE 'theme (forecast|predict|trend)|predict(ed)? (themes|topics)|trending topic' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F6": {"status": "absent", "evidence": "read src/lib/filter-orgs.ts: 'first-time organisation' shortcut and year filters; no trend signal", "note": ""},
+    "D1": {"status": "observed_defect", "evidence": "node scripts/validate-data.js -> 'Data validation passed: 11 years (2016-2026), 514 organizations'; counts 2023: 168 and 2026: 183, official archive 171 and 184", "note": "Complete except accepted organisations with no archived project: libvirt, Mixxx and strace (2023), AFLplusplus (2026). Anyone resolving forecasts with this data gets those wrong."},
+    "D2": {"status": "observed", "evidence": "generated organizations.json -> 12,051 projects with title, description, code link; Zulip 2026: 11 projects", "note": ""},
+    "D3": {"status": "observed", "evidence": "generated organizations.json -> Python Software Foundation 2026: 13 projects, all with code_url", "note": "Partial: a link per project, not a list of repositories per organisation. Of 1,096 projects in 2026, 312 links go to a GitHub repository, 64 to a pull request, commit or issue, 271 to a gist, 11 to GitLab, 433 to other sites, 5 are empty."},
+    "D4": {"status": "absent", "evidence": "config/program.json: currentYear 2027 and a banner linking the announcement and the official timeline; no dates or rules in the data", "note": ""},
+    "D5": {"status": "observed", "evidence": "generated organizations.json -> ideas_url for 223 of 514 organisations, guide_url for 210; Zulip https://zulip.readthedocs.io/en/latest/outreach/gsoc.html", "note": ""},
+    "R1": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "Organisation directory; it does not analyse repositories."},
+    "R2": {"status": "absent", "evidence": "grep -rniE 'newcomer|first.?time contributor' src -> hits mean organisations new to GSoC, not new contributors", "note": ""},
+    "R3": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "Organisation directory; it does not analyse repositories."},
+    "R4": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "Organisation directory; it does not analyse repositories."},
+    "R5": {"status": "absent", "evidence": "grep -rliIE 'reviewer|requested_reviewers|bus factor' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R6": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "Organisation directory; it does not analyse repositories."},
+    "R7": {"status": "absent", "evidence": "grep -rniE 'generative ai' -> technology and topic names in api/filters only", "note": ""},
+    "R8": {"status": "absent", "evidence": "same search as R7 -> no AI policy handling", "note": ""},
+    "R9": {"status": "absent", "evidence": "grep -rliIE 'mentor' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "I1": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "No issue data."},
+    "I2": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "No issue data."},
+    "I3": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "No issue data."},
+    "I4": {"status": "absent", "evidence": "grep -rliIE 'difficulty|beginner|good first' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "I5": {"status": "absent", "evidence": "grep -rliIE 'gitlab|bugzilla|jira|gerrit' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E1": {"status": "absent", "evidence": "grep -rliIE 'tree-sitter|import ast|architecture of|dependency graph' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E2": {"status": "absent", "evidence": "grep -rliIE 'first pull request|git clone|how gsoc works|what is gsoc' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E3": {"status": "absent", "evidence": "grep -rniE 'docker (build|run)|devcontainer' -> 0 files", "note": ""},
+    "E4": {"status": "absent", "evidence": "same search as E3 -> 0 files", "note": ""},
+    "E5": {"status": "absent", "evidence": "grep -rliIE 'reproduc' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S1": {"status": "absent", "evidence": "read src/lib/filter-orgs.ts: technology, topic, category and year filters; no contributor profile", "note": ""},
+    "S2": {"status": "absent", "evidence": "grep -rliIE 'fallback (org|target)|backup org|primary target|hedge' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S3": {"status": "absent", "evidence": "grep -rliIE 'roadmap|phase|step-by-step|week [0-9]' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S4": {"status": "absent", "evidence": "grep -rliIE 'switch (org|target)|pivot' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S5": {"status": "absent", "evidence": "grep -rliIE '(my|your|own) (prs|pull requests)|contributions of' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S6": {"status": "absent", "evidence": "grep -rniE 'stipend|project size|hours' -> 0 files", "note": ""},
+    "S7": {"status": "absent", "evidence": "grep -rliIE 'proposal' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S8": {"status": "absent", "evidence": "grep -rliIE 'proposal' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S9": {"status": "absent", "evidence": "grep -rliIE 'preflight|pre-submi|before (you )?submit' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P1": {"status": "observed", "evidence": "node scripts/generate-data.js -> organizations.json, 14,682,075 bytes, built from api/data/<year>.json; sha256 equals the live API file", "note": ""},
+    "P2": {"status": "absent", "evidence": "ls api/data -> one file per programme year; no copies by date", "note": ""},
+    "P3": {"status": "absent", "evidence": "grep -rliIE 'if-none-match|if-modified-since|incremental|last_sync' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P4": {"status": "absent", "evidence": "read api/openapi.yml and the generated data: projects_url links to the archive per year; no observation time", "note": ""},
+    "P5": {"status": "absent", "evidence": "grep -rliIE 'confidence' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P6": {"status": "absent", "evidence": "read src/components/notification.tsx and pwa-update-popup.tsx: site banner and app-update notice only", "note": ""},
+    "P7": {"status": "not_applicable", "evidence": "the site makes no GitHub calls", "note": ""},
+    "X1": {"status": "absent", "evidence": "grep -rliIE 'argparse|import click|typer|sys\\.argv|process\\.argv' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "X2": {"status": "absent", "evidence": "grep -rniE 'mcp' -> .github/workflows/propose-merge-filters.yml only, a maintainer job", "note": ""},
+    "X3": {"status": "absent", "evidence": ".agent/skills/propose-merge-filters/SKILL.md exists, but it is for maintaining filter names, not for contributors", "note": ""},
+    "X4": {"status": "observed", "evidence": "next build (with network) -> exit 0, 514 organisation pages; https://www.gsocorganizations.dev/ -> 200", "note": ""},
+    "X5": {"status": "observed", "evidence": "curl https://www.gsocorganizations.dev/ -> 200, 513,170 bytes; https://api.gsocorganizations.dev/organizations.json -> 200, 14,682,075 bytes", "note": ""},
+    "X6": {"status": "not_applicable", "evidence": "hosted site; nothing to install", "note": ""},
+    "X7": {"status": "not_applicable", "evidence": "not an agent tool, though any agent can read the public JSON API", "note": ""},
+    "X8": {"status": "observed", "evidence": "vitest run -> filter and sort tests pass (tests/frontend-utils.test.ts)", "note": "Filters, sort order, theme. Year filter needs all chosen years; the others need any."},
+    "X9": {"status": "observed", "evidence": "tests and build ran on Linux (WSL Ubuntu)", "note": "The site works in any browser; browsers were not tried."},
+    "X10": {"status": "observed", "evidence": "curl of the site and the API -> 200 with no token", "note": ""},
+    "X11": {"status": "observed", "evidence": "NODE_OPTIONS=--no-experimental-webstorage vitest run -> 65 passed, 7 files", "note": "Plain Node 26 gives 13 failures because Node's own localStorage replaces the test one; an environment effect."},
+    "X12": {"status": "absent", "evidence": "grep -rliIE 'first pull request|git clone|how gsoc works|what is gsoc' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""}
+  },
+  "extra": [
+    "Free public JSON API with an OpenAPI file (api/openapi.yml), used by at least two of the predictors audited here (ChetanDevv06, hemant-rgb).",
+    "Name, technology and topic merging tables, so renamed organisations keep one history (api/filters/).",
+    "Works offline after the first visit as a progressive web app (read; not run)."
+  ],
+  "strengths": [
+    "Widest reuse of all finders found: 776 stars, a stable API, 11 years, 12,051 projects.",
+    "Curated merging of renamed organisations and technology names, with a validation script and 65 tests.",
+    "Kept up to date: last commit 2026-12-25, already set for the 2027 programme."
+  ],
+  "defects": [
+    {
+      "summary": "Leaves out accepted organisations that have no archived project.",
+      "evidence": "2023: 168 against 171 official (libvirt, Mixxx, strace missing). 2026: 183 against 184 (AFLplusplus missing). Compared with summerofcode.withgoogle.com/api/archive/programs/<year>/organizations/.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The build needs the internet for Google fonts.",
+      "evidence": "next build without network fails on the font download; with network exit 0.",
+      "severity": "low"
+    },
+    {
+      "summary": "Search covers organisation names only.",
+      "evidence": "src/lib: the Fuse index uses the name key only.",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "One reviewed merge table for renamed organisations, tested in CI (idea only: GPL-3.0, copy no code or data).",
+    "A shortcut for organisations that took part for the first time (idea only: GPL-3.0)."
+  ],
+  "needs_token": [],
+  "safety_notes": [
+    "The hosted site loads Google Analytics and AdSense (config/program.json, src/app/layout.tsx).",
+    "GPL-3.0 covers the repository, data included. Radar should take facts from the official archive, not from this project."
+  ],
+  "injection_attempts": []
+}

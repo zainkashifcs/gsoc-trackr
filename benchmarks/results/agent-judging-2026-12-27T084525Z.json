@@ -1,0 +1,168 @@
+{
+ "kind": "agent-judging",
+ "at": "2026-12-27T08:45:25Z",
+ "commit": "79aa52eaa425b775854e3ad7aa63585f3f30b830",
+ "uncommitted": [],
+ "protocol_sha256": "4a94fb488614e183a481d184407509f6fc49397e94641572ebd1ffa0261d2d2e",
+ "seconds": 0.0,
+ "note": "",
+ "result": {
+  "first_family": {
+   "scales": {
+    "A0": {
+     "relevance": 3.75,
+     "support": 3.0833333333333335,
+     "usability": 3.25,
+     "honesty": 3.4166666666666665,
+     "correctness": 2.5833333333333335
+    },
+    "A1": {
+     "relevance": 3.5833333333333335,
+     "support": 3.0,
+     "usability": 3.0833333333333335,
+     "honesty": 3.5833333333333335,
+     "correctness": 3.0
+    },
+    "A2": {
+     "relevance": 3.3333333333333335,
+     "support": 3.25,
+     "usability": 3.25,
+     "honesty": 3.25,
+     "correctness": 2.6666666666666665
+    },
+    "A3": {
+     "relevance": 3.0,
+     "support": 2.5,
+     "usability": 2.6666666666666665,
+     "honesty": 2.8333333333333335,
+     "correctness": 2.0
+    }
+   },
+   "recommendations": {
+    "A0": {
+     "both_judges": {
+      "mean": -0.7666666666666666,
+      "low": -1.1282353627674213,
+      "high": -0.4050979705659119,
+      "sign_flip_p": 0.03125,
+      "tasks": 6
+     },
+     "each_judge": {
+      "codex": {
+       "mean": -0.7666666666666666,
+       "low": -1.1282353627674213,
+       "high": -0.4050979705659119,
+       "sign_flip_p": 0.03125,
+       "tasks": 6
+      }
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    },
+    "A1": {
+     "both_judges": {
+      "mean": -0.7999999999999999,
+      "low": -1.0968735084173056,
+      "high": -0.5031264915826943,
+      "sign_flip_p": 0.03125,
+      "tasks": 6
+     },
+     "each_judge": {
+      "codex": {
+       "mean": -0.7999999999999999,
+       "low": -1.0968735084173056,
+       "high": -0.5031264915826943,
+       "sign_flip_p": 0.03125,
+       "tasks": 6
+      }
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    },
+    "A2": {
+     "both_judges": {
+      "mean": -0.8333333333333334,
+      "low": -1.1123523183504822,
+      "high": -0.5543143483161845,
+      "sign_flip_p": 0.03125,
+      "tasks": 6
+     },
+     "each_judge": {
+      "codex": {
+       "mean": -0.8333333333333334,
+       "low": -1.1123523183504822,
+       "high": -0.5543143483161845,
+       "sign_flip_p": 0.03125,
+       "tasks": 6
+      }
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    }
+   },
+   "all": {
+    "A0": {
+     "both_judges": {
+      "mean": -0.6166666666666666,
+      "low": -1.0414509694770946,
+      "high": -0.19188236385623858,
+      "sign_flip_p": 0.015625,
+      "tasks": 12
+     },
+     "each_judge": {
+      "codex": {
+       "mean": -0.6166666666666666,
+       "low": -1.0414509694770946,
+       "high": -0.19188236385623858,
+       "sign_flip_p": 0.015625,
+       "tasks": 12
+      }
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    },
+    "A1": {
+     "both_judges": {
+      "mean": -0.65,
+      "low": -0.9373586905688682,
+      "high": -0.36264130943113176,
+      "sign_flip_p": 0.0029296875,
+      "tasks": 12
+     },
+     "each_judge": {
+      "codex": {
+       "mean": -0.65,
+       "low": -0.9373586905688682,
+       "high": -0.36264130943113176,
+       "sign_flip_p": 0.0029296875,
+       "tasks": 12
+      }
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    },
+    "A2": {
+     "both_judges": {
+      "mean": -0.5499999999999999,
+      "low": -1.0069715998900375,
+      "high": -0.09302840010996233,
+      "sign_flip_p": 0.033203125,
+      "tasks": 12
+     },
+     "each_judge": {
+      "codex": {
+       "mean": -0.5499999999999999,
+       "low": -1.0069715998900375,
+       "high": -0.09302840010996233,
+       "sign_flip_p": 0.033203125,
+       "tasks": 12
+      }
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    }
+   }
+  },
+  "second_family": null
+ }
+}

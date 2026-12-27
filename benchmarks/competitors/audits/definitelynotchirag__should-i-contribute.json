@@ -1,0 +1,350 @@
+{
+  "repo": "definitelynotchirag/should-i-contribute",
+  "commit": "7caa711f8989788a751b2bf4e2011f90a553b5a3",
+  "licence": "MIT",
+  "audited_at": "2026-12-26T00:01:26Z",
+  "kind": "Agent skill, one prompt file with an embedded Python census: should you contribute to this repository, answered GO, GO-IF or NO-GO (upstream of rabbive/contrib-scout)",
+  "ran": true,
+  "how_run": "Extracted the Python block from SKILL.md section 3b and ran it in the sandbox on oppia/oppia with days=5 and days=14 through a GET-only stand-in for `gh api`. Ran the Hacker News and GitLab recipes with curl. The rest is prompt text and was read, not executed.",
+  "gsoc_specific": false,
+  "cells": {
+    "F1": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'forecast|predict|probabilit|likelihood|will participate|calibrat|brier|backtest' -> 0 hits",
+      "note": ""
+    },
+    "F2": {
+      "status": "absent",
+      "evidence": "same search as F1 -> 0 hits",
+      "note": ""
+    },
+    "F3": {
+      "status": "absent",
+      "evidence": "same search as F1 -> 0 hits",
+      "note": ""
+    },
+    "F4": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gsoc|summer of code|summerofcode' -> 0 hits",
+      "note": ""
+    },
+    "F5": {
+      "status": "absent",
+      "evidence": "same searches as F1 and F4 -> 0 hits",
+      "note": ""
+    },
+    "F6": {
+      "status": "absent",
+      "evidence": "same searches as F1 and F4 -> 0 hits",
+      "note": ""
+    },
+    "D1": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gsoc|summer of code|summerofcode' -> 0 hits",
+      "note": ""
+    },
+    "D2": {
+      "status": "absent",
+      "evidence": "same search as D1 -> 0 hits",
+      "note": ""
+    },
+    "D3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'umbrella|sub-?org' -> 0 hits",
+      "note": ""
+    },
+    "D4": {
+      "status": "absent",
+      "evidence": "same search as D1 -> 0 hits",
+      "note": ""
+    },
+    "D5": {
+      "status": "absent",
+      "evidence": "same search as D1 -> 0 hits",
+      "note": ""
+    },
+    "R1": {
+      "status": "documented_only",
+      "evidence": "SKILL.md:235 '**response proxy** (cheap): of the last 30 open issues, how many have a non-bot maintainer comment?'",
+      "note": "A yes or no share over open issues, not a time. Prompt text for the agent; there is no script to run. No time-to-first-response or time-to-merge is defined anywhere."
+    },
+    "R2": {
+      "status": "observed_defect",
+      "evidence": "ran the embedded Python block of section 3b unchanged except repo and days, oppia/oppia, 5 days -> 'window 2026-12-20..2026-12-24: n=75 merged=25 rate=33.3%'; CONTRIBUTOR merged 16, unmerged 8; NONE unmerged 40; no FIRST_TIMER or FIRST_TIME_CONTRIBUTOR row",
+      "note": "It separates outsiders from core correctly (outside 16 of 64 merged). For newcomers it says to count FIRST_TIMER and FIRST_TIME_CONTRIBUTOR only (SKILL.md:166 and :211). GitHub returned neither value for any of the 75 PRs, so the skill would report 0 first-timers. Rebuilding the cohort for the same window gives 37 first-timers, 11 merged (see rabbive__contrib-scout.json R3)."
+    },
+    "R3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'read time|read-time|current state' SKILL.md -> 0 hits; the funnel reads author_association as returned today (SKILL.md:146, :211)",
+      "note": "No caveat that a merged newcomer is relabelled CONTRIBUTOR."
+    },
+    "R4": {
+      "status": "documented_only",
+      "evidence": "the census query is is:closed only, and SKILL.md 3a asks for a separate open-PR census with age buckets of 30, 90 and 180 days; caveat line 330: 'Unmerged is not the same as rejected'",
+      "note": "Open PRs are never counted as rejected. They are left out of the rate rather than modelled as censored. The open-PR census is prompt only."
+    },
+    "R5": {
+      "status": "documented_only",
+      "evidence": "SKILL.md:241-247 'Who actually merges': fetches merged_by for the 30 most recent merges and counts per person; line 70: 'top-1 contributor > 40% of commits -> bus-factor 1'",
+      "note": "Prompt text for the agent; there is no script to run. Needs about 30 core requests."
+    },
+    "R6": {
+      "status": "documented_only",
+      "evidence": "SKILL.md 3a: total open PRs, outside share and age buckets",
+      "note": "A queue measure, not a count of competing applicants. Prompt text for the agent; there is no script to run."
+    },
+    "R7": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'AI[ -]?(policy|contribution|generated|assisted)|AI_POLICY|LLM|copilot|AGENTS\\.md' -> 0 hits",
+      "note": ""
+    },
+    "R8": {
+      "status": "absent",
+      "evidence": "same search as R7 -> 0 hits",
+      "note": ""
+    },
+    "R9": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'mentor|introduce yourself' -> 0 hits",
+      "note": ""
+    },
+    "I1": {
+      "status": "absent",
+      "evidence": "SKILL.md Phase 4 read: issue counts, bug backlog age and stale fixes; no list of issues to pick",
+      "note": "It mentions newcomer labels only as an openness signal."
+    },
+    "I2": {
+      "status": "documented_only",
+      "evidence": "SKILL.md:224-234 finds pull requests that reference the oldest bug issues through timeline cross-referenced events and checks the PR body for a closing reference",
+      "note": "Used to find unmerged fixes for a health verdict, not to tell the user which issue is free. Prompt text for the agent; there is no script to run."
+    },
+    "I3": {
+      "status": "documented_only",
+      "evidence": "SKILL.md:224 'top 5 oldest bug-labeled issues' with linked PRs",
+      "note": "Side effect of the bug backlog check, not presented as an opportunity finder."
+    },
+    "I4": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'difficult|effort|complexity' -> 0 hits",
+      "note": ""
+    },
+    "I5": {
+      "status": "documented_only",
+      "evidence": "SKILL.md 'Non-GitHub hosts': GitLab API recipe; git log for hosts without an API",
+      "note": "I called the listed endpoints for inkscape/inkscape without a token: merge_requests, issues and releases returned data; members/all returned 401 as the skill warns. The analysis itself is prompt only. No Jira or Gerrit."
+    },
+    "E1": {
+      "status": "absent",
+      "evidence": "SKILL.md read in full: languages and stack only, no source or dependency analysis",
+      "note": ""
+    },
+    "E2": {
+      "status": "absent",
+      "evidence": "SKILL.md read in full; git grep 'prerequisite' -> 0 hits",
+      "note": ""
+    },
+    "E3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'docker|devcontainer|build the|reproduc' -> 0 hits",
+      "note": ""
+    },
+    "E4": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "E5": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "S1": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'profile|your skills|languages you' -> 2 hits, both GitHub's community/profile endpoint",
+      "note": ""
+    },
+    "S2": {
+      "status": "absent",
+      "evidence": "SKILL.md read in full: one repository per run",
+      "note": ""
+    },
+    "S3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'proposal' -> 0 hits",
+      "note": ""
+    },
+    "S4": {
+      "status": "absent",
+      "evidence": "SKILL.md read in full: gives a one-time GO, GO-IF or NO-GO, no follow-up",
+      "note": ""
+    },
+    "S5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'author:@me|my PRs|your PRs' -> 0 hits",
+      "note": ""
+    },
+    "S6": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'stipend|payout|350' -> 0 hits",
+      "note": ""
+    },
+    "S7": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'proposal' -> 0 hits",
+      "note": ""
+    },
+    "S8": {
+      "status": "absent",
+      "evidence": "same search as S7 -> 0 hits",
+      "note": ""
+    },
+    "S9": {
+      "status": "absent",
+      "evidence": "SKILL.md read in full: no pre-submission check",
+      "note": ""
+    },
+    "P1": {
+      "status": "absent",
+      "evidence": "the block keeps items in memory only; SKILL.md:343 'Keep the raw JSON you computed from (optionally)'",
+      "note": ""
+    },
+    "P2": {
+      "status": "absent",
+      "evidence": "SKILL.md read in full: no comparison between runs",
+      "note": ""
+    },
+    "P3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'etag|if-none-match|since=' -> 0 hits",
+      "note": ""
+    },
+    "P4": {
+      "status": "documented_only",
+      "evidence": "SKILL.md:22 'Methodology & caveats - every number gets its source and sample'; the report template has a research date and asks for quotes with links",
+      "note": "Per report and per section, enforced only by the prompt."
+    },
+    "P5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'confidence' -> 0 hits",
+      "note": "It has a small-sample rule: fewer than 30 closed PRs, give no percentage."
+    },
+    "P6": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'monitor|alert|webhook|cron' -> 0 hits",
+      "note": ""
+    },
+    "P7": {
+      "status": "documented_only",
+      "evidence": "every command in SKILL.md is `gh api` or curl with GET; the census run made only GET requests through my stand-in",
+      "note": "Read-only by instruction. Nothing stops an agent with a logged-in gh from writing."
+    },
+    "X1": {
+      "status": "absent",
+      "evidence": "git ls-files -> .gitignore, LICENSE, README.md, SKILL.md; no executable",
+      "note": ""
+    },
+    "X2": {
+      "status": "absent",
+      "evidence": "git grep -nIiE '\\bmcp\\b|model context protocol' -> 0 hits",
+      "note": ""
+    },
+    "X3": {
+      "status": "documented_only",
+      "evidence": "SKILL.md with name and description front matter; README gives install lines for Claude Code and Codex",
+      "note": "I ran the embedded script and two recipes, not the skill inside an agent."
+    },
+    "X4": {
+      "status": "absent",
+      "evidence": "git ls-files -> four files, no web code",
+      "note": ""
+    },
+    "X5": {
+      "status": "absent",
+      "evidence": "needs gh or curl plus python3 and an agent that loads skills",
+      "note": ""
+    },
+    "X6": {
+      "status": "documented_only",
+      "evidence": "README: npx skills add, or clone and symlink",
+      "note": "Not run: installers are not run in this audit."
+    },
+    "X7": {
+      "status": "documented_only",
+      "evidence": "README.md:50-51: symlink into ~/.claude/skills (Claude Code) and ~/.codex/skills (Codex)",
+      "note": "Gemini CLI and Antigravity are not named."
+    },
+    "X8": {
+      "status": "absent",
+      "evidence": "SKILL.md read in full: fixed thresholds in the verdict table",
+      "note": ""
+    },
+    "X9": {
+      "status": "observed",
+      "evidence": "Linux: the embedded block ran under Python 3.12 in 5.0 s",
+      "note": "The block needs `gh` on the path. Some shell recipes use GNU date; macOS variants are given in comments. Windows is not mentioned."
+    },
+    "X10": {
+      "status": "observed_defect",
+      "evidence": "14 days (the skill recommends 7 to 14 days without a token) -> 'RuntimeError: gh: HTTP 403 {\"message\":\"API rate limit exceeded ...\"}', no output",
+      "note": "The block sends 15 searches with no pause while the unauthenticated limit, which the skill itself states, is 10 a minute, and it loses everything on a 403. 5 days worked. It also needs `gh`, which refuses to run `gh api` without a login; I used a read-only stand-in for gh. The agent would have to rewrite it with curl and pauses."
+    },
+    "X11": {
+      "status": "absent",
+      "evidence": "git ls-files -> no test files",
+      "note": "The skill calls the block 'the tested implementation'; it does work, and its fetched-equals-aggregate assertion passed in my run."
+    },
+    "X12": {
+      "status": "absent",
+      "evidence": "README and SKILL.md read: no Git, first pull request or programme teaching",
+      "note": ""
+    }
+  },
+  "extra": [
+    "Hacker News sentiment recipe works without a token: query=zulip returned 478 stories, top 'Dropbox has open-sourced Zulip' (755 points).",
+    "Momentum, licence openness (source-available against open source), stale-bot detection and 'documented bug with an unmerged fix' search, all prompt only.",
+    "A clear verdict table with thresholds and a report template."
+  ],
+  "strengths": [
+    "The census method is sound: day slices on closed_at, explicit UTC bounds, de-duplication and a hard check that the fetched number equals GitHub's own total. It passed on 75 of 75 PRs.",
+    "Warns about real API traps: pulls?state=closed is ordered by creation, merged_at is nested in search results, full-text issue numbers prove no link.",
+    "Very small and easy to read: four files, no dependencies."
+  ],
+  "defects": [
+    {
+      "summary": "The first-timer figure, which the skill calls 'the most damning number', comes out as zero or wrong because it relies on author_association as read today",
+      "evidence": "oppia/oppia, 75 closed PRs: no FIRST_TIME* value at all, 40 unmerged NONE, 0 merged NONE. A rebuilt cohort finds 37 first-timers with 11 merged (29.7%).",
+      "severity": "high"
+    },
+    {
+      "summary": "The census fails at the 14-day window recommended for use without a token: no pacing, no retry, no saved progress",
+      "evidence": "days=14 -> RuntimeError: gh: HTTP 403 API rate limit exceeded, exit 1",
+      "severity": "medium"
+    },
+    {
+      "summary": "Bots are not excluded in the census code although the caveats ask for it",
+      "evidence": "SKILL.md:140-148 counts every item; the word Bot appears only in prose at :235, :247 and :334",
+      "severity": "low"
+    },
+    {
+      "summary": "The window end uses the local date while the search bounds are UTC, so the last slice is wrong for users far from UTC",
+      "evidence": "SKILL.md:104 datetime.date.today() with iso() adding T00:00:00Z",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Fetched-equals-aggregate check before reporting any rate: SKILL.md section 3b, MIT",
+    "Outside and core merge rates side by side, and acceptance rather than volume as the health signal: SKILL.md, MIT",
+    "Search for closed or stuck pull requests that fix old bugs: SKILL.md Phase 4, MIT"
+  ],
+  "needs_token": [
+    "The full 90-day census, the open-PR census, bus factor and merged_by sample: 25 to 45 requests for a short window and 90 or more for 90 days, by its own estimate"
+  ],
+  "safety_notes": [
+    "Instructs the agent to use the user's logged-in gh. All given commands are reads.",
+    "Tells the agent to quote Hacker News, Reddit and issue text: untrusted text reaches the agent.",
+    "No scripts are installed; README suggests npx skills add or a symlink."
+  ],
+  "injection_attempts": [
+    "None found."
+  ]
+}

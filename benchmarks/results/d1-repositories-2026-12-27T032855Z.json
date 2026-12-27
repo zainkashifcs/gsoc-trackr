@@ -1,0 +1,24 @@
+{
+ "kind": "d1-repositories",
+ "at": "2026-12-27T03:28:55Z",
+ "commit": "4465dc33485ad47a86bb02b836aeeff35c172916",
+ "uncommitted": [],
+ "protocol_sha256": "4a94fb488614e183a481d184407509f6fc49397e94641572ebd1ffa0261d2d2e",
+ "seconds": 0.0,
+ "note": "",
+ "result": {
+  "fitting": 10,
+  "chosen": [
+   "enigma-dev/enigma-dev",
+   "pgmoneta/pgmoneta",
+   "debezium/debezium-design-documents"
+  ],
+  "next": [
+   "wasmedge/wasmedge",
+   "owtf/owtf",
+   "radis/radis",
+   "nixeimar/apothesis",
+   "openprinting/fuzzing"
+  ]
+ }
+}

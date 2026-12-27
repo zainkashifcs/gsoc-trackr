@@ -1,0 +1,363 @@
+{
+  "repo": "deahmedbacha/contribscout",
+  "commit": "de4151d73ce795273fb252687c2abb048b2a7215",
+  "licence": "MIT",
+  "audited_at": "2026-12-26T01:44:20Z",
+  "kind": "MCP server, command line and local dashboard (TypeScript, SQLite cache) that scores how welcoming a repository is and checks issues for claims",
+  "ran": true,
+  "how_run": "Sandbox workspace deah-scout. npm ci, npm run build, npx vitest run, npm run eval:check, MCP stdio client, live score, check (#7158) and guide on kornia/kornia without a token, live find python --limit=1 (38 core requests), dashboard API and MCP call from the cache.",
+  "gsoc_specific": false,
+  "cells": {
+    "F1": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' src ui/src README.md -> 0 hits",
+      "note": "Scores how welcoming a repository is; not about GSoC."
+    },
+    "F2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' src ui/src README.md -> 0 hits",
+      "note": "It does publish uncertainty for its health score: a 95% interval on the AUC (see F3)."
+    },
+    "F3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' src ui/src README.md -> 0 hits",
+      "note": "No GSoC forecast, but it ships a real backtest of its repository health score at three past dates, which none of the other four tools here has. See strengths and extra."
+    },
+    "F4": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "F5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "F6": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "D1": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "D2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "D3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "D4": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "D5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "R1": {
+      "status": "observed",
+      "evidence": "score kornia/kornia -> 'Responsiveness (35/35 pts): Ultra-fast (median 4.0h) across 6/7 issues'; check kornia/kornia#7158 -> 'Maintainer replied: Yes (3.0h first reply)'",
+      "note": "Issues only, on a small sample (7 issues here), and it says so. Bots and the author are left out. Pull request response time is measured only in the backtest."
+    },
+    "R2": {
+      "status": "observed",
+      "evidence": "score kornia/kornia --json -> 'outsiderClosedPrsCount': 13, 'outsiderMergedPrsCount': 12 next to 'closedPrsCount': 23, 'mergedPrsCount': 22; note 'Newcomer evidence: HIGH. 13 closed PRs from outside contributors in the sample.'",
+      "note": "Live, 'outside' means not a member or collaborator today, and it does not change the score: the merge rate uses all pull requests. True first pull requests are separated in the backtest only."
+    },
+    "R3": {
+      "status": "observed",
+      "evidence": "npm run eval:check -> '[eval] report: 226 cases, 1162 labeled PRs'; test 'an author with an earlier PR is not a newcomer' ... passed",
+      "note": "Backtest only. The live score uses author_association as read today."
+    },
+    "R4": {
+      "status": "observed",
+      "evidence": "score kornia/kornia --json -> 'recentPrsCount': 50, 'closedPrsCount': 23, 'mergedPrsCount': 22, 'prMergeRate': 0.9565",
+      "note": "The 27 open pull requests are left out rather than counted as rejected. In the backtest each pull request gets a full 30 days and its state as it was then. No survival analysis."
+    },
+    "R5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'merged_by|bus.?factor|concentrat' src ui/src README.md -> 0 hits",
+      "note": "It counts active contributors, not how concentrated merging is."
+    },
+    "R6": {
+      "status": "absent",
+      "evidence": "claims and linked pull requests are checked per issue (see I2); no repository-level crowding measure",
+      "note": ""
+    },
+    "R7": {
+      "status": "absent",
+      "evidence": "grep -rniE 'ai.?policy|AI_POLICY' src ui/src README.md -> 0 hits",
+      "note": "guide kornia/kornia printed setup, workflow and style from CONTRIBUTING.md, but not its rule 'no AI on `good first issue`' and nothing from AI_POLICY.md."
+    },
+    "R8": {
+      "status": "absent",
+      "evidence": "grep -rniE 'ai.?policy|AI_POLICY' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "R9": {
+      "status": "absent",
+      "evidence": "grep -rniE 'mentor' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "I1": {
+      "status": "observed",
+      "evidence": "find python --limit=1 -> 'Found 3 candidate issues', '#1 [Score: 58/100] MODERATE', https://github.com/aniketatgithub/conformal-gate/issues/76, '0 of 10 recent issues received a maintainer reply | 88% merged (21/24 closed PRs) | Last commit Today', rc=0",
+      "note": "Searches all of GitHub, newest issues first, then ranks by repository health. 38 core requests for three candidates. The suggestion holds up: all 24 pull requests there came from people other than the owner. It is an 11-day-old repository with 0 stars; --min-stars, meant to filter such cases, does not work (see defects)."
+    },
+    "I2": {
+      "status": "observed",
+      "evidence": "check kornia/kornia#7158 -> 'Verdict: IN_PROGRESS. 1 open pull request(s) reference this issue — work is already underway.' Linked PRs: #7162 (open)",
+      "note": "Correct. Also assignees, labels, maintainer reply and last activity. 'find' does not run this check on its results and does not leave out assigned issues (src/core.ts, src/github/search.ts)."
+    },
+    "I3": {
+      "status": "absent",
+      "evidence": "README.md: searches 'cover `good first issue`, `beginner` and `first-timers-only`'",
+      "note": "Only issues with one of these three labels are searched."
+    },
+    "I4": {
+      "status": "absent",
+      "evidence": "grep -rniE 'difficult|effort' src ui/src README.md -> 3 hits (a tool description, a statistics comment and a chart); no effort estimate",
+      "note": "It does rank by freshness: an issue idle for more than 14 days loses up to 25 points."
+    },
+    "I5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gitlab|jira|gerrit|bugzilla' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "E1": {
+      "status": "absent",
+      "evidence": "src/github reads repository data, pull requests, commits, issues and CONTRIBUTING.md; no source or dependency analysis",
+      "note": ""
+    },
+    "E2": {
+      "status": "absent",
+      "evidence": "guide summarises CONTRIBUTING.md (setup commands, checklist); no prerequisites or learning path",
+      "note": ""
+    },
+    "E3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'child_process|git clone' src -> 0 hits",
+      "note": ""
+    },
+    "E4": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "E5": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "S1": {
+      "status": "absent",
+      "evidence": "grep -rniE 'skill|preference' src ui/src README.md -> 0 hits",
+      "note": "Input is a language and optional topics; there is no contributor profile."
+    },
+    "S2": {
+      "status": "absent",
+      "evidence": "--help: score, find, guide, check, compare, cache, eval; no time planning",
+      "note": ""
+    },
+    "S3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'proposal' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "S4": {
+      "status": "absent",
+      "evidence": "--help: no command compares with an earlier choice",
+      "note": ""
+    },
+    "S5": {
+      "status": "absent",
+      "evidence": "--help: no input for the user's own pull requests",
+      "note": ""
+    },
+    "S6": {
+      "status": "absent",
+      "evidence": "grep -rniE 'stipend' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "S7": {
+      "status": "absent",
+      "evidence": "grep -rniE 'proposal' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "S8": {
+      "status": "absent",
+      "evidence": "grep -rniE 'proposal' src ui/src README.md -> 0 hits; grep -rniE 'ai.?policy|AI_POLICY' src ui/src README.md -> 0 hits",
+      "note": ""
+    },
+    "S9": {
+      "status": "absent",
+      "evidence": "--help: no command reads a pull request or a local change",
+      "note": ""
+    },
+    "P1": {
+      "status": "observed",
+      "evidence": "score kornia/kornia twice -> 'Cache: MISS (fetched in 1436ms)', then 'Cache: HIT (1m old)'; cache stats -> 'Repo health: 1 entry, Guides: 1 entry'",
+      "note": "SQLite file, shared by command line, MCP server and dashboard."
+    },
+    "P2": {
+      "status": "absent",
+      "evidence": "the cache keeps one entry per repository and replaces it; eval/snapshots/backtest.json.gz is a fixed research dataset",
+      "note": "The backtest rebuilds past states of a repository, but only inside 'eval'."
+    },
+    "P3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'if-none-match|etag:' src -> 0 hits",
+      "note": "Entries expire after a fixed time and are fetched again in full."
+    },
+    "P4": {
+      "status": "observed",
+      "evidence": "check -> links to issue and pull request #7162, 'Last activity 0d ago (2026-12-25)'; score --json -> 'calculatedAt': '2026-12-26T00:42:27.497Z', 'cacheHit': true, 'ageMinutes': 1",
+      "note": "Time per report. The score names no source for its single figures: the sampled issues and pull requests are not listed."
+    },
+    "P5": {
+      "status": "observed",
+      "evidence": "score kornia/kornia --json -> 'evidence': {'level': 'high', 'outsiderClosedPrs': 13, 'note': '13 closed PRs from outside contributors in the sample.'}",
+      "note": "One level (high, low, none), for the newcomer evidence only."
+    },
+    "P6": {
+      "status": "absent",
+      "evidence": "grep -rniE 'webhook|notif|schedule|cron' src README.md -> 0 hits",
+      "note": ""
+    },
+    "P7": {
+      "status": "observed",
+      "evidence": "read src/github: only GET routes through Octokit; every request logged in the live runs was a GET ('GET /repos/{owner}/{repo}/issues')",
+      "note": "By construction. The README says public data needs a token without scopes."
+    },
+    "X1": {
+      "status": "observed",
+      "evidence": "npx tsx src/cli.ts --help -> 'ContribScout v1.2.0', commands score, find, guide, check, compare, cache, eval",
+      "note": "--json on every command."
+    },
+    "X2": {
+      "status": "observed",
+      "evidence": "MCP stdio session with dist/index.js -> server {'name':'contribscout','version':'1.2.0'}, 5 tools (find_good_first_issues, get_repo_health, get_contribution_guide, check_issue_status, compare_repos); tools/call get_repo_health kornia/kornia -> 'Overall Score: 99/100 — VIBRANT, Cache Status: HIT (2m old)'",
+      "note": "Run over stdio. README setup covers Claude Desktop."
+    },
+    "X3": {
+      "status": "absent",
+      "evidence": "git ls-files | grep -i skill.md -> 0 files",
+      "note": ""
+    },
+    "X4": {
+      "status": "observed",
+      "evidence": "npm run ui (127.0.0.1:6277): 'GET / -> 200 text/html', 'GET /api/health?repo=kornia/kornia -> 200' with score 99, 'GET /api/eval -> 200 25501 bytes', 'GET /api/cache/stats -> 200'",
+      "note": "Local dashboard with pages for find, health, check, guide, compare and method. The API was exercised; the pages were not looked at in a browser."
+    },
+    "X5": {
+      "status": "absent",
+      "evidence": "Withheld: a security finding of which the owner has not been told yet.",
+      "note": ""
+    },
+    "X6": {
+      "status": "observed_defect",
+      "evidence": "Withheld: a security finding of which the owner has not been told yet.",
+      "note": "Works from a clone with npm ci and npm run build."
+    },
+    "X7": {
+      "status": "documented_only",
+      "evidence": "README.md:84-92 gives a Claude Desktop config; grep for codex|gemini|antigravity|claude code -> 0 hits",
+      "note": "None of the four hosts is named. As a standard stdio server it should work in any MCP client, but no client was in the sandbox; it was driven by a small test client."
+    },
+    "X8": {
+      "status": "observed",
+      "evidence": "--help: --limit, --min-stars, --min-score; find python --limit=1 ran and returned one result; the README example with --min-score=60 --min-stars=100 came back empty",
+      "note": "Limits only: minimum score, minimum stars and number of results. The weights are constants. --min-stars is broken; see defects."
+    },
+    "X9": {
+      "status": "observed",
+      "evidence": "Command line, MCP server, dashboard and tests ran on Linux (WSL Ubuntu)",
+      "note": "Observed on Linux only; the CI also uses Ubuntu only. The README gives macOS and Windows paths for the Claude Desktop config."
+    },
+    "X10": {
+      "status": "observed",
+      "evidence": "score, check and guide ran without a token (score and check used 14 core requests together); it prints 'No GITHUB_TOKEN set - GitHub allows only ~60 requests/hour unauthenticated, which is about 4 repository scans.'",
+      "note": "Clear and accurate message."
+    },
+    "X11": {
+      "status": "observed",
+      "evidence": "npx vitest run -> 'Test Files 25 passed (25) / Tests 225 passed (225)'",
+      "note": "12 web server tests fail if local connections are blocked; that was my sandbox, not the tool."
+    },
+    "X12": {
+      "status": "absent",
+      "evidence": "grep -rniE 'learn git|tutorial|first pull request' README.md ui/src -> 0 hits",
+      "note": ""
+    }
+  },
+  "extra": [
+    "Contribution guide summary: guide kornia/kornia -> setup commands ('pixi install'), workflow and style sections. Each section is cut at 600 characters.",
+    "Backtest of its own health score: npm run eval:check -> '[eval] report: 226 cases, 1162 labeled PRs', git status clean afterwards, so the published report is reproducible from the shipped data (eval/snapshots/backtest.json.gz).",
+    "Side-by-side comparison of 2 to 5 repositories (compare, compare_repos); needs about 13 requests per repository, not run for lack of quota.",
+    "Freshness rule: issues idle for more than 14 days lose up to 25 points when results are ranked."
+  ],
+  "strengths": [
+    "Fast live checks with plain verdicts: kornia/kornia scored in 1.4 s, and the issue with an open pull request was recognised as IN_PROGRESS.",
+    "Most honest measurement of the five. docs/EVALUATION.md reports that its own score does not beat chance for the main question (AUC 0.543, 95% interval 0.464 to 0.623, for a merge within 30 days) and rejects its own improved version: 'The 95% CI of the improvement (-0.089 to 0.073) includes zero, so v1 stays.'",
+    "The backtest avoids a common trap: it finds first-time contributors from the first pull request in the collected history, not from today's author_association.",
+    "225 tests pass, and one command regenerates the evaluation."
+  ],
+  "defects": [
+    {
+      "summary": "Withheld: a security finding of which the owner has not been told yet.",
+      "evidence": "Withheld: a security finding of which the owner has not been told yet.",
+      "severity": "high"
+    },
+    {
+      "summary": "--min-stars and topics make 'find' return nothing or the wrong repositories, because GitHub issue search has no stars: or topic: filter.",
+      "evidence": "README example: find typescript cli --limit=6 --min-stars=100 --min-score=60 -> 'No issues found matching criteria.' rc=0. On GitHub search: repo:microsoft/vscode is:issue is:open label:\"good first issue\" -> 15, with stars:>=100 -> 0, with topic:editor -> 0. The tests check only the query text.",
+      "severity": "high"
+    },
+    {
+      "summary": "A network failure is stored for 7 days as 'this repository has no contribution guide'.",
+      "evidence": "guide kornia/kornia without network -> 'No dedicated CONTRIBUTING.md file was found', cache stats -> 'Guides: 1 entry'; network back -> the same answer, while the raw CONTRIBUTING.md returns 200.",
+      "severity": "medium"
+    },
+    {
+      "summary": "A failed search looks like an empty result.",
+      "evidence": "find python without network -> 'No issues found matching criteria.' rc=0. By contrast, score fails correctly: 'getaddrinfo EAI_AGAIN', rc=1.",
+      "severity": "medium"
+    },
+    {
+      "summary": "When the quota is used up, commands print a warning and then block until the reset, up to an hour, instead of stopping with an error.",
+      "evidence": "'Primary rate limit exhausted for GET /repos/{owner}/{repo}/issues — retrying in 1886s'; stopped by my timeout, rc=124.",
+      "severity": "low"
+    },
+    {
+      "summary": "The guide summary cuts sections at 600 characters even inside a code block, which leaves the block open and drops rules.",
+      "evidence": "guide kornia/kornia -> 'pixi run -e default install' followed directly by '#### Pull Request & Contribution Workflow' with no closing code fence (src/guide.ts:26).",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "A public backtest with cluster-based confidence intervals that keeps the old formula when the new one is not clearly better (src/eval, docs/EVALUATION.md, MIT).",
+    "Defining newcomers by their first pull request in the collected history (src/eval/labels.ts, MIT).",
+    "Marking how much newcomer evidence a score rests on (HIGH, LOW, NONE) next to the score (src/scoring.ts, MIT).",
+    "Host header check on the local dashboard (src/web.ts, MIT)."
+  ],
+  "needs_token": [
+    "find with its default of 4 results scans up to 12 repositories, about 13 core requests each. That is more than the public hourly limit; --limit=1 fits.",
+    "compare: about 13 core requests per repository, not run."
+  ],
+  "safety_notes": [
+    "Reads GITHUB_TOKEN from the environment or .env and sends GET requests only.",
+    "Writes a local SQLite cache. The dashboard binds to 127.0.0.1 and rejects foreign Host headers (tests).",
+    "Withheld: a security finding of which the owner has not been told yet.",
+    "No telemetry found."
+  ],
+  "injection_attempts": []
+}

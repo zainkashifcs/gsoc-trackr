@@ -1,0 +1,525 @@
+{
+ "note": "Reviewed by hand on 2026-12-25 from names, websites and contact links only. Forecast results had not been computed. Pairs considered and kept apart are listed so a reviewer can challenge both kinds of decision.",
+ "link": [
+  {
+   "names": [
+    "Systers",
+    "Systers: Women in Computing",
+    "Systers, an Anita Borg Institute Community",
+    "AnitaB.org Open Source"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "AOSSIE",
+    "AOSSIE - The Australian National University's Open-Source Software Innovation and Education"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Association Gephi",
+    "Gephi NGO",
+    "Gephi Consortium"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Berkman Center at Harvard University",
+    "Berkman Center for Internet & Society at Harvard University",
+    "Berkman Center for Internet and Society",
+    "Berkman Klein Center for Internet & Society at Harvard University"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Biomedical Informatics, Emory University",
+    "Dept. of Biomedical Informatics, Emory University",
+    "Department of Biomedical Informatics, Emory University"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Department of Biomedical Informatics, Stony Brook University",
+    "Stony Brook University Biomedical Informatics"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Bloomington, IN",
+    "Bloomington, IN, USA"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Center for the Study of Complex Systems, Univ of Michigan",
+    "Center for the Study of Complex Systems, University of Michigan"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Centre for Computational Medicine, SickKids Research Institute",
+    "The Centre for Computational Medicine"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Ceph",
+    "Ceph Storage"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "CERN SFT",
+    "CERN-HSF"
+   ],
+   "reason": "successor or renamed organisation"
+  },
+  {
+   "names": [
+    "CGAL - Computational Geometry Algorithms Library",
+    "CGAL Project"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Clojure",
+    "Clojure/dev"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "CMU Sphinx",
+    "CMUSphinx Speech Recognition Toolkit"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Crowdsourcing Biology",
+    "Crowdsourcing Biology at the Scripps Research Institute"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "DBpedia",
+    "DBpedia & DBpedia Spotlight"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Drizzle",
+    "Drizzle Database"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "DSpace Foundation",
+    "DuraSpace"
+   ],
+   "reason": "successor or renamed organisation"
+  },
+  {
+   "names": [
+    "Ecole Polytechnique Federale de Lausanne, Scala Team",
+    "Scala"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Electronic Frontier Foundation/The Tor Project",
+    "The Tor Project/Electronic Frontier Foundation",
+    "The Tor Project"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Encyclopedia of Life",
+    "Marine Biological Laboratory Biodiversity Informatics Group-Encyclopedia of Life Project"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Fedora Project & JBoss.org (Red Hat)",
+    "Fedora Project"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "FFmpeg / Libav",
+    "FFmpeg"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Foundation for Learning Equality",
+    "Learning Equality"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Freeseer recording and streaming suite",
+    "Freeseer video recording and streaming suite"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "The Gambit Project",
+    "Gambit: Software Tools for Game Theory"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "GCC",
+    "GCC - GNU Compiler Collection",
+    "GCC, the GNU Compiler Collection",
+    "GNU Compiler Collection"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Genes, Genomes and Variation",
+    "Genome Assembly and Annotation"
+   ],
+   "reason": "successor or renamed organisation"
+  },
+  {
+   "names": [
+    "GENIVI Development Platform",
+    "GENIVI Alliance"
+   ],
+   "reason": "successor or renamed organisation"
+  },
+  {
+   "names": [
+    "GenMAPP",
+    "GenMAPP, Cytoscape, WikiPathways & Reactome"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Genome Informatics",
+    "Open Genome Informatics"
+   ],
+   "reason": "successor or renamed organisation"
+  },
+  {
+   "names": [
+    "GNU Image Manipulation Program",
+    "GNU Image Manipulation Program - GIMP",
+    "GIMP"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Google Open Source Programs Office",
+    "Google's Open Source Programs Office"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Grameen Foundation",
+    "Grameen Foundation - MOTECH"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Hugin and panotools",
+    "Hugin/Panotools"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "OpenCog sponsored by the Singularity Institute for Artificial Intelligence",
+    "OpenCog Foundation"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Jato",
+    "Jato VM"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Jitsi (SIP Communicator), Kamailio and SEMS",
+    "Jitsi"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "MBDyn",
+    "MBDyn, Department of Aerospace Engineering at the Polytechnic University of Milan"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Mercurial",
+    "Mercurial Distributed Version Control System"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "MINIX 3",
+    "MINIX 3 Group at the VU",
+    "MINIX 3 Research group at the Vrije Universiteit in Amsterdam, The Netherlands"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Mixxx",
+    "Mixxx Digital DJ"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "mlpack",
+    "mlpack: scalable C++ machine learning library"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "MoinMoin",
+    "MoinMoin Wiki"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Monkey HTTP Daemon",
+    "Monkey Project"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "MZmine",
+    "MZmine and MS-DIAL"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "National Evolutionary Synthesis Center",
+    "NESCent - National Evolutionary Synthesis Center"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Native Client",
+    "Portable Native Client"
+   ],
+   "reason": "successor or renamed organisation"
+  },
+  {
+   "names": [
+    "OGRE",
+    "OGRE - Open Source 3D Graphics Engine"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Open Roberta",
+    "Open Roberta Lab"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Open Source Computer Vision Library",
+    "OpenCV"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "OpenICC",
+    "OpenICC Color Management"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Pidgin, Finch and libpurple",
+    "Pidgin Instant Messenger"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Pitivi",
+    "PiTiVi video editor"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Plan 9 from Bell Labs",
+    "Plan 9 Foundation"
+   ],
+   "reason": "successor or renamed organisation"
+  },
+  {
+   "names": [
+    "PostgreSQL",
+    "PostgreSQL Global Development Group"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Public Lab",
+    "Public Laboratory for Open Technology and Science"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Puppet Labs",
+    "Puppet (Reductive Labs)"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "QEMU",
+    "QEMU development team"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Rspamd",
+    "Rspamd spam filtering system"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Sahana",
+    "Sahana Software Foundation"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Scilab",
+    "Scilab Consortium/Digiteo Foundation",
+    "Scilab/Digiteo Foundation"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Sugar Labs",
+    "Sugar Labs educational platform (a member of the SFC)"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Sunlight Foundation",
+    "Sunlight Labs"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "Unknown Horizons",
+    "Unknown Horizons and FIFE"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "University of Nebraska - Helikar Lab",
+    "Computational Biology @ University of Nebraska-Lincoln"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  },
+  {
+   "names": [
+    "XMMS2",
+    "XMMS2 - X-platform Music Multiplexing System 2"
+   ],
+   "reason": "spelling or wording variant of the same name"
+  }
+ ],
+ "separate": [],
+ "kept_apart": [
+  [
+   "Stratosphere Project",
+   "Stratosphere Laboratory, Czech Technical University in Prague"
+  ],
+  [
+   "TensorFlow",
+   "Google DeepMind"
+  ],
+  [
+   "JRuby",
+   "Ruby"
+  ],
+  [
+   "OpenMS",
+   "OpenNMS"
+  ],
+  [
+   "CERN Virtual Machine (CernVM)",
+   "CERN-HSF"
+  ],
+  [
+   "Fedora Project & JBoss.org (Red Hat)",
+   "JBoss Community"
+  ],
+  [
+   "FFmpeg / Libav",
+   "Libav"
+  ],
+  [
+   "GenMAPP",
+   "National Resource for Network Biology"
+  ],
+  [
+   "Physical Web Project",
+   "Xi Editor Project"
+  ]
+ ]
+}

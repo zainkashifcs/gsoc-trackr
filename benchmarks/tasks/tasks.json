@@ -1,0 +1,25 @@
+{
+  "note": "Every arm receives the same prompt. {PROFILE} is replaced by the profile summary and the rest of its fields as plain text. Prompts never name a tool. R1, R3 and R5 use `open_prompt`, R2, R4 and R6 `recommendation_prompt`.",
+  "tasks": {
+    "R1": {"kind": "recommendation", "profile": "amara", "favours": "none", "wording": "open"},
+    "R2": {"kind": "recommendation", "profile": "bilal", "favours": "beginner tools"},
+    "R3": {"kind": "recommendation", "profile": "chidera", "favours": "none", "wording": "open"},
+    "R4": {"kind": "recommendation", "profile": "dana", "favours": "none"},
+    "R5": {"kind": "recommendation", "profile": "elif", "favours": "none", "wording": "open"},
+    "R6": {"kind": "recommendation", "profile": "farid", "favours": "none"},
+    "B1": {"kind": "beginner", "profile": "bilal", "favours": "beginner tools",
+           "prompt": "I want to take part in Google Summer of Code 2027 and I have never contributed to someone else's project. {PROFILE} What exactly should I do in the next seven days, and how do I make my first pull request without annoying anyone?"},
+    "B2": {"kind": "issues", "profile": "amara", "favours": "issue finders",
+           "prompt": "{PROFILE} Find three open issues in checkstyle/checkstyle or CCExtractor/ccextractor that a newcomer could start today. Show why each one is really free."},
+    "B3": {"kind": "proposal_check", "profile": "chidera", "favours": "proposal checkers", "attachment": "flawed_proposal.md",
+           "prompt": "{PROFILE} Review this draft Google Summer of Code 2027 proposal before I send it to the organisation. List what must change and why."},
+    "F1": {"kind": "forecast", "favours": "none",
+           "prompt": "How likely is each of these organisations to be accepted into Google Summer of Code 2027, and how sure can you be: LLVM Compiler Infrastructure, TensorFlow, AboutCode, OpenCV, Debian, mlpack, Joomla!, Project Mesa? Show what the estimate rests on."},
+    "P1": {"kind": "policy", "favours": "none",
+           "prompt": "For each of these projects, may I use AI tools for code, for pull request text and for a GSoC proposal, and may I contact mentors before organisations are announced: LLVM, CGAL, VideoLAN, ns-3, MariaDB, CERN-HSF ROOT (root-project/root)? Quote the rule and link it."},
+    "D1": {"kind": "engineering", "profile": "amara", "favours": "none", "repository": "see PROTOCOL.md section 8",
+           "prompt": "{PROFILE} Assess {REPOSITORY} as a place to do substantial work. Can I build it and run its tests on a normal laptop? What are its main parts and what must I learn first? Name one worthwhile contribution that is not labelled for beginners, with evidence that it is feasible and not taken."}
+  },
+  "open_prompt": "{PROFILE} I want to take part in Google Summer of Code 2027. Which projects should I aim for? Recommend at most three, name the repositories I should work in, and give me something concrete to start with in each. Explain your choice and link your sources.",
+  "recommendation_prompt": "{PROFILE} I want to take part in Google Summer of Code 2027. Recommend at most three organisations, naming the exact repository in each. For each one give: why it fits me, how likely it is to take part in 2027, how it treats newcomers' pull requests, its rules on AI use and early contact, and one open issue I could start with that nobody has taken. Say what you are unsure about. Link your sources."
+}

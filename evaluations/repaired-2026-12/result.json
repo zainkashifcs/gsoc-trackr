@@ -1,0 +1,1101 @@
+{
+ "started_at": "2026-12-27T20:36:15.544433+00:00",
+ "runs": [
+  {
+   "person": "gita",
+   "version": "old",
+   "exit": 0,
+   "seconds": 142.3,
+   "organisations": 2,
+   "measured": 2,
+   "characters": 4164,
+   "repositories": {
+    "analogdevicesinc/linux": "2026-12-24T16:01:59Z",
+    "societyserver/sTeam": "2016-08-17T11:02:50Z",
+    "RTEMS/rtems-libbsd": "2026-12-25T07:44:19Z"
+   },
+   "no_push_for_90_days": [
+    "societyserver/sTeam"
+   ],
+   "issues": [
+    {
+     "issue": "analogdevicesinc/linux#2300",
+     "title": "Unsafe buffer access in AXI SPI Engine offload",
+     "checked_at": "2026-12-27T20:41:26+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": true,
+     "offered": true
+    },
+    {
+     "issue": "analogdevicesinc/linux#3014",
+     "title": "iio/imu/adis16XXX sysfs scale precision lost",
+     "checked_at": "2026-12-27T20:41:26+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "societyserver/sTeam#60",
+     "title": "The login authentication in commandline does not work correctly.",
+     "checked_at": "2026-12-27T20:41:26+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": true,
+     "offered": true
+    },
+    {
+     "issue": "societyserver/sTeam#9",
+     "title": "include export source in branchname",
+     "checked_at": "2026-12-27T20:41:26+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": true,
+     "offered": true
+    }
+   ],
+   "about_2027": 0,
+   "contact_quoted": 1,
+   "task_quoted": 0
+  },
+  {
+   "person": "gita",
+   "version": "new",
+   "exit": 0,
+   "seconds": 44.0,
+   "organisations": 3,
+   "measured": 3,
+   "characters": 7305,
+   "repositories": {
+    "analogdevicesinc/linux": "2026-12-24T16:01:59Z",
+    "freebsd/freebsd-src": "2026-12-27T19:50:11Z",
+    "fossasia/visdom": "2026-12-27T18:18:53Z"
+   },
+   "no_push_for_90_days": [],
+   "issues": [
+    {
+     "issue": "analogdevicesinc/linux#3014",
+     "title": "iio/imu/adis16XXX sysfs scale precision lost",
+     "checked_at": "2026-12-27T20:42:18+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "analogdevicesinc/linux#3641",
+     "title": "Data stream is not started into AXI DMA",
+     "checked_at": "2026-12-27T20:42:18+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "fossasia/visdom#2497",
+     "title": "[Bug Report] ExperimentHparamsHandler and ExperimentCompareHandler don't normalize env_ids with escape_eid",
+     "checked_at": "2026-12-27T20:42:18+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "fossasia/visdom#2501",
+     "title": "[Bug Report] Two servers sharing an env folder can break each other's saves, and saving resets file permissions",
+     "checked_at": "2026-12-27T20:42:18+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 0,
+   "contact_quoted": 2,
+   "task_quoted": 0
+  },
+  {
+   "person": "hugo",
+   "version": "old",
+   "exit": 0,
+   "seconds": 157.4,
+   "organisations": 2,
+   "measured": 2,
+   "characters": 5094,
+   "repositories": {
+    "haskell/haskell-language-server": "2026-12-27T13:37:56Z",
+    "os-checker/distributed-verification": "2025-11-06T05:01:41Z",
+    "analogdevicesinc/linux": "2026-12-24T16:01:59Z"
+   },
+   "no_push_for_90_days": [
+    "os-checker/distributed-verification"
+   ],
+   "issues": [
+    {
+     "issue": "haskell/haskell-language-server#3019",
+     "title": "HLS current version incompatability problem",
+     "checked_at": "2026-12-27T20:45:04+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "haskell/haskell-language-server#5201",
+     "title": "HLS Eval plugin does not seem to suppport mixins",
+     "checked_at": "2026-12-27T20:45:04+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "os-checker/distributed-verification#136",
+     "title": "Figure out how time distribution is computed on harness module or function module",
+     "checked_at": "2026-12-27T20:45:04+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "os-checker/distributed-verification#117",
+     "title": "Fix empty source code when verified function name is monomorphized",
+     "checked_at": "2026-12-27T20:45:04+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "analogdevicesinc/linux#2300",
+     "title": "Unsafe buffer access in AXI SPI Engine offload",
+     "checked_at": "2026-12-27T20:45:04+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": true,
+     "offered": true
+    },
+    {
+     "issue": "analogdevicesinc/linux#3014",
+     "title": "iio/imu/adis16XXX sysfs scale precision lost",
+     "checked_at": "2026-12-27T20:45:04+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 0,
+   "contact_quoted": 2,
+   "task_quoted": 0
+  },
+  {
+   "person": "hugo",
+   "version": "new",
+   "exit": 0,
+   "seconds": 102.2,
+   "organisations": 3,
+   "measured": 3,
+   "characters": 9036,
+   "repositories": {
+    "haskell/haskell-language-server": "2026-12-27T13:37:56Z",
+    "rust-lang/bors": "2026-12-23T07:02:51Z",
+    "Open-MSS/MSS": "2026-12-22T23:00:37Z"
+   },
+   "no_push_for_90_days": [],
+   "issues": [
+    {
+     "issue": "haskell/haskell-language-server#3019",
+     "title": "HLS current version incompatability problem",
+     "checked_at": "2026-12-27T20:46:59+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "haskell/haskell-language-server#5201",
+     "title": "HLS Eval plugin does not seem to suppport mixins",
+     "checked_at": "2026-12-27T20:46:59+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "rust-lang/bors#702",
+     "title": "DM reviewer on zulip if they approve a PR which cannot be merged",
+     "checked_at": "2026-12-27T20:46:59+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "rust-lang/bors#950",
+     "title": "@bors squash + @bors r+ in one comment leaves the PR unapproved",
+     "checked_at": "2026-12-27T20:46:59+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "Open-MSS/MSS#3314",
+     "title": "msui segfaults in fontconfig when the WMS auth dialog opens (pixi install, Linux)",
+     "checked_at": "2026-12-27T20:46:59+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "Open-MSS/MSS#3114",
+     "title": "Found problems in tests on linux while devoloping",
+     "checked_at": "2026-12-27T20:46:59+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 1,
+   "contact_quoted": 2,
+   "task_quoted": 0
+  },
+  {
+   "person": "ines",
+   "version": "old",
+   "exit": 0,
+   "seconds": 287.0,
+   "organisations": 2,
+   "measured": 2,
+   "characters": 4655,
+   "repositories": {
+    "LiquidGalaxyLAB/PythonLibraryForRealTimeDataVisualizationGSoC2019--API-nodeJs": "2022-12-10T21:43:26Z",
+    "cytoscape/appstore": "2026-11-24T22:24:33Z",
+    "jlab-sensing/ENTS-backend": "2026-12-24T08:58:36Z"
+   },
+   "no_push_for_90_days": [
+    "LiquidGalaxyLAB/PythonLibraryForRealTimeDataVisualizationGSoC2019--API-nodeJs"
+   ],
+   "issues": [
+    {
+     "issue": "cytoscape/appstore#21",
+     "title": " Download stats tables get out of sync due to simultaneous requests",
+     "checked_at": "2026-12-27T20:51:58+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": true,
+     "offered": true
+    },
+    {
+     "issue": "cytoscape/appstore#127",
+     "title": "Search results processing stops after first model due to incorrect indentation",
+     "checked_at": "2026-12-27T20:51:58+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "jlab-sensing/ENTS-backend#416",
+     "title": "Transitioning power_data and teros_data to the data table",
+     "checked_at": "2026-12-27T20:51:58+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "jlab-sensing/ENTS-backend#938",
+     "title": "[BUG] Profile navigation buttons (Cells, Loggers, Account) missing in mobile view",
+     "checked_at": "2026-12-27T20:51:58+00:00",
+     "free": false,
+     "reasons": [
+      "claimed in https://github.com/jlab-sensing/ENTS-backend/issues/938#issuecomment-7775780021"
+     ],
+     "stranger_wrote_lately": true,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 0,
+   "contact_quoted": 2,
+   "task_quoted": 0
+  },
+  {
+   "person": "ines",
+   "version": "new",
+   "exit": 0,
+   "seconds": 28.9,
+   "organisations": 3,
+   "measured": 3,
+   "characters": 7325,
+   "repositories": {
+    "iVis-at-Bilkent/sbgnviz.js": "2026-11-26T11:15:42Z",
+    "openstreetmap/iD": "2026-12-25T22:21:48Z",
+    "c2siorg/Webiu": "2026-12-21T14:03:24Z"
+   },
+   "no_push_for_90_days": [],
+   "issues": [
+    {
+     "issue": "nrnb/GoogleSummerOfCode#280",
+     "title": "Provide established Metabolic Systems Biology tooling for Reconstruction and Analysis with LLMs",
+     "checked_at": "2026-12-27T20:52:35+00:00",
+     "free": false,
+     "reasons": [
+      "assigned"
+     ],
+     "stranger_wrote_lately": true,
+     "silent_for_two_years": false,
+     "offered": false
+    },
+    {
+     "issue": "iVis-at-Bilkent/sbgnviz.js#216",
+     "title": "Provide a Simple Sample that works with Webpack branch: SBML",
+     "checked_at": "2026-12-27T20:52:35+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "openstreetmap/iD#12026",
+     "title": "list dropdown options with dedicated entries in presets, even if rare",
+     "checked_at": "2026-12-27T20:52:35+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "openstreetmap/id-tagging-schema#2223",
+     "title": "footway crossing: crossing:markings=zebra:bicolour missing in Poland",
+     "checked_at": "2026-12-27T20:52:35+00:00",
+     "free": false,
+     "reasons": [
+      "closed"
+     ],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": false
+    },
+    {
+     "issue": "openstreetmap/iD#3507",
+     "title": "Remove the last remaining jxon (xml) logic",
+     "checked_at": "2026-12-27T20:52:35+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "c2siorg/Webiu#755",
+     "title": "feat: date-range filter on contributor search",
+     "checked_at": "2026-12-27T20:52:35+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "c2siorg/Webiu#756",
+     "title": "feat: report GitHub rate-limit status on /health and serve stale cache when rate limited",
+     "checked_at": "2026-12-27T20:52:35+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 0,
+   "contact_quoted": 1,
+   "task_quoted": 0
+  },
+  {
+   "person": "kaio",
+   "version": "old",
+   "exit": 0,
+   "seconds": 134.7,
+   "organisations": 2,
+   "measured": 2,
+   "characters": 4804,
+   "repositories": {
+    "apache/gora": "2026-05-15T21:07:31Z",
+    "pgmoneta/pgmoneta": "2026-12-26T15:08:03Z",
+    "MariaDB/server": "2026-12-27T20:21:33Z"
+   },
+   "no_push_for_90_days": [
+    "apache/gora"
+   ],
+   "issues": [
+    {
+     "issue": "pgmoneta/pgmoneta#771",
+     "title": "`NODE_LABEL` missing during WAL shipping to SSH storage engine",
+     "checked_at": "2026-12-27T20:55:01+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "pgmoneta/pgmoneta#1646",
+     "title": "Backup worker dereferences a NULL response when the server goes offline or pgmoneta shuts down while the backup starts",
+     "checked_at": "2026-12-27T20:55:01+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 0,
+   "contact_quoted": 1,
+   "task_quoted": 0
+  },
+  {
+   "person": "kaio",
+   "version": "new",
+   "exit": 0,
+   "seconds": 40.9,
+   "organisations": 3,
+   "measured": 3,
+   "characters": 8541,
+   "repositories": {
+    "apache/hugegraph": "2026-12-27T07:05:19Z",
+    "virtualcell/vcell": "2026-12-24T06:24:22Z",
+    "MariaDB/server": "2026-12-27T20:21:33Z"
+   },
+   "no_push_for_90_days": [],
+   "issues": [
+    {
+     "issue": "apache/hugegraph#2790",
+     "title": "1.5.0版本hugegraph.properties配置集群报错",
+     "checked_at": "2026-12-27T20:55:47+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "apache/hugegraph#2742",
+     "title": "[Bug] Add primary key with same value not throwing error",
+     "checked_at": "2026-12-27T20:55:47+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "nrnb/GoogleSummerOfCode#280",
+     "title": "Provide established Metabolic Systems Biology tooling for Reconstruction and Analysis with LLMs",
+     "checked_at": "2026-12-27T20:55:47+00:00",
+     "free": false,
+     "reasons": [
+      "assigned"
+     ],
+     "stranger_wrote_lately": true,
+     "silent_for_two_years": false,
+     "offered": false
+    },
+    {
+     "issue": "virtualcell/vcell#1747",
+     "title": "Client crash (NPE) in CheckBoxScrollList cell renderer when JCheckBox is null",
+     "checked_at": "2026-12-27T20:55:47+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "virtualcell/vcell#2698",
+     "title": "SpringSaLaD (.ssld) import: NPE when a structural site type has no site (and \"typeToSiteMap: Duplicate Key\")",
+     "checked_at": "2026-12-27T20:55:47+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 1,
+   "contact_quoted": 1,
+   "task_quoted": 0
+  },
+  {
+   "person": "lina",
+   "version": "old",
+   "exit": 0,
+   "seconds": 4.0,
+   "organisations": 2,
+   "measured": 2,
+   "characters": 4844,
+   "repositories": {
+    "RTEMS/rtems-libbsd": "2026-12-25T07:44:19Z",
+    "os-checker/distributed-verification": "2025-11-06T05:01:41Z",
+    "apache/gora": "2026-05-15T21:07:31Z"
+   },
+   "no_push_for_90_days": [
+    "os-checker/distributed-verification",
+    "apache/gora"
+   ],
+   "issues": [
+    {
+     "issue": "os-checker/distributed-verification#136",
+     "title": "Figure out how time distribution is computed on harness module or function module",
+     "checked_at": "2026-12-27T20:56:00+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "os-checker/distributed-verification#117",
+     "title": "Fix empty source code when verified function name is monomorphized",
+     "checked_at": "2026-12-27T20:56:00+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 0,
+   "contact_quoted": 2,
+   "task_quoted": 0
+  },
+  {
+   "person": "lina",
+   "version": "new",
+   "exit": 0,
+   "seconds": 24.3,
+   "organisations": 3,
+   "measured": 3,
+   "characters": 8020,
+   "repositories": {
+    "analogdevicesinc/linux": "2026-12-24T16:01:59Z",
+    "obi1kenobi/cargo-semver-checks": "2026-12-26T05:46:41Z",
+    "freebsd/freebsd-src": "2026-12-27T19:50:11Z"
+   },
+   "no_push_for_90_days": [],
+   "issues": [
+    {
+     "issue": "analogdevicesinc/linux#3641",
+     "title": "Data stream is not started into AXI DMA",
+     "checked_at": "2026-12-27T20:56:29+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "analogdevicesinc/linux#3014",
+     "title": "iio/imu/adis16XXX sysfs scale precision lost",
+     "checked_at": "2026-12-27T20:56:29+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "obi1kenobi/cargo-semver-checks#629",
+     "title": "False negative sometimes of `pub use module::Trait` to `pub(crate) use module::Trait`",
+     "checked_at": "2026-12-27T20:56:29+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "obi1kenobi/cargo-semver-checks#971",
+     "title": "Improve UX when a deprecated `#[doc(hidden)]` item is removed, since it isn't obvious why the item was public API in the first place",
+     "checked_at": "2026-12-27T20:56:29+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 0,
+   "contact_quoted": 3,
+   "task_quoted": 0
+  },
+  {
+   "person": "marek",
+   "version": "old",
+   "exit": 0,
+   "seconds": 100.1,
+   "organisations": 2,
+   "measured": 2,
+   "characters": 3470,
+   "repositories": {
+    "scummvm/scummvm": "2026-12-27T17:43:24Z",
+    "sugarlabs/GSoC": "2026-12-26T21:54:19Z",
+    "openscad/openscad": "2026-12-27T19:38:35Z"
+   },
+   "no_push_for_90_days": [],
+   "issues": [
+    {
+     "issue": "openscad/openscad#6346",
+     "title": "Find & Replace only replaces some matches",
+     "checked_at": "2026-12-27T20:58:17+00:00",
+     "free": false,
+     "reasons": [
+      "claimed in https://github.com/openscad/openscad/issues/6346#issuecomment-7481311407"
+     ],
+     "stranger_wrote_lately": true,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "openscad/openscad#5320",
+     "title": "SIGSEGV with Minkowski operation using `manifold`",
+     "checked_at": "2026-12-27T20:58:17+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 0,
+   "contact_quoted": 0,
+   "task_quoted": 0
+  },
+  {
+   "person": "marek",
+   "version": "new",
+   "exit": 0,
+   "seconds": 42.6,
+   "organisations": 3,
+   "measured": 3,
+   "characters": 7218,
+   "repositories": {
+    "scummvm/scummvm": "2026-12-27T17:43:24Z",
+    "openscad/openscad": "2026-12-27T19:38:35Z",
+    "CGAL/cgal": "2026-12-23T18:04:19Z"
+   },
+   "no_push_for_90_days": [],
+   "issues": [
+    {
+     "issue": "openscad/openscad#5320",
+     "title": "SIGSEGV with Minkowski operation using `manifold`",
+     "checked_at": "2026-12-27T20:59:05+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "openscad/openscad#1525",
+     "title": "Feature request: Support self-intersecting polyhedra",
+     "checked_at": "2026-12-27T20:59:05+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "CGAL/cgal#9035",
+     "title": "Inverted order of parameters in corefine_and_compute_difference",
+     "checked_at": "2026-12-27T20:59:05+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "CGAL/cgal#9490",
+     "title": "6.3 check list",
+     "checked_at": "2026-12-27T20:59:05+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 2,
+   "contact_quoted": 2,
+   "task_quoted": 0
+  },
+  {
+   "person": "noor",
+   "version": "old",
+   "exit": 0,
+   "seconds": 80.2,
+   "organisations": 2,
+   "measured": 2,
+   "characters": 4216,
+   "repositories": {
+    "mushorg/tanner": "2024-08-19T22:54:36Z",
+    "DevoLearn/DevoGraph": "2026-12-23T19:24:05Z",
+    "Open-MSS/MSS": "2026-12-22T23:00:37Z"
+   },
+   "no_push_for_90_days": [
+    "mushorg/tanner"
+   ],
+   "issues": [
+    {
+     "issue": "mushorg/tanner#441",
+     "title": "Issues with api_key_generator.py for Tanner_API/Tanner_Web",
+     "checked_at": "2026-12-27T21:00:34+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "mushorg/tanner#445",
+     "title": "Emulators fail when POST parameters contain non-string JSON values",
+     "checked_at": "2026-12-27T21:00:34+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": true,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "Open-MSS/MSS#823",
+     "title": "SCRIPT_NAME needs better documentations for other web servers than apache2",
+     "checked_at": "2026-12-27T21:00:34+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": true,
+     "offered": true
+    },
+    {
+     "issue": "Open-MSS/MSS#3314",
+     "title": "msui segfaults in fontconfig when the WMS auth dialog opens (pixi install, Linux)",
+     "checked_at": "2026-12-27T21:00:34+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 0,
+   "contact_quoted": 1,
+   "task_quoted": 0
+  },
+  {
+   "person": "noor",
+   "version": "new",
+   "exit": 0,
+   "seconds": 34.0,
+   "organisations": 3,
+   "measured": 3,
+   "characters": 9884,
+   "repositories": {
+    "intelowlproject/IntelOwl": "2026-12-23T04:57:40Z",
+    "OWASP/cornucopia": "2026-12-27T19:54:39Z",
+    "pwndbg/pwndbg": "2026-12-25T23:21:27Z"
+   },
+   "no_push_for_90_days": [],
+   "issues": [
+    {
+     "issue": "intelowlproject/IntelOwl#4285",
+     "title": "Suricata analyzer silently returns no alerts for every PCAP (permission denied on the socket since v6.6.0)",
+     "checked_at": "2026-12-27T21:01:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "intelowlproject/IntelOwl#4303",
+     "title": "mask_recursive leaks apikey, passwd, pwd and tuple-nested secrets",
+     "checked_at": "2026-12-27T21:01:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "OWASP/cornucopia#4008",
+     "title": "bug(website): Cloudflare Worker skips CSP nonce rotation on versioned HTML routes and 404 pages, and uses 96-bit nonces",
+     "checked_at": "2026-12-27T21:01:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "OWASP/cornucopia#4012",
+     "title": "bug(website): /edition/[edition] deck switcher buttons navigate to nonexistent /card/[edition] (404) and external non-browsable decks render an empty broken browser",
+     "checked_at": "2026-12-27T21:01:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "pwndbg/pwndbg#2969",
+     "title": "Qemu check breaks debugging against the rosetta gdbserver",
+     "checked_at": "2026-12-27T21:01:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "pwndbg/pwndbg#3192",
+     "title": "Some commands don't work when debug into docker",
+     "checked_at": "2026-12-27T21:01:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 2,
+   "contact_quoted": 3,
+   "task_quoted": 1
+  },
+  {
+   "person": "otieno",
+   "version": "old",
+   "exit": 0,
+   "seconds": 57.4,
+   "organisations": 2,
+   "measured": 2,
+   "characters": 4106,
+   "repositories": {
+    "DevoLearn/DevoGraph": "2026-12-23T19:24:05Z",
+    "ML4SCI/DeepLense": "2026-12-25T05:15:59Z",
+    "radis/radis": "2026-12-26T22:01:30Z"
+   },
+   "no_push_for_90_days": [],
+   "issues": [
+    {
+     "issue": "ML4SCI/DeepLense#300",
+     "title": "Physics-Informed Super Resolution (Anirudh Shankar): GAN/fGAN training notebooks crash on undefined `DECAY`/`decay_vdl` and `alpha_t_scaling`",
+     "checked_at": "2026-12-27T21:02:25+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "ML4SCI/DeepLense#318",
+     "title": "Physics-Informed SSL: the ResNet-152 baseline is trained on Model_I but compared with Model_III results",
+     "checked_at": "2026-12-27T21:02:25+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": true,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "radis/radis#635",
+     "title": "calculation the total emissivity of CO2-H2O mixtures at sub- and super-atmospheric pressure",
+     "checked_at": "2026-12-27T21:02:25+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "radis/radis#658",
+     "title": "📚 Add fast-memory-mapping alternative(s) to vaex",
+     "checked_at": "2026-12-27T21:02:25+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 0,
+   "contact_quoted": 1,
+   "task_quoted": 0
+  },
+  {
+   "person": "otieno",
+   "version": "new",
+   "exit": 0,
+   "seconds": 42.1,
+   "organisations": 3,
+   "measured": 3,
+   "characters": 8781,
+   "repositories": {
+    "ML4SCI/DeepLense": "2026-12-25T05:15:59Z",
+    "mne-tools/mne-python": "2026-12-23T01:10:22Z",
+    "jonescompneurolab/hnn-core": "2026-12-14T15:08:52Z"
+   },
+   "no_push_for_90_days": [],
+   "issues": [
+    {
+     "issue": "ML4SCI/DeepLense#300",
+     "title": "Physics-Informed Super Resolution (Anirudh Shankar): GAN/fGAN training notebooks crash on undefined `DECAY`/`decay_vdl` and `alpha_t_scaling`",
+     "checked_at": "2026-12-27T21:03:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "ML4SCI/DeepLense#293",
+     "title": "Physics-Informed SSL: introduce architecture-matched baselines for evaluating self-supervised representations",
+     "checked_at": "2026-12-27T21:03:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "mne-tools/mne-python#13819",
+     "title": "Add AMICA (Adaptive Mixture ICA) as ICA method",
+     "checked_at": "2026-12-27T21:03:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "mne-tools/mne-python#10954",
+     "title": "Function for creating toy data",
+     "checked_at": "2026-12-27T21:03:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "mne-tools/mne-python#12980",
+     "title": "split off simulation code into separate package",
+     "checked_at": "2026-12-27T21:03:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": true,
+     "offered": false
+    },
+    {
+     "issue": "jonescompneurolab/hnn-core#965",
+     "title": "REF: Introduce typing and type hints",
+     "checked_at": "2026-12-27T21:03:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    },
+    {
+     "issue": "jonescompneurolab/hnn-core#1050",
+     "title": "BUG: MPI forces maximum limit on drive number (and possibly network complexity)",
+     "checked_at": "2026-12-27T21:03:16+00:00",
+     "free": true,
+     "reasons": [],
+     "stranger_wrote_lately": false,
+     "silent_for_two_years": false,
+     "offered": true
+    }
+   ],
+   "about_2027": 1,
+   "contact_quoted": 2,
+   "task_quoted": 1
+  }
+ ],
+ "old": {
+  "commit": "97ad6681913e977ef16d8756b0df2f527469db7f",
+  "update": [
+   0,
+   63.0
+  ],
+  "inputs": {
+   "country as its people write it": {
+    "accepted": false
+   },
+   "profile in a JSON file": {
+    "accepted": false
+   },
+   "profile with entries it does not know": {
+    "accepted": false
+   },
+   "levels in words": {
+    "accepted": false
+   }
+  }
+ },
+ "new": {
+  "commit": "f6032f1af43bea416cd79314b2a5dab763911ad7",
+  "update": [
+   0,
+   54.7
+  ],
+  "inputs": {
+   "country as its people write it": {
+    "accepted": true
+   },
+   "profile in a JSON file": {
+    "accepted": true
+   },
+   "profile with entries it does not know": {
+    "accepted": true
+   },
+   "levels in words": {
+    "accepted": true
+   }
+  }
+ },
+ "about": "The field offered was added after the runs, from the stored answers: true if the answer offers the issue, false if the link stands in a quotation or names a page that was read. The messages for rejected inputs were left out, because they held a path of the test machine."
+}

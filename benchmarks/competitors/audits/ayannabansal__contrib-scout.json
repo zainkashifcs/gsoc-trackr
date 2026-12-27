@@ -1,0 +1,358 @@
+{
+  "repo": "ayannabansal/contrib-scout",
+  "commit": "18cd88a4cd4395401d80733791d84c38ff54bdc7",
+  "licence": "MIT",
+  "audited_at": "2026-12-26T01:09:47Z",
+  "kind": "TypeScript CLI without runtime dependencies: is this issue really free, and will the project read an outside fix",
+  "ran": true,
+  "how_run": "Withheld: a security finding of which the owner has not been told yet.",
+  "gsoc_specific": false,
+  "cells": {
+    "F1": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'forecast|predict|probabilit|likelihood|will participate|brier|backtest' -> 0 hits",
+      "note": "'calibration set' in docs/design.md means eleven projects used to tune the verdict thresholds."
+    },
+    "F2": {
+      "status": "absent",
+      "evidence": "same search as F1 -> 0 hits",
+      "note": ""
+    },
+    "F3": {
+      "status": "absent",
+      "evidence": "same search as F1 -> 0 hits",
+      "note": ""
+    },
+    "F4": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gsoc|summer of code|summerofcode' -> 0 hits",
+      "note": ""
+    },
+    "F5": {
+      "status": "absent",
+      "evidence": "same searches as F1 and F4 -> 0 hits",
+      "note": ""
+    },
+    "F6": {
+      "status": "absent",
+      "evidence": "same searches as F1 and F4 -> 0 hits",
+      "note": ""
+    },
+    "D1": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gsoc|summer of code|summerofcode' -> 0 hits",
+      "note": ""
+    },
+    "D2": {
+      "status": "absent",
+      "evidence": "same search as D1 -> 0 hits",
+      "note": ""
+    },
+    "D3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'umbrella|sub-?org' (package lock and test fixtures excluded) -> 0 hits",
+      "note": ""
+    },
+    "D4": {
+      "status": "absent",
+      "evidence": "same search as D1 -> 0 hits",
+      "note": ""
+    },
+    "D5": {
+      "status": "absent",
+      "evidence": "same search as D1 -> 0 hits",
+      "note": ""
+    },
+    "R1": {
+      "status": "absent",
+      "evidence": "repo oppia/oppia prints 'Time to merge for them: median 24 days, three in four within 37 days'; src/repo.ts read: no first comment or review time is computed",
+      "note": "Time to merge for outside authors is measured, which is a related but different number. `issue` shows whether a maintainer replied."
+    },
+    "R2": {
+      "status": "absent",
+      "evidence": "src/repo.ts judgeRepo: every author who is not OWNER, MEMBER or COLLABORATOR is one 'outside' group. Offline probe with a veteran contributor and a newly merged newcomer -> '\"outsideAuthorsMerged\":2', no newcomer field",
+      "note": "Outsiders are separated from the core team, but newcomers are pooled with regular outside contributors."
+    },
+    "R3": {
+      "status": "absent",
+      "evidence": "same code: uses authorAssociation as returned today; git grep -nIiE 'first.?time|newcomer' src -> 2 hits, a caveat sentence and the type list, no newcomer group",
+      "note": "README warns that private organisation members look like outsiders. It does not warn that association is evaluated when read."
+    },
+    "R4": {
+      "status": "observed",
+      "evidence": "live, repo oppia/oppia -> 'The queue would take about 2.2 months to clear at the current pace (253 open, 117 merged in the last 30 days)' and, separately, 'Outside pull requests closed unmerged: 74%'; node probe calling judgeRepo with 10 open, 20 merged in 30 days, 2 outside merged and 1 outside closed unmerged -> 'The queue is about 0.5 months of work at the current pace (10 open, 20 merged in the last 30 days)', '\"closedUnmergedShare\":0.333'",
+      "note": "Open PRs are counted as a queue, and only closed unmerged PRs count towards closedUnmergedShare. Not a statistical censoring model, but open is never treated as rejected."
+    },
+    "R5": {
+      "status": "absent",
+      "evidence": "src/repo.ts and src/github.ts read: no merged_by or reviewer field is requested",
+      "note": ""
+    },
+    "R6": {
+      "status": "absent",
+      "evidence": "src/repo.ts: backlog is open PRs divided by merges in 30 days, over all authors",
+      "note": "Backlog says how long the queue is, not how many people compete for the same work. Per-issue claims are covered in I2."
+    },
+    "R7": {
+      "status": "documented_only",
+      "evidence": "src/repo.ts:113 mentionsAi is true if the contributing guide matches 'AI', 'LLM', 'generative', 'copilot' or 'language model'; printed as 'has rules about AI-written code'",
+      "note": "A yes or no on one file. It does not say what the rule is. Tests for it pass."
+    },
+    "R8": {
+      "status": "absent",
+      "evidence": "src/repo.ts:113 returns a boolean only; no quote, source or date",
+      "note": ""
+    },
+    "R9": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'mentor|introduce yourself' (package lock and test fixtures excluded) -> 0 hits",
+      "note": ""
+    },
+    "I1": {
+      "status": "documented_only",
+      "evidence": "--help: 'find <owner/name> [--limit 10]  recent open issues that look free'; README shows a recorded run",
+      "note": "Not run live: one `find` can use 43 of the 60 shared unauthenticated requests. The per-issue engine it uses was run (I2), and its CLI tests pass."
+    },
+    "I2": {
+      "status": "observed",
+      "evidence": "live, issue sympy/sympy#20031 -> 'Verdict: HAS A FIX' with 7 open pull requests, earlier closed attempts and claim sentences, each linked. Replayed its five recorded threads -> aws-sdk-8439 FREE; capacitor-8718 HAS A FIX 'Pull request #8600 is open'; langchain-42024 CLAIMED 'Hi, I would like to take this on.'; mongoose-16596 NEEDS A DECISION; powertools-6027 CLAIMED 'I have this ready with tests, would a PR be welcome?'",
+      "note": "Reads comments, linked PRs, assignees, labels and maintainer statements, and prints the sentence behind each verdict. Best claim detection of the five. It misses several common phrases, see defects."
+    },
+    "I3": {
+      "status": "documented_only",
+      "evidence": "src/cli.ts find: checks the most recent open issues whatever their label",
+      "note": "Not run live, see I1."
+    },
+    "I4": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'difficult|effort|complexity' (package lock and test fixtures excluded) -> 0 hits",
+      "note": "README: 'It cannot rate how hard an issue is.'"
+    },
+    "I5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gitlab|jira|bugzilla|launchpad|codeberg|phabricator' (package lock and test fixtures excluded) -> 0 hits",
+      "note": "README: 'It reads public repositories on github.com only.'"
+    },
+    "E1": {
+      "status": "absent",
+      "evidence": "--help: commands are issue, repo and find; none reads source code",
+      "note": ""
+    },
+    "E2": {
+      "status": "absent",
+      "evidence": "--help: no such output",
+      "note": ""
+    },
+    "E3": {
+      "status": "absent",
+      "evidence": "--help and src/ read: nothing is built",
+      "note": ""
+    },
+    "E4": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "E5": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "S1": {
+      "status": "absent",
+      "evidence": "--help: no profile or language option",
+      "note": ""
+    },
+    "S2": {
+      "status": "absent",
+      "evidence": "--help: no planning command",
+      "note": ""
+    },
+    "S3": {
+      "status": "absent",
+      "evidence": "--help: no planning command",
+      "note": ""
+    },
+    "S4": {
+      "status": "absent",
+      "evidence": "--help: one verdict per run, no follow-up",
+      "note": ""
+    },
+    "S5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'author:@me|my PRs|your PRs' -> 0 hits",
+      "note": ""
+    },
+    "S6": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'stipend|payout' (package lock and test fixtures excluded) -> 0 hits",
+      "note": ""
+    },
+    "S7": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'proposal' -> 1 hit, a test phrase in claims.test.ts",
+      "note": ""
+    },
+    "S8": {
+      "status": "absent",
+      "evidence": "no proposal help exists (see S7)",
+      "note": ""
+    },
+    "S9": {
+      "status": "absent",
+      "evidence": "--help: no such command",
+      "note": ""
+    },
+    "P1": {
+      "status": "absent",
+      "evidence": "src/ read: no file is written and nothing is cached",
+      "note": ""
+    },
+    "P2": {
+      "status": "absent",
+      "evidence": "src/ read: nothing is stored",
+      "note": ""
+    },
+    "P3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'etag|if-none-match|if-modified-since' -> 0 hits",
+      "note": ""
+    },
+    "P4": {
+      "status": "observed",
+      "evidence": "formatted recorded thread capacitor-8718 -> 'Verdict: HAS A FIX', 'Pull request: Pull request #8600 is open', 'https://github.com/ionic-team/capacitor/pull/8600'",
+      "note": "Links on pull request and comment evidence, not on labels. Comment evidence also carries the date of the comment. The time of the observation itself is not printed."
+    },
+    "P5": {
+      "status": "observed",
+      "evidence": "formatted a recorded thread with its comment count raised to 500 -> 'Verdict: HAS A FIX (likely)' and 'Note: This thread is very long, so part of it was not read.'; the unmodified thread prints 'Verdict: HAS A FIX'",
+      "note": "Two levels only, tied to incomplete reading, not a graded confidence."
+    },
+    "P6": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'monitor|alert|webhook|notif' -> 0 hits",
+      "note": ""
+    },
+    "P7": {
+      "status": "observed",
+      "evidence": "git grep \"method:\" src -> one line, src/github.ts:40 method: 'GET'",
+      "note": "The client has no way to send anything else. No child process, no gh."
+    },
+    "X1": {
+      "status": "observed",
+      "evidence": "node dist/cli.js --help -> 'contrib-scout issue|repo|find ...', exit 0; a pull request URL -> 'That link is a pull request, not an issue.', exit 1",
+      "note": ""
+    },
+    "X2": {
+      "status": "absent",
+      "evidence": "git grep -nIiE '\\bmcp\\b|model context protocol' (package lock and test fixtures excluded) -> 0 hits",
+      "note": ""
+    },
+    "X3": {
+      "status": "absent",
+      "evidence": "git ls-files -> no SKILL.md or plugin manifest",
+      "note": ""
+    },
+    "X4": {
+      "status": "absent",
+      "evidence": "docs/design.md:51 rejects a website on purpose; no server code",
+      "note": ""
+    },
+    "X5": {
+      "status": "observed_defect",
+      "evidence": "Withheld: a security finding of which the owner has not been told yet.",
+      "note": "Withheld: a security finding of which the owner has not been told yet."
+    },
+    "X6": {
+      "status": "observed_defect",
+      "evidence": "Withheld: a security finding of which the owner has not been told yet.",
+      "note": ""
+    },
+    "X7": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'claude|codex|gemini|antigravity' -> 0 hits",
+      "note": "A plain CLI, so any agent with a shell can call it, and --json helps."
+    },
+    "X8": {
+      "status": "absent",
+      "evidence": "src/repo.ts: thresholds are constants; --help has only --limit and --json",
+      "note": ""
+    },
+    "X9": {
+      "status": "observed",
+      "evidence": "Linux x64, Node 26: built, tested and ran",
+      "note": "Its CI also runs on Linux only (Node 22 and 24). No platform-specific code seen."
+    },
+    "X10": {
+      "status": "observed",
+      "evidence": "no token: node dist/cli.js repo oppia/oppia -> 'Verdict: SLOW', '253 open, 117 merged in the last 30 days', exit 0; node dist/cli.js issue sympy/sympy#20031 -> 'Verdict: HAS A FIX', exit 0",
+      "note": "Limited to 60 requests an hour. With the quota used up it says when it resets and exits 2."
+    },
+    "X11": {
+      "status": "observed",
+      "evidence": "npm test -> 'Test Files 6 passed (6), Tests 188 passed (188)'",
+      "note": "Includes five recorded real threads and a calibration set of eleven measured projects."
+    },
+    "X12": {
+      "status": "absent",
+      "evidence": "README read: explains the tool well, no Git or first pull request teaching",
+      "note": ""
+    }
+  },
+  "extra": [
+    "Backlog in months (open PRs divided by merges in 30 days) as a project-level signal that does not depend on association labels.",
+    "NEEDS A DECISION verdict: spots a maintainer saying the fix belongs elsewhere (replayed on mongoose-16596).",
+    "Detects discuss-first and contributor agreement rules in the contributing guide (boolean).",
+    "Counts outside pull requests closed for inactivity: 'Closed by a bot for inactivity: at least 11' for oppia/oppia."
+  ],
+  "strengths": [
+    "Every verdict comes with the sentence or link behind it, and asking is not confused with claiming: 'is anyone working on this?' is ignored.",
+    "188 tests pass, including replays of real threads that misled a careful reader.",
+    "Read-only by construction, no runtime dependencies, works without a token.",
+    "Honest limits section in the README.",
+    "Live on sympy/sympy#20031 it listed the open pull requests, the earlier closed attempts and every claim in a six-year thread, each with a link."
+  ],
+  "defects": [
+    {
+      "summary": "The only documented way to start it did not work: no npm package had the name. Since 27 December 2026 the name starts another tool, freesialuo/contrib-scout",
+      "evidence": "Withheld: a security finding of which the owner has not been told yet.",
+      "severity": "high"
+    },
+    {
+      "summary": "Common claim phrases are missed, so a taken issue can read as FREE",
+      "evidence": "no claim found in: 'I am interested in working on this issue', '@zulipbot claim', '/assign', '.take', 'I want to work on this', 'Could you assign me this issue?', 'I can fix this'. Found in: 'Can I work on this issue?', 'Please assign this to me', 'I am working on it'. The README says unknown phrases are missed.",
+      "severity": "medium"
+    },
+    {
+      "summary": "Outside figures use author_association as read today and pool newcomers with regular contributors; the caveat covers hidden employees only",
+      "evidence": "probe: a veteran and a newly merged newcomer both count, '\"outsideAuthorsMerged\":2'",
+      "severity": "medium"
+    },
+    {
+      "summary": "A withdrawal can be read as a claim",
+      "evidence": "live, sympy/sympy#20031: 'Claim: I apologize I will work on another project!'. It did not change this verdict.",
+      "severity": "low"
+    },
+    {
+      "summary": "On long threads the output is hard to use: every maintainer reply and claim since 2020 is listed, oldest first",
+      "evidence": "sympy/sympy#20031 printed 43 evidence lines, 17 of them 'Acknowledged: A maintainer replied'",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Ordered verdicts with evidence for each (HAS A FIX, ASSIGNED, CLAIMED, NEEDS A DECISION, STALE CLAIM, FREE): src/issue.ts, MIT",
+    "Claim, withdrawal and stale claim rules, ignoring quotes, code and template text: src/claims.ts, MIT",
+    "Recording real threads and winding them back to a cut-off date for tests: scripts/record-fixture.ts, MIT",
+    "Backlog in months: src/repo.ts, MIT"
+  ],
+  "needs_token": [
+    "find on 30 issues (6 without a token, up to 43 requests)"
+  ],
+  "safety_notes": [
+    "GET requests to api.github.com only. Reads GITHUB_TOKEN if set. Writes nothing.",
+    "Withheld: a security finding of which the owner has not been told yet."
+  ],
+  "injection_attempts": [
+    "None found."
+  ]
+}

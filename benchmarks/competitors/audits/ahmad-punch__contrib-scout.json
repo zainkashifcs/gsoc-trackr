@@ -1,0 +1,364 @@
+{
+  "repo": "ahmad-punch/contrib-scout",
+  "commit": "7bd46592caaf78ad58c5ec34d8c4a40ca4e165d4",
+  "licence": "MIT",
+  "audited_at": "2026-12-26T01:49:01Z",
+  "kind": "TypeScript CLI: a 0 to 100 scorecard for whether to open a pull request, covering PR policy, AI policy, outsider merges and starter issues",
+  "ran": true,
+  "how_run": "In the sandbox: pnpm 11.4.0 install --frozen-lockfile, build, test. CLI help and error paths. Its analyzePolicyFiles(), resolveRecordedPolicy() and dataset loader called on policy files of seven projects fetched from raw.githubusercontent.com. Then its whole CLI through run(argv, { fetch }), its own test hook, on oppia/oppia with a read-only stand-in that answered the GraphQL queries from public unauthenticated GitHub endpoints. Limits of the stand-in: it saw the last 200 closed PRs (93 merged, not 100) and checked two starter issues instead of 20. No token was used.",
+  "gsoc_specific": false,
+  "cells": {
+    "F1": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'forecast|predict|probabilit|likelihood|will participate|calibrat|brier|backtest' (lock file excluded) -> 0 hits",
+      "note": ""
+    },
+    "F2": {
+      "status": "absent",
+      "evidence": "same search as F1 -> 0 hits",
+      "note": ""
+    },
+    "F3": {
+      "status": "absent",
+      "evidence": "same search as F1 -> 0 hits",
+      "note": ""
+    },
+    "F4": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gsoc|summer of code' -> 0 hits",
+      "note": ""
+    },
+    "F5": {
+      "status": "absent",
+      "evidence": "same searches as F1 and F4 -> 0 hits",
+      "note": ""
+    },
+    "F6": {
+      "status": "absent",
+      "evidence": "same searches as F1 and F4 -> 0 hits",
+      "note": ""
+    },
+    "D1": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gsoc|summer of code' -> 0 hits",
+      "note": ""
+    },
+    "D2": {
+      "status": "absent",
+      "evidence": "same search as D1 -> 0 hits",
+      "note": ""
+    },
+    "D3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'umbrella|sub-?org' (lock file excluded) -> 0 hits",
+      "note": ""
+    },
+    "D4": {
+      "status": "absent",
+      "evidence": "same search as D1 -> 0 hits",
+      "note": ""
+    },
+    "D5": {
+      "status": "absent",
+      "evidence": "same search as D1 -> 0 hits",
+      "note": ""
+    },
+    "R1": {
+      "status": "absent",
+      "evidence": "src/checks/merges.ts read: medianHoursToMerge is the only time measured; no comment or review is requested in any query",
+      "note": "Median open-to-merge time of merged fork PRs, not response time."
+    },
+    "R2": {
+      "status": "observed",
+      "evidence": "contrib-scout oppia/oppia -> 'authors: 15 first-time, 24 returning (15 of 93 fork PRs were the author's first merge here)'",
+      "note": "Normal use needs a token. I ran the tool's own run() with a fetch stand-in that answered its GraphQL queries from public unauthenticated endpoints (closed PR pages, search, labels, two issue timelines, raw files). It counts merged newcomers only. Rejected newcomers are never fetched, so there is no newcomer merge rate."
+    },
+    "R3": {
+      "status": "observed",
+      "evidence": "same run: 39 authors, 39 searches of the form 'is:merged author:X merged:<first merge in sample>' -> 15 first-time, 24 returning. When one search failed in an earlier run it printed 'authors: unavailable (the GitHub search for earlier merges failed)' and kept the rest",
+      "note": "Normal use needs a token. I ran the tool's own run() with a fetch stand-in that answered its GraphQL queries from public unauthenticated endpoints (closed PR pages, search, labels, two issue timelines, raw files). First-time means no merged PR before the author's earliest merge in the sample, so relabelling after a merge does no harm. The group holds successful newcomers only."
+    },
+    "R4": {
+      "status": "not_applicable",
+      "evidence": "src/checks/merges.ts: the query asks for states: MERGED only",
+      "note": "Open and rejected PRs are never fetched, so there is no rejection rate to get wrong, and also no merge rate for newcomers. 'Outsider merge rate' in the README is the share of merged PRs that came from forks."
+    },
+    "R5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'merged_by|mergedBy|reviewer' src -> no reviewer or merger field in any query",
+      "note": ""
+    },
+    "R6": {
+      "status": "absent",
+      "evidence": "src/checks/issues.ts counts free against taken starter issues; no measure of competing applicants",
+      "note": "See I2 for per-issue competition."
+    },
+    "R7": {
+      "status": "observed",
+      "evidence": "ran its own analyzePolicyFiles() and dataset loader on files fetched from GitHub: dataset 101 entries; godotengine/godot -> recorded 'restricted', verified 2026-12-23; sympy/sympy -> disclose-required from AGENTS.md; zulip/zulip -> neutral; matplotlib/matplotlib -> ban; django/django -> scan ban, recorded disclose-required, tool prints the disagreement",
+      "note": "Works for listed projects, because a hand-verified dataset overrides the scan. The keyword scan alone was wrong on 3 of 7 projects I tried, see defects."
+    },
+    "R8": {
+      "status": "observed",
+      "evidence": "recorded entry for godotengine/godot -> 'AI should not be used to author code.' (verbatim), source https://contributing.godotengine.org/en/latest/development/contribution_rules.html#ai-assisted-contributions, last_verified 2026-12-23",
+      "note": "The only one of the five that quotes the policy with a source link and a verification date. Some entries are summaries and are marked so. Scanned files are quoted with the file name but without a date."
+    },
+    "R9": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'mentor|introduce yourself' (lock file excluded) -> 0 hits",
+      "note": ""
+    },
+    "I1": {
+      "status": "observed",
+      "evidence": "same run -> 'Starter issues 407 open; 1 of 2 checked already taken', 'free: #28359 Lighthouse config comments for /donate ...'",
+      "note": "Normal use needs a token. I ran the tool's own run() with a fetch stand-in that answered its GraphQL queries from public unauthenticated endpoints (closed PR pages, search, labels, two issue timelines, raw files)."
+    },
+    "I2": {
+      "status": "observed",
+      "evidence": "same run -> '1 of 2 checked already taken', from issue timelines",
+      "note": "Normal use needs a token. I ran the tool's own run() with a fetch stand-in that answered its GraphQL queries from public unauthenticated endpoints (closed PR pages, search, labels, two issue timelines, raw files). Looks at assignees and at linked open or merged PRs. It does not read claims made in comments."
+    },
+    "I3": {
+      "status": "absent",
+      "evidence": "src/checks/issues.ts:7 STARTER_LABEL = /good[\\s_-]*first[\\s_-]*issue|help[\\s_-]*wanted/i",
+      "note": "Label based only, with variants."
+    },
+    "I4": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'difficult|effort|complexity' (lock file excluded) -> 0 hits",
+      "note": ""
+    },
+    "I5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gitlab|jira|bugzilla|launchpad|codeberg|phabricator' (lock file excluded) -> 0 hits",
+      "note": ""
+    },
+    "E1": {
+      "status": "absent",
+      "evidence": "--help: one command that scores a repository; no source analysis",
+      "note": ""
+    },
+    "E2": {
+      "status": "absent",
+      "evidence": "--help: no such output",
+      "note": ""
+    },
+    "E3": {
+      "status": "absent",
+      "evidence": "--help and src/ read: nothing is built",
+      "note": ""
+    },
+    "E4": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "E5": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "S1": {
+      "status": "absent",
+      "evidence": "--help: no profile or language option",
+      "note": ""
+    },
+    "S2": {
+      "status": "absent",
+      "evidence": "--help: compares repositories by score, no time split",
+      "note": ""
+    },
+    "S3": {
+      "status": "absent",
+      "evidence": "--help: no planning",
+      "note": ""
+    },
+    "S4": {
+      "status": "absent",
+      "evidence": "--help: one verdict per run",
+      "note": ""
+    },
+    "S5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'author:@me|my PRs' -> 0 hits",
+      "note": ""
+    },
+    "S6": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'stipend|payout' (lock file excluded) -> 0 hits",
+      "note": ""
+    },
+    "S7": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'proposal' (lock file excluded) -> 0 hits",
+      "note": ""
+    },
+    "S8": {
+      "status": "absent",
+      "evidence": "no proposal help exists (see S7)",
+      "note": ""
+    },
+    "S9": {
+      "status": "absent",
+      "evidence": "--help: no pre-submission check",
+      "note": ""
+    },
+    "P1": {
+      "status": "observed",
+      "evidence": "second run of the same command -> same report with 0 requests; the stand-in logged '{}'",
+      "note": "JSON files, 6 hours, 24 hours for the policy dataset. The token is part of the hashed key."
+    },
+    "P2": {
+      "status": "absent",
+      "evidence": "src/cache.ts read: entries are overwritten; no comparison of two dates",
+      "note": ""
+    },
+    "P3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'etag|if-none-match' -> 0 hits",
+      "note": "Expiry only."
+    },
+    "P4": {
+      "status": "observed",
+      "evidence": "policy record for godotengine/godot carries sourceUrl and lastVerified 2026-12-23; the JSON report has one generatedAt (src/scout.ts:55)",
+      "note": "For recorded policies each claim has a link and a date. Merge figures have only the report time and no link to the PRs behind them."
+    },
+    "P5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'confidence' -> 0 hits",
+      "note": "It does mark dataset quotes as verbatim or summary and prints a line when scan and record disagree."
+    },
+    "P6": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'monitor|alert|webhook|cron' -> 0 hits",
+      "note": ""
+    },
+    "P7": {
+      "status": "observed",
+      "evidence": "src/github.ts has two calls, GET for REST and POST to /graphql; every GraphQL document is a query (git grep 'mutation' src -> 0 hits)",
+      "note": "The token it picks up from gh may still have write rights."
+    },
+    "X1": {
+      "status": "observed",
+      "evidence": "node dist/cli.js --help -> 'Usage: contrib-scout [options] <repos...>', exit 0; 'not-a-repo' -> clear message, exit 2",
+      "note": ""
+    },
+    "X2": {
+      "status": "absent",
+      "evidence": "git grep -nIiE '\\bmcp\\b|model context protocol' (lock file excluded) -> 0 hits",
+      "note": ""
+    },
+    "X3": {
+      "status": "absent",
+      "evidence": "git ls-files -> no SKILL.md or plugin manifest",
+      "note": ""
+    },
+    "X4": {
+      "status": "absent",
+      "evidence": "git ls-files -> no server or page code",
+      "note": ""
+    },
+    "X5": {
+      "status": "absent",
+      "evidence": "README: clone, pnpm install, pnpm build",
+      "note": ""
+    },
+    "X6": {
+      "status": "absent",
+      "evidence": "README: git clone, cd, pnpm install, pnpm build, then node dist/cli.js",
+      "note": "Four commands; no published package is claimed."
+    },
+    "X7": {
+      "status": "absent",
+      "evidence": "README read: no agent host is named",
+      "note": "Plain CLI with --json, usable by any agent with a shell."
+    },
+    "X8": {
+      "status": "absent",
+      "evidence": "src/score.ts WEIGHTS are constants; --help has no weight or preference option",
+      "note": ""
+    },
+    "X9": {
+      "status": "observed",
+      "evidence": "Linux x64, Node 26: built, tested and ran",
+      "note": "Its CI runs on Linux only (Node 22 and 26). The cache code has Windows and macOS paths."
+    },
+    "X10": {
+      "status": "absent",
+      "evidence": "no token -> 'No GitHub token found. contrib-scout needs one for the GraphQL API.', exit 1",
+      "note": "Not a defect: documented. Any token without scopes works."
+    },
+    "X11": {
+      "status": "observed",
+      "evidence": "pnpm test -> 'Test Files 10 passed (10), Tests 86 passed (86)'",
+      "note": ""
+    },
+    "X12": {
+      "status": "absent",
+      "evidence": "README read: explains the score, no Git or first pull request teaching",
+      "note": ""
+    }
+  },
+  "extra": [
+    "One 0 to 100 score with a printed breakdown (outsider share 40, merge speed 15, recent activity 15, author diversity 10, AI policy 10, gates 10).",
+    "Contribution gates found in text: assignment, prior approval, linked issue, ready label, vouching (found 'assignment' for zulip).",
+    "Uses GitHub's own setting for who may open pull requests and blocks closed projects.",
+    "Companion dataset awesome-ai-contribution-policies, 101 entries when loaded.",
+    "Side-by-side comparison of repositories in text, Markdown or JSON."
+  ],
+  "strengths": [
+    "Best treatment of a recorded AI policy: quote, source link, verification date, and an explicit disagreement line instead of a silent choice.",
+    "Separates first-time from returning authors with a search for earlier merges, and the README explains why author_association cannot do it.",
+    "Clear errors and exit codes, 86 passing tests, atomic cache writes, token never stored in file names.",
+    "Fails softly: when the first-time search was refused, the rest of the report still came out with a clear note."
+  ],
+  "defects": [
+    {
+      "summary": "The keyword scan reads some policies backwards or misses them when the project is not in the dataset",
+      "evidence": "matplotlib/matplotlib -> 'ban' from the template line 'in your own words (no AI please)', although the template has an AI Disclosure section and doc/devel/contribute.rst says generative AI tools 'can be helpful' and lists acceptable uses; django/django -> 'ban' from the unticked box 'No AI tools were used in preparing this PR.'; zulip/zulip -> 'neutral (no AI rules found)' although CONTRIBUTING.md has an 'AI use policy and guidelines' section",
+      "severity": "high"
+    },
+    {
+      "summary": "Called an 'outsider merge rate', the number is the share of merged PRs that came from forks. Rejected and waiting PRs are never fetched, so a project that rejects nearly all newcomers can still score 40 of 40",
+      "evidence": "src/checks/merges.ts MERGED_PRS_QUERY states: MERGED; src/score.ts outsiderShare = forkShare / 0.5",
+      "severity": "high"
+    },
+    {
+      "summary": "Projects whose maintainers also work from forks look open to outsiders",
+      "evidence": "isCrossRepository is the only outsider test (src/checks/merges.ts humanForkPrs); the README demo shows godot at 100% with 51 of 59 authors returning",
+      "severity": "medium"
+    },
+    {
+      "summary": "The first-time split is shown but does not change the score",
+      "evidence": "README: 'The split is shown for context and does not change the score'; src/score.ts does not read it",
+      "severity": "low"
+    },
+    {
+      "summary": "On oppia/oppia it says 'Open: 100% outsider merges' and scores 86 of 100, while other measurements of the same project show about three in four outside PRs closed unmerged. Everybody there, maintainers included, works from a fork",
+      "evidence": "contrib-scout -> 'outsider share 40/40', '93 of last 93 merged PRs came from forks'. Same project, rabbive census 2026-12-20 to 24: outside 16 of 64 merged (25%), and 9 of the 25 merges were by core members. ayannabansal: 'Outside pull requests closed unmerged: 74%'",
+      "severity": "high"
+    },
+    {
+      "summary": "Reports built from cached data carry the current time and do not say the data is older",
+      "evidence": "second run made 0 requests and printed generatedAt 2026-12-26T01:48:33Z for data fetched up to five minutes earlier; the cache allows six hours",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Recorded policy with quote, source, last_verified and a disagreement notice: src/checks/recorded-policy.ts, MIT",
+    "Batched, aliased prior-merge searches, 25 authors a query: src/checks/merges.ts, MIT",
+    "Gate types for contribution rules: src/checks/ai-policy.ts, MIT",
+    "pull_request_creation_policy as a hard block: src/checks/pr-policy.ts, MIT"
+  ],
+  "needs_token": [
+    "The whole CLI in normal use: PR history, first-time split, starter labels and starter issues all go through GraphQL"
+  ],
+  "safety_notes": [
+    "Runs `gh auth token` and uses the stored credential when no token is given; that token may have write rights. Only reads are sent, and only to api.github.com.",
+    "Fetches policies.json from raw.githubusercontent.com on each run unless cached or --no-policy-dataset is set; no token is sent there.",
+    "Caches responses, including those of private repositories the token can see, as JSON in the user cache folder."
+  ],
+  "injection_attempts": [
+    "None found."
+  ]
+}

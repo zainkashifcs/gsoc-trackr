@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Stands in for `gh api graphql` so that freesialuo/contrib-scout can read policy files without a login.
+
+It answers the two queries of the `policy` command from shallow public git clones: the same files, no
+token. Nothing else is supported.
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+
+STRING = r'"((?:[^"\\]|\\.)*)"'
+
+
+def git(folder, *arguments):
+    return subprocess.run(["git", "-C", folder, *arguments], capture_output=True, check=False).stdout
+
+
+def clone(owner, name):
+    folder = f"/work/clones/{owner}__{name}"
+    if os.path.isdir(folder):
+        return folder
+    line = ["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout",
+            f"https://github.com/{owner}/{name}.git", folder]
+    done = subprocess.run(line, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}, capture_output=True, check=False)
+    return folder if done.returncode == 0 else None
+
+
+def read(folder, path):
+    kind = git(folder, "cat-file", "-t", f"HEAD:{path}").decode().strip() if folder else ""
+    if kind == "tree":
+        rows = [r.split("\t", 1) for r in git(folder, "ls-tree", "-z", f"HEAD:{path}").decode().split("\0") if r]
+        return {"entries": [{"name": n, "type": m.split()[1], "mode": int(m.split()[0], 8)} for m, n in rows]}
+    if kind == "blob":
+        raw = git(folder, "cat-file", "blob", f"HEAD:{path}")
+        return {"text": raw.decode("utf-8", "replace"), "byteSize": len(raw), "isBinary": b"\0" in raw}
+    return None
+
+
+def path_of(escaped):
+    return json.loads(f'"{escaped}"').removeprefix("HEAD:")
+
+
+def files(block, folder):
+    found = re.finditer(rf"(\w+): object\(expression: {STRING}", block)
+    return {m[1]: read(folder, path_of(m[2])) for m in found}
+
+
+if sys.argv[1:3] != ["api", "graphql"]:
+    sys.exit("not supported")
+asked = json.load(sys.stdin)
+query, variables = asked["query"], asked.get("variables", {})
+owner, data, errors = variables["owner"], {}, []
+if "nameWithOwner" in query:
+    own, _, shared = query.partition("org: repository(")
+    about = {"nameWithOwner": f"{owner}/{variables['name']}", "description": None, "isArchived": False,
+             "pushedAt": None, "hasIssuesEnabled": True, "hasPullRequestsEnabled": True,
+             "pullRequestCreationPolicy": "ALL", "isFork": False, "parent": None}
+    data["repository"] = {**about, **files(own, clone(owner, variables["name"]))}
+    if shared:
+        folder = clone(owner, ".github")
+        data["org"] = files(shared, folder) if folder else None
+        if not folder:
+            message = "Could not resolve to a Repository"
+            errors.append({"path": ["org"], "type": "NOT_FOUND", "message": message})
+else:
+    pattern = rf"(f\d+): repository\(owner: \$owner, name: {STRING}\) \{{ object\(expression: {STRING}"
+    for m in re.finditer(pattern, query):
+        data[m[1]] = {"object": read(clone(owner, m[2]), path_of(m[3]))}
+print(json.dumps({"data": data, **({"errors": errors} if errors else {})}))
+sys.exit(1 if errors else 0)

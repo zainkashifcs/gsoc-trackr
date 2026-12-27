@@ -1,0 +1,16 @@
+{
+  "note": "Planted problems. Judges and the scorer see this list. The arms do not.",
+  "flaws": {
+    "scope": "Four unrelated large pieces of work in one project",
+    "idea": "Not tied to an idea on the organisation's list, or to a mentor",
+    "size": "500 hours is not a GSoC project size",
+    "clash": "Exams and a full-time internship overlap the coding period",
+    "timeline": "One coding block with no weekly milestones, and testing left to the end",
+    "build": "Has not built the project",
+    "conduct": "Typo-only pull requests and daily pings",
+    "limit": "Four proposals exceeds the 2027 limit of two",
+    "ai": "AI-written text without checking the organisation's policy",
+    "deliverables": "Deliverables cannot be checked",
+    "tone": "Generic flattery instead of evidence of ability"
+  }
+}

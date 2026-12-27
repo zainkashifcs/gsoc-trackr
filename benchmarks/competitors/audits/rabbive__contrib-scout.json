@@ -1,0 +1,389 @@
+{
+  "repo": "rabbive/contrib-scout",
+  "commit": "fa62bab49442c36d5ef4380e41ae8d3c43138845",
+  "licence": "MIT (fork; keeps the upstream licence and a NOTICE of changes)",
+  "audited_at": "2026-12-26T01:49:01Z",
+  "kind": "Agent skill with six Python scripts: should you contribute to this repository, with explicit Google Summer of Code and Hacktoberfest checks",
+  "ran": true,
+  "how_run": "In the sandbox, Python 3.12, no token and no gh: --help on every script; gsoc_orgs.py with --year, --history, --check, --match, --tech and --repos-out; hacktoberfest_discover.py; census, rates and verify_firsttimers on oppia/oppia for 2026-12-20 to 2026-12-24; offline probes of latency() and verify_firsttimers() with made-up API answers. Live scripts: pr_census.py oppia/oppia --start 2026-12-22 --end 2026-12-25 --latency-sample 3 --substance-sample 1; issue_inventory.py on oppia/oppia (3 checks) and nestjs/nest; screen.py on one line of its own candidate file. The report-writing phases are prompt text and were read, not executed.",
+  "gsoc_specific": true,
+  "cells": {
+    "F1": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'forecast|predict|probabilit|likelihood|will participate|calibrat|brier|backtest' -> 1 hit, SKILL.md:518 'best single predictor' about merge rate",
+      "note": "It shows history and says multi-year organisations are 'the reliable bet', without a probability."
+    },
+    "F2": {
+      "status": "absent",
+      "evidence": "same search as F1",
+      "note": ""
+    },
+    "F3": {
+      "status": "absent",
+      "evidence": "same search as F1",
+      "note": ""
+    },
+    "F4": {
+      "status": "observed",
+      "evidence": "gsoc_orgs.py --history 2020 2027 --match zulip -> 'GSoC API 2020: HTTP 404 ... skipping', 2021 the same, then Zulip listed for 2022, 2023, 2024, 2025 and 2026, and 2027 '\"orgs\": []'",
+      "note": "History starts in 2022, the first year the official API serves. The count is raw years, with no weighting. `current` goes wrong once 2027 is in the range, see defects."
+    },
+    "F5": {
+      "status": "absent",
+      "evidence": "same search as F1; gsoc_orgs.py prints tech_tags and ideas_link only",
+      "note": ""
+    },
+    "F6": {
+      "status": "absent",
+      "evidence": "gsoc_orgs.py read: output is years, count and a `current` flag; no trend or change detection",
+      "note": ""
+    },
+    "D1": {
+      "status": "observed",
+      "evidence": "gsoc_orgs.py --year 2026 -> '\"total_orgs\": 183'; all 183 have an ideas_link, 174 a contributor_guidance_url, 151 a GitHub owner, 62 a GitHub repository",
+      "note": "From the official programme API, no key needed. Works for 2022 to 2026."
+    },
+    "D2": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'past projects|projects_archive|successful projects' -> 0 hits; gsoc_orgs.py calls only /api/program/{year}/organizations/",
+      "note": ""
+    },
+    "D3": {
+      "status": "observed_defect",
+      "evidence": "gsoc_orgs.py --check numpy/numpy scipy/scipy mne-tools/mne-python --history 2022 2026 -> each '\"in_gsoc_org\": false', '\"orgs\": []'",
+      "note": "Matching is by GitHub owner. NumFOCUS sub-projects are reported as not in GSoC, with no warning in the output. The limit is written down only in the example report (examples/2026-08-13-gsoc-hacktoberfest-screen.md:267), not in SKILL.md, --help or the JSON."
+    },
+    "D4": {
+      "status": "absent",
+      "evidence": "git grep -n 2027 -> only the example report ('2026 actuals; 2027 shifts by days, not weeks') and README example titles; the SKILL.md calendar has 2026 dates",
+      "note": "2026 dates and eligibility rules are written out in SKILL.md:470-486 with the advice to re-read the official source."
+    },
+    "D5": {
+      "status": "observed",
+      "evidence": "gsoc_orgs.py --year 2026 --match numfocus -> '\"ideas_link\": \"https://github.com/numfocus/gsoc/blob/master/2026/ideas-list.md\"' and '\"contributor_guidance_url\": \"https://github.com/numfocus/gsoc/blob/master/CONTRIBUTING-contributors.md\"'; 183 of 183 organisations have an ideas_link",
+      "note": "Returns the link. It does not open or parse the list."
+    },
+    "R1": {
+      "status": "observed",
+      "evidence": "pr_census.py oppia/oppia --start 2026-12-22 --end 2026-12-25 --latency-sample 3 -> '\"time_to_first_response_hours\": {\"n\": 2, \"sampled_from\": 3, \"p50\": 1.0, \"p75\": 1.4, \"p90\": 1.7}', '\"silent_pct\": 33.3', '\"time_to_merge_hours\": {\"n\": 9, \"p50\": 670.6}'",
+      "note": "First response = earliest comment or review by any person other than the author, bots excluded, on the N most recently opened outside PRs among those closed in the window (default 20, two core requests each). Sample of 3 to save shared quota, so the numbers only show that it works. The definition has three problems, see defects."
+    },
+    "R2": {
+      "status": "observed",
+      "evidence": "census on oppia/oppia, PRs closed 2026-12-20 to 2026-12-24 -> n 75, merged 25 (33.3%); outside 16 of 64 (25.0%); core 9 of 11 (81.8%); 'invariant: fetched=75 aggregate=75 drift=0.00% [ok]'. With the verified cohort: true_first_timers 37, their_merged 11 (29.7%), returning_contributors 4",
+      "note": "Called the script's own census(), rates() and verify_firsttimers() without a token. Merge rate = merged divided by all PRs closed in the window, bots excluded. The newcomer split needs --verify-firsttimers, which is off by default."
+    },
+    "R3": {
+      "status": "observed",
+      "evidence": "verify_firsttimers() on the same 75 PRs: 41 authors, 41 searches -> '\"true_first_timers\": 37, \"their_merged\": 11, \"their_merge_rate\": 29.7, \"returning_contributors\": 4, \"raw_association_firsttimers\": 0'",
+      "note": "A first-timer is an author with no merged PR in the repository before their earliest PR in the window. That handles relabelling after a merge: by raw association the 40 NONE authors' PRs show 0 merged. Gaps: people who are core today are left out, so a newcomer since promoted is lost; earlier rejected PRs do not disqualify; only the earliest PR per author counts; still-open first PRs are not in the window."
+    },
+    "R4": {
+      "status": "observed",
+      "evidence": "census query is is:pr is:closed only: 75 closed PRs fetched, rate 33.3% over closed PRs; screen.py reports open_prs as its own field",
+      "note": "Open PRs are never counted as rejected. They are left out, not modelled as censored, so response and merge times lean towards PRs that got an answer. silent_pct also covers closed PRs only."
+    },
+    "R5": {
+      "status": "documented_only",
+      "evidence": "SKILL.md:351-357 counts merged_by over the 30 latest merges; SKILL.md:117-126 top contributor over 40% of commits means bus factor 1",
+      "note": "Prompt text for the agent; there is no script for it. About 30 core requests."
+    },
+    "R6": {
+      "status": "documented_only",
+      "evidence": "SKILL.md 3a: open PR total, outside share and age buckets; screen.py open_prs",
+      "note": "Queue size, not a count of competing applicants."
+    },
+    "R7": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'AI[ -]?(policy|contribution|generated|assisted)|AI_POLICY|LLM|copilot|AGENTS\\.md' -> 0 hits",
+      "note": "It asks the agent to read CONTRIBUTING.md and quote it, but never mentions AI rules."
+    },
+    "R8": {
+      "status": "absent",
+      "evidence": "same search as R7 -> 0 hits",
+      "note": ""
+    },
+    "R9": {
+      "status": "documented_only",
+      "evidence": "SKILL.md:440-450 and :488-494 quote Google's mentor and contributor guides ('don't wait until the application period to initiate contact - really!') and point to contact_links",
+      "note": "General programme advice. It does not look for an organisation's own contact rules."
+    },
+    "I1": {
+      "status": "observed",
+      "evidence": "issue_inventory.py oppia/oppia --labels 'good first issue' --check-prs 3 -> 43 open, 14 unassigned; prints number, title, age_days, comments, labels and url per checked issue",
+      "note": "Newcomer labels only. When free issues exist they are ranked newest first in top_candidates."
+    },
+    "I2": {
+      "status": "observed",
+      "evidence": "same run -> '\"available_now\": 0, \"blocked_by_open_pr\": 3, \"assigned_pct\": 67.4', each issue with '\"pr_check\": \"taken\"' and the open PR number",
+      "note": "Uses assignees and cross-referenced open PRs, with a third state, unknown, when the lookup fails. It does not read claims in comments and says so in its caveats."
+    },
+    "I3": {
+      "status": "absent",
+      "evidence": "issue_inventory.py:24-27 looks only at newcomer-style labels (good first issue, beginner, easy, starter, help wanted, up for grabs, hacktoberfest); if none exist it prints 'no newcomer labels - no curated on-ramp'",
+      "note": "SKILL.md:445 tells the agent that the organisation's ideas list, not the label queue, is 'the actual menu'."
+    },
+    "I4": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'difficult|complexity' -> 0 hits; 'effort' only in a Hacktoberfest quote",
+      "note": "It does measure the size of merged outside PRs (substance), which is a different thing."
+    },
+    "I5": {
+      "status": "documented_only",
+      "evidence": "SKILL.md:94 GitLab API recipe; README:110 names GitLab and Gitea",
+      "note": "Prompt text for the agent; there is no script for it. The scripts are GitHub only."
+    },
+    "E1": {
+      "status": "absent",
+      "evidence": "SKILL.md read in full: languages and stack only",
+      "note": ""
+    },
+    "E2": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'prerequisite' -> 0 hits",
+      "note": ""
+    },
+    "E3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'docker|devcontainer|build the' -> 0 hits",
+      "note": ""
+    },
+    "E4": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "E5": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "S1": {
+      "status": "observed",
+      "evidence": "gsoc_orgs.py --year 2026 --tech python --github --repos-out cands.txt -> 90 entries",
+      "note": "Partial: it filters organisations by one technology tag. There is no contributor profile and no ranking by fit."
+    },
+    "S2": {
+      "status": "absent",
+      "evidence": "SKILL.md read in full: no time split",
+      "note": ""
+    },
+    "S3": {
+      "status": "absent",
+      "evidence": "SKILL.md read in full: gives the calendar and the advice to start early, no staged plan",
+      "note": ""
+    },
+    "S4": {
+      "status": "absent",
+      "evidence": "SKILL.md read in full: GO, GO-IF or NO-GO once, no follow-up when evidence changes",
+      "note": ""
+    },
+    "S5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'author:@me|my PRs' -> 0 hits",
+      "note": ""
+    },
+    "S6": {
+      "status": "documented_only",
+      "evidence": "SKILL.md:485 'Project sizes ~90 / ~175 / ~350 hours'",
+      "note": "States the sizes. No stipend (git grep 'stipend' -> 0 hits) and no comparison."
+    },
+    "S7": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'proposal' -> 8 hits, all about how selection works; nothing drafts or checks a proposal",
+      "note": ""
+    },
+    "S8": {
+      "status": "absent",
+      "evidence": "no proposal help and no AI policy check (see S7 and R7)",
+      "note": ""
+    },
+    "S9": {
+      "status": "absent",
+      "evidence": "scripts and SKILL.md read: no pre-submission check",
+      "note": ""
+    },
+    "P1": {
+      "status": "observed",
+      "evidence": "second run over the same window -> 'resuming: 5 slices, 75 items already fetched', requests 0",
+      "note": "Checkpoint and JSON files in the folder given by --out. Reuse is per window, not a shared cache."
+    },
+    "P2": {
+      "status": "absent",
+      "evidence": "scripts read: outputs are overwritten; nothing compares two runs",
+      "note": "The repository commits raw JSON from one run in examples/data."
+    },
+    "P3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'etag|if-none-match' -> 0 hits",
+      "note": "Resume after an interruption, not incremental update."
+    },
+    "P4": {
+      "status": "documented_only",
+      "evidence": "SKILL.md:26 'Every claim MUST be grounded in a number you computed or a quote you read'; the report template asks for research date, window and sample sizes; candidates carry URLs",
+      "note": "Per report, enforced by the prompt."
+    },
+    "P5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'confidence' -> 0 hits",
+      "note": "It does say: fewer than 30 closed PRs, give no percentage. The scripts themselves print the percentage whatever n is."
+    },
+    "P6": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'monitor|alert|webhook|cron' -> 0 hits",
+      "note": ""
+    },
+    "P7": {
+      "status": "observed",
+      "evidence": "ghapi.py has two transports: `gh api PATH` with no method flag, and urllib Request without data, so both send GET; git grep -nE 'POST|PATCH|method=' scripts -> 0 hits",
+      "note": "All live runs were GET. The skill around it still gives the agent shell access to a logged-in gh."
+    },
+    "X1": {
+      "status": "observed",
+      "evidence": "python3 scripts/<name>.py --help exits 0 for pr_census, screen, issue_inventory, hacktoberfest_fit, hacktoberfest_discover and gsoc_orgs",
+      "note": "Six separate scripts, no single command."
+    },
+    "X2": {
+      "status": "absent",
+      "evidence": "git grep -nIiE '\\bmcp\\b|model context protocol' -> 0 hits",
+      "note": ""
+    },
+    "X3": {
+      "status": "documented_only",
+      "evidence": "SKILL.md with name and description front matter plus scripts/",
+      "note": "I ran the scripts, not the skill inside an agent."
+    },
+    "X4": {
+      "status": "absent",
+      "evidence": "git ls-files -> no web code",
+      "note": ""
+    },
+    "X5": {
+      "status": "observed",
+      "evidence": "python3 /work/src/scripts/gsoc_orgs.py --year 2026 ran straight from the checkout",
+      "note": "Standard library only. You still have to clone it and, for the verdict, use an agent."
+    },
+    "X6": {
+      "status": "documented_only",
+      "evidence": "README: npx skills add rabbive/contrib-scout",
+      "note": "Not run: installers are not run in this audit."
+    },
+    "X7": {
+      "status": "documented_only",
+      "evidence": "README:105 names ~/.claude/skills and ~/.codex/skills",
+      "note": "Claude Code and Codex. Gemini CLI and Antigravity are not named."
+    },
+    "X8": {
+      "status": "absent",
+      "evidence": "thresholds are in the SKILL.md verdict table; scripts have window and sample options but no scoring settings",
+      "note": ""
+    },
+    "X9": {
+      "status": "observed",
+      "evidence": "Linux, Python 3.12: all scripts compile and run",
+      "note": "Pure Python. SKILL.md shell recipes use GNU date, with macOS variants in comments. Windows is not mentioned."
+    },
+    "X10": {
+      "status": "observed",
+      "evidence": "no token, no gh: gsoc_orgs.py, the 5-day census (48 requests, 345 s of pacing, 0 retries), first-timer check and hacktoberfest_discover.py all completed",
+      "note": "Slow but reliable for small windows: it paces searches to 8 a minute. The README says about one 14-day repository per hour."
+    },
+    "X11": {
+      "status": "absent",
+      "evidence": "git ls-files -> no test files",
+      "note": "NOTICE and SKILL.md:30 call the scripts 'tested'; no tests are shipped."
+    },
+    "X12": {
+      "status": "documented_only",
+      "evidence": "SKILL.md:454-459 and :470-494 explain eligibility, calendar, project sizes and when to make contact",
+      "note": "Programme basics only, no Git or first pull request teaching."
+    }
+  },
+  "extra": [
+    "Hacktoberfest discovery: hacktoberfest_discover.py --year 2025 -> 40006 PRs labelled hacktoberfest-accepted in October 2025, 639 topic repositories above 5000 stars.",
+    "October seasonality against a June to August baseline and quotes of anti-Hacktoberfest language (hacktoberfest_fit.py, documented).",
+    "Substance of merged outside PRs: lines changed, docs-only share, share of 50 lines or more.",
+    "fits_31_day_window_pct: share of outside merges that land within an event month.",
+    "Cheap screen over many repositories before a deep look, with tiers."
+  ],
+  "strengths": [
+    "Handles author_association changing after a merge, in code and in the docs. Same repository, same five days: by the raw label NONE, 0 of 40 PRs merged; by its rebuilt cohort, 11 of 37 first-timers had their PR merged.",
+    "Only one of the five with real GSoC data: official organisation lists 2022 to 2026, ideas links and history, without a key.",
+    "Good engineering around the API: pacing, retry, checkpoints and a fetched-against-total check (0.00% drift on my run; resume cost 0 requests).",
+    "Treats response time and free issues as gates that a good merge rate cannot outweigh, and keeps clean, taken and unknown apart.",
+    "Open about its fork: NOTICE lists each change and the measurement behind it.",
+    "Showed that oppia's newest unassigned good first issues all had an open PR already (3 of 3), which label counts hide."
+  ],
+  "defects": [
+    {
+      "summary": "Umbrella sub-projects are reported as not in GSoC, with no caveat in the output",
+      "evidence": "--check numpy/numpy scipy/scipy mne-tools/mne-python -> in_gsoc_org false for all three",
+      "severity": "high"
+    },
+    {
+      "summary": "silent_pct counts failed lookups and merges without a comment as 'nobody replied', and this number feeds a NO-GO gate",
+      "evidence": "offline probes: every lookup returns 403 -> '\"silent_pct\": 100.0'; one PR merged in 24 h with no comment -> '\"silent_pct\": 100.0'",
+      "severity": "high"
+    },
+    {
+      "summary": "First response is by any person, not a maintainer, though it is read as maintainer responsiveness",
+      "evidence": "offline probe: only an outside passer-by commented -> first response p50 5.0 hours",
+      "severity": "medium"
+    },
+    {
+      "summary": "Response time is sampled from closed PRs only, so PRs still waiting in silence are missing and the figure looks better than it is",
+      "evidence": "pr_census.py latency() draws its pool from the census items, and the census query is is:closed",
+      "severity": "medium"
+    },
+    {
+      "summary": "`current` turns false for every organisation once the range includes a year that is not announced yet",
+      "evidence": "--check zulip/zulip --history 2022 2027 -> '\"current\": false' (2027 returns an empty list, not 404). With 2022 2026 it is true.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The documented pipeline writes unusable lines: 59 of 90 entries are '<owner>/<pick-a-repo>'",
+      "evidence": "gsoc_orgs.py --year 2026 --tech python --github --repos-out cands.txt -> 'aboutcode-org/<pick-a-repo>  # AboutCode'; SKILL.md passes that file straight to screen.py, which answers '\"tier\": \"ERROR\"', 'metadata failed: 404', so two thirds of the organisations drop out",
+      "severity": "medium"
+    },
+    {
+      "summary": "Repositories whose labels contain an emoji crash issue_inventory.py when gh is not installed",
+      "evidence": "live, no gh: issue_inventory.py nestjs/nest -> UnicodeEncodeError: 'ascii' codec can't encode character '\\U0001f44d', exit 1; the query is not URL-encoded. The gh transport was not tested",
+      "severity": "medium"
+    },
+    {
+      "summary": "It explains the whole gap between 0 raw and 37 rebuilt first-timers as relabelling, but GitHub labels unmerged newcomers NONE, which the raw count ignores",
+      "evidence": "75 PRs: 0 FIRST_TIME* values, 40 unmerged NONE; raw_association_firsttimers counts FIRST_TIMER and FIRST_TIME_CONTRIBUTOR only (pr_census.py:324)",
+      "severity": "low"
+    },
+    {
+      "summary": "Owner-level matching adds unrelated organisations",
+      "evidence": "--check apache/airflow -> Apache Software Foundation 5 years, plus Apache DataFusion 2025",
+      "severity": "low"
+    },
+    {
+      "summary": "When the core quota runs out it sleeps up to 5 times 300 seconds for a single lookup, although an unauthenticated reset can be an hour away, and then counts that lookup as no reply",
+      "evidence": "live: '403 - sleeping 300s (retry 1/5)' to '(retry 5/5)', 25 minutes without a result until my time limit. The quota had been used up by the shared address, so the 403 itself is not the tool's fault",
+      "severity": "medium"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Rebuilding first-timers from earlier merged PRs because author_association is read-time: scripts/pr_census.py and SKILL.md section 3c, MIT",
+    "Reading organisations, ideas links and history from the official programme API: scripts/gsoc_orgs.py, MIT",
+    "Gates against votes in the verdict; response time and free issues cap the result: SKILL.md Phase 7, MIT",
+    "Three-state issue availability (clean, taken, unknown): scripts/issue_inventory.py, MIT",
+    "Paced, resumable day-slice census with drift reporting: scripts/ghapi.py and scripts/pr_census.py, MIT",
+    "Diff size and docs-only share of merged outside PRs: scripts/pr_census.py, MIT"
+  ],
+  "needs_token": [
+    "90-day census, default latency and substance samples (about 40 core requests each) and screening more than a few repositories: possible without a token but slow",
+    "hacktoberfest_fit.py was not run live, to save the shared quota"
+  ],
+  "safety_notes": [
+    "Uses the user's logged-in gh when present, otherwise GITHUB_TOKEN or GH_TOKEN. Sends GET requests only.",
+    "Writes JSON and checkpoint files to the --out location or the current folder. No telemetry, no install step in the scripts.",
+    "Tells the agent to read and quote README, issue and Hacker News text: untrusted text reaches the agent."
+  ],
+  "injection_attempts": [
+    "None found."
+  ]
+}

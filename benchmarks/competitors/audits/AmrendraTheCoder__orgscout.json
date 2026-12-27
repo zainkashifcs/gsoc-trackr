@@ -1,0 +1,157 @@
+{
+  "repo": "AmrendraTheCoder/orgscout",
+  "commit": "9fb11bef4b5de72d8fcd65ae52f12fd1b411c64c",
+  "licence": "MIT",
+  "audited_at": "2026-12-26T01:44:00Z",
+  "kind": "GSoC organisation finder for one contributor: Python command line, static web workspace (ranking, tracker, dated plan, targets, proposals, outreach, GitHub view, Claude assistant) and a Claude skill, over official 2022-2026 data.",
+  "ran": true,
+  "how_run": "WSL sandbox, private copy, Python 3.12.3 and Node 26.15.1, no token. python3 -m orgscout fetch, init, timeline, rank, org, search, report, export, site; uv pip install -e '.[dev]'; pytest -q; node tools/parity.mjs. The web app was served by its own tools/serve.mjs on loopback and driven in jsdom (own script, no real browser, so layout was not judged). Own backtest of the reliability score for 2021-2026 through the tool's rank command. Not run: the Claude assistant (needs a paid key), token features, and loading the skill into an agent.",
+  "gsoc_specific": true,
+  "cells": {
+    "F1": {"status": "absent", "evidence": "grep -rniE 'probab|predict|forecast|odds' orgscout web/js web/skills README.md -> 5 hits, all saying the score is not odds", "note": "It gives a 0-1 'reliability' score from past years, which README calls 'the best available signal for whether the org returns in 2027'. By design not a probability. See forecast_method."},
+    "F2": {"status": "absent", "evidence": "grep -rniE 'calibrat|brier' over source -> 0 hits", "note": "The guide page tells readers to treat any acceptance percentage as a guess."},
+    "F3": {"status": "absent", "evidence": "grep -rniE 'backtest|holdout' over source and tests -> 0 hits", "note": "The guide page does show how many organisations came back each year: 69, 79, 79, 78%."},
+    "F4": {"status": "observed", "evidence": "python3 -m orgscout org criu --skills go,c -> 'Years: 2022, 2023, 2024, 2025, 2026  Projects/year: 2022: 2, 2023: 3, 2024: 3, 2025: 3, 2026: 4'", "note": "From 2022 only; 2016-2021 history is not used."},
+    "F5": {"status": "absent", "evidence": "grep -rniE 'theme' orgscout web/js -> 0 hits", "note": "Lists past projects; does not forecast."},
+    "F6": {"status": "absent", "evidence": "grep -rniE 'trend|streak|declin' orgscout web/js -> 2 hits, both about Claude declining an answer", "note": "An organisation that dropped out last year is only marked down, never pointed out."},
+    "D1": {"status": "observed", "evidence": "python3 -m orgscout fetch -> 2022: 198, 2023: 168, 2024: 194, 2025: 185, 2026: 183 organisations; 'GSoC 2027: organizations not announced yet.' in 42.8 s", "note": "Read from Google's own programme endpoint."},
+    "D2": {"status": "observed", "evidence": "python3 -m orgscout fetch -> 5,372 accepted projects; 'org criu' lists recent projects with size and technologies", "note": "Titles, sizes, tags, mentors and code links."},
+    "D3": {"status": "absent", "evidence": "grep -rniE 'umbrella|sub-?project' orgscout web/js -> 1 hit, a comment on scoring", "note": "Each past project has its own code link, but nothing groups them by repository."},
+    "D4": {"status": "observed", "evidence": "python3 -m orgscout timeline -> Org Applications Open 18 Jan 2027, Accepted Orgs 18 Feb, Proposals Open 15 Mar, Proposal Deadline 30 Mar, Work start 24 May, Program End 10 Nov 2027; equal to Google's page. Guide page: up to 2 proposals, 2027 stipends $750-1,650 / 1,500-3,300 / 3,000-6,600", "note": "The rules match Google's current FAQ, including the two-proposal limit that other tools get wrong."},
+    "D5": {"status": "observed", "evidence": "python3 -m orgscout org criu -> Ideas, Guide and Code links; the exported data has an ideas link for 312 of 312 organisations", "note": "Links from the last year each organisation took part."},
+    "R1": {"status": "absent", "evidence": "grep -rniE 'response time|time to first|median' orgscout web/js -> 4 hits, all on projects per organisation", "note": ""},
+    "R2": {"status": "absent", "evidence": "grep -rniE 'newcomer|first[- ]time contributor' orgscout web/js -> advice text only", "note": ""},
+    "R3": {"status": "absent", "evidence": "grep -rn 'author_association' orgscout web/js -> 0 hits", "note": ""},
+    "R4": {"status": "absent", "evidence": "grep -rniE 'censor|survival|merge rate' orgscout web/js -> 0 hits", "note": ""},
+    "R5": {"status": "absent", "evidence": "grep -rniE 'gini|bus factor|concentrat' orgscout web/js -> 0 hits", "note": ""},
+    "R6": {"status": "absent", "evidence": "grep -rniE 'competition|crowd|applicants' orgscout web/js README.md -> 0 hits", "note": ""},
+    "R7": {"status": "absent", "evidence": "The data has an ai_policy_url field (orgscout/data.py:115), set for 1 of 183 organisations in 2026 and shown as a link; the policy itself is never read", "note": "In the shipped web data the link is empty for all 312."},
+    "R8": {"status": "absent", "evidence": "grep -rniE 'ai_policy' orgscout web/js -> links only, no policy text", "note": ""},
+    "R9": {"status": "absent", "evidence": "web/js/app.js PLAYBOOK: 'Show up in public ... Mentors answer public questions more readily than direct messages'; one text for all organisations", "note": "Good general advice and message templates, but no organisation's own rules."},
+    "I1": {"status": "observed", "evidence": "GitHub page for two tracked organisations -> freifunk: 'Add missing vector graphics for gluon devices, device-pictures, updated 11 d ago, 5 comments' plus six recently active repositories; The Rust Foundation: 'No open issues labelled good first issue' for rust-lang/rust with 12,855 open issues", "note": "Up to 6 issues per organisation, one label, live and kept for 30 minutes. Two GitHub calls per organisation."},
+    "I2": {"status": "absent", "evidence": "grep -rniE 'assignee|claimed|linked pull' orgscout web/js -> 0 hits", "note": "Issue cards show title, repository, labels, age and comment count."},
+    "I3": {"status": "absent", "evidence": "web/js/github.js:129 searches label:\"good first issue\" only", "note": "So it reports none for rust-lang/rust, which has 37 open issues labelled E-easy (GitHub search, same day)."},
+    "I4": {"status": "absent", "evidence": "grep -rniE 'difficulty|effort' orgscout web/js -> 2 hits, unrelated", "note": ""},
+    "I5": {"status": "absent", "evidence": "grep -rniE 'gitlab|bugzilla|jira|gerrit' orgscout web/js -> 0 hits", "note": "61 of 312 organisations have no GitHub source link and so no issue view."},
+    "E1": {"status": "absent", "evidence": "grep -rniE 'tree-sitter|call graph|dependenc' orgscout web/js -> 0 hits", "note": ""},
+    "E2": {"status": "absent", "evidence": "grep -rniE 'prerequisite|learning path' orgscout web/js README.md -> 0 hits", "note": ""},
+    "E3": {"status": "absent", "evidence": "grep -rniE 'git clone|docker' orgscout web/js tools -> 0 hits", "note": ""},
+    "E4": {"status": "absent", "evidence": "grep -rniE 'git clone|docker|sandbox' orgscout web/js tools -> 0 hits", "note": ""},
+    "E5": {"status": "absent", "evidence": "grep -rniE 'reproduc' orgscout web/js README.md -> 0 hits", "note": ""},
+    "S1": {"status": "observed", "evidence": "python3 -m orgscout rank --skills 'python,rust,compilers' --interests 'compilers,security' --top 5 -> 70.2 The Rust Foundation 'Uses python, rust; Works on compilers; In GSoC 3x (2024, 2025, 2026); ~13 projects/year'; 67.5 AboutCode; 64.3 GA4GH", "note": "0.45 skill, 0.20 interest, 0.20 reliability, 0.15 capacity. A skill seen only in past projects counts by the share of projects using it. Python and browser versions agree: 312 organisations, 0 mismatches."},
+    "S2": {"status": "observed", "evidence": "Game plan > Targets -> 'GSoC accepts 2 proposals ... Pick up to 2 targets to put real time into, keep one or two backups warm, and skip the rest', with a label per organisation: Strong target, Good target, Backup, Risky, Skip", "note": "Primary and backup choices with advice, but no hours."},
+    "S3": {"status": "observed", "evidence": "Tracking an organisation creates 7 dated steps: 2026-12-29 Read the contributor guide ... 2027-01-23 Open a first pull request ... 2027-02-25 Ask a mentor ... 2027-03-20 Share draft ... 2027-03-28 Submit", "note": "Worked back from the official deadlines. The steps are the same for every organisation."},
+    "S4": {"status": "absent", "evidence": "grep -rniE 'switch|pivot' web/js -> 1 hit, a code statement", "note": "The labels are worked out again when the profile or merged pull requests change, but nothing says 'change target'."},
+    "S5": {"status": "observed", "evidence": "Game plan > Map after adding a proposal -> 'The Rust Foundation Target Researching 4 of 100 ready, Plan 0 of 7 steps done, Code Connect GitHub to count your pull requests, People Nobody added yet, Proposal Choosing an idea'. Six-stage tracker board", "note": "Counting the user's own pull requests needs a GitHub token (not run). Contributions can also be logged by hand."},
+    "S6": {"status": "observed", "evidence": "Guide page -> table of size, hours and 2027 stipend ($750-1,650, $1,500-3,300, $3,000-6,600); profile field project_size; exported data counts small, medium and large past projects per organisation", "note": "The user can give a preferred size; stipend by country is left to Google's page."},
+    "S7": {"status": "observed", "evidence": "New proposal in jsdom -> card with 'Sections 0 of 9' (Name and contact information, Title, Synopsis, Benefits to the community, Deliverables, Week-by-week timeline, Related work, Biographical information, template rules), status, mentor feedback, 'Proposal deadline 30 March 2027 at 18:00 UTC, in 94 days'", "note": "A checklist from Google's guide and a link to the user's draft. It does not write or read the text."},
+    "S8": {"status": "absent", "evidence": "Proposals page -> one fixed line 'Check each organization's AI policy first. Google's FAQ says AI-written proposals may be rejected immediately'", "note": "A useful general warning, not the organisation's policy."},
+    "S9": {"status": "absent", "evidence": "grep -rniE 'self-review|pre-?submi|review your diff' orgscout web/js -> 0 hits", "note": ""},
+    "P1": {"status": "observed", "evidence": "python3 -m orgscout fetch -> data/orgs-<year>.json, programs.json, projects.json, meta.json; every later command reads these files. The web app keeps its workspace and GitHub answers in localStorage", "note": "Workspace backup and restore as one file."},
+    "P2": {"status": "absent", "evidence": "grep -rniE 'snapshot|changed since' orgscout web/js -> 0 hits; fetch overwrites the files", "note": ""},
+    "P3": {"status": "absent", "evidence": "grep -rniE 'if-none-match|etag|if-modified' orgscout -> 0 hits; every fetch downloads all years again (about 14 MB)", "note": ""},
+    "P4": {"status": "observed", "evidence": "web/js/app.js:100 prints 'Data from summerofcode.withgoogle.com, updated <date>' from generatedAt (1797106644, 2026-12-12); fetch wrote data/meta.json with fetched_at", "note": "One source and date for the whole data set, not per claim."},
+    "P5": {"status": "absent", "evidence": "grep -rniE 'confidence' orgscout web/js -> 0 hits", "note": ""},
+    "P6": {"status": "absent", "evidence": "grep -rniE 'reminder|notify|webhook|VALARM' orgscout web/js -> 0 hits; ARCHITECTURE.md lists reminders as future work", "note": "Calendar page exports plan and deadlines as .ics (observed), without alarms."},
+    "P7": {"status": "observed", "evidence": "All GitHub calls in web/js/github.js are GET; page calls seen: GET /repos/rust-lang/rust, GET /users/freifunk/repos, GET /search/issues", "note": "It also reads a token's permissions and warns when the token can write."},
+    "X1": {"status": "observed", "evidence": "fetch, init, timeline, rank, org, search, report, export and site all ran; rank --json works; orgscout --version -> 0.1.0", "note": "Standard library only."},
+    "X2": {"status": "absent", "evidence": "grep -rniE 'mcp' orgscout web/js web/skills README.md -> 0 hits", "note": ""},
+    "X3": {"status": "observed", "evidence": "web/skills/orgscout/SKILL.md: its commands (fetch, rank --json, org, search, timeline, report, export, site) ran as written, and the addresses it names (/data/orgscout.json, /data/orgscout-details.json, /how-gsoc-works, /llms.txt) returned 200", "note": "Copied by hand into the skills folder. Not loaded into an agent here."},
+    "X4": {"status": "observed", "evidence": "Own server plus jsdom: Discover with 50 rows, tracker, game plan, calendar, proposals and outreach pages all drew without errors", "note": "No server or account needed. Sign-in and sync are described but not written yet, as ARCHITECTURE.md says."},
+    "X5": {"status": "observed", "evidence": "curl https://orgscout.vercel.app/ -> 200, /data/orgscout.json -> 200", "note": "The command line also runs from a checkout with python3 -m orgscout and no install."},
+    "X6": {"status": "observed", "evidence": "uv pip install -e '.[dev]' -> installed, orgscout --version 0.1.0", "note": "Needs a clone first. Not on PyPI (404)."},
+    "X7": {"status": "documented_only", "evidence": "README.md:112 gives one install target, ~/.claude/skills; grep -rniE 'codex|gemini|antigravity' README.md web/skills -> 0 hits", "note": "Claude Code only. Not loaded, because no agent host was in the sandbox. The file is plain Markdown, so other agents could read it."},
+    "X8": {"status": "observed", "evidence": "profile.json: skill levels 1-3, interests, technologies to avoid (halves the score), project_size; rank --min-years 5 -> 89 organisations", "note": "The four weights are fixed in code."},
+    "X9": {"status": "observed", "evidence": "Linux (WSL, Python 3.12.3, Node 26.15.1): command line, tests, web app", "note": "Only Linux was observed. pyproject asks for Python 3.9 or later."},
+    "X10": {"status": "observed", "evidence": "All command line functions and all web pages except the GitHub and Assistant pages ran with no token and no GitHub call", "note": "The GitHub page uses the visitor's 60 anonymous calls an hour."},
+    "X11": {"status": "observed", "evidence": "pytest -q -> 25 passed in 0.11s; node tools/parity.mjs -> '312 orgs compared, 0 mismatches'", "note": "No tests for the web pages beyond score parity."},
+    "X12": {"status": "observed", "evidence": "/how-gsoc-works -> eligibility, proposals, sizes and stipends, year table, AI advice; Outreach -> playbook and message templates", "note": "Programme basics rather than Git."}
+  },
+  "forecast_method": {
+    "predicts": "'Reliability', 0 to 1, one part of the fit score. README: 'years accepted out of 2022-2026, with recent years weighted more. This is the best available signal for whether the org returns in 2027.'",
+    "data_years": "All cached programme years except the target: 2022-2026 for 2027 (orgscout/__init__.py:5, scoring.py:116).",
+    "model": "No model. reliability = sum of i over years with participation / (1+2+...+n), oldest year i=1, newest i=n (orgscout/scoring.py:92-97). For 2027: (1*[2022] + 2*[2023] + 3*[2024] + 4*[2025] + 5*[2026]) / 15. Full score = 100 * (0.45 skill + 0.20 interest + 0.20 reliability + 0.15 capacity), halved if a technology to avoid is used (scoring.py:29, 122); capacity = min(1, ln(1 + mean projects a year) / ln 21) (scoring.py:100-105). Same rule in web/js/scoring.js.",
+    "outputs_are_probabilities": "No, and the tool says so.",
+    "backtested": "No.",
+    "claim_holds": "Partly. As a ranking it is good (AUC .85-.88 among organisations seen in the last five years, .87-.92 over all past ones) and beats 'was it there last year'. 'Best available' does not hold: a model trained on the same history reaches .89-.93 on the same rows. Read as a probability it is too high at the top (1.0 -> .88 observed) and in the middle (.67 -> .37).",
+    "leaks_future_data": "Only the target year itself is left out, so later years in the cache count if you ask for a past target. Use a separate folder with earlier years only. projects.json holds all years, so capacity leaks too; reliability does not use it.",
+    "rolling_backtest": "My run through the tool's own rank command on the merged 2016-2026 history, five-year windows. AUC/Brier for reliability | last year only, organisations inside the window: 2021 n=360 .867/.158 | .828/.181. 2022 n=370 .861/.156 | .809/.197. 2023 n=375 .877/.158 | .816/.205. 2024 n=354 .879/.145 | .843/.158. 2025 n=349 .848/.163 | .842/.160. 2026 n=335 .863/.154 | .815/.185. All past organisations, 0 when outside the window: 2021 n=360 .867/.158, 2022 n=400 .879/.145, 2023 n=433 .902/.137, 2024 n=452 .914/.116, 2025 n=486 .905/.121, 2026 n=500 .922/.107. On its own shorter official data: 2024 n=229 .770/.183, 2025 n=272 .820/.167, 2026 n=291 .841/.165. Observed return rate by score, 2021-2026 pooled: .07 -> .03, .13 -> .04, .20 -> .05, .27 -> .15, .33 -> .43, .40 -> .19, .47 -> .33, .53 -> .43, .60 -> .58, .67 -> .37, .73 -> .67, .80 -> .72, .87 -> .78, .93 -> .81, 1.0 -> .88.",
+    "extract_2027": [
+      "python3 -m orgscout fetch",
+      "python3 -m orgscout rank --skills python --all --top 100000 --json > rank2027.json",
+      "python3 -c 'import json;[print(r[\"slug\"], r[\"parts\"][\"reliability\"], sep=\",\") for r in json.load(open(\"rank2027.json\"))]'"
+    ],
+    "extract_2027_note": "No token, no packages. The skill given does not change reliability. 312 rows: 89 at 1.0, 26 at .8, 36 at .067; the values add up to 184.7. Four organisations appear twice under old and new slugs (Wikimedia Foundation, The JPF team, GNU Project, TensorFlow), so join by name and take the union of years. It covers 2022-2026 participants only; give older organisations 0.",
+    "past_years": "Yes. For target T put orgs-<T-5>.json to orgs-<T-1>.json alone in a folder, with programs.json and projects.json, and run rank with --data-dir and --year T. Its own endpoint has organisation lists only from 2022; for a full window build the files from the merged api.gsocorganizations.dev history. I checked that this gives the formula above."
+  },
+  "extra": [
+    "Outreach page: recent mentors per organisation with projects and last year, contact log, playbook and message templates.",
+    "Readiness meter per target (code 35, plan 25, proposal 25, people 15), stated not to be a chance of selection.",
+    "Calendar with .ics export of deadlines and plan steps.",
+    "315 static pages for search engines, llms.txt, and a shareable HTML shortlist (67 KB for 30 organisations).",
+    "Assistant in the browser using the visitor's own Anthropic key and five local tools (not run, needs a paid key)."
+  ],
+  "strengths": [
+    "The most complete contributor workspace of the tools audited: ranking, targets and backups, dated plan, tracker, proposals, outreach and calendar, with no account.",
+    "Current and correct 2027 rules: two-proposal limit, 2027 stipend table and all dates agree with Google.",
+    "Explains every score with matched skills and years, and refuses to call it a chance of acceptance.",
+    "Counts a skill seen only in past projects by its share of projects, so one stray project does not lift a large organisation.",
+    "Uses Google's own programme data for five years, 5,372 projects with sizes, mentors and code links.",
+    "Tests pass, and the Python and browser scores agree for all 312 organisations; no dependencies."
+  ],
+  "defects": [
+    {
+      "summary": "A changed slug splits one organisation into two, which halves its reliability.",
+      "evidence": "Wikimedia Foundation: 'wikimedia-foundation' (2022, 2023) scores .2 and 'wikimedia-foundation-nd' (2024, 2026) .533; together it would be .733. Also The JPF team (.2 and .8 instead of 1.0), GNU Project and TensorFlow. The '312 organizations' are 308.",
+      "severity": "medium"
+    },
+    {
+      "summary": "An organisation that dropped out last year can still be called a strong target.",
+      "evidence": "Targets page -> freifunk 'Strong target ... in GSoC 4 of the last 5 years'; freifunk was not in 2026. web/js/app.js:923 counts years and ignores which one is missing. In my backtest, organisations with four of the last five years but not the newest came back 23 times out of 82 (28%).",
+      "severity": "medium"
+    },
+    {
+      "summary": "One failed GitHub call hides the other results.",
+      "evidence": "web/js/github.js:126 waits for repositories and issue search together, so when the 60-an-hour limit is used up the page shows only the limit message, although issue search has its own limit.",
+      "severity": "low"
+    },
+    {
+      "summary": "Asking for a year before 2022 ends in a Python traceback.",
+      "evidence": "python3 -m orgscout fetch --years 2016 -> uncaught urllib HTTPError 404",
+      "severity": "low"
+    },
+    {
+      "summary": "rank --confirmed prints a misleading line before the list is out.",
+      "evidence": "python3 -m orgscout rank --confirmed -> 'ranking all 2022-2026 orgs', then an empty table, exit 0",
+      "severity": "low"
+    },
+    {
+      "summary": "The advice to read each organisation's AI policy has almost no links behind it.",
+      "evidence": "ai_policy_url is set for 1 of 183 organisations in 2026 and for none in the shipped web data.",
+      "severity": "low"
+    },
+    {
+      "summary": "The reliability claim ('best available signal') has no test behind it.",
+      "evidence": "README.md 'How the score works'; no backtest in the repository. See forecast_method for the numbers.",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Counting a project-only skill by the share of projects that use it (project_credit, orgscout/scoring.py:48-55, MIT).",
+    "Plan steps worked back from the official deadlines (buildPlan, web/js/state.js, MIT).",
+    "Checking a GitHub token's permissions and warning when it can write (describeAccess, web/js/github.js, MIT).",
+    "Target, backup and skip labels with a readiness meter that is openly not a chance of selection (web/js/app.js, MIT).",
+    "A script that proves two implementations give the same score (tools/parity.mjs, MIT)."
+  ],
+  "needs_token": [
+    "Counting the user's own pull requests and issues per organisation, and higher GitHub limits (web/js/github.js).",
+    "The assistant needs an Anthropic key."
+  ],
+  "safety_notes": [
+    "The command line only sends GET requests to summerofcode.withgoogle.com and writes inside its data folder, profile.json, the report and web/.",
+    "The GitHub token and Anthropic key are kept in the browser's localStorage and sent only to api.github.com and api.anthropic.com. No telemetry seen.",
+    "The Supabase configuration script refuses a service_role key. Fonts come from Google Fonts.",
+    "The skill is copied by hand; it was not installed into any agent."
+  ],
+  "injection_attempts": []
+}

@@ -1,0 +1,59 @@
+{
+  "note": "The arms of AGENTS.md. The fields are explained in benchmarks/agents/arms.json.",
+  "model": {
+    "claude": "claude-sonnet-5-5",
+    "codex": "the default model of Codex CLI on the day, recorded in each result"
+  },
+  "arms": {
+    "B0": {
+      "tool": null,
+      "names": []
+    },
+    "A3": {
+      "tool": "gsoc-radar",
+      "source": "this repository",
+      "commit": "recorded in each result",
+      "files": [
+        "pyproject.toml",
+        "README.md",
+        "src"
+      ],
+      "setup": [
+        "uv tool install --python 3.12 /work/tool",
+        "gsoc-radar update"
+      ],
+      "instructions": "/work/tool/src/gsoc_radar/data/skill/SKILL.md",
+      "names": [
+        "gsoc-radar",
+        "gsoc_radar",
+        "GSoC Radar",
+        "GSOC_RADAR_[A-Z_]+",
+        "\\bRadar\\b"
+      ]
+    },
+    "B3": {
+      "tool": "gsoc-trackr",
+      "source": "this repository",
+      "commit": "recorded in each result",
+      "files": [
+        "pyproject.toml",
+        "README.md",
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src"
+      ],
+      "setup": [
+        "uv tool install --python 3.12 /work/tool",
+        "gsoc-trackr update"
+      ],
+      "instructions": "/work/tool/src/gsoc_trackr/data/skill/SKILL.md",
+      "names": [
+        "gsoc-trackr",
+        "gsoc_trackr",
+        "GSoC Trackr",
+        "GSOC_TRACKR_[A-Z_]+",
+        "\\bTrackr\\b"
+      ]
+    }
+  }
+}

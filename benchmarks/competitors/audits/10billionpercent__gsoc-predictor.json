@@ -1,0 +1,145 @@
+{
+  "repo": "10billionpercent/gsoc-predictor",
+  "commit": "ec5572c34a73f4cea39f7b067b7946b45bd6a105",
+  "licence": "none declared",
+  "audited_at": "2026-12-26T00:44:15Z",
+  "kind": "Personal Python scripts that rank front-end GSoC organisations with a Naive Bayes score, then score GitHub health and issues. No README.",
+  "ran": true,
+  "how_run": "WSL sandbox, private copy, python 3.12, scikit-learn 1.10.0, requests. Ran unmodified: organisations/stage1_nb_top20.py, organisations/backtest_stage1_nb_top20.py, organisations/v1/compare_backtests.py, issues/find_issues_v3.py (from issues/outputs). Then ran the pipeline for 2027 with the year constants moved, and an out-of-sample refit of its backtest (see forecast_method).",
+  "gsoc_specific": true,
+  "cells": {
+    "F1": {"status": "observed", "evidence": "python stage1_nb_top20.py -> output identical to the published stage1_nb_top20.txt except the timestamp. With the year constants moved to 2027 -> 'Joomla! 1.000, Drupal Association 1.000, CircuitVerse.org 0.999, Processing Foundation 0.999, Plone Foundation 0.642, Cockpit Project 0.050, Learning Unlimited 0.004, Creative Commons 0.000, Mathesar 0.000'", "note": "Partial. The number is a Naive Bayes posterior for a proxy label ('appeared in at least 2 of the last 3 years'), not for taking part next year, and it covers 9 front-end organisations for 2027. v1 prints it as 'Probability'. See defects."},
+    "F2": {"status": "absent", "evidence": "grep -rliIE 'calibrat|brier|uncertainty|confidence' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F3": {"status": "observed_defect", "evidence": "python backtest_stage1_nb_top20.py -> 0 changed lines against the published file except the timestamp: Precision@20 / Recall@20 rolling 2020-2023 0%/0%, 2024 15%/100%, 2025 20%/100%. v1/compare_backtests.py -> 0 changed lines: Precision@5 5/5 for 2023, 2024 and 2025. Refit on year T-1 only -> v1 top 5: 2024 4/5, 2025 3/5; AUC 0.956 -> 0.848 (2024), 0.978 -> 0.829 (2025)", "note": "It ships a backtest and it reproduces, but the model is fitted on the labels of the year it is tested on."},
+    "F4": {"status": "observed_defect", "evidence": "python over gsoc_org_history.json -> 1,493 'organisations', 1,282 of them with exactly one year; Sugar Labs appears as 6 separate one-year entries plus sugar-labs 2022-2025", "note": "Keeps a year list per organisation, but keyed by the archive slug, which was a numeric per-year id until 2021."},
+    "F5": {"status": "absent", "evidence": "grep -rliIE 'theme (forecast|predict|trend)|predict(ed)? (themes|topics)|trending topic' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F6": {"status": "absent", "evidence": "read compute_time_features.py: computes years_active, recency_gap and streak in a fixed 5-year window; no comparison between two dates", "note": "Recency features only."},
+    "D1": {"status": "observed", "evidence": "python over gsoc_orgs_by_year.json -> {2016: 178, 2017: 201, 2018: 212, 2019: 206, 2020: 199, 2021: 202, 2022: 202, 2023: 171, 2024: 195, 2025: 185}; after moving END_YEAR to 2026 -> 2026: 184", "note": "Equal to the official archive counts for every year."},
+    "D2": {"status": "absent", "evidence": "grep -rliIE 'code_url|codeUrl|project_code_url' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "Organisation lists only."},
+    "D3": {"status": "absent", "evidence": "grep -rliIE 'code_url|codeUrl|project_code_url' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "D4": {"status": "absent", "evidence": "grep -rliIE '2027-|february|march (1|3)|timeline' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "D5": {"status": "absent", "evidence": "grep -rliIE 'ideas_url|ideas_list|ideasUrl|ideas list' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R1": {"status": "absent", "evidence": "grep -rliIE 'response[_ -]?time|first response|time to (first|merge)|median' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "issues/find_issues_v3.py adds a 'reply_boost' for uncommented issues touched in the last 3 days; that is a guess, not a measured response time."},
+    "R2": {"status": "absent", "evidence": "grep -rliIE 'first[_ -]?time contributor|newcomer|author_association|FIRST_TIME' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R3": {"status": "absent", "evidence": "grep -rliIE 'first[_ -]?time contributor|newcomer|author_association|FIRST_TIME' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R4": {"status": "absent", "evidence": "read stage2_github_health.py:111-157: merge ratio = pull requests merged / opened in 90 days", "note": "Open pull requests count against the ratio as if they had not been merged."},
+    "R5": {"status": "absent", "evidence": "grep -rliIE 'reviewer|requested_reviewers|bus factor' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It counts distinct commit e-mails as 'Maintainers (90d)'; it does not measure concentration."},
+    "R6": {"status": "observed", "evidence": "python ../find_issues_v3.py -> 'Scored 311 issues'; first row score_breakdown {'freshness': 4, 'comments': 3, 'frontend_signal': 2, 'scope_penalty': 0, ...}", "note": "Partial: comment count is the only crowding signal (0 comments +3, more than 6 comments -3)."},
+    "R7": {"status": "absent", "evidence": "grep -rliIE 'ai[ -]?(policy|generated|assisted)|llm policy|generative ai' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R8": {"status": "absent", "evidence": "grep -rliIE 'ai[ -]?(policy|generated|assisted)|llm policy|generative ai' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R9": {"status": "absent", "evidence": "grep -rniE 'mentor' -> 5 lines, all in issues/find_issues*.py score comments; nothing about contacting mentors", "note": ""},
+    "I1": {"status": "observed", "evidence": "python ../find_issues_v3.py (from issues/outputs) -> 'Scored 311 issues', data/scored_issues.json identical to the published file; organisations CircuitVerse, creativecommons, drupal, processing", "note": "The scorer ran on the raw issues shipped in the repository. The fetch step (find_issues.py, find_issues_v2.py) always sends a token header, so it was not run."},
+    "I2": {"status": "documented_only", "evidence": "issues/find_issues.py:53 'if issue[\"assignee\"] is None: score += 2'", "note": "Needs a token to fetch. Only a small bonus for unassigned issues; no check for claims in comments or an open pull request."},
+    "I3": {"status": "observed", "evidence": "python over issues/outputs/data/raw_issues.json -> 311 open issues fetched without a label filter; find_issues.py:32-35 only adds points for 'good first issue' and 'help wanted'", "note": ""},
+    "I4": {"status": "observed", "evidence": "python ../find_issues_v3.py -> each row has 'scope_penalty' (-3 per word such as refactor, migration, engine in the title)", "note": "Partial: title keywords only."},
+    "I5": {"status": "absent", "evidence": "grep -rniE 'gitlab|bugzilla|jira|gerrit' -> 2 hits, both organisation names in v1/backtest_results_*.txt; every request goes to api.github.com", "note": ""},
+    "E1": {"status": "absent", "evidence": "grep -rliIE 'tree-sitter|import ast|architecture of|dependency graph' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E2": {"status": "absent", "evidence": "grep -rliIE 'first pull request|git clone|how gsoc works|what is gsoc' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E3": {"status": "absent", "evidence": "grep -rliIE 'docker (build|run)|devcontainer|sandbox' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E4": {"status": "absent", "evidence": "grep -rliIE 'docker (build|run)|devcontainer|sandbox' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E5": {"status": "absent", "evidence": "grep -rliIE 'reproduc' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S1": {"status": "absent", "evidence": "read compute_time_features.py is_frontend_org and issues/config.py FRONTEND_KEYWORDS: the only profile is a hard-coded front-end filter", "note": "Serves the author's profile; there is no input for another contributor."},
+    "S2": {"status": "absent", "evidence": "grep -rliIE 'fallback (org|target)|backup org|primary target|hedge' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S3": {"status": "absent", "evidence": "grep -rliIE 'roadmap|phase|step-by-step|week [0-9]' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S4": {"status": "absent", "evidence": "grep -rliIE 'switch (org|target)|pivot' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S5": {"status": "absent", "evidence": "grep -rliIE '(my|your|own) (prs|pull requests)|contributions of' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S6": {"status": "absent", "evidence": "grep -rnE 'stipend|175|350' -> hits only in v1/backtest_results_*.txt, where they are vote counts or ids", "note": ""},
+    "S7": {"status": "absent", "evidence": "grep -rliIE 'proposal' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S8": {"status": "absent", "evidence": "grep -rliIE 'proposal' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S9": {"status": "absent", "evidence": "grep -rliIE 'preflight|pre-submi|before (you )?submit' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P1": {"status": "observed", "evidence": "ls organisations -> gsoc_orgs_by_year.json, gsoc_org_history.json, gsoc_org_features.json, gsoc_nb_vectors.json; each stage reads the file written by the one before", "note": ""},
+    "P2": {"status": "absent", "evidence": "grep -rliIE 'snapshot|changelog of|diff(erence)? (since|between)' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P3": {"status": "absent", "evidence": "grep -rliIE 'etag|if-none-match|if-modified-since|incremental|last_sync' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "Every fetch downloads all years again."},
+    "P4": {"status": "absent", "evidence": "grep -rliIE 'source_url|evidence|lastChecked|observed_at|fetched_at|as_of' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P5": {"status": "absent", "evidence": "grep -rliIE 'confidence' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P6": {"status": "absent", "evidence": "grep -rliIE 'notification|telegram|webhook|rss|newsletter|subscribe' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P7": {"status": "observed", "evidence": "grep -rnE 'requests\\.(post|put|patch|delete)' --include=*.py -> 0 hits; all calls are requests.get", "note": ""},
+    "X1": {"status": "observed", "evidence": "python stage1_nb_top20.py -> writes stage1_nb_top20.txt", "note": "Plain scripts with no arguments; years, organisations and limits are constants in the source."},
+    "X2": {"status": "absent", "evidence": "grep -rliIE 'modelcontextprotocol|mcp' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "X3": {"status": "absent", "evidence": "grep -rliIE 'SKILL\\.md' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "X4": {"status": "absent", "evidence": "git ls-files -> only .py, .json and .txt files", "note": ""},
+    "X5": {"status": "absent", "evidence": "git ls-files -> scripts only, no hosted page", "note": ""},
+    "X6": {"status": "absent", "evidence": "git ls-files -> no README, requirements file or package metadata", "note": ""},
+    "X7": {"status": "not_applicable", "evidence": "not an agent tool", "note": ""},
+    "X8": {"status": "absent", "evidence": "read issues/config.py, stage1_nb_top20.py: weights and limits are constants in the source", "note": ""},
+    "X9": {"status": "observed", "evidence": "ran on Linux (WSL Ubuntu, Python 3.12)", "note": "Windows and macOS not tried; the scripts are plain Python."},
+    "X10": {"status": "observed", "evidence": "fetch_gsoc_data.py, build_org_history.py, compute_time_features.py and stage1_nb_top20.py ran with no token", "note": "The forecast needs no token. stage2_github_health.py and the issue fetchers do."},
+    "X11": {"status": "absent", "evidence": "git ls-files | grep -iE 'test' -> only backtest scripts and results; no automated tests", "note": ""},
+    "X12": {"status": "absent", "evidence": "grep -rliIE 'first pull request|git clone|how gsoc works|what is gsoc' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""}
+  },
+  "forecast_method": {
+    "predicts": "A 0-1 score per front-end GSoC organisation, published for 2026 (generated 2026-01). The training label is appeared_in_last_n: present in at least 2 of the last 3 years, computed from the same history as the inputs.",
+    "data_years": "Official archive API, 2016-2025; features use the 5 years before the target.",
+    "model": "scikit-learn BernoulliNB on DictVectorizer features: years_active, recency_gap, streak, tech:* and topic:* tags. BernoulliNB turns counts into present/absent, so 1 year and 5 years look the same.",
+    "outputs_are_probabilities": "No. They are posteriors for the proxy label, fitted and scored on the same rows.",
+    "backtested": "Yes, 2020-2025, published. Reproduced exactly. In-sample: it fits on the target year's labels and scores the same rows.",
+    "claim_holds": "No. 'Recall 100%' follows from top 20 of 24 (2024) or 21 (2025) eligible organisations. The 0% for 2020-2022 comes from the slug change (no positive exists), not from the model. Refitted on T-1 only: v1 AUC 2024 0.848, 2025 0.829, 2026 0.819; v2 AUC 2024 0.625, 2025 0.637, 2026 1.000 with 14 organisations and 4 positives.",
+    "leaks_future_data": "The published backtest does. The stage-1 forecaster itself uses only years before the target. Tags come from each organisation's first year because of a bug, which happens to avoid tag leakage.",
+    "score_against_real_lists": "Stage-1 score against the real next list, my run. Front-end only: 2024 n=24 AUC 0.712 Brier 0.168; 2025 n=21 AUC 0.750 Brier 0.201; 2026 n=14 AUC 0.825 Brier 0.137. Filter removed (my adaptation): 2024 n=840 AUC 0.839 Brier 0.154; 2025 n=677 AUC 0.835 Brier 0.176; 2026 n=497 AUC 0.814 Brier 0.185.",
+    "extract_2027": [
+      "cp -r organisations org27 && cd org27",
+      "sed -i 's/^END_YEAR = 2025/END_YEAR = 2026/' fetch_gsoc_data.py",
+      "sed -i 's/^TARGET_YEAR = 2026/TARGET_YEAR = 2027/' compute_time_features.py stage1_nb_top20.py",
+      "sed -i 's/^TOP_K = 20/TOP_K = 100000/' stage1_nb_top20.py",
+      "python fetch_gsoc_data.py && python build_org_history.py && python compute_time_features.py && python stage1_nb_top20.py"
+    ],
+    "extract_2027_note": "Needs requests and scikit-learn; no token. Output: stage1_nb_top20.txt, 9 organisations. No 2027 output is published at this commit, so the year change is ours and must be stated in any comparison. Organisations not listed have no forecast.",
+    "past_years": "Set TARGET_YEAR=T and keep data up to T-1. Useful for T >= 2024 only, because archive slugs are numeric per-year ids up to 2021 and history does not join across them."
+  },
+  "extra": [
+    "GitHub health score per organisation (stage2_github_health.py): commits 30/90 days, merged/opened ratio, issue close ratio, distinct committers, active repositories. Published for 11 organisations in stage2_github_health.txt (e.g. 'Processing Foundation, Health Score: 7.0, PRs merged/opened: 246/400'). Not run: it needs GITHUB_TOKEN.",
+    "Score breakdown per issue: each scored issue lists the points for freshness, comments, scope and repository health (find_issues_v3.py, run).",
+    "Tag frequency file across organisations (compute_tag_frequency.py)."
+  ],
+  "strengths": [
+    "The only audited tool that publishes a multi-year backtest file for its participation ranking (2020-2025), and the file reproduces exactly from the scripts.",
+    "Uses the official archive directly and gets every yearly organisation count right (2016-2025, and 2026 after one constant change).",
+    "Separates 'will it take part' (stage 1) from 'is it healthy on GitHub' (stage 2) and from issue choice (stage 3)."
+  ],
+  "defects": [
+    {
+      "summary": "The published backtest trains on the labels of the year it tests, so its precision and recall are in-sample.",
+      "evidence": "backtest_stage1_nb_top20.py fits on the target year's rows and labels, then scores the same rows. Refit on T-1: v1 Precision@5 falls from 5/5 to 4/5 (2024) and 3/5 (2025); AUC 0.978 -> 0.829 for 2025.",
+      "severity": "high"
+    },
+    {
+      "summary": "The published 2026 score is the probability of a label computed from its own inputs, not of taking part in 2026.",
+      "evidence": "stage1_nb_top20.py trains on appeared_in_last_n (at least 2 of the last 3 years) and scores the same organisations.",
+      "severity": "high"
+    },
+    {
+      "summary": "Organisation identity breaks between 2021 and 2022, so long histories are lost and backtests before 2023 have no positives.",
+      "evidence": "gsoc_org_history.json: 1,282 of 1,493 entries have one year. Eligible/positive counts: 2020 31/0, 2021 38/0, 2022 33/0, 2023 32/5, 2024 24/4, 2025 21/5.",
+      "severity": "high"
+    },
+    {
+      "summary": "One of three front-end signals can never fire.",
+      "evidence": "The filter reads description_html; the history file stores the text as description. 0 organisations have description_html.",
+      "severity": "medium"
+    },
+    {
+      "summary": "Stored tags are always those of the first year, although the code means to keep the latest.",
+      "evidence": "build_org_history.py compares year > max(years) after appending year, which is never true; 211 of 211 multi-year organisations hold first-year tags.",
+      "severity": "low"
+    },
+    {
+      "summary": "Count features lose their size.",
+      "evidence": "BernoulliNB binarises years_active, recency_gap and streak at 0.",
+      "severity": "medium"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Showing the full point breakdown beside each issue score (idea only; the repository has no licence, so copy nothing).",
+    "Publishing rolling and expanding windows side by side in a backtest (idea only, no licence)."
+  ],
+  "needs_token": [
+    "stage2_github_health.py (GitHub search and commits; reads GITHUB_TOKEN from .env).",
+    "issues/find_issues.py and find_issues_v2.py: always send 'Authorization: token ...', so they fail without one."
+  ],
+  "safety_notes": [
+    "Read-only: GET requests to summerofcode.withgoogle.com and api.github.com.",
+    "Reads GITHUB_TOKEN from .env or the environment. No telemetry, no installer. Writes JSON and text files in the current directory.",
+    "Stage 2 handles commit e-mail addresses in memory to count distinct committers; the published file holds counts only."
+  ],
+  "injection_attempts": []
+}

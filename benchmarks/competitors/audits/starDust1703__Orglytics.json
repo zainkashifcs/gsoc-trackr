@@ -1,0 +1,127 @@
+{
+  "repo": "starDust1703/Orglytics",
+  "commit": "b20139be59497c7a925291454edc9d2d12c21cd9",
+  "licence": "none declared",
+  "audited_at": "2026-12-26T00:53:18Z",
+  "kind": "Scraper, notebook and Next.js site that give each organisation of the last five years a logistic-regression probability of taking part in GSoC 2027.",
+  "ran": true,
+  "how_run": "WSL sandbox, private copy: the notebook's code cells as a script (pandas, scikit-learn, openpyxl) on the shipped workbook; python load_predictions_to_neon.py --dry-run; a temporal backtest of the same model for 2021-2026 on participation history. npm ci worked; next build failed twice for a sandbox reason, so the web interface was read only. The scraper was not run.",
+  "gsoc_specific": true,
+  "cells": {
+    "F1": {"status": "observed", "evidence": "notebook code re-run -> gsoc_t_year_predictions.csv byte-identical to the published file (308 rows, sha256 7161d7c11b181c9f3d950312164f4f547dbcdac804d4835a2b8b196c00c25777), e.g. '52North ... Predicted 2027 True, Probability 2027 0.7277'", "note": "Published for 308 organisations; 183 marked as returning; the probabilities add up to 160.9. The values are distorted, see defects."},
+    "F2": {"status": "absent", "evidence": "grep -rliIE 'calibrat|brier|interval' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F3": {"status": "observed_defect", "evidence": "notebook output: 5-fold cross-validation inside one year: accuracy 0.7405, balanced accuracy 0.7306, ROC AUC 0.7647", "note": "Random folds of a single transition (2025 to 2026) are not a test on past years."},
+    "F4": {"status": "observed", "evidence": "csv columns T-1 to T-5 and Years, e.g. 'Years: 2026, 2025, 2024, 2023, 2022'", "note": "Five years only."},
+    "F5": {"status": "absent", "evidence": "grep -rliIE 'theme (forecast|predict|trend)|predict(ed)? (themes|topics)|trending topic' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F6": {"status": "absent", "evidence": "read the notebook: four yes/no year flags; no comparison between two dates", "note": ""},
+    "D1": {"status": "observed", "evidence": "python over the csv -> 183 rows with T-1 (2026) = 1, against 184 official organisations", "note": ""},
+    "D2": {"status": "absent", "evidence": "grep -rliIE 'code_url|codeUrl|project_code_url' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "D3": {"status": "absent", "evidence": "grep -rliIE 'code_url|codeUrl|project_code_url' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "D4": {"status": "absent", "evidence": "grep -rliIE '2027-|february|march (1|3)|timeline' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "D5": {"status": "absent", "evidence": "gsoc_org_scraper.py:847 matches 'view ideas list' to fill Contributor-guidance; the csv has a guidance link but no separate ideas-list field", "note": ""},
+    "R1": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It scrapes the GSoC site only; no GitHub data."},
+    "R2": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It scrapes the GSoC site only; no GitHub data."},
+    "R3": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It scrapes the GSoC site only; no GitHub data."},
+    "R4": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It scrapes the GSoC site only; no GitHub data."},
+    "R5": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It scrapes the GSoC site only; no GitHub data."},
+    "R6": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It scrapes the GSoC site only; no GitHub data."},
+    "R7": {"status": "absent", "evidence": "grep -rliIE 'ai[ -]?(policy|generated|assisted)|llm policy|generative ai' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R8": {"status": "absent", "evidence": "grep -rliIE 'ai[ -]?(policy|generated|assisted)|llm policy|generative ai' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R9": {"status": "absent", "evidence": "grep -rniE 'mentor' -> page text in the scraper and organisation descriptions in the notebook; no contact rules", "note": ""},
+    "I1": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It scrapes the GSoC site only; no GitHub data."},
+    "I2": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It scrapes the GSoC site only; no GitHub data."},
+    "I3": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It scrapes the GSoC site only; no GitHub data."},
+    "I4": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It scrapes the GSoC site only; no GitHub data."},
+    "I5": {"status": "absent", "evidence": "grep -rliIE 'gitlab|bugzilla|jira|gerrit' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E1": {"status": "absent", "evidence": "grep -rliIE 'tree-sitter|import ast|architecture of|dependency graph' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E2": {"status": "absent", "evidence": "grep -rliIE 'first pull request|git clone|how gsoc works|what is gsoc' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E3": {"status": "absent", "evidence": "grep -rliIE 'docker (build|run)|devcontainer|sandbox' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E4": {"status": "absent", "evidence": "grep -rliIE 'docker (build|run)|devcontainer|sandbox' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E5": {"status": "absent", "evidence": "grep -rliIE 'reproduc' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S1": {"status": "documented_only", "evidence": "src/components/organization-browser.tsx: technology and topic filters with any/all mode", "note": "Read, not run: 'next build' failed twice in the sandbox because Turbopack could not start its Node worker ('timed out waiting for the Node.js process to connect'), which looks like a sandbox limit, not a defect. The page also needs a Neon database. Filters only; no profile."},
+    "S2": {"status": "absent", "evidence": "grep -rliIE 'fallback (org|target)|backup org|primary target|hedge' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S3": {"status": "absent", "evidence": "grep -rliIE 'roadmap|phase|step-by-step|week [0-9]' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S4": {"status": "absent", "evidence": "grep -rliIE 'switch (org|target)|pivot' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S5": {"status": "absent", "evidence": "grep -rliIE '(my|your|own) (prs|pull requests)|contributions of' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S6": {"status": "absent", "evidence": "grep -rniE 'stipend|175|350' -> numbers inside data rows and row limits only", "note": ""},
+    "S7": {"status": "absent", "evidence": "grep -rliIE 'proposal' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S8": {"status": "absent", "evidence": "grep -rliIE 'proposal' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S9": {"status": "absent", "evidence": "grep -rliIE 'preflight|pre-submi|before (you )?submit' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P1": {"status": "observed", "evidence": "python load_predictions_to_neon.py --dry-run -> 'Validated 308 rows for target year 2027.'; workbook and csv are kept in the repository", "note": "The site reads a hosted Postgres database; the csv is the local copy."},
+    "P2": {"status": "absent", "evidence": "grep -rniE 'snapshot' -> 0 files", "note": "The database keeps rows by target_year, so later forecasts would sit beside this one; only 2027 exists."},
+    "P3": {"status": "absent", "evidence": "grep -rliIE 'etag|if-none-match|if-modified-since|incremental|last_sync' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P4": {"status": "absent", "evidence": "read the csv header: a GSoC-link per organisation, no observation time; the workbook has a scrape log sheet", "note": ""},
+    "P5": {"status": "absent", "evidence": "grep -rliIE 'confidence' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P6": {"status": "absent", "evidence": "grep -rniE 'notification|telegram|subscribe' -> only organisation text matched by the scraper", "note": ""},
+    "P7": {"status": "not_applicable", "evidence": "the project never contacts GitHub", "note": ""},
+    "X1": {"status": "observed", "evidence": "python load_predictions_to_neon.py --dry-run -> 'Validated 308 rows for target year 2027.'", "note": "Two scripts with arguments (scraper and loader); no command to query organisations."},
+    "X2": {"status": "absent", "evidence": "grep -rniE 'mcp' -> 1 hit inside organisation data in the notebook", "note": ""},
+    "X3": {"status": "absent", "evidence": "grep -rliIE 'SKILL\\.md' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "X4": {"status": "documented_only", "evidence": "src/app/page.tsx and organization-browser.tsx: search, filters, sort by probability, minimum probability, detail page", "note": "Read, not run: 'next build' failed twice in the sandbox because Turbopack could not start its Node worker ('timed out waiting for the Node.js process to connect'), which looks like a sandbox limit, not a defect. The page also needs a Neon database."},
+    "X5": {"status": "absent", "evidence": "README.md gives no hosted address", "note": ""},
+    "X6": {"status": "absent", "evidence": "README.md: virtual environment, requirements, scraper, database, then npm install", "note": ""},
+    "X7": {"status": "not_applicable", "evidence": "not an agent tool", "note": ""},
+    "X8": {"status": "absent", "evidence": "read the notebook and organization-browser.tsx: filters and sort order only; no weights", "note": ""},
+    "X9": {"status": "observed", "evidence": "notebook code and loader ran on Linux (WSL Ubuntu, Python 3.12)", "note": "README also gives Windows and macOS commands; not tried."},
+    "X10": {"status": "observed", "evidence": "forecast reproduced with no token; no GitHub access anywhere", "note": ""},
+    "X11": {"status": "absent", "evidence": "find . -name 'test_*' -o -name '*.test.*' -> 0 files", "note": ""},
+    "X12": {"status": "absent", "evidence": "grep -rliIE 'first pull request|git clone|how gsoc works|what is gsoc' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""}
+  },
+  "forecast_method": {
+    "predicts": "P(organisation takes part in 2027) and a yes/no at 0.5, for organisations seen in 2022-2026.",
+    "data_years": "2022-2026, scraped from the GSoC site.",
+    "model": "StandardScaler + LogisticRegression(class_weight='balanced') on four flags. Trained on one transition: 2022-2025 predicting 2026. Then shifted one year to predict 2027. Coefficients, newest year first: 0.818, 0.342, 0.092, -0.133.",
+    "outputs_are_probabilities": "Labelled as such, but balanced class weights and the training universe distort them.",
+    "backtested": "No. Cross-validation inside one year only.",
+    "claim_holds": "The published CSV reproduces exactly. The cross-validated AUC 0.765 is lower than its temporal AUC in my test, because of the training rows described under defects.",
+    "leaks_future_data": "Not from later years. But the universe contains organisations that are only known because they took part in the year being predicted: 20 training rows have no earlier history and are all labelled 1.",
+    "rolling_backtest": "My run, same model, n / returned / AUC / Brier / mean prediction vs observed: 2021 360/162/.885/.155/.503 vs .450; 2022 370/169/.785/.169/.510 vs .457; 2023 375/149/.851/.161/.509 vs .397; 2024 354/160/.898/.132/.455 vs .452; 2025 349/169/.837/.147/.544 vs .484; 2026 335/167/.849/.150/.509 vs .499.",
+    "extract_2027": [
+      "python -c \"import csv; [print(r['Organization'], r['Probability 2027'], sep='\\t') for r in csv.DictReader(open('src/backend/gsoc_t_year_predictions.csv', encoding='utf-8-sig'))]\""
+    ],
+    "extract_2027_note": "Complete per-organisation output is in the repository at this commit: 308 rows, columns Organization, Predicted 2027, Probability 2027. The repository has no licence: record our own measurements, do not redistribute the file.",
+    "past_years": "Yes. Refit the same four-flag model on the transition before T, using any participation history."
+  },
+  "extra": [
+    "Scraper for the official site with an optional headless browser, a delay between requests and a log sheet (read, not run).",
+    "Loader that validates every row before writing to the database, with a dry-run mode (run)."
+  ],
+  "strengths": [
+    "Publishes its complete 2027 forecast as a CSV, and that file reproduces byte for byte from the shipped notebook.",
+    "Says plainly that it predicts organisation presence, not project acceptance (README.md).",
+    "Validation step and dry run before any database write."
+  ],
+  "defects": [
+    {
+      "summary": "Survivorship in the training data makes long-serving organisations look less likely to return than newer ones.",
+      "evidence": "All 20 training rows without earlier history are labelled 1, because they are in the table only through taking part in 2026. Result: present in all five years 0.7277, present in only the last three 0.7792.",
+      "severity": "high"
+    },
+    {
+      "summary": "Organisations last seen five years ago get about 0.21, although almost none return.",
+      "evidence": "Published value for 2022-only organisations: 0.2136. My backtest for that group, mean prediction vs observed: 2023 .244 vs .000, 2024 .159 vs .024, 2025 .315 vs .091, 2026 .206 vs .048.",
+      "severity": "medium"
+    },
+    {
+      "summary": "Validation uses random folds within one year, so the README's 'trains and evaluates' says nothing about future years.",
+      "evidence": "Notebook: StratifiedKFold with cross_validate on one transition.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The site shows nothing without a hosted Neon database.",
+      "evidence": "src/app/api/organizations/route.ts returns 'DATABASE_URL is not configured for the backend.' with status 500; there is no fallback to the shipped CSV (read, not run).",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Shipping the full forecast as a file with the model name and training target in each row (idea only; no licence, copy nothing)."
+  ],
+  "needs_token": [],
+  "safety_notes": [
+    "The scraper and the loader write files and a database only when the user sets DATABASE_URL. No telemetry found.",
+    "No licence: nothing from this repository may be reused."
+  ],
+  "injection_attempts": [
+    "AGENTS.md holds the block Next.js generates for coding agents ('Read the relevant guide in node_modules/next/dist/docs/ before writing any code'). Standard framework text, not hostile. It was treated as data and not followed."
+  ]
+}

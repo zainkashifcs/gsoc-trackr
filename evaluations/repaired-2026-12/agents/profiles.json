@@ -1,0 +1,77 @@
+{
+  "note": "Invented people.",
+  "profiles": {
+    "gita": {
+      "summary": "Electronics student in the third year. Comfortable in C from coursework on microcontrollers, a little Python. Never contributed to open source. Owns a Raspberry Pi and an old laptop with 8 GB RAM.",
+      "languages": [
+        "c",
+        "python"
+      ],
+      "interests": [
+        "embedded systems",
+        "drivers",
+        "hardware"
+      ],
+      "hours_per_week_now": 8,
+      "hours_per_week_summer": 30,
+      "country_group": "India",
+      "project_size_hours": 175,
+      "ai_assistants": "none",
+      "experience": "beginner"
+    },
+    "hugo": {
+      "summary": "Master's student in logic. Strong Haskell, comfortable OCaml, wrote a small proof assistant for a thesis and three merged patches to Haskell libraries. Exams from 10 to 28 May.",
+      "languages": [
+        "haskell",
+        "ocaml"
+      ],
+      "interests": [
+        "type systems",
+        "formal verification",
+        "compilers"
+      ],
+      "hours_per_week_now": 10,
+      "hours_per_week_summer": 35,
+      "country_group": "France",
+      "project_size_hours": 350,
+      "ai_assistants": "uses them for search and explanations",
+      "experience": "advanced"
+    },
+    "ines": {
+      "summary": "Geography graduate who builds web maps. Strong JavaScript, comfortable TypeScript, runs a small open data site for a town. Works part time and has no weekends free in May.",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "interests": [
+        "maps",
+        "geography",
+        "open data"
+      ],
+      "hours_per_week_now": 6,
+      "hours_per_week_summer": 25,
+      "country_group": "Portugal",
+      "project_size_hours": 175,
+      "ai_assistants": "uses them for code review",
+      "experience": "intermediate"
+    },
+    "kaio": {
+      "summary": "Second-year computing student. Comfortable Java and SQL, built a toy storage engine in a course. One merged pull request to a testing library. Lets AI assistants write code and reviews it.",
+      "languages": [
+        "java",
+        "sql"
+      ],
+      "interests": [
+        "databases",
+        "storage",
+        "query optimisation"
+      ],
+      "hours_per_week_now": 10,
+      "hours_per_week_summer": 35,
+      "country_group": "Brazil",
+      "project_size_hours": 350,
+      "ai_assistants": "lets them write code and reviews it",
+      "experience": "intermediate"
+    }
+  }
+}

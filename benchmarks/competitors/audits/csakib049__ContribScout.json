@@ -1,0 +1,361 @@
+{
+  "repo": "csakib049/ContribScout",
+  "commit": "806733c833c24abe009a23bf0f36520772c3c0ca",
+  "licence": "none (no LICENSE file; backend/package.json says ISC). Nothing was copied from it.",
+  "audited_at": "2026-12-26T01:43:47Z",
+  "kind": "Hosted full-stack web app (React, Express, PostgreSQL) for browsing popular repositories and their open issues by a difficulty level",
+  "ran": true,
+  "how_run": "Sandbox workspace csakib-scout. npm ci in backend and frontend; an embedded PostgreSQL (pgserver) on 127.0.0.1; npm run migrate, npm test, npm run typecheck, npm run sync, tsx src/server.ts, npm run build and vite preview, npm run lint. Because the tool needs a token, sync and the file tree were run through a preloaded fetch shim that removed the empty Bearer header and took the repository and issue lists from the unauthenticated search API. Bookmarks used a locally signed session for a test user.",
+  "gsoc_specific": false,
+  "cells": {
+    "F1": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' backend/src frontend/src -> 0 hits; grep -rniE 'forecast|predict|probab' backend/src frontend/src -> 2 hits (two unrelated code comments)",
+      "note": "General repository and issue browser; not about GSoC."
+    },
+    "F2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' backend/src frontend/src -> 0 hits; grep -rniE 'forecast|predict|probab' backend/src frontend/src -> 2 hits (two unrelated code comments)",
+      "note": ""
+    },
+    "F3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' backend/src frontend/src -> 0 hits; grep -rniE 'forecast|predict|probab' backend/src frontend/src -> 2 hits (two unrelated code comments)",
+      "note": ""
+    },
+    "F4": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' backend/src frontend/src -> 0 hits; grep -rniE 'forecast|predict|probab' backend/src frontend/src -> 2 hits (two unrelated code comments)",
+      "note": ""
+    },
+    "F5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' backend/src frontend/src -> 0 hits; grep -rniE 'forecast|predict|probab' backend/src frontend/src -> 2 hits (two unrelated code comments)",
+      "note": ""
+    },
+    "F6": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' backend/src frontend/src -> 0 hits; grep -rniE 'forecast|predict|probab' backend/src frontend/src -> 2 hits (two unrelated code comments)",
+      "note": ""
+    },
+    "D1": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "D2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "D3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "D4": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "D5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer.of.code' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "R1": {
+      "status": "absent",
+      "evidence": "grep -rniE 'response.?time|latency' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "R2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'newcomer|first.?pr' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "R3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'newcomer|first.?pr' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "R4": {
+      "status": "absent",
+      "evidence": "backend/src/services/github.ts drops every item with pull_request set; no pull request is read or counted",
+      "note": ""
+    },
+    "R5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'reviewer|merged_by' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "R6": {
+      "status": "absent",
+      "evidence": "GET /api/repositories/1/issues -> keys ['comments', 'difficulty_level', 'difficulty_score', 'github_id', 'id', 'labels', 'number', 'repository_id', 'search_vector', 'state', 'title', 'updated_at', 'url']",
+      "note": "A comment count is stored, but nothing measures competition."
+    },
+    "R7": {
+      "status": "absent",
+      "evidence": "grep -rniE 'ai.?policy|generated.by.ai' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "R8": {
+      "status": "absent",
+      "evidence": "grep -rniE 'ai.?policy|generated.by.ai' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "R9": {
+      "status": "absent",
+      "evidence": "grep -rniE 'mentor' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "I1": {
+      "status": "observed",
+      "evidence": "npm run sync, then GET /api/repositories/1/issues -> 99 open expressjs/express issues, e.g. {'number': 7664, 'title': 'res.sendFile() crashes the process when options.headers has an invalid value', 'url': 'https://github.com/expressjs/express/issues/7664', 'difficulty_score': 15, 'difficulty_level': 'Beginner'}",
+      "note": "Run through a fetch shim that dropped the empty Bearer header and answered the repository and issue lists from the search API (99 per call). Every issue is stored, not only labelled ones; the page filters by title or label."
+    },
+    "I2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'assignee|linked' backend/src frontend/src -> 6 hits (all LinkedIn links); the issues table has no assignee or pull request column",
+      "note": ""
+    },
+    "I3": {
+      "status": "observed",
+      "evidence": "GET /api/repositories/1/issues -> 99 issues with levels {'Intermediate': 56, 'Beginner': 37, 'Advanced': 6}, including unlabelled ones such as #7664 with 'labels': []",
+      "note": "It lists all open issues with its own difficulty level, so an unlabelled issue can surface as Beginner. Discovery itself still requires a good-first-issue or help-wanted label in the repository."
+    },
+    "I4": {
+      "status": "observed",
+      "evidence": "GET /api/repositories/1/issues -> #7664 'difficulty_score': 15, 'Beginner'; #7662 with label bug 'difficulty_score': 25, 'Intermediate'",
+      "note": "Works, but the rule uses labels, comment count, age and body length only. See defects: the good-first-issue label is ignored."
+    },
+    "I5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gitlab|jira|gerrit' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "E1": {
+      "status": "absent",
+      "evidence": "backend/src/services/github.ts:fetchFileTree returns paths only; no code reads file contents or manifests",
+      "note": "The repository page shows a live file tree; see extra."
+    },
+    "E2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'preference|recommend|skill' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "E3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'git clone|child_process|docker' backend/src -> 0 hits",
+      "note": ""
+    },
+    "E4": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "E5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'reproduc' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "S1": {
+      "status": "absent",
+      "evidence": "grep -rniE 'preference|recommend|skill' backend/src frontend/src -> 0 hits",
+      "note": "The user picks a difficulty filter; there is no profile and no matching. The README says 'match their skill level'."
+    },
+    "S2": {
+      "status": "absent",
+      "evidence": "No planning code; routes are repositories, auth and bookmarks",
+      "note": ""
+    },
+    "S3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'proposal' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "S4": {
+      "status": "absent",
+      "evidence": "No recommendation code; a repository is only hidden when it fails the quality check (is_active = FALSE)",
+      "note": ""
+    },
+    "S5": {
+      "status": "absent",
+      "evidence": "Tables are repositories, issues, users and bookmarks (backend/src/db/migrate.ts)",
+      "note": "Bookmarks save repositories, not the contributor's own work."
+    },
+    "S6": {
+      "status": "absent",
+      "evidence": "grep -rniE 'stipend' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "S7": {
+      "status": "absent",
+      "evidence": "grep -rniE 'proposal' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "S8": {
+      "status": "absent",
+      "evidence": "grep -rniE 'ai.?policy|generated.by.ai' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "S9": {
+      "status": "absent",
+      "evidence": "No route accepts a pull request or a change (backend/src/app.ts)",
+      "note": ""
+    },
+    "P1": {
+      "status": "observed",
+      "evidence": "npm run migrate -> 'Migration applied: repositories + issues + users tables ready.'; npm run sync -> '99 issues synced.'; the API then served the rows with no GitHub call",
+      "note": "PostgreSQL, run in the sandbox. The file tree is the one live call."
+    },
+    "P2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'snapshot|history' backend/src frontend/src -> 0 hits; sync overwrites rows with ON CONFLICT DO UPDATE",
+      "note": ""
+    },
+    "P3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'etag|if-none' backend/src frontend/src -> 0 hits",
+      "note": "Each sync reads all open issues again, up to five pages."
+    },
+    "P4": {
+      "status": "observed",
+      "evidence": "GET /api/repositories?limit=5 -> 'updated_at': '2026-12-26T00:10:04.343Z' on each repository; each issue row carries its GitHub 'url'",
+      "note": "The time is the last sync. The difficulty score has no source or explanation attached."
+    },
+    "P5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'confidence' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "P6": {
+      "status": "absent",
+      "evidence": "grep -rniE 'webhook|notif|alert' backend/src frontend/src -> 6 hits (all UI alert icons)",
+      "note": "npm run scheduler repeats the sync; it does not notify anyone."
+    },
+    "P7": {
+      "status": "observed",
+      "evidence": "grep -rnE \"method: *'(POST|PUT|PATCH|DELETE)'\" backend/src/services -> 1 hit, the OAuth code exchange in auth.ts; GET /auth/github -> 'Location: https://github.com/login/oauth/authorize?...&scope=read%3Auser'",
+      "note": "All GitHub API calls are GET, and login asks for read:user only."
+    },
+    "X1": {
+      "status": "absent",
+      "evidence": "backend/package.json scripts are dev, sync, scheduler, migrate, discover, typecheck and test; no bin entry",
+      "note": "Operator scripts, not a user-facing command line."
+    },
+    "X2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'mcp' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "X3": {
+      "status": "absent",
+      "evidence": "git ls-files | grep -i 'skill.md' -> 0 files",
+      "note": "CLAUDE.md and AGENTS.md exist only in a generated launch-video folder."
+    },
+    "X4": {
+      "status": "observed",
+      "evidence": "frontend: npm run build -> '65 modules transformed. built in 257ms'; vite preview: / 200, /explore 200, /bookmarks 200; backend: GET /health -> {'status':'ok'}, GET /api/repositories?difficulty=Beginner -> ['express', 'rust-analyzer'], GET /api/repositories/search?q=framework -> [('express', ...)]",
+      "note": "Pages were served and the API exercised; no browser was used to look at them."
+    },
+    "X5": {
+      "status": "observed",
+      "evidence": "curl https://contribscout-frontend.onrender.com/ -> 200, 1059 bytes; its API /api/repositories?limit=2 -> 200, 'freeCodeCamp' 456807 stars 'Intermediate', 'free-programming-books'",
+      "note": "A public website; nothing to install. The deployed version may differ from the pinned commit, and its data was old when read (see defects)."
+    },
+    "X6": {
+      "status": "absent",
+      "evidence": "README setup: npm install twice, a PostgreSQL database, a GitHub token, an OAuth app and two .env files",
+      "note": ""
+    },
+    "X7": {
+      "status": "absent",
+      "evidence": "README.md names no agent host; grep -rniE 'mcp' backend/src frontend/src -> 0 hits",
+      "note": "A web application with no agent integration."
+    },
+    "X8": {
+      "status": "absent",
+      "evidence": "backend/src/services/difficulty.ts and discovery.ts hold the thresholds as constants; grep -rniE 'preference|recommend|skill' backend/src frontend/src -> 0 hits",
+      "note": ""
+    },
+    "X9": {
+      "status": "observed",
+      "evidence": "npm ci, build, tests and server ran on Linux (WSL Ubuntu, Node)",
+      "note": "Observed on Linux only. The hosted site needs only a browser."
+    },
+    "X10": {
+      "status": "observed",
+      "evidence": "no token, public site: curl https://contribscout-backend.onrender.com/api/repositories?limit=100 -> 100 repositories. Self-hosted without a token: npm run sync -> 'Failed to sync expressjs/express: Error: GitHub API error fetching repo expressjs/express: 401'",
+      "note": "Visitors of the hosted site need no token. Whoever runs the backend does, as the README says: with none set it sends an empty Bearer header, which GitHub answers with 401 instead of the public limit."
+    },
+    "X11": {
+      "status": "observed",
+      "evidence": "npm test with a migrated PostgreSQL -> 'Test Files  3 passed (3) / Tests  21 passed (21)'; npm run typecheck -> no errors",
+      "note": "Without a migrated database 6 of 21 fail, because the route tests use the real database. No CI file. npm run lint in frontend -> '5 problems (5 errors)'."
+    },
+    "X12": {
+      "status": "absent",
+      "evidence": "grep -rniE 'tutorial|learn git|first contribution' frontend/src -> 1 hit, the landing heading 'Ready to find your first contribution?'",
+      "note": ""
+    }
+  },
+  "extra": [
+    "Live file tree of a repository on its page: GET /api/repositories/1/files -> 200, {'path': '.editorconfig', 'mode': '100644', 'type': 'blob', 'size': 180, ...}. When GitHub refuses, it answers 502 'Failed to fetch file tree from Github'.",
+    "Repository discovery: searchCandidateRepos('go') -> 50 repositories over 1,000 stars pushed in the last 30 days (ollama/ollama, golang/go, ...); hasBeginnerFriendlyIssues -> false for avelino/awesome-go, true for ollama/ollama. npm run discover also retires stored repositories that are archived or have no beginner issues left (by reading).",
+    "GitHub sign-in with bookmarks: POST /api/bookmarks/1 -> {'ok':true} 201, GET -> ['express'], DELETE -> {'ok':true} 200, no cookie -> {'error':'Login required'} 401.",
+    "Full-text search over stored repositories (PostgreSQL tsvector): /api/repositories/search?q=framework -> express."
+  ],
+  "strengths": [
+    "Lowest entry barrier of the five: a public website with nothing to install.",
+    "Serves from its own database, so browsing uses no GitHub quota apart from the file tree.",
+    "Curates by rule: stars over 1,000, a push in the last 30 days, at least 5 open issues and a beginner label.",
+    "Scores every open issue, not only labelled ones, so users can sort through a full backlog."
+  ],
+  "defects": [
+    {
+      "summary": "Difficulty ignores the good-first-issue label, so issues that maintainers marked for beginners are often shown as Advanced.",
+      "evidence": "The tool's scoreIssue on 100 real open Python issues labelled 'good first issue', created before 2025-12-01 with more than 3 comments -> {Advanced: 27, Intermediate: 47, Beginner: 26}. On the newest 100 with that label -> {Beginner: 75, Intermediate: 25}. Age, comments and body length add points; the label is never read (backend/src/services/difficulty.ts).",
+      "severity": "medium"
+    },
+    {
+      "summary": "Repository difficulty rests on size, issue count and stars only, so specialised projects are listed as Beginner.",
+      "evidence": "GET /api/repositories -> rust-lang/rust-analyzer 'difficulty_score': 10, 'difficulty_level': 'Beginner' (17,171 stars, 1,889 open issues); expressjs/express -> Beginner.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The hosted site served data about eleven weeks old, although the README describes a scheduled sync. The cause was not visible from outside.",
+      "evidence": "curl https://contribscout-backend.onrender.com/api/repositories?limit=100 on 2026-12-26 -> 100 rows, oldest updated_at 2026-10-03, newest 2026-10-10; the sync sets updated_at = NOW() on every row it touches (backend/src/jobs/sync.ts:31).",
+      "severity": "medium"
+    },
+    {
+      "summary": "Issues stay open in the database when a repository's last open issue is closed.",
+      "evidence": "npm run sync against a stub that returned 2, then 1, then 0 open issues -> 'GitHub says 0 open; DB open = 1'. backend/src/jobs/sync.ts closes stale rows only when the new list is not empty.",
+      "severity": "low"
+    },
+    {
+      "summary": "Invalid input gives HTTP 500 instead of 400.",
+      "evidence": "GET /api/repositories?limit=-1 -> {'error':'Internal server error'} 500; same for ?page=-1, /search?q=a&q=b and POST /api/bookmarks/99999. limit=100000 is accepted.",
+      "severity": "low"
+    },
+    {
+      "summary": "Withheld: a security finding of which the owner has not been told yet.",
+      "evidence": "GET /auth/github -> 'Location: https://github.com/login/oauth/authorize?client_id=dummy&redirect_uri=...&scope=read%3Auser'",
+      "severity": "medium"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Re-checking stored repositories and hiding those that stop meeting the entry rule, while leaving them active when the check itself fails (idea only, backend/src/services/discovery.ts, no licence).",
+    "A hosted, no-install entry point for beginners (idea only, no licence)."
+  ],
+  "needs_token": [
+    "npm run sync and npm run discover as shipped (an empty token gives 401).",
+    "GitHub sign-in needs an OAuth app and a real account; only the redirect and the session check were tested."
+  ],
+  "safety_notes": [
+    "No LICENSE file: treat as all rights reserved. Do not copy code, text or images.",
+    "Withheld: a security finding of which the owner has not been told yet.",
+    "Session cookie is httpOnly and sameSite=lax but not marked secure (backend/src/routes/auth.ts).",
+    "The front page loads Google Analytics (googletagmanager.com gtag.js in frontend/index.html), so visits to the hosted site are tracked. No analytics in the backend."
+  ],
+  "injection_attempts": []
+}

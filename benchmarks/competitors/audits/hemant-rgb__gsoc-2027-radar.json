@@ -1,0 +1,143 @@
+{
+  "repo": "hemant-rgb/gsoc-2027-radar",
+  "commit": "f018732bc0fb6f88ba14f176c01a04e448e960da",
+  "licence": "MIT",
+  "audited_at": "2026-12-26T00:53:18Z",
+  "kind": "Python CLI and Telegram bot that ranks organisations likely to return in 2027 by a rule, finds repositories with few open pull requests, and drafts outreach e-mails that the user sends by hand.",
+  "ran": true,
+  "how_run": "WSL sandbox, private copy, Python 3.12: uv pip install -e '.[dev]'; pytest -q -m 'not live'; gsoc-radar --help, status, run-once --exit-on-limit --target 1 (no token, no LLM key, no Telegram); GSoCFetcher().get_predicted_organizations() for the full ranking; GitHubScanner on the zulip organisation without a token; evaluate_repository on live oppia/oppia counts. The LLM, Telegram and contact-mining steps were read, not run.",
+  "gsoc_specific": true,
+  "cells": {
+    "F1": {"status": "absent", "evidence": "grep -rniE 'probabilit|predict_proba' src -> 0 hits; read gsoc_fetcher.py: prediction_score is a 0-100 sum of rule points", "note": "It does rank organisations for 2027 (171 listed, scores 35.5-100), but the score is not a probability. See forecast_method."},
+    "F2": {"status": "absent", "evidence": "grep -rliIE 'calibrat|brier|uncertainty' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F3": {"status": "absent", "evidence": "grep -rniE 'backtest|calibrat|accuracy|precision|recall|auc' -> 1 relevant hit: AGENT.md, 'C1. GSoC 2027 Prediction & Low-Competition Accuracy | 2.00 / 2.0'", "note": "That is a self-graded checklist of features, not a measured accuracy."},
+    "F4": {"status": "observed", "evidence": "get_predicted_organizations() -> {'name': 'Zulip', 'prediction_score': 100.0, 'years_participated': [2016, ..., 2026], 'total_projects': 144, 'avg_projects_per_year': 13.09}", "note": ""},
+    "F5": {"status": "absent", "evidence": "grep -rliIE 'theme (forecast|predict|trend)|predict(ed)? (themes|topics)|trending topic' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F6": {"status": "absent", "evidence": "read gsoc_fetcher.py: fixed points per year of participation; no comparison over time", "note": ""},
+    "D1": {"status": "observed", "evidence": "get_predicted_organizations() -> 514 raw organisations loaded, 171 ranked; 2026 has 183 of 184 official organisations", "note": "Data from api.gsocorganizations.dev, with the official archive, a mirror and HTML scraping as fallbacks."},
+    "D2": {"status": "absent", "evidence": "read gsoc_fetcher.py: past projects are used for counts and for repository owners; no project is listed or searchable", "note": ""},
+    "D3": {"status": "observed", "evidence": "get_predicted_organizations() -> NumFOCUS github_orgs ['numfocus', 'pvlib', 'qutip', 'SciML', 'jupyterlab']; Python Software Foundation ['PyAr', 'Open-MSS', 'mne-tools', 'pocketpy', 'statsmodels']", "note": "Good idea with noise: owners come from project code links, so contributors' own accounts appear too (CERN-HSF's list holds two that look personal). Only the first three owners are scanned."},
+    "D4": {"status": "absent", "evidence": "grep -rniE 'january 18|february|march (15|30)|timeline|developers.google' -> 0 hits", "note": ""},
+    "D5": {"status": "observed", "evidence": "get_predicted_organizations() -> contact_channels.ideas_url, e.g. NumFOCUS https://github.com/numfocus/gsoc/blob/master/2026/ideas-list.md", "note": "Taken from the upstream data."},
+    "R1": {"status": "absent", "evidence": "grep -rliIE 'response[_ -]?time|first response|time to (first|merge)|median' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R2": {"status": "absent", "evidence": "grep -rliIE 'first[_ -]?time contributor|newcomer|author_association|FIRST_TIME' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R3": {"status": "absent", "evidence": "grep -rliIE 'first[_ -]?time contributor|newcomer|author_association|FIRST_TIME' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R4": {"status": "not_applicable", "evidence": "open pull requests are only counted as competition; no merge or rejection rate is computed", "note": ""},
+    "R5": {"status": "absent", "evidence": "grep -rliIE 'reviewer|requested_reviewers|bus factor' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "CODEOWNERS and commits are read to find people to e-mail, not to measure concentration."},
+    "R6": {"status": "observed", "evidence": "GitHubScanner, live, no token -> 'zulip/zulip rejected unassigned 1190 open_prs 907 ratio 0.7622 | High PR competition ratio (0.76 > 0.35)'; oppia/oppia candidate, 1364 unassigned, 253 open pull requests, ratio 0.1855, score 66.8", "note": "Ratio of all open pull requests to unassigned issues, plus a penalty for commented issues. It does not separate newcomers from regulars. See defects for the count it reports when it skips a repository."},
+    "R7": {"status": "absent", "evidence": "grep -rniE 'ai[ -]?(policy|generated|assisted)|llm policy|generative ai' -> 1 hit, 'generative ai' as a technology keyword in config.py", "note": ""},
+    "R8": {"status": "absent", "evidence": "same search as R7 -> no AI policy handling", "note": ""},
+    "R9": {"status": "absent", "evidence": "grep -rniE 'mentor' src -> contact-field names in gsoc_fetcher.py only", "note": "It mines addresses for early contact but never checks whether the organisation asks applicants not to e-mail mentors."},
+    "I1": {"status": "observed", "evidence": "live search with the tool's own query (repo:oppia/oppia is:issue is:open no:assignee) fed to evaluate_repository -> candidate; '#17555 [Server Error] Rule will never be matched...', '#18362 [BUG]: Console errors reported on the signup page...'", "note": "The full run-once stopped at the shared GitHub limit before it reached a package; the scanner and scorer were run separately."},
+    "I2": {"status": "absent", "evidence": "read github_scanner.py: filter is 'no:assignee' only; grep for timeline, linked, claimed -> 0 hits", "note": "Unassigned issues only. No check for claims in comments or for an open pull request on the issue."},
+    "I3": {"status": "observed", "evidence": "live query has no label filter; oppia/oppia returned issues labelled 'server errors', 'bug', 'triage needed'", "note": ""},
+    "I4": {"status": "absent", "evidence": "read evaluate_repository: beginner labels add 8 points to the repository score; no effort estimate per issue", "note": ""},
+    "I5": {"status": "absent", "evidence": "grep -rliIE 'gitlab|bugzilla|jira|gerrit' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E1": {"status": "absent", "evidence": "grep -rliIE 'tree-sitter|import ast|architecture of|dependency graph' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It reads a README excerpt and package manifests, for the e-mail draft and for contact names."},
+    "E2": {"status": "absent", "evidence": "read llm_drafter.py, telegram_bot.py: no learning path or prerequisite output", "note": "'Prerequisites' in the README means its own setup."},
+    "E3": {"status": "absent", "evidence": "grep -rliIE 'docker (build|run)|devcontainer|sandbox' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E4": {"status": "absent", "evidence": "grep -rliIE 'docker (build|run)|devcontainer|sandbox' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E5": {"status": "absent", "evidence": "grep -rliIE 'reproduc' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S1": {"status": "observed_defect", "evidence": "read config.py ORG_TIER_1_KEYWORDS ('mern', 'mongodb', 'express', 'react', ...) and match_repo_stack_tier; live run rejects or skips repositories outside that list", "note": "Matching exists, but the profile is the author's stack written in the source. No option, setting or question changes it."},
+    "S2": {"status": "absent", "evidence": "grep -rliIE 'fallback (org|target)|backup org|primary target|hedge' over source, docs and notebooks -> 1 file, tests/test_gsoc_scoring.py:117, a test organisation named 'Fallback Org'", "note": "No split of contributor time."},
+    "S3": {"status": "absent", "evidence": "grep -rniE 'roadmap|phase|step-by-step' src -> 0 hits (AGENT.md phases describe building the tool)", "note": ""},
+    "S4": {"status": "absent", "evidence": "grep -rliIE 'switch (org|target)|pivot' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S5": {"status": "absent", "evidence": "grep -rliIE '(my|your|own) (prs|pull requests)|contributions of' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S6": {"status": "absent", "evidence": "grep -rliIE 'stipend|project size|175|350 ?h|hours' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S7": {"status": "absent", "evidence": "grep -rliIE 'proposal' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "It writes outreach e-mails, not proposals."},
+    "S8": {"status": "absent", "evidence": "grep -rliIE 'proposal' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S9": {"status": "absent", "evidence": "grep -rliIE 'preflight|pre-submi|before (you )?submit' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P1": {"status": "observed", "evidence": "run-once -> data/radar.db (204,800 bytes, SQLite) and data/gsoc_orgs_cache.json (14,866,551 bytes, 7-day life)", "note": ""},
+    "P2": {"status": "absent", "evidence": "grep -rniE 'snapshot' src -> rate-limit quota snapshot only; radar.db is updated in place", "note": ""},
+    "P3": {"status": "absent", "evidence": "grep -rniE 'etag|if-none-match|if-modified-since|last_sync' -> 0 hits", "note": "It resumes a paused scan from a checkpoint, but fetches everything again after the cache expires."},
+    "P4": {"status": "absent", "evidence": "read db.py, telegram_bot.py: issue links are stored, with row timestamps, but no source and time per claim in the output", "note": ""},
+    "P5": {"status": "absent", "evidence": "grep -rliIE 'confidence' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P6": {"status": "documented_only", "evidence": "telegram_bot.py and pipeline.py send a Telegram message when a scan pauses, resumes or finishes; './radar.sh start' runs a background bot", "note": "Needs a Telegram bot token. These are alerts about the scan, not about changes in an organisation."},
+    "P7": {"status": "observed", "evidence": "grep -rnE '\\.(post|put|patch|delete)\\(|\"POST\"' src -> only the GitHub GraphQL query, the LLM calls and Telegram", "note": "No GitHub write exists. The README asks for a token with zero scopes."},
+    "X1": {"status": "observed", "evidence": "gsoc-radar --help -> commands run-once, resume, start, status, results, stop; run-once -> '[GSoC-2027-Radar] Run status: paused_rate_limit | Drafts: 0/1'", "note": ""},
+    "X2": {"status": "absent", "evidence": "grep -rniE 'mcp' src -> only as a technology keyword in config.py", "note": ""},
+    "X3": {"status": "absent", "evidence": "grep -rliIE 'SKILL\\.md' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "AGENT.md is the build specification for the project, not an installable skill."},
+    "X4": {"status": "absent", "evidence": "git ls-files -> no web files; Telegram is the only interface beside the terminal", "note": ""},
+    "X5": {"status": "absent", "evidence": "README.md: local install only", "note": ""},
+    "X6": {"status": "observed", "evidence": "./radar.sh status -> prints status; on first use the script creates the environment and installs the package itself", "note": ""},
+    "X7": {"status": "not_applicable", "evidence": "not an agent tool", "note": ""},
+    "X8": {"status": "observed", "evidence": "MAX_COMPETITION_RATIO=0.6 python -c '...Settings()' -> 0.6; .env.example also has MIN_UNASSIGNED_ISSUES, ACTIVITY_WINDOW_DAYS, MIN_YEARS_IN_LAST_5, TARGET_RESULTS", "note": "Thresholds can be set; the technology keywords and score weights cannot."},
+    "X9": {"status": "observed", "evidence": "ran on Linux (WSL Ubuntu)", "note": "The launcher is a Bash script; Windows and macOS not tried."},
+    "X10": {"status": "observed", "evidence": "ranking of 171 organisations and a live scan of 10 zulip repositories ran with no token", "note": "A full scan hits the 60-per-hour limit quickly: it then saves a checkpoint and stops ('resume_at_utc': '2026-12-26T00:42:26+00:00')."},
+    "X11": {"status": "observed", "evidence": "pytest -q -m 'not live' -> 27 passed, 1 deselected in 0.65s", "note": ""},
+    "X12": {"status": "absent", "evidence": "grep -rniE 'first pull request|how gsoc works' -> 0 hits", "note": ""}
+  },
+  "forecast_method": {
+    "predicts": "A ranked list of organisations expected in GSoC 2027. An organisation qualifies if it took part in at least 3 of 2022-2026 and in 2025 or 2026.",
+    "data_years": "2022-2026 for the rule; project averages use every year since 2016.",
+    "model": "Fixed points, 0-100: recency (2026 +20, 2025 +15, 2024 +10, five or more years +5; at most 45) + intake (average projects per year / 10 x 35, at most 35) + technology match with the author's stack (at most 20).",
+    "outputs_are_probabilities": "No. Many organisations tie at 100, and 20 points depend on the author's stack.",
+    "backtested": "Never. The self-audit in AGENT.md gives 'Prediction & Low-Competition Accuracy' 2.00 of 2.0 for having the features.",
+    "claim_holds": "No accuracy figure is claimed that could be tested. My backtest shows the ranking is useful but weaker than a simple history model.",
+    "leaks_future_data": "Not in the live 2027 run. In a backtest, technology tags come from today's record.",
+    "rolling_backtest": "My run with each organisation's years shifted by 2027-T and later years dropped; no source change. Listed / came back / precision / recall / AUC over all past organisations: 2021 170/124/.729/.765/.819; 2022 162/126/.778/.746/.818; 2023 160/114/.713/.765/.828; 2024 162/121/.747/.752/.828; 2025 158/119/.753/.696/.805; 2026 157/118/.752/.698/.810. Return rate in the top half of the list against the bottom half: 2026 .872 vs .633.",
+    "extract_2027": [
+      "uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e .",
+      ".venv/bin/python -c \"import asyncio; from gsoc_radar.gsoc_fetcher import GSoCFetcher; r=asyncio.run(GSoCFetcher().get_predicted_organizations(force_refresh=True)); [print(i,o['org_slug'],o['name'],o['prediction_score'],sep='\\t') for i,o in enumerate(r,1)]\""
+    ],
+    "extract_2027_note": "The CLI has no command that prints the full ranking; this calls the tool's own function without changing it. 171 rows on 2026-12-25; sha256 of the CSV rows without header ae205d594d91e9e16d5a1190c61b3e1ce87afecde13648c58ec55cd2f52ffacb. An organisation that is not listed means 'not predicted'. Score it as a ranking or a yes/no list; do not read the score as a probability.",
+    "past_years": "Yes, but the years are constants in the code. Shift the input years by 2027-T, or edit the constants."
+  },
+  "extra": [
+    "Outreach drafts: one technical e-mail per repository, checked for banned stock phrases, length, a real question and a real issue number, never sent by the tool (llm_drafter.py). The template fallback ran: '[x/y] Technical question on #1 & early GSoC 2027 prep'.",
+    "Contact mining from CODEOWNERS, package manifests, commit headers and GitHub profiles (read, not run).",
+    "Resumable scan: checkpoint in SQLite, stops before the GitHub quota runs out and gives the time it can go on (run).",
+    "Telegram bot control with a chat-id check (read, not run)."
+  ],
+  "strengths": [
+    "Clean engineering for its size: 27 of 27 offline tests pass in 0.65 s, and the scan stops and resumes safely at a rate limit.",
+    "Joins three steps in one tool: which organisations return, which of their repositories are less crowded, and which open issues to raise there.",
+    "Finds umbrella sub-projects through past project code links instead of trusting one GitHub organisation name.",
+    "Data source has three fallbacks behind it.",
+    "Never sends mail or writes to GitHub."
+  ],
+  "defects": [
+    {
+      "summary": "The 2027 'prediction' is an untested point score presented without that caveat.",
+      "evidence": "gsoc_fetcher.py score formula; no backtest in the repository; AGENT.md grades its own accuracy 2.00/2.0.",
+      "severity": "medium"
+    },
+    {
+      "summary": "A fifth of the score and the whole repository filter follow the author's own stack, with no way to change it.",
+      "evidence": "config.py ORG_TIER_1_KEYWORDS and the tier lists; no matching field in Settings or .env.example.",
+      "severity": "high"
+    },
+    {
+      "summary": "Without a token, repositories it skips are recorded as having 0 unassigned issues.",
+      "evidence": "Live: 'zulip/zulip-flutter rejected unassigned 0 | Only 0 unassigned open issues (requires >= 8)'. GitHub reported open_issues_count 567 for it at the same time. github_scanner.py fills zeros when the language pre-check fails, and the rejection then states the wrong reason.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The rule leaves out organisations that do take part.",
+      "evidence": "35 of the 183 participants of 2026 do not qualify for its 2027 list; recall in my backtest is .70-.77.",
+      "severity": "medium"
+    },
+    {
+      "summary": "Owners taken from project code links include personal accounts, and only the first three are scanned.",
+      "evidence": "CERN-HSF github_orgs has five entries, two of which look like personal accounts; pipeline.py uses handles[:3].",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Finding an umbrella's real repositories from the code links of its past projects (src/gsoc_radar/gsoc_fetcher.py, MIT).",
+    "Open pull requests per unassigned issue as a quick crowding signal (src/gsoc_radar/github_scanner.py, MIT).",
+    "Stopping before the quota is gone, saving a checkpoint and showing the resume time (src/gsoc_radar/rate_limiter.py, MIT).",
+    "Rejecting drafts that contain stock phrases or cite an issue number that was not in the input (src/gsoc_radar/llm_drafter.py, MIT)."
+  ],
+  "needs_token": [
+    "A complete run-once: the unauthenticated limit stopped it at 0 of 1 packages.",
+    "GraphQL scan (exact unassigned and beginner-issue counts).",
+    "LLM drafting (Gemini or Groq key) and Telegram delivery (bot token)."
+  ],
+  "safety_notes": [
+    "Stores names and e-mail addresses of real maintainers, including addresses taken from commit headers, in data/radar.db and in the output files, for unrequested e-mail. Contact mining was not run for this audit.",
+    "Reads GITHUB_TOKEN, GEMINI_API_KEY, GROQ_API_KEY and TELEGRAM_* from .env; sends README text, issue text and the maintainer's name to the chosen LLM service.",
+    "'radar.sh start' leaves a background process running. No telemetry found."
+  ],
+  "injection_attempts": []
+}

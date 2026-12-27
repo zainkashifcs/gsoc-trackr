@@ -1,0 +1,109 @@
+{
+  "repo": "rohanmalhotracodes/GSoC-Organizations",
+  "commit": "7d59e2eb05bd90941c1bc7b35b9ccf7ff9f2e6e3",
+  "licence": "AGPL-3.0-only (brand and data under separate terms)",
+  "audited_at": "2026-12-26T00:53:18Z",
+  "kind": "Static Astro directory of every GSoC organisation 2016-2026 (gsocorganizations.xyz) with comparison, shareable shortlists, AI prompts and a public JSON API.",
+  "ran": true,
+  "how_run": "WSL sandbox without network, copy with Linux line endings: npm test; npm run validate; npm run build. Compared its yearly counts with the official archive API and its programme date with the official timeline; fetched the live site and API (HTTP 200).",
+  "gsoc_specific": true,
+  "cells": {
+    "F1": {"status": "absent", "evidence": "grep -rniE 'predict|probab|forecast' src scripts -> 0 relevant hits", "note": "The prompt tells the assistant to treat participation as historical evidence."},
+    "F2": {"status": "absent", "evidence": "grep -rliIE 'confidence' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F3": {"status": "absent", "evidence": "grep -rliIE 'backtest|calibrat|brier' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F4": {"status": "observed", "evidence": "npm run build -> dist/api/organizations.json: Zulip years [2026, ..., 2016], participationCount 11, totalProjects 144", "note": ""},
+    "F5": {"status": "absent", "evidence": "grep -rliIE 'theme (forecast|predict|trend)|predict(ed)? (themes|topics)|trending topic' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F6": {"status": "absent", "evidence": "ls dist -> new-in-2026 page lists 14 organisations first seen in 2026; no comparison of signals over time", "note": ""},
+    "D1": {"status": "observed", "evidence": "npm run build, then counts per year -> 178, 201, 212, 206, 199, 202, 202, 171, 195, 185, 184 for 2016-2026", "note": "Equal to the official archive in every year. The only finder audited that is."},
+    "D2": {"status": "observed", "evidence": "built data -> 12,047 projects, 12,044 with a code link", "note": ""},
+    "D3": {"status": "observed", "evidence": "dist/api/organizations.json -> Zulip repository.repositories [{'url': 'https://github.com/zulip/zulip', 'verified': true, 'lastChecked': '2026-11-27'}]; npm run validate -> 'Validated repository entries for 552 organizations'", "note": "Partial: a checked source repository per organisation and a code link per project; umbrellas are not broken down into the repositories that hosted projects."},
+    "D4": {"status": "observed", "evidence": "src/components/ProgramAnnouncement.tsx counts down to 2027-02-18T18:00:00Z; the official timeline gives the same date and time for accepted organisations", "note": "Partial: that one date and a link. No application dates and no rules."},
+    "D5": {"status": "observed", "evidence": "built data -> ideasUrl for all 517 organisations", "note": "Presence only; the links were not all opened."},
+    "R1": {"status": "absent", "evidence": "grep -rliIE 'api.github.com' src -> src/lib/github.ts and BaseLayout.astro, which only show the site's own star count", "note": "Organisation directory; it does not analyse other repositories."},
+    "R2": {"status": "absent", "evidence": "grep -rliIE 'api.github.com' src -> src/lib/github.ts and BaseLayout.astro, which only show the site's own star count", "note": "Organisation directory; it does not analyse other repositories."},
+    "R3": {"status": "absent", "evidence": "grep -rliIE 'api.github.com' src -> src/lib/github.ts and BaseLayout.astro, which only show the site's own star count", "note": "Organisation directory; it does not analyse other repositories."},
+    "R4": {"status": "absent", "evidence": "grep -rliIE 'api.github.com' src -> src/lib/github.ts and BaseLayout.astro, which only show the site's own star count", "note": "Organisation directory; it does not analyse other repositories."},
+    "R5": {"status": "absent", "evidence": "grep -rliIE 'api.github.com' src -> src/lib/github.ts and BaseLayout.astro, which only show the site's own star count", "note": "Organisation directory; it does not analyse other repositories."},
+    "R6": {"status": "absent", "evidence": "grep -rliIE 'api.github.com' src -> src/lib/github.ts and BaseLayout.astro, which only show the site's own star count", "note": "Organisation directory; it does not analyse other repositories."},
+    "R7": {"status": "absent", "evidence": "read data/contribution-guides.json: 6 organisations, one of which (Zulip) mentions its AI rules in a hint; no policy field", "note": ""},
+    "R8": {"status": "absent", "evidence": "same file -> each guide has evidenceUrl and lastChecked, but no AI policy quote", "note": ""},
+    "R9": {"status": "absent", "evidence": "grep -rniE 'mentor' src docs -> the AI prompt and evidence notes only; no contact rules", "note": ""},
+    "I1": {"status": "absent", "evidence": "grep -rliIE 'api.github.com' src -> src/lib/github.ts and BaseLayout.astro, which only show the site's own star count", "note": "Organisation directory; it does not analyse other repositories."},
+    "I2": {"status": "absent", "evidence": "read .github/scripts/pr-assignment-guard.cjs: claim checks for this repository's own issues only", "note": ""},
+    "I3": {"status": "absent", "evidence": "grep -rliIE 'api.github.com' src -> src/lib/github.ts and BaseLayout.astro, which only show the site's own star count", "note": "Organisation directory; it does not analyse other repositories."},
+    "I4": {"status": "absent", "evidence": "grep -rniE 'difficulty|beginner' src -> prompt text and the site's own contribution guide only", "note": ""},
+    "I5": {"status": "absent", "evidence": "grep -rniE 'gitlab|gerrit' -> repository links on other hosts in docs/repository-curation.md and its validator; no issue data", "note": ""},
+    "E1": {"status": "absent", "evidence": "grep -rliIE 'tree-sitter|import ast|architecture of|dependency graph' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E2": {"status": "documented_only", "evidence": "src/lib/organization-prompts.ts: copy-and-paste mentor prompt that tells an outside AI assistant to read the site's JSON API; the beginner version asks it to 'explain what to learn first'", "note": "The work is done by the visitor's own assistant, not by the site, so the result was not tested."},
+    "E3": {"status": "absent", "evidence": "grep -rniE 'docker (build|run)|devcontainer' -> 0 files", "note": ""},
+    "E4": {"status": "absent", "evidence": "same search as E3 -> 0 files", "note": ""},
+    "E5": {"status": "absent", "evidence": "grep -rniE 'reproduc' -> data import and security docs only", "note": ""},
+    "S1": {"status": "documented_only", "evidence": "src/lib/organization-prompts.ts: copy-and-paste mentor prompt that tells an outside AI assistant to read the site's JSON API and return a shortlist of 3 to 5 organisations with links", "note": "Same reason as E2. The site itself has filters and fuzzy search, no profile."},
+    "S2": {"status": "absent", "evidence": "grep -rliIE 'fallback (org|target)|backup org|primary target|hedge' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S3": {"status": "absent", "evidence": "grep -rniE 'roadmap|phase|step-by-step' src -> 0 hits", "note": ""},
+    "S4": {"status": "absent", "evidence": "grep -rliIE 'switch (org|target)|pivot' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S5": {"status": "absent", "evidence": "grep -rliIE '(my|your|own) (prs|pull requests)|contributions of' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S6": {"status": "absent", "evidence": "grep -rniE 'stipend|project size' src -> 0 hits", "note": ""},
+    "S7": {"status": "absent", "evidence": "grep -rniE 'proposal' -> docs/repository-link-evidence.md only", "note": ""},
+    "S8": {"status": "absent", "evidence": "no proposal help and no AI policy field (see R7, S7)", "note": ""},
+    "S9": {"status": "absent", "evidence": "grep -rliIE 'preflight|pre-submi|before (you )?submit' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P1": {"status": "observed", "evidence": "ls data dist -> data/official import, dist/data/organizations-<hash>.json, dist/api/organizations.json; browser keeps bookmarks locally (tests/unit)", "note": ""},
+    "P2": {"status": "absent", "evidence": "read docs/official-data-import.md: one current import with checksums; earlier states exist only in git history", "note": ""},
+    "P3": {"status": "absent", "evidence": "scripts/lib/official-client.mjs:130 stores the ETag it receives; grep -rniE 'if-none-match|if-modified-since' -> 0 files", "note": ""},
+    "P4": {"status": "observed", "evidence": "dist/api/organizations.json -> repositories carry 'verified': true and 'lastChecked': '2026-11-27'; contribution guides carry evidenceUrl and lastChecked 2026-12-07", "note": "Partial: for repository and guide links. Technologies, topics and years have no per-item source."},
+    "P5": {"status": "absent", "evidence": "read the API record: verified true or false on repository links; no confidence level", "note": ""},
+    "P6": {"status": "absent", "evidence": "grep -rniE 'telegram|webhook|newsletter|rss' src -> 0 hits", "note": ""},
+    "P7": {"status": "observed", "evidence": "grep -rnE 'api.github.com' src -> star count, a GET request; no GitHub write in the site", "note": ""},
+    "X1": {"status": "absent", "evidence": "scripts/*.mjs are maintainer scripts; no command for contributors", "note": ""},
+    "X2": {"status": "absent", "evidence": "grep -rliIE 'modelcontextprotocol|mcp' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "X3": {"status": "absent", "evidence": "grep -rliIE 'SKILL\\.md' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "X4": {"status": "observed", "evidence": "npm run build -> exit 0, 569 pages, 517 organisation folders; https://gsocorganizations.xyz/ -> 200", "note": ""},
+    "X5": {"status": "observed", "evidence": "curl https://gsocorganizations.xyz/ -> 200, 456,693 bytes; /api/organizations.json -> 517 organisations, 184 with 2026", "note": ""},
+    "X6": {"status": "not_applicable", "evidence": "hosted site; nothing to install", "note": ""},
+    "X7": {"status": "not_applicable", "evidence": "not an agent tool; llms.txt, an OpenAPI file and the prompts make it easy for any assistant to read", "note": ""},
+    "X8": {"status": "observed", "evidence": "npm test -> 170 passed, including filter, comparison and shortlist tests", "note": "Filters, comparison of up to 10, saved list. No scoring."},
+    "X9": {"status": "observed", "evidence": "tests and build ran on Linux (WSL Ubuntu)", "note": "On a Windows checkout with converted line endings the data checksum test fails; not a defect of the site."},
+    "X10": {"status": "observed", "evidence": "curl of the site and the API -> 200 with no token", "note": ""},
+    "X11": {"status": "observed", "evidence": "npm test -> 170 passed, 19 files; npm run validate -> exit 0", "note": ""},
+    "X12": {"status": "observed", "evidence": "npm run build -> /getting-started page; docs/first-pull-request.md: 'Your first open-source pull request' with claim, fork, clone and branch steps", "note": "The page explains the site; the document teaches a first pull request on this project itself."}
+  },
+  "extra": [
+    "Compare up to 10 organisations side by side, with a link that opens the same comparison (unit tests pass).",
+    "Saved list with a share link; recipients can open it in their own browser (unit tests pass).",
+    "llms.txt and an OpenAPI description for the public JSON API (served, HTTP 200).",
+    "Written record of data discrepancies, identity decisions and a data withdrawal (docs/)."
+  ],
+  "strengths": [
+    "Most accurate directory audited: organisation counts match the official archive in all 11 years.",
+    "Import from the official archive with checksums and a verification script, and a public log of doubtful cases.",
+    "Repository links are checked and dated.",
+    "170 passing tests and a clean offline build.",
+    "Good first-contribution path for complete beginners."
+  ],
+  "defects": [
+    {
+      "summary": "Contribution guides cover 6 of 517 organisations.",
+      "evidence": "data/contribution-guides.json: Python Software Foundation, FreeCAD, Zulip, Jenkins, OpenStreetMap, LLVM.",
+      "severity": "low"
+    },
+    {
+      "summary": "Of the 2027 timeline it shows only the date of the organisation list.",
+      "evidence": "ProgramAnnouncement.tsx holds 2027-02-18T18:00:00Z and a link; no contributor application dates.",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Checksummed import of the official archive with a separate verify step and a public discrepancy list (idea only: AGPL-3.0, copy no code or data).",
+    "'verified' and 'lastChecked' on each repository link (idea only: AGPL-3.0).",
+    "A ready prompt that points any assistant at a small public JSON file and asks it to filter in code (idea only: AGPL-3.0).",
+    "Share links that carry a shortlist or comparison in the address (idea only: AGPL-3.0)."
+  ],
+  "needs_token": [],
+  "safety_notes": [
+    "The contact form posts to functions/api/contact.js, which sends e-mail; not used.",
+    "README states that data was once reused from nishantwrp/gsoc-organizations and later withdrawn; brand and data have their own terms (BRAND_AND_DATA.md)."
+  ],
+  "injection_attempts": [
+    "The published AI prompts are written for assistants, but they are a feature that users copy on purpose. They were read as data and not followed."
+  ]
+}

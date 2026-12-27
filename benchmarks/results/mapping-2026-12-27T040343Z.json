@@ -1,0 +1,3972 @@
+{
+ "kind": "mapping",
+ "at": "2026-12-27T04:03:43Z",
+ "commit": "4ebe073aadb20ed251a69e66b289cd9a28458113",
+ "uncommitted": [],
+ "protocol_sha256": "4a94fb488614e183a481d184407509f6fc49397e94641572ebd1ffa0261d2d2e",
+ "seconds": 2074.1,
+ "note": "first run of the mapping benchmark",
+ "result": {
+  "projects": 245,
+  "organisations": 111,
+  "not_among_candidates": 0.27755102040816326,
+  "top1": {
+   "M0": 0.34285714285714286,
+   "M1": 0.3673469387755102,
+   "radar": 0.46530612244897956
+  },
+  "top3": {
+   "M0": 0.4122448979591837,
+   "M1": 0.5061224489795918,
+   "radar": 0.6285714285714286
+  },
+  "top1_gain_over_M0": {
+   "mean": 0.1224489795918367,
+   "low": 0.03065134099616858,
+   "high": 0.20921985815602837
+  },
+  "top1_gain_over_M1": {
+   "mean": 0.09795918367346934,
+   "low": 0.045283018867924525,
+   "high": 0.15019762845849802
+  },
+  "claim_rule_met": true,
+  "left_out": {
+   "repository no longer public": 33,
+   "personal repository linked once": 813
+  },
+  "known_links": 782,
+  "weights": {
+   "link_share": 2.3358222037999776,
+   "linked": 0.7957579082127415,
+   "name_in_title": 0.751618346517744,
+   "name_in_summary": 1.154003751220614,
+   "description": 12.931255960209448,
+   "past_projects": 7.158636144308593,
+   "language": 0.8894602868908243,
+   "log_stars": 1.7822742979567057
+  },
+  "rows": [
+   {
+    "project": "4tBXDbB9",
+    "org": "org:aflplusplus",
+    "repo": "aflplusplus/libafl",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "0GUHhUhb",
+    "org": "org:alaska",
+    "repo": "kathiravelulab/awanta",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "0fukgxzJ",
+    "org": "org:alaska",
+    "repo": "healthyinc/bio-block",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "syhxELgs",
+    "org": "org:alaska",
+    "repo": "xlnsresearch/xlns",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "XFenGo3E",
+    "org": "org:alaska",
+    "repo": "kathiravelulab/diomede",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "pjtcgZ9T",
+    "org": "org:aossie",
+    "repo": "stabilitynexus/stablepay",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "67fFHZo9",
+    "org": "org:aossie",
+    "repo": "aossie-org/resonate",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "mfXgmxdQ",
+    "org": "org:apache-software-foundation",
+    "repo": "apache/doris",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "wp8QUxkw",
+    "org": "org:apache-software-foundation",
+    "repo": "apache/airavata-custos",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "qlaBuhvs",
+    "org": "org:apache-software-foundation",
+    "repo": "apache/dubbo",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "ugNM3faX",
+    "org": "org:apache-software-foundation",
+    "repo": "apache/cassandra-java-driver",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "oh0ONhJJ",
+    "org": "org:apache-software-foundation",
+    "repo": "cyber-shuttle/cs-filesystem",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "Qnk4Mkow",
+    "org": "org:api-dash",
+    "repo": "foss42/apidash",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "3nqcgbYe",
+    "org": "org:boa",
+    "repo": "boa-dev/boa",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "lnSRboG6",
+    "org": "org:brl-cad",
+    "repo": "openscad/openscad",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "LNlkt0XJ",
+    "org": "org:brl-cad",
+    "repo": "elalish/manifold",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "MPJPiTJb",
+    "org": "org:brl-cad",
+    "repo": "openscad/openscad",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "NYc0KwJO",
+    "org": "org:brl-cad",
+    "repo": "elalish/manifold",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "Bb5fzRQS",
+    "org": "org:brl-cad",
+    "repo": "openscad/openscad",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "rKXxuFox",
+    "org": "org:c2si",
+    "repo": "c2siorg/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "l7SskZNS",
+    "org": "org:c2si",
+    "repo": "c2siorg/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "rmFUzLkp",
+    "org": "org:c2si",
+    "repo": "c2siorg/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "9gHu616G",
+    "org": "org:c2si",
+    "repo": "c2siorg/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "i6WhP1wc",
+    "org": "org:c2si",
+    "repo": "c2siorg/rustcloud",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "GEyrYg7x",
+    "org": "org:c2si",
+    "repo": "c2siorg/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "YdkWURkI",
+    "org": "org:c2si",
+    "repo": "c2siorg/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "9YbM89YA",
+    "org": "org:c2si",
+    "repo": "c2siorg/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "DncVHk02",
+    "org": "org:casbin",
+    "repo": "casdoor/casdoor",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": false
+    }
+   },
+   {
+    "project": "xi4glfGT",
+    "org": "org:ccextractor-development",
+    "repo": "ccextractor/sample-platform",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "REFnt93o",
+    "org": "org:ccextractor-development",
+    "repo": "ccextractor/sp_cli",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "qN3DzmD8",
+    "org": "org:center-for-translational-data-science",
+    "repo": "uc-cdis/gen3sdk-python",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "VpxBIJmv",
+    "org": "org:ceph",
+    "repo": "ceph/ceph-devstack",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "Nd2nB4BJ",
+    "org": "org:cern-hsf",
+    "repo": "madanalysis/madanalysis5",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "8p9T1Cnr",
+    "org": "org:cern-hsf",
+    "repo": "baler-collaboration/baler",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "rqwWjZy3",
+    "org": "org:cgal-project",
+    "repo": "cgal/cgal",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "HcvzfS2g",
+    "org": "org:cgal-project",
+    "repo": "cgal/cgal-public-dev",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "ivuH5hxv",
+    "org": "org:cgal-project",
+    "repo": "cgal/cgal",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "FOvDMw3h",
+    "org": "org:cgal-project",
+    "repo": "cgal/cgal",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Smrl9uML",
+    "org": "org:cgal-project",
+    "repo": "cgal/cgal",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "HE8oFb28",
+    "org": "org:cgal-project",
+    "repo": "cgal/cgal",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "cRBupqeR",
+    "org": "org:cgal-project",
+    "repo": "cgal/cgal-public-dev",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "VFReLkmo",
+    "org": "org:cgal-project",
+    "repo": "cgal/cgal-public-dev",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "sSDJMWLc",
+    "org": "org:cgal-project",
+    "repo": "cgal/cgal",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "CUZ1O4hV",
+    "org": "org:cgal-project",
+    "repo": "cgal/cgal",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "ILpRcWKa",
+    "org": "org:chips-alliance",
+    "repo": "chipsalliance/verible",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Zs47D7ZH",
+    "org": "org:chromium-lj",
+    "repo": "googlechrome/chromium-dashboard",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "b9wi9KCX",
+    "org": "org:chromium-lj",
+    "repo": "googlechromelabs/web-audio-samples",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "Is3b6kJY",
+    "org": "org:city-of-boston",
+    "repo": "monum/311-translation",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "yNFqE4fX",
+    "org": "org:city-of-boston",
+    "repo": "monum/llm-exploration",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "N5cWUVl7",
+    "org": "org:cncf",
+    "repo": "eileen-yu/eileen-yu",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "s9tV51nw",
+    "org": "org:cncf",
+    "repo": "prometheus/prometheus",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "XjxF687O",
+    "org": "org:cncf",
+    "repo": "kubearmor/rancherui",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "ZTLyi8dO",
+    "org": "org:cncf",
+    "repo": "jaegertracing/jaeger",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "WOgXdhMZ",
+    "org": "org:cncf",
+    "repo": "kptdev/kpt",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "qRSZnKBW",
+    "org": "org:data-for-the-common-good",
+    "repo": "uc-cdis/commons-frontend-app",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "HIqpMFb3",
+    "org": "org:dbpedia",
+    "repo": "dbpedia/neural-extraction-framework",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "J4tJODFV",
+    "org": "org:dbpedia",
+    "repo": "dbpedia/neural-extraction-framework",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "VZZkMNmE",
+    "org": "org:dbpedia",
+    "repo": "dbpedia/wikimedia-dumps",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "fKRyHw43",
+    "org": "org:department-of-biomedical-informatics-emory-university",
+    "repo": "controlcore-project/concore",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "kXYuzMVs",
+    "org": "org:department-of-biomedical-informatics-emory-university",
+    "repo": "emory-hiti/mriqc",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "dav6kK0h",
+    "org": "org:django-software-foundation-8o",
+    "repo": "django/django",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "YqdTk30V",
+    "org": "org:django-software-foundation-8o",
+    "repo": "django/django",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "DgJ4nyFL",
+    "org": "org:dora-rs-tb",
+    "repo": "dora-rs/gsoc2026-dora-test-utils",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "MNBryJ8N",
+    "org": "org:flare",
+    "repo": "mandiant/goresym",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "nTkppSfR",
+    "org": "org:freifunk",
+    "repo": "meshenger-app/meshenger-android",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "FHAnvNUp",
+    "org": "org:geomscale",
+    "repo": "geomscale/dingo",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "gnjq9ALp",
+    "org": "org:german-center-for-open-source-ai",
+    "repo": "sktime/skpro",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "997teXbd",
+    "org": "org:global-alliance-for-genomics-and-health",
+    "repo": "ga4gh/ga4gh-regbot",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "g60T12bi",
+    "org": "org:gnss-sdr",
+    "repo": "gnss-sdr/gnss-sdr",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "7nu9MkQW",
+    "org": "org:gprmax",
+    "repo": "gprmax/gprmax",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "oM0R3IbA",
+    "org": "org:gprmax",
+    "repo": "gprmax/gprmax",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "fc4B9yzr",
+    "org": "org:gprmax",
+    "repo": "gprmax/gprmax",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Pim5UypA",
+    "org": "org:grame",
+    "repo": "grame-cncm/faust",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "yQFi5PLq",
+    "org": "org:graphite",
+    "repo": "graphiteeditor/graphite",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "UbSBMuRD",
+    "org": "org:humanai",
+    "repo": "humanai-foundation/artextract",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "SWLdu59R",
+    "org": "org:humanai",
+    "repo": "humanai-foundation/renaissance",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "elgslkxD",
+    "org": "org:humanai",
+    "repo": "humanai-foundation/healingstones",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "0sDG56sw",
+    "org": "org:humanai",
+    "repo": "humanai-foundation/autoeit",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "gXt6Wgk5",
+    "org": "org:incf",
+    "repo": "opensourcebrain/bahletal2012_reducedl5pyrcell",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "gP6abSHH",
+    "org": "org:incf",
+    "repo": "devolearn/devograph",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "ploEKSl6",
+    "org": "org:international-catrobat-association",
+    "repo": "catrobat/marine3d",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "MFyduPDw",
+    "org": "org:internet-archive",
+    "repo": "internetarchive/wbm_seed_stream",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "RljA8uzV",
+    "org": "org:internet-health-report",
+    "repo": "internethealthreport/ihr-website",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "gBDItbUY",
+    "org": "org:internet-health-report",
+    "repo": "internethealthreport/internet-yellow-pages",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "AC0fbfwA",
+    "org": "org:invesalius",
+    "repo": "invesalius/invesalius3",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "QeC87EKQ",
+    "org": "org:invesalius",
+    "repo": "invesalius/invesalius3",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "ms3uAtPQ",
+    "org": "org:ioos",
+    "repo": "fsspec/gsoc-kechunk-2022",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "bJGGUbsA",
+    "org": "org:ioos",
+    "repo": "ioos/ioos_qc",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "1xyxocte",
+    "org": "org:jboss-community",
+    "repo": "debezium/debezium-design-documents",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "ZVqmVcvB",
+    "org": "org:jboss-community",
+    "repo": "debezium/debezium-design-documents",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "QJnrXP4a",
+    "org": "org:jboss-community",
+    "repo": "debezium/debezium-design-documents",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "4hNhIOuB",
+    "org": "org:jderobot",
+    "repo": "theroboticsclub/gsoc2022-akshay_narisetti",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "3Rh06QPO",
+    "org": "org:jderobot",
+    "repo": "theroboticsclub/gsoc2025-shu_xiao",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "O44ApUtz",
+    "org": "org:jenkins-wp",
+    "repo": "jenkins-infra/plugin-health-scoring",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "z0OWiySD",
+    "org": "org:jina-ai-sb",
+    "repo": "docarray/docarray",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "OotP3B8B",
+    "org": "org:json-schema",
+    "repo": "json-schema-org/upgrade-downgrade-rules",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "Io5wpFgU",
+    "org": "org:kro-kube-resource-orchestrator",
+    "repo": "kubernetes-sigs/kro",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "V3mup6rZ",
+    "org": "org:kubeflow",
+    "repo": "kubeflow/katib",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "jgtBpFe8",
+    "org": "org:lablua",
+    "repo": "luarocks/luarocks",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "MCJkfE3P",
+    "org": "org:lablua",
+    "repo": "teal-language/tealdoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "W5iole2x",
+    "org": "org:liquid-galaxy-project",
+    "repo": "liquidgalaxylab/asteroids-lg-retro-gaming",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "v3W6m6tQ",
+    "org": "org:liquid-galaxy-project",
+    "repo": "liquidgalaxylab/bim-liquid-galaxy-visualizer",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "XIkPphMz",
+    "org": "org:machine-learning-for-science-ml4sci",
+    "repo": "ml4sci/anomaly-detection",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "nZV4B8Xz",
+    "org": "org:machine-learning-for-science-ml4sci",
+    "repo": "ml4sci/deeplense",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "58Y5QOU4",
+    "org": "org:machine-learning-for-science-ml4sci",
+    "repo": "ml4sci/deeplense",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "QDPyBSbO",
+    "org": "org:machine-learning-for-science-ml4sci",
+    "repo": "ml4sci/deepfalcon",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "vOCJj7R0",
+    "org": "org:machine-learning-for-science-ml4sci",
+    "repo": "ml4sci/deeplense",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "fIWFP5zW",
+    "org": "org:machine-learning-for-science-ml4sci",
+    "repo": "ml4sci/symba",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "SiAABTM9",
+    "org": "org:machine-learning-for-science-ml4sci",
+    "repo": "ml4sci/e2e",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "T6ZNRVxa",
+    "org": "org:machine-learning-for-science-ml4sci",
+    "repo": "ml4sci/exxa",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "8qZpxNPy",
+    "org": "org:machine-learning-for-science-ml4sci",
+    "repo": "ml4sci/spinn",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "2G8lBNrY",
+    "org": "org:machine-learning-for-science-ml4sci",
+    "repo": "ml4sci/deeplense",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "jvqBoHfQ",
+    "org": "org:malariagen",
+    "repo": "malariagen/fastq-classifier",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "w0LzyrnO",
+    "org": "org:mariadb",
+    "repo": "mariadb-corporation/mariadb-columnstore-engine",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "oDTq1At7",
+    "org": "org:mariadb",
+    "repo": "mariadb/server",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "HErOFgNN",
+    "org": "org:matrixorg",
+    "repo": "nheko-reborn/nheko",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "GOa6ri4N",
+    "org": "org:metacall",
+    "repo": "metacall/gsoc-2023",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Ivmxad5S",
+    "org": "org:metacall",
+    "repo": "metacall/testing-center",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "CBQwWnFG",
+    "org": "org:mit-app-inventor",
+    "repo": "mit-cml/appinventor-sources",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "3CAY3Wao",
+    "org": "org:mlpack",
+    "repo": "mlpack/models",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "TARkTQn9",
+    "org": "org:mofa-org",
+    "repo": "mofa-org/mofa-engine",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "mpusZVc2",
+    "org": "org:moveit",
+    "repo": "moveit/moveit1",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "9bSOdy71",
+    "org": "org:national-resource-for-network-biology-nrnb",
+    "repo": "cbiit/cellminercdb",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "biCyAipp",
+    "org": "org:national-resource-for-network-biology-nrnb",
+    "repo": "ndexbio/gsoc_llm",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "KRgVknHK",
+    "org": "org:national-resource-for-network-biology-nrnb",
+    "repo": "pathvisio/gsoc2026-pathvisio-wp-github",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "7Q85JtxY",
+    "org": "org:neovim",
+    "repo": "neovim/neovim",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "JHVbqMKj",
+    "org": "org:neutralinojs",
+    "repo": "neutralinojs/neutralinojs-cli",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "fZjAmqMP",
+    "org": "org:nixos-foundation",
+    "repo": "nixos/nixpkgs",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "FsdWFD05",
+    "org": "org:nixos-foundation",
+    "repo": "nixos/nixpkgs",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Y6kuHa8J",
+    "org": "org:numfocus",
+    "repo": "bambinos/kulprit",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "nMmWtAcL",
+    "org": "org:numfocus",
+    "repo": "sciml/quantumnldiffeq.jl",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "ap4EPHJ0",
+    "org": "org:numfocus",
+    "repo": "arviz-devs/arviz_dashboard",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "VLmTvWI1",
+    "org": "org:numfocus",
+    "repo": "econ-ark/hark",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "Mv3UZZQg",
+    "org": "org:numfocus",
+    "repo": "taskflow/taskflow",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "JbJi9hVk",
+    "org": "org:numfocus",
+    "repo": "sciml/neuralpde.jl",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "l9XgEOnp",
+    "org": "org:numfocus",
+    "repo": "aiidateam/aiida-explorer",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "Hvyi10NT",
+    "org": "org:numfocus",
+    "repo": "weecology/recovering-computer-vision-annotations",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "V77ItSzx",
+    "org": "org:open-robotics",
+    "repo": "gazebo-tooling/setup-gazebo",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "z9yD2hv3",
+    "org": "org:open-technologies-alliance-gfoss",
+    "repo": "eellak/gsoc2022--nodered-backend-",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "sSPlO4FN",
+    "org": "org:open-technologies-alliance-gfoss",
+    "repo": "hephaestus-compiler-project/hephaestus",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "AyCEnJDE",
+    "org": "org:open-technologies-alliance-gfoss",
+    "repo": "eellak/gsoc2025-personalais",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "a01Kzs28",
+    "org": "org:open3d-team",
+    "repo": "isl-org/open3d",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "CR12H6Wf",
+    "org": "org:openastronomy",
+    "repo": "openastronomy/rnn-lightcurve-gapfill",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "uu0dMUN2",
+    "org": "org:openastronomy",
+    "repo": "sunpy/sunpy",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "SaSD1HOR",
+    "org": "org:openastronomy",
+    "repo": "juliaastro/xrayspectra.jl",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "okIdfVpA",
+    "org": "org:opencv",
+    "repo": "opencv/opencv",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "uo8ely8C",
+    "org": "org:openmrs",
+    "repo": "mherman22/gsoc-finalreport",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "qiEx40A3",
+    "org": "org:openstreetmap",
+    "repo": "osm-americana/color-unclasher",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "Bsi6d3Fr",
+    "org": "org:openstreetmap",
+    "repo": "stadiamaps/ferrostar",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "dC93EbFr",
+    "org": "org:opensuse-project",
+    "repo": "packit/packit",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "ThQKKcq2",
+    "org": "org:openvino-toolkit",
+    "repo": "openvinotoolkit/model_server",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "BBXVHG68",
+    "org": "org:orcasound",
+    "repo": "orcasound/acoustic-separation",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "tHfojxNA",
+    "org": "org:organic-maps",
+    "repo": "organicmaps/organicmaps",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "7WWx9hAC",
+    "org": "org:osgeo-open-source-geospatial-foundation",
+    "repo": "pgrouting/pgrouting",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "lySCzc6L",
+    "org": "org:osgeo-open-source-geospatial-foundation",
+    "repo": "pgrouting/pgrouting",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "FxtReu6V",
+    "org": "org:osgeo-open-source-geospatial-foundation",
+    "repo": "zoo-project/zoo-project",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "hLiX75zQ",
+    "org": "org:osgeo-open-source-geospatial-foundation",
+    "repo": "zoo-project/zoo-project",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "f9HRFQqL",
+    "org": "org:osgeo-open-source-geospatial-foundation",
+    "repo": "istsos/istsos-miu",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "Dd4a2hsK",
+    "org": "org:osgeo-open-source-geospatial-foundation",
+    "repo": "pgrouting/pgrouting",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "e4CNvEMk",
+    "org": "org:our-world-in-data",
+    "repo": "owid/cartograms",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "BkhVBLmj",
+    "org": "org:owasp-foundation",
+    "repo": "owasp/nest",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Xm0toJHl",
+    "org": "org:pal-robotics",
+    "repo": "pal-robotics/brax_training_viewer",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "tsyopiTU",
+    "org": "org:pecan-project",
+    "repo": "pecanproject/fieldactivity",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "3vcywQr1",
+    "org": "org:pharo-consortium",
+    "repo": "pharo-llm/chatpharo",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "EpwXhnaa",
+    "org": "org:postgresql",
+    "repo": "pgmoneta/pgmoneta",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Djrl5w5B",
+    "org": "org:postgresql",
+    "repo": "pgexporter/pgexporter",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "IpxtHfOS",
+    "org": "org:postman",
+    "repo": "postman-open-technologies/schema-org-openapi-catalog",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "IgeoWYQn",
+    "org": "org:python-software-foundation",
+    "repo": "reingart/pyafipws",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "etUuDPva",
+    "org": "org:python-software-foundation",
+    "repo": "open-mss/mss",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "JemVvIly",
+    "org": "org:python-software-foundation",
+    "repo": "open-mss/mss",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "pxjOXFRD",
+    "org": "org:python-software-foundation",
+    "repo": "reingart/pyafipws",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "ycJZvlKX",
+    "org": "org:python-software-foundation",
+    "repo": "mne-tools/mne-python",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "9FkyayII",
+    "org": "org:python-software-foundation",
+    "repo": "mne-tools/mne-python",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "OOFGDBMY",
+    "org": "org:qdrant",
+    "repo": "qdrant/qdrant",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "ZM9MoUWJ",
+    "org": "org:r-project-for-statistical-computing",
+    "repo": "vahdatjavad/ecotourism",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "6VbpCqlD",
+    "org": "org:rocketchat",
+    "repo": "botpressxrocketchat/botpress-super-connector",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "5OL7DZAf",
+    "org": "org:rocketchat",
+    "repo": "rocketchat/rocket.chat",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "hcbnZ9c0",
+    "org": "org:rocketchat",
+    "repo": "rocketchat/apps.chat.summarize",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "2ihDjsic",
+    "org": "org:rocketchat",
+    "repo": "rocketchat/apps.emoji.embellisher",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "Fy6XIAce",
+    "org": "org:rocketchat",
+    "repo": "rocketchat/rocket.chat",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "DIRqu6lu",
+    "org": "org:rocketchat",
+    "repo": "rocketchat/rocket.chat",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "0Pk45Q1K",
+    "org": "org:rocketchat",
+    "repo": "rocketchat/mcpservergenerator_gsoc2026",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "MvsaCtiQ",
+    "org": "org:scala-center",
+    "repo": "scalameta/metals",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "VbS59H79",
+    "org": "org:score-lab",
+    "repo": "scorelab/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "7Cr2y0Tz",
+    "org": "org:score-lab",
+    "repo": "scorelab/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "2PHsoS0l",
+    "org": "org:score-lab",
+    "repo": "scorelab/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "vJNlrVcX",
+    "org": "org:score-lab",
+    "repo": "scorelab/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "LdlUOWJd",
+    "org": "org:score-lab",
+    "repo": "c2siorg/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "KK8mBdNH",
+    "org": "org:score-lab",
+    "repo": "c2siorg/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "nqtxQqnS",
+    "org": "org:score-lab",
+    "repo": "c2siorg/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": false
+    }
+   },
+   {
+    "project": "J8JDnuoM",
+    "org": "org:spdx",
+    "repo": "spdx/ntia-conformance-checker",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "u7MUhGUF",
+    "org": "org:sqlancer",
+    "repo": "sqlancer/auto-sqlancer",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "gxSf9XqK",
+    "org": "org:stdlib",
+    "repo": "stdlib-js/stdlib",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "8zUO9AU0",
+    "org": "org:stdlib",
+    "repo": "stdlib-js/stdlib",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Td3c9qv2",
+    "org": "org:stdlib",
+    "repo": "stdlib-js/stdlib",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "JYSuqCBs",
+    "org": "org:stdlib",
+    "repo": "stdlib-js/stdlib",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "NJC5LuLO",
+    "org": "org:stdlib",
+    "repo": "stdlib-js/stdlib",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "AOnAAohn",
+    "org": "org:stdlib",
+    "repo": "stdlib-js/stdlib",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Xtj2bzL7",
+    "org": "org:stear-group",
+    "repo": "thehpxproject/hpx",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "PDaaH2mt",
+    "org": "org:stichting-su2",
+    "repo": "su2code/su2",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "jYIdVFGw",
+    "org": "org:sugar-labs",
+    "repo": "sugarlabs/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Yf2eiaqE",
+    "org": "org:sugar-labs",
+    "repo": "sugarlabs/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "lTuJeWjs",
+    "org": "org:swift",
+    "repo": "swiftlang/swift",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "A1oPEjHH",
+    "org": "org:sympy",
+    "repo": "sympy/sympy",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "7V7IoGNf",
+    "org": "org:sympy",
+    "repo": "sympy/sympy",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "vqchZ67V",
+    "org": "org:sympy",
+    "repo": "sympy/sympy",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "1LZE1JYa",
+    "org": "org:sympy",
+    "repo": "sympy/sympy",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "bn7U0YD4",
+    "org": "org:sympy",
+    "repo": "sympy/sympy",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Ha8dhB4L",
+    "org": "org:sympy",
+    "repo": "sympy/sympy",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "4hr0SZPK",
+    "org": "org:sympy",
+    "repo": "sympy/sympy",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "9Aucs8Wk",
+    "org": "org:synfig",
+    "repo": "synfig/synfig",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "bVFeFhR7",
+    "org": "org:synfig",
+    "repo": "synfig/synfig",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "KKSfVREX",
+    "org": "org:tensorflow-d1",
+    "repo": "google-ai-edge/mediapipe-samples",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "BrXiUNA2",
+    "org": "org:the-enigma-team",
+    "repo": "enigma-dev/enigma-dev",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "PNS1YxFc",
+    "org": "org:the-jpf-team-hg",
+    "repo": "symbolicpathfinder/jpf-symbc",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "w10mCFle",
+    "org": "org:the-julia-language",
+    "repo": "juliapluto/plutodesktop",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "2UtjSuDg",
+    "org": "org:the-julia-language",
+    "repo": "juliaml/mldatasets.jl",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "kpQWzjgc",
+    "org": "org:the-julia-language",
+    "repo": "quantumsavory/quantumclifford.jl",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "XNfAQ6gz",
+    "org": "org:the-julia-language",
+    "repo": "juliagenai/docsscraper.jl",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "GauGUFoo",
+    "org": "org:the-julia-language",
+    "repo": "juliagenai/colbert.jl",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "fT22brOX",
+    "org": "org:the-julia-language",
+    "repo": "juliahealth/komamri.jl",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "RE49fQ8O",
+    "org": "org:the-linux-foundation",
+    "repo": "kworkflow/kworkflow",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "ENS6gMck",
+    "org": "org:the-linux-foundation",
+    "repo": "analogdevicesinc/linux",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Z88JfqZq",
+    "org": "org:the-linux-foundation",
+    "repo": "openprinting/cpdb-rs",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "HcP5bOK2",
+    "org": "org:the-linux-foundation",
+    "repo": "openprinting/libpdfrip",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "CeR3hQTq",
+    "org": "org:the-linux-foundation",
+    "repo": "spdx/ntia-conformance-checker",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "Vxc0sLQU",
+    "org": "org:the-linux-foundation",
+    "repo": "openprinting/cups-rs",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "IJ6whGrE",
+    "org": "org:the-linux-foundation",
+    "repo": "openprinting/go-mfp",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "RaFQCvIE",
+    "org": "org:the-mifos-initiative",
+    "repo": "openmf/mcp-mifosx-self-service",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "TbPyjqVw",
+    "org": "org:the-p4-language-consortium",
+    "repo": "p4lang/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Qvq4a3yR",
+    "org": "org:the-p4-language-consortium",
+    "repo": "p4lang/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "YnQC8YyE",
+    "org": "org:uc-ospo",
+    "repo": "stattag/statwrap",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "vnxZAglF",
+    "org": "org:uc-ospo",
+    "repo": "edulinq/lms-toolkit",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "ndL0Gxgw",
+    "org": "org:unikraft",
+    "repo": "unikraft/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "IM5uB3Gy",
+    "org": "org:unikraft",
+    "repo": "unikraft/gsoc",
+    "among_candidates": true,
+    "top1": {
+     "M0": true,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "lEPzZg7S",
+    "org": "org:uramaki-lab",
+    "repo": "ruxailab/eye-tracker-api",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "fOn3TCQw",
+    "org": "org:uramaki-lab",
+    "repo": "ruxailab/ruxailab",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": true,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "gZbjuWuX",
+    "org": "org:uramaki-lab",
+    "repo": "ruxailab/disgitbot",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": true
+    }
+   },
+   {
+    "project": "0yWqv0eP",
+    "org": "org:wagtail",
+    "repo": "wagtail/wagtail",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    },
+    "top3": {
+     "M0": false,
+     "M1": true,
+     "radar": true
+    }
+   },
+   {
+    "project": "Ln5K8yFb",
+    "org": "org:weaviate",
+    "repo": "weaviate/weaviate-cli",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "6g03n2ZD",
+    "org": "org:wellcome-sanger-institute",
+    "repo": "sanger-pathogens/multiple-mappings-to-bam",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "z9ixHTWZ",
+    "org": "org:xmpp-standards-foundation",
+    "repo": "dino/dino",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "vXwKSSjP",
+    "org": "org:xmpp-standards-foundation",
+    "repo": "monal-im/monal",
+    "among_candidates": false,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "dNOYctqw",
+    "org": "org:zendalona",
+    "repo": "zendalona/zen-maths-tutor",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   },
+   {
+    "project": "SL9ZcwNI",
+    "org": "org:zendalona",
+    "repo": "zendalona/zen-maths-tutor",
+    "among_candidates": true,
+    "top1": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    },
+    "top3": {
+     "M0": false,
+     "M1": false,
+     "radar": false
+    }
+   }
+  ]
+ }
+}

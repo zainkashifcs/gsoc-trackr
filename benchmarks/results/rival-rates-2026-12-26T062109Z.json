@@ -1,0 +1,119 @@
+{
+ "kind": "rival-rates",
+ "at": "2026-12-26T06:21:09Z",
+ "commit": "ba4a764ab18a24f5f3ee6a8825f2ad1b21ab1936",
+ "uncommitted": [],
+ "protocol_sha256": "4a94fb488614e183a481d184407509f6fc49397e94641572ebd1ffa0261d2d2e",
+ "seconds": 2257.9,
+ "note": "rabbive census, restarted after the server restart; same token and reference as before",
+ "result": {
+  "tool": "rabbive/contrib-scout",
+  "reference_sha256": "f20514e50da3cac04093984cf1e79be2b03d82ce0ab8ec7f96a09390ad0ce130",
+  "census": {
+   "root-project/root": {
+    "error": "exit 1",
+    "output": "_census.py\", line 390, in <module>\n    main()\n  File \"/work/tool/scripts/pr_census.py\", line 352, in main\n    items, truncated = census(repo, start, end, ckpt, resume=not args.no_resume)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/tool/scripts/pr_census.py\", line 130, in census\n    _save_ckpt(ckpt_path, repo, start, end, done, items)\n  File \"/work/tool/scripts/pr_census.py\", line 139, in _save_ckpt\n    os.replace(tmp, path)\nFileNotFoundError: [Errno 2] No such file or directory: '/work/tmp/census.json.ckpt.tmp' -> '/work/tmp/census.json.ckpt'\n"
+   },
+   "lfortran/lfortran": {
+    "error": "exit 1",
+    "output": "_census.py\", line 390, in <module>\n    main()\n  File \"/work/tool/scripts/pr_census.py\", line 352, in main\n    items, truncated = census(repo, start, end, ckpt, resume=not args.no_resume)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/tool/scripts/pr_census.py\", line 130, in census\n    _save_ckpt(ckpt_path, repo, start, end, done, items)\n  File \"/work/tool/scripts/pr_census.py\", line 139, in _save_ckpt\n    os.replace(tmp, path)\nFileNotFoundError: [Errno 2] No such file or directory: '/work/tmp/census.json.ckpt.tmp' -> '/work/tmp/census.json.ckpt'\n"
+   },
+   "TheHPXProject/hpx": {
+    "error": "exit 1",
+    "output": "_census.py\", line 390, in <module>\n    main()\n  File \"/work/tool/scripts/pr_census.py\", line 352, in main\n    items, truncated = census(repo, start, end, ckpt, resume=not args.no_resume)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/tool/scripts/pr_census.py\", line 130, in census\n    _save_ckpt(ckpt_path, repo, start, end, done, items)\n  File \"/work/tool/scripts/pr_census.py\", line 139, in _save_ckpt\n    os.replace(tmp, path)\nFileNotFoundError: [Errno 2] No such file or directory: '/work/tmp/census.json.ckpt.tmp' -> '/work/tmp/census.json.ckpt'\n"
+   },
+   "vgvassilev/clad": {
+    "error": "exit 1",
+    "output": "_census.py\", line 390, in <module>\n    main()\n  File \"/work/tool/scripts/pr_census.py\", line 352, in main\n    items, truncated = census(repo, start, end, ckpt, resume=not args.no_resume)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/tool/scripts/pr_census.py\", line 130, in census\n    _save_ckpt(ckpt_path, repo, start, end, done, items)\n  File \"/work/tool/scripts/pr_census.py\", line 139, in _save_ckpt\n    os.replace(tmp, path)\nFileNotFoundError: [Errno 2] No such file or directory: '/work/tmp/census.json.ckpt.tmp' -> '/work/tmp/census.json.ckpt'\n"
+   },
+   "AIDASoft/podio": {
+    "error": "exit 1",
+    "output": "_census.py\", line 390, in <module>\n    main()\n  File \"/work/tool/scripts/pr_census.py\", line 352, in main\n    items, truncated = census(repo, start, end, ckpt, resume=not args.no_resume)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/tool/scripts/pr_census.py\", line 130, in census\n    _save_ckpt(ckpt_path, repo, start, end, done, items)\n  File \"/work/tool/scripts/pr_census.py\", line 139, in _save_ckpt\n    os.replace(tmp, path)\nFileNotFoundError: [Errno 2] No such file or directory: '/work/tmp/census.json.ckpt.tmp' -> '/work/tmp/census.json.ckpt'\n"
+   },
+   "p4lang/behavioral-model": {
+    "error": "exit 1",
+    "output": "_census.py\", line 390, in <module>\n    main()\n  File \"/work/tool/scripts/pr_census.py\", line 352, in main\n    items, truncated = census(repo, start, end, ckpt, resume=not args.no_resume)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/tool/scripts/pr_census.py\", line 130, in census\n    _save_ckpt(ckpt_path, repo, start, end, done, items)\n  File \"/work/tool/scripts/pr_census.py\", line 139, in _save_ckpt\n    os.replace(tmp, path)\nFileNotFoundError: [Errno 2] No such file or directory: '/work/tmp/census.json.ckpt.tmp' -> '/work/tmp/census.json.ckpt'\n"
+   }
+  },
+  "against_reference": {
+   "root-project/root": {
+    "rate": null,
+    "newcomers": null,
+    "reference": {
+     "of_all_opened": 0.5128205128205128,
+     "of_all_closed": 0.5882352941176471,
+     "newcomers": 78
+    },
+    "absolute_error": {
+     "of_all_opened": null,
+     "of_all_closed": null
+    }
+   },
+   "lfortran/lfortran": {
+    "rate": null,
+    "newcomers": null,
+    "reference": {
+     "of_all_opened": 0.21428571428571427,
+     "of_all_closed": 0.47368421052631576,
+     "newcomers": 42
+    },
+    "absolute_error": {
+     "of_all_opened": null,
+     "of_all_closed": null
+    }
+   },
+   "TheHPXProject/hpx": {
+    "rate": null,
+    "newcomers": null,
+    "reference": {
+     "of_all_opened": 0.6428571428571429,
+     "of_all_closed": 0.75,
+     "newcomers": 42
+    },
+    "absolute_error": {
+     "of_all_opened": null,
+     "of_all_closed": null
+    }
+   },
+   "vgvassilev/clad": {
+    "rate": null,
+    "newcomers": null,
+    "reference": {
+     "of_all_opened": 0.2972972972972973,
+     "of_all_closed": 0.4583333333333333,
+     "newcomers": 37
+    },
+    "absolute_error": {
+     "of_all_opened": null,
+     "of_all_closed": null
+    }
+   },
+   "AIDASoft/podio": {
+    "rate": null,
+    "newcomers": null,
+    "reference": {
+     "of_all_opened": 0.4166666666666667,
+     "of_all_closed": 1.0,
+     "newcomers": 12
+    },
+    "absolute_error": {
+     "of_all_opened": null,
+     "of_all_closed": null
+    }
+   },
+   "p4lang/behavioral-model": {
+    "rate": null,
+    "newcomers": null,
+    "reference": {
+     "of_all_opened": 0.5384615384615384,
+     "of_all_closed": 0.7777777777777778,
+     "newcomers": 13
+    },
+    "absolute_error": {
+     "of_all_opened": null,
+     "of_all_closed": null
+    }
+   }
+  }
+ }
+}

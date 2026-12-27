@@ -1,0 +1,245 @@
+{
+ "kind": "rival-rates",
+ "at": "2026-12-26T08:23:21Z",
+ "commit": "3eb644a9db2fea40cb3b58d40f6e2013f40d3cba",
+ "uncommitted": [],
+ "protocol_sha256": "4a94fb488614e183a481d184407509f6fc49397e94641572ebd1ffa0261d2d2e",
+ "seconds": 7162.8,
+ "note": "rabbive census, third start: the earlier runs were killed in the sandbox, and their leftover process wrote to the same checkpoint",
+ "result": {
+  "tool": "rabbive/contrib-scout",
+  "reference_sha256": "f20514e50da3cac04093984cf1e79be2b03d82ce0ab8ec7f96a09390ad0ce130",
+  "census": {
+   "root-project/root": {
+    "window": {
+     "start": "2026-06-01",
+     "end": "2026-12-20",
+     "days": 202,
+     "basis": "closed_at, half-open UTC"
+    },
+    "invariant": {
+     "aggregate": 1959,
+     "fetched": 1959,
+     "drift": 0.0,
+     "ok": true
+    },
+    "truncated": false,
+    "bots_excluded": 0,
+    "first_timers": {
+     "definition": "no merged PR in this repo before the author's earliest PR in window",
+     "true_first_timers": 81,
+     "their_merged": 53,
+     "their_merge_rate": 65.4,
+     "returning_contributors": 38,
+     "raw_association_firsttimers": 0,
+     "note": "compare true_first_timers against raw_association_firsttimers — the gap is the read-time relabelling bias"
+    }
+   },
+   "lfortran/lfortran": {
+    "window": {
+     "start": "2026-06-01",
+     "end": "2026-12-20",
+     "days": 202,
+     "basis": "closed_at, half-open UTC"
+    },
+    "invariant": {
+     "aggregate": 2897,
+     "fetched": 2897,
+     "drift": 0.0,
+     "ok": true
+    },
+    "truncated": false,
+    "bots_excluded": 8,
+    "first_timers": {
+     "definition": "no merged PR in this repo before the author's earliest PR in window",
+     "true_first_timers": 20,
+     "their_merged": 11,
+     "their_merge_rate": 55.0,
+     "returning_contributors": 20,
+     "raw_association_firsttimers": 0,
+     "note": "compare true_first_timers against raw_association_firsttimers — the gap is the read-time relabelling bias"
+    }
+   },
+   "TheHPXProject/hpx": {
+    "window": {
+     "start": "2026-06-01",
+     "end": "2026-12-20",
+     "days": 202,
+     "basis": "closed_at, half-open UTC"
+    },
+    "invariant": {
+     "aggregate": 1081,
+     "fetched": 1081,
+     "drift": 0.0,
+     "ok": true
+    },
+    "truncated": false,
+    "bots_excluded": 36,
+    "first_timers": {
+     "definition": "no merged PR in this repo before the author's earliest PR in window",
+     "true_first_timers": 37,
+     "their_merged": 28,
+     "their_merge_rate": 75.7,
+     "returning_contributors": 23,
+     "raw_association_firsttimers": 0,
+     "note": "compare true_first_timers against raw_association_firsttimers — the gap is the read-time relabelling bias"
+    }
+   },
+   "vgvassilev/clad": {
+    "window": {
+     "start": "2026-06-01",
+     "end": "2026-12-20",
+     "days": 202,
+     "basis": "closed_at, half-open UTC"
+    },
+    "invariant": {
+     "aggregate": 623,
+     "fetched": 623,
+     "drift": 0.0,
+     "ok": true
+    },
+    "truncated": false,
+    "bots_excluded": 5,
+    "first_timers": {
+     "definition": "no merged PR in this repo before the author's earliest PR in window",
+     "true_first_timers": 30,
+     "their_merged": 12,
+     "their_merge_rate": 40.0,
+     "returning_contributors": 9,
+     "raw_association_firsttimers": 0,
+     "note": "compare true_first_timers against raw_association_firsttimers — the gap is the read-time relabelling bias"
+    }
+   },
+   "AIDASoft/podio": {
+    "window": {
+     "start": "2026-06-01",
+     "end": "2026-12-20",
+     "days": 202,
+     "basis": "closed_at, half-open UTC"
+    },
+    "invariant": {
+     "aggregate": 124,
+     "fetched": 124,
+     "drift": 0.0,
+     "ok": true
+    },
+    "truncated": false,
+    "bots_excluded": 9,
+    "first_timers": {
+     "definition": "no merged PR in this repo before the author's earliest PR in window",
+     "true_first_timers": 8,
+     "their_merged": 6,
+     "their_merge_rate": 75.0,
+     "returning_contributors": 3,
+     "raw_association_firsttimers": 0,
+     "note": "compare true_first_timers against raw_association_firsttimers — the gap is the read-time relabelling bias"
+    }
+   },
+   "p4lang/behavioral-model": {
+    "window": {
+     "start": "2026-06-01",
+     "end": "2026-12-20",
+     "days": 202,
+     "basis": "closed_at, half-open UTC"
+    },
+    "invariant": {
+     "aggregate": 92,
+     "fetched": 92,
+     "drift": 0.0,
+     "ok": true
+    },
+    "truncated": false,
+    "bots_excluded": 11,
+    "first_timers": {
+     "definition": "no merged PR in this repo before the author's earliest PR in window",
+     "true_first_timers": 14,
+     "their_merged": 5,
+     "their_merge_rate": 35.7,
+     "returning_contributors": 5,
+     "raw_association_firsttimers": 0,
+     "note": "compare true_first_timers against raw_association_firsttimers — the gap is the read-time relabelling bias"
+    }
+   }
+  },
+  "against_reference": {
+   "root-project/root": {
+    "rate": 0.654,
+    "newcomers": 81,
+    "reference": {
+     "of_all_opened": 0.5128205128205128,
+     "of_all_closed": 0.5882352941176471,
+     "newcomers": 78
+    },
+    "absolute_error": {
+     "of_all_opened": 0.14117948717948725,
+     "of_all_closed": 0.06576470588235295
+    }
+   },
+   "lfortran/lfortran": {
+    "rate": 0.55,
+    "newcomers": 20,
+    "reference": {
+     "of_all_opened": 0.21428571428571427,
+     "of_all_closed": 0.47368421052631576,
+     "newcomers": 42
+    },
+    "absolute_error": {
+     "of_all_opened": 0.33571428571428574,
+     "of_all_closed": 0.07631578947368428
+    }
+   },
+   "TheHPXProject/hpx": {
+    "rate": 0.757,
+    "newcomers": 37,
+    "reference": {
+     "of_all_opened": 0.6428571428571429,
+     "of_all_closed": 0.75,
+     "newcomers": 42
+    },
+    "absolute_error": {
+     "of_all_opened": 0.1141428571428571,
+     "of_all_closed": 0.007000000000000006
+    }
+   },
+   "vgvassilev/clad": {
+    "rate": 0.4,
+    "newcomers": 30,
+    "reference": {
+     "of_all_opened": 0.2972972972972973,
+     "of_all_closed": 0.4583333333333333,
+     "newcomers": 37
+    },
+    "absolute_error": {
+     "of_all_opened": 0.10270270270270271,
+     "of_all_closed": 0.05833333333333329
+    }
+   },
+   "AIDASoft/podio": {
+    "rate": 0.75,
+    "newcomers": 8,
+    "reference": {
+     "of_all_opened": 0.4166666666666667,
+     "of_all_closed": 1.0,
+     "newcomers": 12
+    },
+    "absolute_error": {
+     "of_all_opened": 0.3333333333333333,
+     "of_all_closed": 0.25
+    }
+   },
+   "p4lang/behavioral-model": {
+    "rate": 0.35700000000000004,
+    "newcomers": 14,
+    "reference": {
+     "of_all_opened": 0.5384615384615384,
+     "of_all_closed": 0.7777777777777778,
+     "newcomers": 13
+    },
+    "absolute_error": {
+     "of_all_opened": 0.1814615384615384,
+     "of_all_closed": 0.42077777777777775
+    }
+   }
+  }
+ }
+}

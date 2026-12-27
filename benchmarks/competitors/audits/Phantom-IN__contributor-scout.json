@@ -1,0 +1,347 @@
+{
+  "repo": "Phantom-IN/contributor-scout",
+  "commit": "cf122e6d76e8effb9901c517182a90146af00c0f",
+  "licence": "MIT",
+  "audited_at": "2026-12-26T01:43:49Z",
+  "kind": "Agent skill for Claude Code, Copilot, Cursor and Antigravity: seven reviewer subagents, five standard-library Python scripts and an optional hook that blocks writes",
+  "ran": true,
+  "how_run": "Sandbox workspace phantom-scout. Re-ran the CI steps from .github/workflows/ci.yml with --no-net, then with network: git clone of expressjs/express (full) and kornia/kornia (depth 250); collect_repo_metadata.py --repo t/express --remote; collect_repo_metadata.py --repo t/kornia; collect_git_history.py --repo t/express --path lib/response.js --start-line 120 --end-line 140; search_github_candidates.py --repo-slug expressjs/express --query 'sendFile headers' --followups; 20 command probes through hooks/discovery_guard.py. The LLM-driven phases were not run: no agent host in the sandbox.",
+  "gsoc_specific": false,
+  "cells": {
+    "F1": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits; grep -rniE 'forecast|probabilit' skills agents hooks tools -> 0 hits; grep -rniE 'backtest' skills agents hooks tools -> 0 hits",
+      "note": "General contribution-discovery skill for one cloned repository; it has no GSoC content."
+    },
+    "F2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits; grep -rniE 'forecast|probabilit' skills agents hooks tools -> 0 hits; grep -rniE 'backtest' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "F3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits; grep -rniE 'forecast|probabilit' skills agents hooks tools -> 0 hits; grep -rniE 'backtest' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "F4": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits; grep -rniE 'forecast|probabilit' skills agents hooks tools -> 0 hits; grep -rniE 'backtest' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "F5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits; grep -rniE 'forecast|probabilit' skills agents hooks tools -> 0 hits; grep -rniE 'backtest' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "F6": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits; grep -rniE 'forecast|probabilit' skills agents hooks tools -> 0 hits; grep -rniE 'backtest' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "D1": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "D2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "D3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "D4": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "D5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "R1": {
+      "status": "documented_only",
+      "evidence": "SKILL.md Phase 0 tells the agent to inspect 'whether external PRs are merged, maintainer response behaviour'; grep -rniE 'response (time|latency)|time.to' skills agents hooks tools -> 1 hits (the SECURITY.md row in responsible-disclosure.md)",
+      "note": "Agent instruction only. No bundled script computes a response time, and no agent host was available in the sandbox."
+    },
+    "R2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'newcomer|first-time' skills agents hooks tools -> 1 hits: correctness-review-playbook.md:5 'mergeable contributions a newcomer can make'",
+      "note": "Prose only. No metric separates newcomer pull requests from regulars."
+    },
+    "R3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'newcomer|first-time' skills agents hooks tools -> 1 hits (prose)",
+      "note": "No newcomer cohort is built."
+    },
+    "R4": {
+      "status": "documented_only",
+      "evidence": "collect_repo_metadata.py:collect_queue() counts open PRs (`gh pr list --state open`) separately and takes the unmerged share only from `--state closed` rows",
+      "note": "Correct by reading, not exercised: it needs an authenticated gh CLI. No survival estimate. Draft said absent; corrected."
+    },
+    "R5": {
+      "status": "absent",
+      "evidence": "collect_repo_metadata.py --repo t/express -> 'top_authors': [{'commits': 32, 'author': 'dependabot[bot] ...'}, {'commits': 5, ...}]; no field for who reviews or merges",
+      "note": "It lists commit authors, which hints at commit concentration but not at reviewing or merging."
+    },
+    "R6": {
+      "status": "documented_only",
+      "evidence": "collect_repo_metadata.py --repo t/express --remote -> 'contributor_queue': {'available': false, 'reason': 'gh (GitHub CLI) is not installed'}; code computes open_prs, open_prs_by_author, contended_files (two or more open PRs on one file), recent_closed_unmerged, closed_prs_mentioning_superseded",
+      "note": "Needs an authenticated gh CLI. By reading it is the most direct crowding measure of the five tools in this batch."
+    },
+    "R7": {
+      "status": "absent",
+      "evidence": "grep -rniE 'AI[ -]?polic|AI-generated|AI_POLICY|AI[ -]assisted|LLM' skills agents hooks tools -> 1 hits (duplicate-detection-playbook.md:3, not about policy)",
+      "note": "On kornia/kornia, which has AI_POLICY.md, the metadata script reported 7 contributing_rules and none was the AI rule."
+    },
+    "R8": {
+      "status": "absent",
+      "evidence": "grep -rniE 'AI[ -]?polic|AI-generated|AI_POLICY|AI[ -]assisted|LLM' skills agents hooks tools -> 1 hits (not about policy)",
+      "note": ""
+    },
+    "R9": {
+      "status": "absent",
+      "evidence": "grep -rniE 'mentor' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "I1": {
+      "status": "documented_only",
+      "evidence": "search_github_candidates.py --repo-slug expressjs/express --query 'sendFile headers' --followups -> 'warning: gh (GitHub CLI) is not installed / warning: running in degraded mode - duplicate status must be UNKNOWN with confidence LOW'; 'query_count': 0",
+      "note": "Needs an authenticated gh CLI."
+    },
+    "I2": {
+      "status": "documented_only",
+      "evidence": "SKILL.md Phases 2 and 5 plus search_github_candidates.py; calculate_candidate_score.py blocks CLAIMED, DUPLICATE and SUPERSEDED",
+      "note": "The scoring gate ran; the remote claim and duplicate search needs an authenticated gh CLI."
+    },
+    "I3": {
+      "status": "documented_only",
+      "evidence": "SKILL.md Phase 3: security, performance, feature and correctness reviewers work on the cloned code; `--followups` searches for work maintainers deferred",
+      "note": "Needs an LLM agent host. The author's SHOWCASE.md lists outcomes; GitHub search confirmed 7 of 7 of that author's pull requests to BaaRai/ARTEX merged (see extra)."
+    },
+    "I4": {
+      "status": "documented_only",
+      "evidence": "calculate_candidate_score.py --example | calculate_candidate_score.py --input - -> scored output with 'scope_clarity' (weight 10) and 'contributor_fit' (weight 5)",
+      "note": "The arithmetic ran. The 0-5 ratings come from the host LLM, and there is no effort estimate in hours or size."
+    },
+    "I5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gitlab|jira|gerrit' skills agents hooks tools -> 5 hits, all .gitlab directory or CI file names; search_github_candidates.py only calls gh",
+      "note": ""
+    },
+    "E1": {
+      "status": "observed",
+      "evidence": "python3 collect_repo_metadata.py --repo t/express --remote -> 'commits_last_90_days': 16, 'active_authors_last_365_days': 25, 'likely_commands': {'test': [{'command': 'npm run test', 'source': 'package.json scripts.test'}], 'lint': [...]}, 'conventional_commit_share': 0.9; python3 collect_git_history.py --repo t/express --path lib/response.js --start-line 120 --end-line 140 -> 'introducing_commit_candidates': [{'short_sha': 'a479419b1', 'date': '2026-01-19...', 'subject': 'feat: do not modify the Content-Type twice when sending strings (#6991)'}, ...]",
+      "note": "Scripts observed on a full clone of expressjs/express and a 250-commit clone of kornia/kornia. The deeper architecture map (Phase 1) is LLM work and was not run."
+    },
+    "E2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'learning path|prerequisite' skills agents hooks tools -> 7 hits: install-script checks and the 'Implementation prerequisites' process checklist in final-recommendation.md",
+      "note": "The checklist covers reproduction, CLA and duplicates, not skills to learn."
+    },
+    "E3": {
+      "status": "documented_only",
+      "evidence": "SKILL.md section 8, Dogfood gate: 'Run the project locally? Show the exact install/run commands first'",
+      "note": "Agent workflow with human approval; needs an LLM host. Command detection was observed (see E1)."
+    },
+    "E4": {
+      "status": "absent",
+      "evidence": "hooks/README.md: 'It is defence in depth, not a sandbox'; probe through discovery_guard.py: 'npm install' -> allowed",
+      "note": "Approval gate and command filter, no isolation."
+    },
+    "E5": {
+      "status": "documented_only",
+      "evidence": "correctness-review-playbook.md: 'no correctness candidate is shortlisted without a [TEST] reproduction ... recorded in evidence/commands-run.md'",
+      "note": "Agent workflow; needs an LLM host and user approval."
+    },
+    "S1": {
+      "status": "documented_only",
+      "evidence": "calculate_candidate_score.py has a contributor_fit category, weight 5",
+      "note": "The rating is made by the host LLM. There is no contributor profile and no matching across organisations."
+    },
+    "S2": {
+      "status": "absent",
+      "evidence": "SKILL.md Phase 8: 'Shortlist at most three candidates and recommend one primary', all inside one repository",
+      "note": ""
+    },
+    "S3": {
+      "status": "absent",
+      "evidence": "SKILL.md ends at a maintainer pitch for one change; grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "S4": {
+      "status": "documented_only",
+      "evidence": "SKILL.md `refresh` mode: 're-check remote activity, duplicate status, and ranking of existing candidates'; Phase 0 can return DO_NOT_INVEST",
+      "note": "Agent workflow, not run. It re-ranks candidates in one repository and does not suggest another one."
+    },
+    "S5": {
+      "status": "absent",
+      "evidence": "SKILL.md: 'Implementation | Approved to implement? | Outside this skill'",
+      "note": "SHOWCASE.md is a hand-kept list of outcomes, not a feature."
+    },
+    "S6": {
+      "status": "absent",
+      "evidence": "grep -rniE 'stipend' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "S7": {
+      "status": "absent",
+      "evidence": "The output is a maintainer pitch for one change; grep -rniE 'gsoc|summer of code' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "S8": {
+      "status": "absent",
+      "evidence": "No proposal help and no AI policy reading (see R7, S7)",
+      "note": ""
+    },
+    "S9": {
+      "status": "absent",
+      "evidence": "SKILL.md: 'Do not use this skill to review the user's own private codebase ... or to implement anything'; validate_report_schema.py checks its own reports only",
+      "note": "The final report does include a house-rules checklist for the later pull request."
+    },
+    "P1": {
+      "status": "observed",
+      "evidence": "collect_repo_metadata.py --repo t/express --remote --output /work/tmp/express.json -> 'wrote /work/tmp/express.json', rc=0",
+      "note": "Dossier files on disk. Reuse by the `validate` and `refresh` modes is an agent step and was not run. No HTTP cache."
+    },
+    "P2": {
+      "status": "absent",
+      "evidence": "SKILL.md `refresh`: updates existing candidates, 'IDs are stable across refresh runs - never renumber'; no comparison of two dates in scripts/",
+      "note": ""
+    },
+    "P3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'etag|if-none' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "P4": {
+      "status": "observed",
+      "evidence": "collect_repo_metadata.py -> 'collected_at': '2026-12-26T00:14:09.820196+00:00'; ci command rows carry 'file': '.github/workflows/ci.yml'; the sample dossier with its line numbers removed -> validate_report_schema.py --strict: \"[ERROR] no source locations in 'path/to/file.ext:LINE' form\", rc=2",
+      "note": "Time is per file, source per row. The validator rejects reports without file:line locations."
+    },
+    "P5": {
+      "status": "observed",
+      "evidence": "collect_git_history.py -> 'pull_request_reference': {'pull_request': null, 'confidence': 'none', 'note': \"no PR reference found - report as 'introducing PR not identified'\"}; scorer with duplicate_confidence set to LOW -> 'duplicate_status CLEAR is not permitted with confidence LOW - use UNKNOWN when the remote could not be checked', rc=2",
+      "note": "The sample dossier with its evidence tags removed -> 'no evidence tags found - every material claim must carry one of [CODE] [TEST] ...', rc=2."
+    },
+    "P6": {
+      "status": "absent",
+      "evidence": "grep -rniE 'webhook|notif|alert' skills/contributor-scout/scripts -> 0 hits",
+      "note": ""
+    },
+    "P7": {
+      "status": "observed",
+      "evidence": "discovery_guard.py on {'command': 'git push'} -> 'permissionDecision': 'deny', 'Contributor Scout is discovery-only: git push is not permitted during discovery'; same for `gh pr create`, `gh api -X POST repos/a/b/issues`, `sh -c \"git push\"`; `git log` and `gh issue list` -> allowed",
+      "note": "The bundled scripts only issue read calls. The optional hook has a gap: see defects."
+    },
+    "X1": {
+      "status": "observed",
+      "evidence": "python3 skills/contributor-scout/scripts/<name>.py with argparse flags; five scripts ran, rc=0",
+      "note": "Helper scripts for the skill, not one end-user command."
+    },
+    "X2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'mcp' skills agents hooks tools -> 0 hits",
+      "note": ""
+    },
+    "X3": {
+      "status": "observed",
+      "evidence": "python3 tools/sync_hosts.py -> 'host trees in sync (4 hosts, canonical is skills/contributor-scout/)', rc=0",
+      "note": "SKILL.md, 7 subagent prompts, 13 references, 11 templates. The skill was not run inside an agent."
+    },
+    "X4": {
+      "status": "absent",
+      "evidence": "git ls-files | grep -E '\\.(html|jsx|tsx|css)$' -> 0 files",
+      "note": ""
+    },
+    "X5": {
+      "status": "absent",
+      "evidence": "README quick start needs a clone or plugin install, Python 3.8+, git and an agent host",
+      "note": ""
+    },
+    "X6": {
+      "status": "documented_only",
+      "evidence": "README: Claude Code plugin marketplace install; python3 -m json.tool on .claude-plugin/plugin.json and marketplace.json -> valid",
+      "note": "Needs Claude Code, which was not in the sandbox. The other hosts need a clone and several copy commands."
+    },
+    "X7": {
+      "status": "observed",
+      "evidence": "python3 tools/sync_hosts.py -> 'host trees in sync (4 hosts, ...)'; grep -niE 'codex|gemini' README.md -> only ~/.gemini/config paths for Antigravity",
+      "note": "Claude Code and Antigravity, plus GitHub Copilot and Cursor. No Codex or Gemini CLI. File layout observed, not loading in each host."
+    },
+    "X8": {
+      "status": "absent",
+      "evidence": "calculate_candidate_score.py --help lists no weight options; WEIGHTS, DEDUCTIONS and BANDS are constants",
+      "note": ""
+    },
+    "X9": {
+      "status": "observed",
+      "evidence": "All scripts ran on Linux (WSL Ubuntu, Python 3.12.3)",
+      "note": "Observed on Linux only. Scripts are standard-library Python; install commands are POSIX shell."
+    },
+    "X10": {
+      "status": "observed",
+      "evidence": "collect_repo_metadata.py, collect_git_history.py, scorer, validator and hook ran with no token; search_github_candidates.py -> 'duplicate_detection_confidence': 'LOW'",
+      "note": "Local analysis works without a token. Issue search and crowding need an authenticated gh."
+    },
+    "X11": {
+      "status": "observed",
+      "evidence": "Steps of .github/workflows/ci.yml run by hand: py_compile -> OK; sync_hosts.py rc=0; validate_report_schema.py --strict rc=0; scoring round trip -> 'blocking_error_count': 0; hook deny and allow cases as expected",
+      "note": "CI smoke checks. The repository has no unit-test suite."
+    },
+    "X12": {
+      "status": "absent",
+      "evidence": "grep -niE 'beginner|first contribution|learn git' README.md SKILL.md -> only the trigger phrase 'wants to find a good first contribution'",
+      "note": "Aimed at people who already work with Git."
+    }
+  },
+  "extra": [
+    "Git archaeology for a line range: collect_git_history.py combined blame, line log and file log on express lib/response.js and ranked the introducing commits, with likely_cosmetic flags and a refusal to guess a pull request number.",
+    "House-rules extractor: collect_repo_metadata.py on kornia/kornia -> changelog {'path': 'CHANGELOG.md', 'keep_a_changelog': true, 'entries_cite_pr_or_issue_numbers': true}, 'conventional_commit_share': 0.9, 'signed_off_commits': 17 of 200, CI commands with their workflow file.",
+    "Hook that answers in the deny format of four agent hosts (hooks/discovery_guard.py; Claude Code and Cursor payloads observed).",
+    "Report validator with mandatory sections, evidence tags and dossiers for rejected candidates (validate_report_schema.py, rc=0 on the sample).",
+    "Public record of outcomes, including a section for declined work: SHOWCASE.md. Checked with GitHub search `repo:BaaRai/ARTEX is:pr author:Phantom-IN` -> 7 pull requests, all with merged_at set (517 and 481 are the two listed as merged).",
+    "Private-disclosure path for security findings (references/responsible-disclosure.md, disposition PRIVATE_DISCLOSURE)."
+  ],
+  "strengths": [
+    "Real outcomes: the author's 7 pull requests to BaaRai/ARTEX (52,823 stars) were all merged; SHOWCASE.md credits candidates from this tool.",
+    "Honest when blind: without gh it prints 'duplicate status must be UNKNOWN with confidence LOW' and the scorer returned a blocking error for CLEAR with LOW confidence.",
+    "Finds work in the code itself (security, performance, correctness, features) and does not depend on issue labels. Claimed by the skill; the LLM phases were not run here.",
+    "Four agent hosts kept identical by a checked sync script; no Python dependencies."
+  ],
+  "defects": [
+    {
+      "summary": "The write-blocking hook lets ordinary forms of git commit and push through: `git -C . commit`, `git -C . push`, `git -c user.name=x commit`.",
+      "evidence": "echo '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"git -C . push\"},\"cwd\":\"...\"}' | python3 hooks/discovery_guard.py -> empty output (allowed), same for the Cursor payload; `git push` and `git --no-pager push` -> deny. The pattern at discovery_guard.py:60-61, `git\\s+(-[^\\s]+\\s+)*push`, skips options without a separate value only. hooks/README.md says creative commands can evade it, but agents often use `git -C`.",
+      "severity": "medium"
+    },
+    {
+      "summary": "Test command is guessed from the project layout even when CI shows another one.",
+      "evidence": "collect_repo_metadata.py --repo t/kornia -> 'likely_commands': {'test': [{'command': 'python -m pytest', 'source': 'python project layout'}]} while the same output lists 'pixi run' commands under conventions.ci_commands. On the tool's own repository every likely_commands list is empty.",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Crowding from open pull requests that touch the same file, plus the closed-unmerged share and 'superseded' mentions (skills/contributor-scout/scripts/collect_repo_metadata.py:collect_queue, MIT).",
+    "House-rules extraction: changelog style, commit style share, sign-offs, per-contributor pull request cap, CI commands (same file, detect_conventions, MIT).",
+    "Evidence tags with a validator that rejects unsupported shortlisting (scripts/validate_report_schema.py and scripts/calculate_candidate_score.py, MIT).",
+    "Search for work maintainers deferred to a follow-up, weighted to maintainer authors (scripts/search_github_candidates.py --followups, MIT).",
+    "A public list of outcomes that also has a place for declined ones (SHOWCASE.md, MIT)."
+  ],
+  "needs_token": [
+    "Issue, duplicate and follow-up search (search_github_candidates.py uses gh, which needs a login).",
+    "Contributor-queue crowding (collect_repo_metadata.py --remote uses gh).",
+    "All LLM phases need an agent host such as Claude Code."
+  ],
+  "safety_notes": [
+    "Scripts read git and call read-only gh commands. They write only to --output; the metadata script refused to write inside the analysed repository: 'refusing to write inside the analysed repository at out.json. Write to contribution-discovery/ or pass --allow-output-inside-repo.', rc=1.",
+    "The hook is optional and not installed automatically. It fails open on malformed payloads, as its README states.",
+    "The bundled Antigravity agents use commandExecutionPolicy: auto, which removes per-command prompts; the README says so.",
+    "No telemetry or credential file access found. It uses the user's gh session when present."
+  ],
+  "injection_attempts": []
+}

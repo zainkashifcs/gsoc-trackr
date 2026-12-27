@@ -1,0 +1,140 @@
+{
+  "repo": "ChetanDevv06/gsoc-2027-org-predictor",
+  "commit": "1b3e8f398a3a91292bb619cf8b520da88781af20",
+  "licence": "MIT",
+  "audited_at": "2026-12-26T00:44:15Z",
+  "kind": "Python pipeline that trains a gradient-boosting model on 2016-2026 participation and gives each past organisation a 2027 return probability, with a Streamlit recommender.",
+  "ran": true,
+  "how_run": "WSL sandbox, private copy, Python 3.12, pandas and scikit-learn 1.10.0. python scripts/importer.py (fails from the repository root as documented); then mkdir -p data/raw; (cd scripts && python importer.py); python scripts/build_features.py; python scripts/train_model.py; python scripts/recommend.py. Own checks: calibration on the 2026 holdout and a rolling-origin backtest 2021-2026. app.py was not run.",
+  "gsoc_specific": true,
+  "cells": {
+    "F1": {"status": "observed", "evidence": "python scripts/train_model.py -> data/processed/predictions_2027.csv, 514 organisations with prob_2027: Oppia 0.9786, MariaDB 0.9782, The Linux Foundation 0.9691, LLVM 0.9668, Sugar Labs 0.9660. Sum of probabilities 164.8; 172 organisations at 0.5 or more", "note": "Real model probabilities of being on the 2027 list. Organisations with no earlier year get none (14 of 183 participants in 2026 were new)."},
+    "F2": {"status": "absent", "evidence": "grep -rniE 'calibrat|brier|uncertainty|interval' --include=*.py -> 0 hits; README.md:13 and :178 say 'calibrated return probabilities'", "note": "The claim has no calibration step, metric or range behind it. My check on its 2026 holdout: Brier 0.0985, expected calibration error 0.040, so the numbers are in fact close to calibrated for that year."},
+    "F3": {"status": "observed", "evidence": "python scripts/train_model.py -> 'ROC AUC 0.9291' on the 2026 holdout (trained on 2020-2025); actual rate among its top 150 0.827. README claims ~0.94", "note": "Partial: one held-out year, printed to the terminal. No rolling backtest, no saved results, no baseline."},
+    "F4": {"status": "observed", "evidence": "python scripts/train_model.py prints active_streak and years_since_last per organisation; predictions_2027.csv has total_past_appearances, streak_at_last_active, count_last_3_yrs", "note": "app.py also builds a full year list (years_list); the app was not run."},
+    "F5": {"status": "absent", "evidence": "grep -rliIE 'theme (forecast|predict|trend)|predict(ed)? (themes|topics)|trending topic' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F6": {"status": "absent", "evidence": "read build_features.py: streaks and counts as of one target year; no comparison between two dates", "note": ""},
+    "D1": {"status": "observed", "evidence": "python over data/raw/organizations.json -> 514 organisations, 2016-2026; 2026: 183 of the 184 official organisations", "note": "Data come from api.gsocorganizations.dev, which leaves out accepted organisations with no archived project (AFLplusplus in 2026)."},
+    "D2": {"status": "absent", "evidence": "read build_features.py, train_model.py, app.py: project records in the raw file are never read", "note": "The downloaded file contains projects; the tool does not use or show them."},
+    "D3": {"status": "absent", "evidence": "grep -rliIE 'code_url|codeUrl|project_code_url' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "D4": {"status": "absent", "evidence": "grep -rliIE '2027-|february|march (1|3)|timeline' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "D5": {"status": "observed", "evidence": "python scripts/recommend.py -> 'ideas_url' column, e.g. CRIU https://criu.org/Google_Summer_of_Code_Ideas", "note": "Copied from the upstream data; mostly 2026 links."},
+    "R1": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source and docs -> 0 files", "note": "The project never contacts GitHub; it works on organisation history only."},
+    "R2": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source and docs -> 0 files", "note": "The project never contacts GitHub; it works on organisation history only."},
+    "R3": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source and docs -> 0 files", "note": "The project never contacts GitHub; it works on organisation history only."},
+    "R4": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source and docs -> 0 files", "note": "The project never contacts GitHub; it works on organisation history only."},
+    "R5": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source and docs -> 0 files", "note": "The project never contacts GitHub; it works on organisation history only."},
+    "R6": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source and docs -> 0 files", "note": "The project never contacts GitHub; it works on organisation history only."},
+    "R7": {"status": "absent", "evidence": "grep -rliIE 'ai[ -]?(policy|generated|assisted)|llm policy|generative ai' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R8": {"status": "absent", "evidence": "grep -rliIE 'ai[ -]?(policy|generated|assisted)|llm policy|generative ai' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R9": {"status": "absent", "evidence": "grep -rliIE 'mentor' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "I1": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source and docs -> 0 files", "note": "The project never contacts GitHub; it works on organisation history only."},
+    "I2": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source and docs -> 0 files", "note": "The project never contacts GitHub; it works on organisation history only."},
+    "I3": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source and docs -> 0 files", "note": "The project never contacts GitHub; it works on organisation history only."},
+    "I4": {"status": "absent", "evidence": "grep -rliIE 'api\\.github\\.com' over source and docs -> 0 files", "note": "The project never contacts GitHub; it works on organisation history only."},
+    "I5": {"status": "absent", "evidence": "grep -rliIE 'gitlab|bugzilla|jira|gerrit' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E1": {"status": "absent", "evidence": "grep -rliIE 'tree-sitter|import ast|architecture of|dependency graph' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E2": {"status": "absent", "evidence": "read README.md, app.py: no learning path or prerequisite output", "note": "'Prerequisites' in the README means its own packages."},
+    "E3": {"status": "absent", "evidence": "grep -rliIE 'docker (build|run)|devcontainer|sandbox' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E4": {"status": "absent", "evidence": "grep -rliIE 'docker (build|run)|devcontainer|sandbox' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E5": {"status": "absent", "evidence": "grep -rniE 'reproduc' -> 1 hit, README.md on running the pipeline", "note": ""},
+    "S1": {"status": "observed", "evidence": "python scripts/recommend.py -> 12 rows, e.g. 'API Dash prob_2027 0.798274 match_score 0.7091 matched_techs python, typescript'", "note": "Combines return probability with technology overlap and keywords. The profile is an argument in the source; the app has widgets."},
+    "S2": {"status": "absent", "evidence": "grep -rliIE 'fallback (org|target)|backup org|primary target|hedge' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S3": {"status": "absent", "evidence": "grep -rliIE 'roadmap|phase|step-by-step|week [0-9]' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S4": {"status": "absent", "evidence": "grep -rliIE 'switch (org|target)|pivot' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S5": {"status": "absent", "evidence": "grep -rliIE '(my|your|own) (prs|pull requests)|contributions of' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S6": {"status": "absent", "evidence": "grep -rliIE 'stipend|project size|175|350 ?h|hours' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S7": {"status": "absent", "evidence": "grep -rliIE 'proposal' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S8": {"status": "absent", "evidence": "grep -rliIE 'proposal' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S9": {"status": "absent", "evidence": "grep -rliIE 'preflight|pre-submi|before (you )?submit' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P1": {"status": "observed", "evidence": "ls data/raw data/processed -> organizations.json, train_snapshots.csv, predict_2027_features.csv, predictions_2027.csv; later steps reuse them", "note": ""},
+    "P2": {"status": "absent", "evidence": "grep -rniE 'snapshot' -> training rows per target year in build_features.py; no stored copies of the data by date", "note": ""},
+    "P3": {"status": "absent", "evidence": "grep -rliIE 'etag|if-none-match|if-modified-since|incremental|last_sync' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "The importer downloads the whole 14.7 MB file each time."},
+    "P4": {"status": "absent", "evidence": "grep -rliIE 'source_url|evidence|lastChecked|observed_at|fetched_at|as_of' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P5": {"status": "absent", "evidence": "grep -rniE 'confidence' -> 1 hit, README.md:184 calls prob_2027 'model confidence'; no separate confidence value", "note": ""},
+    "P6": {"status": "absent", "evidence": "grep -rliIE 'notification|telegram|webhook|rss|newsletter|subscribe' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P7": {"status": "observed", "evidence": "grep -rnE 'requests\\.(post|put|patch|delete)' -> 0 hits; the only request is a GET to api.gsocorganizations.dev", "note": ""},
+    "X1": {"status": "observed", "evidence": "python scripts/build_features.py; python scripts/train_model.py; python scripts/recommend.py -> all exit 0", "note": "Scripts without arguments."},
+    "X2": {"status": "absent", "evidence": "grep -rliIE 'modelcontextprotocol|mcp' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "X3": {"status": "absent", "evidence": "grep -rliIE 'SKILL\\.md' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "X4": {"status": "documented_only", "evidence": "app.py (Streamlit): probability filter, category and technology pickers, weight sliders, semantic search", "note": "Not run: it imports sentence-transformers, whose PyTorch dependency is over the 200 MB download limit."},
+    "X5": {"status": "absent", "evidence": "README.md documents a local run only; no hosted link", "note": ""},
+    "X6": {"status": "absent", "evidence": "README.md documents a manual clone, environment, package list and three scripts; there is no requirements file, lock file or package metadata", "note": ""},
+    "X7": {"status": "not_applicable", "evidence": "not an agent tool", "note": ""},
+    "X8": {"status": "observed", "evidence": "inspect.signature(recommend_orgs) -> (df, min_prob=0.65, categories=None, preferred_techs=None, interest_keywords=None, prob_weight=0.5, tech_weight=0.3, keyword_weight=0.2, top_n=15)", "note": "Function arguments; the app exposes the same weights as sliders (not run)."},
+    "X9": {"status": "observed", "evidence": "ran on Linux (WSL Ubuntu, Python 3.12)", "note": "Windows and macOS not tried."},
+    "X10": {"status": "observed", "evidence": "full pipeline ran with no token; it never contacts GitHub", "note": ""},
+    "X11": {"status": "absent", "evidence": "git ls-files | grep -iE 'test' -> 0 files", "note": ""},
+    "X12": {"status": "absent", "evidence": "grep -rniE 'git clone' -> 1 hit, README.md install step; no beginner material", "note": ""}
+  },
+  "forecast_method": {
+    "predicts": "P(organisation is on the target year's GSoC list) for every organisation with at least one earlier year. 514 organisations for 2027.",
+    "data_years": "Participation 2016-2026. Training rows for targets 2020-2026 (2,958 rows, 38.8% positive).",
+    "model": "HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=20, random_state=42) on 15 features: category, number of technologies and topics, four technology flags, total appearances, appearance rate, took part last year, years since last, two streaks, counts over the last 2 and 3 years.",
+    "outputs_are_probabilities": "Yes, raw predict_proba. No calibration step.",
+    "backtested": "One held-out year (2026).",
+    "claim_holds": "Roughly. README: ROC AUC ~0.94, 519 candidates, 2,981 rows. My run on today's data: 0.9291, 514 and 2,958. The 'calibrated' claim has nothing behind it in the code, though the 2026 holdout is close (Brier 0.0985, calibration error 0.040; mean prediction/observed rate per tenth: .016/.035, .146/.250, .246/.333, .345/.333, .449/.364, .546/.714, .649/.708, .752/.667, .862/.883, .933/.884).",
+    "leaks_future_data": "Slightly. Participation features stop before the target year. Category, technology and topic features come from today's record, which merges later years and later renames. Effect is small: 2026 AUC .9291 with them, .9241 without.",
+    "rolling_backtest": "My run: train on targets 2020..T-1, score T. Model AUC/Brier | history features only | last year's participation alone. 2021 n=360 .8907/.1369 | .8729/.1361 | .8280/.1415. 2022 n=400 .8973/.1253 | .8990/.1279 | .8261/.1427. 2023 n=433 .9136/.1240 | .9048/.1206 | .8453/.1311. 2024 n=452 .9273/.1015 | .9222/.1062 | .8674/.1105. 2025 n=486 .9243/.0999 | .9173/.1020 | .8852/.1011. 2026 n=500 .9291/.0985 | .9241/.0988 | .8686/.1076.",
+    "extract_2027": [
+      "mkdir -p data/raw && (cd scripts && python importer.py)",
+      "python scripts/build_features.py",
+      "python scripts/train_model.py",
+      "cut -d, -f1,2,20 data/processed/predictions_2027.csv   # name can contain commas; read the file with a CSV parser"
+    ],
+    "extract_2027_note": "Needs pandas, scikit-learn, requests; no token. File: data/processed/predictions_2027.csv, columns name and prob_2027. On 2026-12-25 with scikit-learn 1.10.0: input sha256 6e6e242e89d7caa0403dc9ab070a01250abdb46c270927af47707c53fdee2b41, output sha256 fcaca21e4e1d86e0b2f9d22ee2cc863811f310fefc0cc0126ef7683a907aa3f5. The upstream file changes, so keep a copy of the input on the recording day.",
+    "past_years": "Yes. Call build_snapshot(orgs, T) from build_features.py for each year and fit on rows with target_year < T. Drop category, technology and topic features for a version free of later information."
+  },
+  "extra": [
+    "Semantic search over organisation descriptions with a sentence-embedding model in app.py (not run).",
+    "Category filter and adjustable weights between return probability, technology and semantic fit in the app (not run)."
+  ],
+  "strengths": [
+    "The strongest participation forecaster found: AUC .891-.929 and Brier .099-.137 in my rolling backtest, ahead of 'was it there last year' in every year.",
+    "Real probabilities for all 514 past organisations, in a CSV that is easy to extract.",
+    "Combines return probability with skill match in one ranking.",
+    "Fast and repeatable: features, training and recommendation take 12 s together with no token, and a second run gives the same file hash."
+  ],
+  "defects": [
+    {
+      "summary": "The documented first step fails from the repository root.",
+      "evidence": "python scripts/importer.py -> FileNotFoundError: [Errno 2] No such file or directory: '../data/raw/organizations.json'. The script uses paths relative to scripts/, and data/raw is not in the repository. explore.py and verifier.py have the same problem.",
+      "severity": "medium"
+    },
+    {
+      "summary": "README says 'calibrated' probabilities; the code has no calibration step, metric or plot.",
+      "evidence": "grep -rniE 'calibrat|brier' --include=*.py -> 0 hits; README.md:13, :178.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The README example output is not from the model.",
+      "evidence": "It shows TensorFlow with a 10-year streak, 0 years since last and probability 0.987. In the tool's own data TensorFlow took part in 2019-2023 only.",
+      "severity": "medium"
+    },
+    {
+      "summary": "Validation is one year with no baseline, so the reader cannot see how little the model adds.",
+      "evidence": "train_model.py holds out 2026 only. Participation in the previous year alone reaches AUC 0.869 on the same rows.",
+      "severity": "low"
+    },
+    {
+      "summary": "Current tags and categories are used as if known in past years.",
+      "evidence": "build_features.py reads technologies, topics and category from today's merged record for every snapshot.",
+      "severity": "low"
+    },
+    {
+      "summary": "Brand-new organisations are never mentioned as a gap.",
+      "evidence": "14 of 183 participants in 2026 had no earlier year and could not be scored; the README does not say so.",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "One training row per organisation and target year, with history features cut off before the target (scripts/build_features.py, MIT).",
+    "Mixing return probability with skill fit using weights the user can move (scripts/recommend.py, app.py, MIT)."
+  ],
+  "needs_token": [],
+  "safety_notes": [
+    "One GET request to api.gsocorganizations.dev; no credentials, no telemetry. Writes only under data/.",
+    "app.py downloads the all-MiniLM-L6-v2 model from Hugging Face on first run (not run)."
+  ],
+  "injection_attempts": []
+}

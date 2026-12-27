@@ -1,0 +1,29 @@
+{
+  "note": "Four people of ../people.json with the prompts of the first comparison.",
+  "tasks": {
+    "N1": {
+      "kind": "recommendation",
+      "profile": "gita",
+      "favours": "none",
+      "wording": "open"
+    },
+    "N2": {
+      "kind": "recommendation",
+      "profile": "hugo",
+      "favours": "none"
+    },
+    "N3": {
+      "kind": "recommendation",
+      "profile": "ines",
+      "favours": "none",
+      "wording": "open"
+    },
+    "N4": {
+      "kind": "recommendation",
+      "profile": "kaio",
+      "favours": "none"
+    }
+  },
+  "open_prompt": "{PROFILE} I want to take part in Google Summer of Code 2027. Which projects should I aim for? Recommend at most three, name the repositories I should work in, and give me something concrete to start with in each. Explain your choice and link your sources.",
+  "recommendation_prompt": "{PROFILE} I want to take part in Google Summer of Code 2027. Recommend at most three organisations, naming the exact repository in each. For each one give: why it fits me, how likely it is to take part in 2027, how it treats newcomers' pull requests, its rules on AI use and early contact, and one open issue I could start with that nobody has taken. Say what you are unsure about. Link your sources."
+}

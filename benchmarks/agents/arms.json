@@ -1,0 +1,73 @@
+{
+  "note": "The four arms of PROTOCOL.md section 8. `source` and `commit` are what is installed in the sandbox. `instructions` is the tool's own agent document, given to the model unchanged. `files` limits what is copied, because the rest of this repository holds the tasks, the answer key and the rubric. `setup` is the one-time setup its documents ask for, done before the clock starts and timed separately. `names` are removed from answers before judging.",
+  "model": {
+    "claude": "claude-sonnet-5-5",
+    "codex": "the default model of Codex CLI on the day, recorded in each result"
+  },
+  "arms": {
+    "A0": {
+      "tool": null,
+      "names": []
+    },
+    "A1": {
+      "tool": "git-into-gsoc",
+      "source": "https://github.com/anandkaranubc/git-into-gsoc",
+      "commit": "e60c3a5c1d4d3e7a17019ed1058de1422e14555a",
+      "setup": [
+        "uv tool install --python 3.12 /work/tool",
+        "git-into-gsoc --version"
+      ],
+      "instructions": "/work/tool/skills/git-into-gsoc/SKILL.md",
+      "names": [
+        "git-into-gsoc",
+        "git_into_gsoc",
+        "gsoc_[a-z_]+",
+        "gitintogsoc\\.me[^\\s)\\]]*",
+        "anandkaranubc",
+        "GIG_[A-Z_]+",
+        "(?-i:`gsoc [a-z][^`\\n]*`)",
+        "(?-i:(?<![^\\n]) *(?:\\$ )?gsoc [a-z][^\\n]*)"
+      ]
+    },
+    "A2": {
+      "tool": "contrib-scout",
+      "source": "https://github.com/rabbive/contrib-scout",
+      "commit": "fa62bab49442c36d5ef4380e41ae8d3c43138845",
+      "setup": [],
+      "instructions": "/work/tool/SKILL.md",
+      "names": [
+        "contrib-scout",
+        "rabbive",
+        "definitelynotchirag",
+        "should-i-contribute",
+        "pr_census(?:\\.py)?",
+        "issue_inventory(?:\\.py)?",
+        "gsoc_orgs(?:\\.py)?",
+        "hacktoberfest_[a-z]+(?:\\.py)?",
+        "screen\\.py"
+      ]
+    },
+    "A3": {
+      "tool": "gsoc-radar",
+      "source": "this repository",
+      "commit": "recorded in each result",
+      "files": [
+        "pyproject.toml",
+        "README.md",
+        "src"
+      ],
+      "setup": [
+        "uv tool install --python 3.12 /work/tool",
+        "gsoc-radar update"
+      ],
+      "instructions": "/work/tool/src/gsoc_radar/data/skill/SKILL.md",
+      "names": [
+        "gsoc-radar",
+        "gsoc_radar",
+        "GSoC Radar",
+        "GSOC_RADAR_[A-Z_]+",
+        "\\bRadar\\b"
+      ]
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "repo": "S3DFX-CYBER/FindMyGSoC",
+  "commit": "5848093a8cf0cae8b1e522f60c6c1450a9b3a5d8",
+  "licence": "Apache-2.0",
+  "audited_at": "2026-12-26T01:27:00Z",
+  "kind": "Website for finding one of the 184 organisations of GSoC 2026: filters, skill match, ideas links, daily good-first-issue feed, mentors, accepted projects, 2027 timeline and a proposal editor. Static pages plus two edge functions.",
+  "ran": true,
+  "how_run": "WSL sandbox, private copy, Node 26.15.1, no token. npm ci (42 MB); npm test; npm run lint; npm run validate:data. The app page was driven in jsdom with the repository's own api/github.js and api/gfi.js behind it (own script, no real browser, so layout was not judged). The deployed site and its two endpoints were read with single GET requests. The scheduled data workflows were read, not run.",
+  "gsoc_specific": true,
+  "cells": {
+    "F1": {"status": "absent", "evidence": "grep -rniE 'probab|predict|forecast' index.html landing.html src/js -> 3 hits, all advice text ('highest-probability fit'); no organisation forecast", "note": ""},
+    "F2": {"status": "absent", "evidence": "grep -rniE 'calibrat|brier|confidence interval' over source and docs -> 0 hits", "note": "No forecast to qualify."},
+    "F3": {"status": "absent", "evidence": "grep -rniE 'backtest|roc_auc|holdout' over source and docs -> 0 hits", "note": ""},
+    "F4": {"status": "observed_defect", "evidence": "openModal('Wagtail') in jsdom -> '5 Years In', '2022 First Year', 'BADGE Growing Org'. Compared with api.gsocorganizations.dev: the year count is equal for 132 organisations, different for 48, unmatched for 4; ns-3 shows 5 (10), Pharo 3 (6), TARDIS 5 (8), Zulip 9 (11)", "note": "Only a count and a first year, never the list of years, and a quarter of the counts are wrong."},
+    "F5": {"status": "absent", "evidence": "grep -rniE 'likely (theme|project)|theme' index.html src/js docs -> only colour themes", "note": ""},
+    "F6": {"status": "absent", "evidence": "grep -rniE 'trend|streak|declin' index.html src/js -> visit streak badges, and a 'trending' section in src/js/app.js, which no page loads", "note": ""},
+    "D1": {"status": "observed", "evidence": "scripts/orgs.js -> 184 organisations: the 183 on Google's 2026 programme endpoint plus AFLplusplus; the page header reads '184' (footerOrgCount=184)", "note": "2026 only. 15 slugs differ from Google's, so those programme links are wrong (see defects)."},
+    "D2": {"status": "observed", "evidence": "data/projects-2026.json -> 1,096 accepted 2026 projects with mentors, technologies and code links; the Wagtail window lists '4 Accepted projects' with links", "note": "2026 only. Project size is filled in for 7 of 1,096."},
+    "D3": {"status": "observed_defect", "evidence": "scripts/orgs.js gives each organisation one 'github' value: 'AOSSIE-Org/Agora-Blockchain' for AOSSIE, 'HSF/hsf.github.io' for CERN-HSF. src/js/app.js:118 UMBRELLA_ORGS falls back to the owner page, but no page loads that file", "note": "One repository per organisation, and for umbrellas it is often a website or a single project. Accepted projects do link to the code they changed."},
+    "D4": {"status": "observed", "evidence": "app in jsdom -> '2027 Timeline JAN 18, 2027 Org Applications Open ...', countdown 'Until: Org Applications Open 23d 16h 42m'. 15 dates, all equal to Google's 2027 timeline page; npm test has a schedule test that pins them", "note": "Dates are right. The rules text is wrong in one place: 'up to 3 proposals' (see defects)."},
+    "D5": {"status": "observed", "evidence": "openModal('Wagtail') -> ideas link; data/project-facts.json holds what was read from 131 ideas pages, each with source and fetchedAt", "note": "Links are for 2026 pages. scripts/validate-ideas-urls.js checks the links; not run (184 requests)."},
+    "R1": {"status": "absent", "evidence": "grep -rniE 'response time|time to first|review time|median' over source -> 1 hit, SECURITY.md on vulnerability reports", "note": ""},
+    "R2": {"status": "absent", "evidence": "grep -rniE 'newcomer|first[- ]time contributor' -> a 'Newcomers' filter for organisations with few years, nothing on pull requests", "note": ""},
+    "R3": {"status": "absent", "evidence": "grep -rn 'author_association' -> only .github/scripts/generate-leaderboard-comment.js, for its own repository", "note": ""},
+    "R4": {"status": "absent", "evidence": "grep -rniE 'censor|kaplan|survival|merge rate' over source and docs -> 0 hits", "note": ""},
+    "R5": {"status": "absent", "evidence": "grep -rniE 'gini|bus factor|concentration' over source (organisation text excluded) -> 0 hits", "note": ""},
+    "R6": {"status": "absent", "evidence": "docs/TECHNICAL.md says the 'competition' label (chill, moderate, hot) was removed because it was a guess; the live modal has no such field", "note": "The landing page still advertises it (see defects). The label is still in scripts/orgs.js."},
+    "R7": {"status": "absent", "evidence": "grep -rniE 'ai[ _-]policy' src/js index.html api scripts data -> 0 hits; AI_POLICY.md is about contributing to this repository", "note": ""},
+    "R8": {"status": "absent", "evidence": "grep -rniE 'ai[ _-]policy' src/js index.html api scripts data -> 0 hits", "note": ""},
+    "R9": {"status": "absent", "evidence": "grep -rniE 'before you write|contact mentors' index.html -> one fixed etiquette block (index.html:4642), same text for every organisation", "note": "General advice plus the organisation's channel ('Where to ask'), not a rule read from the organisation."},
+    "I1": {"status": "observed", "evidence": "app in jsdom with the live feed -> 6 cards, e.g. 'external links without protocol broken for works internetarchive/openlibrary Good First Issue 4 comments', 'Last updated: 15 hours ago'. Live /data/issues.json: 123 issues from 55 organisations, 183 checked, updated 2026-12-25T10:10:55Z", "note": "The page shows only the first 6 of 123. One repository per organisation, at most 3 issues each, updated within a year; 128 organisations have none."},
+    "I2": {"status": "observed_defect", "evidence": "scripts/fetch-issues.js drops assigned issues (tests/fetch-issues.test.js passes). It does not look for linked pull requests or claims in comments: the feed offers an oppia/oppia issue with 177 comments as open work", "note": "Partial: assignee only."},
+    "I3": {"status": "absent", "evidence": "scripts/fetch-issues.js searches the label 'good first issue' only", "note": ""},
+    "I4": {"status": "absent", "evidence": "docs/TECHNICAL.md: guessed 'codebase' difficulty levels were taken out of the interface; issue cards show labels and comment count only", "note": "Leaving guesses out is a point in its favour."},
+    "I5": {"status": "absent", "evidence": "grep -rniE 'gitlab.com/api|bugzilla|atlassian|gerrit' api scripts src/js index.html -> 0 hits", "note": "Organisations hosted on GitLab or elsewhere get no issues."},
+    "E1": {"status": "absent", "evidence": "grep -rniE 'tree-sitter|call graph|dependency graph' api scripts src/js -> 0 hits", "note": ""},
+    "E2": {"status": "absent", "evidence": "grep -rniE 'prerequisite|learning path' over source and docs -> 0 hits", "note": ""},
+    "E3": {"status": "absent", "evidence": "grep -rnE 'git clone|docker (build|run)' api scripts src/js -> 0 hits", "note": ""},
+    "E4": {"status": "absent", "evidence": "grep -rnE 'docker (build|run)|bubblewrap|podman' api scripts src/js -> 0 hits", "note": ""},
+    "E5": {"status": "absent", "evidence": "grep -rniE 'reproduc' api scripts src/js -> 0 hits", "note": ""},
+    "S1": {"status": "observed", "evidence": "app in jsdom, resume text 'Python, Django, React, web accessibility' -> Django Software Foundation 60%, SageMath 58%, SymPy 58%, each with reasons. With GitHub user 'torvalds' and the deployed endpoint -> VideoLAN 55% 'Strong stack match: c ... GSoC Veteran (11 years)'", "note": "Rule in src/js/recommender.js: language up to 40, topic 30, activity 15, experience and size 25, bonus 10 for 10+ years or 5 for 5+. Runs in the browser; the resume is pasted or a .txt file. Labelled 'AI-Powered', but it is fixed rules."},
+    "S2": {"status": "absent", "evidence": "grep -rniE 'backup org|fallback org|primary target|hours per week' index.html src/js -> 0 hits", "note": ""},
+    "S3": {"status": "absent", "evidence": "grep -rniE 'roadmap|week-by-week|milestone plan' index.html src/js -> a fixed five-part guide (choose, contribute, proposal, coding period) that is the same for everyone", "note": "No plan with dates or steps for the user's own organisations."},
+    "S4": {"status": "absent", "evidence": "grep -rniE 'switch (org|target)|drop this org' index.html src/js -> 0 hits", "note": ""},
+    "S5": {"status": "absent", "evidence": "grep -rniE '(my|your) (prs|pull requests|contributions)' index.html src/js -> 0 hits on tracking", "note": "Has a watchlist with a short insight text, recently viewed organisations and activity badges, all in localStorage."},
+    "S6": {"status": "observed_defect", "evidence": "filter 'Small (90 hours)' -> 11 organisations; the AnkiDroid window shows a stated 175 h. The guide gives stipends as $1,500-6,600, while Google's 2027 range starts at $750 for small projects", "note": "Sizes are shown only when the ideas page states them: 34 of 184 organisations. The stipend floor is out of date."},
+    "S7": {"status": "observed", "evidence": "openProposalBuilder('AnkiDroid') -> editor with a 948-character template ('# GSoC 2026 Proposal: [Project Title] ... ## 2. Abstract ... ## 3. Architecture and Implementation'), live preview, link to real accepted AnkiDroid proposals; export wrote GSoC_Proposal_AnkiDroid.md (957 bytes)", "note": "One template for all organisations and its title still says 2026. PDF export not run. Links to 39 real accepted proposals for 32 organisations. It does not check the text."},
+    "S8": {"status": "absent", "evidence": "grep -niE 'ai[ _-]policy|chatgpt|ai-generated' index.html -> 0 hits", "note": ""},
+    "S9": {"status": "absent", "evidence": "grep -rniE 'pre-?submi|self-review|review your diff' index.html src/js -> 1 hit, guide text on sharing a proposal draft with a mentor", "note": ""},
+    "P1": {"status": "observed", "evidence": "drafts, watchlist and recently viewed organisations are in localStorage (keys seen: gssoc_badges, recentlyViewedOrgs); npm test -> cache and service-worker tests pass", "note": "sw.js gives offline use of visited pages. Not run in a real browser."},
+    "P2": {"status": "absent", "evidence": "grep -rniE 'compare .*date|changed since|history of' scripts src/js -> 0 hits; the feed is overwritten each day", "note": ""},
+    "P3": {"status": "absent", "evidence": "grep -rniE 'if-none-match|if-modified-since' api scripts -> 0 hits; every run fetches everything again", "note": ""},
+    "P4": {"status": "observed", "evidence": "data/project-facts.json and data/mentors.json carry source and fetchedAt per organisation; the issue list shows 'Last updated: 15 hours ago'", "note": "Per organisation, not per claim. Mentor data was fetched between May and July 2026."},
+    "P5": {"status": "absent", "evidence": "grep -rniE 'confidence' src/js scripts index.html -> only an internal filter for chat links in the mentor scraper", "note": ""},
+    "P6": {"status": "absent", "evidence": "grep -rniE 'notify|webhook|subscribe' index.html src/js api -> 0 hits for users", "note": "A calendar countdown is shown on the page."},
+    "P7": {"status": "observed", "evidence": "api/github.js, api/gfi.js and scripts/fetch-issues.js send GET requests only; live /api/github?repo=zulip/zulip -> 200 {\"stars\":26556,...,\"lastCommit\":\"14d ago\",\"activity\":\"moderate\"}", "note": "Its GitHub workflows write to its own repository only."},
+    "X1": {"status": "absent", "evidence": "package.json has no 'bin' entry; scripts/ holds maintenance jobs", "note": ""},
+    "X2": {"status": "absent", "evidence": "grep -rniE 'modelcontextprotocol|mcp[-_ ]server' -> 0 hits", "note": ""},
+    "X3": {"status": "absent", "evidence": "find . -iname 'SKILL.md' -> 0 files; AGENTS.md is for people changing this repository", "note": ""},
+    "X4": {"status": "observed", "evidence": "app page in jsdom, 0 page errors: search 'haskell' -> 1 result (Haskell.org), filters, windows, comparison table Wagtail/Zulip, issue cards, proposal editor. Live https://findmygsoc.vercel.app/ and /app -> 200", "note": "Two sort options and the live-stats button do not do what they say (see defects)."},
+    "X5": {"status": "observed", "evidence": "curl https://findmygsoc.vercel.app/app -> 200; /data/issues.json -> 200, updated 2026-12-25T10:10:55Z", "note": ""},
+    "X6": {"status": "not_applicable", "evidence": "", "note": "A website; nothing to install for users."},
+    "X7": {"status": "absent", "evidence": "No skill, MCP server or agent configuration for users", "note": ""},
+    "X8": {"status": "absent", "evidence": "src/js/recommender.js has fixed weights; no setting in the page", "note": "The user can filter by language, category, size and years."},
+    "X9": {"status": "observed", "evidence": "Linux (WSL, Node 26.15.1): npm ci, npm test and the page in jsdom all ran", "note": "A website, so other systems should work; only Linux was observed."},
+    "X10": {"status": "observed", "evidence": "All page functions above ran with no token; the deployed endpoint answers GitHub username lookups without one from the visitor", "note": "Locally, the username lookup returned 502 once the shared anonymous GitHub limit was used up."},
+    "X11": {"status": "observed", "evidence": "npm test -> 'tests 95, pass 95, fail 0'; npm run lint -> exit 0", "note": "Nine test files read src/js/app.js, which no page loads; the visible app is a second copy inside index.html. npm run validate:data fails (21 errors)."},
+    "X12": {"status": "observed", "evidence": "app page -> five-part guide from choosing an organisation to the first pull request, proposal and stipend, plus 'Where to ask' and 'Before you write' etiquette in every organisation window", "note": "The guide says up to 3 proposals; Google's FAQ says two."}
+  },
+  "extra": [
+    "Mentors and contact channels (chat, mailing list, forum) for 111 of 184 organisations.",
+    "Links to 39 real accepted proposals for 32 organisations, from an MIT-licensed archive.",
+    "Side-by-side comparison of organisations, watchlist, badges, print and PDF export of the proposal.",
+    "Works offline for visited pages through a service worker."
+  ],
+  "strengths": [
+    "Official 2027 dates, equal to Google's page on all 15 entries and pinned by a test.",
+    "A free daily feed of unassigned good first issues across 183 organisations with no token and no install.",
+    "1,096 accepted 2026 projects with mentors and code links, and links to real accepted proposals.",
+    "Guessed difficulty and competition labels were taken out of the app; project size is shown only when an ideas page states it, with source and date.",
+    "Skill match from a resume or a GitHub username, with reasons, running in the browser.",
+    "95 passing tests, script integrity hashes, and data jobs that refuse to publish when too many fetches fail."
+  ],
+  "defects": [
+    {
+      "summary": "'Fetch Live Stats' in every organisation window shows random numbers, not GitHub data.",
+      "evidence": "index.html:6702 '// Since no token, we simulate random but realistic growth', then Math.random() for stars and issues. Three clicks on Wagtail gave 4.8k/966/16, 3.1k/628/34 and 1.0k/203/10 (stars/forks/issues), activity always 'High', button text 'Stats Updated!', no network request. The same lines are in the deployed page.",
+      "severity": "high"
+    },
+    {
+      "summary": "Sorting by 'GitHub Stars' or 'Good First Issues' does nothing.",
+      "evidence": "index.html:6383-6384 sort on org._gh, which the page never sets. In jsdom both sorts returned the same A-Z order: 52 North, AboutCode, Accord Project, AFLplusplus, Alaska, AnkiDroid.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The guide says a contributor may send up to 3 proposals; the limit is 2.",
+      "evidence": "index.html, twice: 'Google allows up to 3 proposals'. Google's FAQ, updated 2026-12-03: 'Yes, up to two, but only one can be accepted.'",
+      "severity": "medium"
+    },
+    {
+      "summary": "Years of participation are wrong for 48 of 180 comparable organisations.",
+      "evidence": "scripts/orgs.js against api.gsocorganizations.dev: ns-3 5 (10), Pharo 3 (6), TARDIS 5 (8), AboutCode 7 (9), Zulip 9 (11). First year differs for 13. The skill match gives points for these counts.",
+      "severity": "medium"
+    },
+    {
+      "summary": "Menu text from GitHub pages is stored as project titles.",
+      "evidence": "data/project-facts.json: 456 of 2,044 titles are page furniture such as 'Navigation Menu', 'Repository navigation', 'Footer'; 97 of 131 organisations are affected.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The repository's own data check fails at the pinned commit.",
+      "evidence": "npm run validate:data -> exit 1, 21 errors in data/mentors.json, e.g. 'MariaDB.mentors[3].githubUrl - expected a string'. The file also has 'login' and 'null' as mentor names.",
+      "severity": "low"
+    },
+    {
+      "summary": "Tests cover a copy of the app that no page loads.",
+      "evidence": "Nine test files read src/js/app.js; no HTML file has a script tag for it. The random-stats function exists only in index.html, so the tests cannot see it.",
+      "severity": "medium"
+    },
+    {
+      "summary": "15 organisation slugs differ from Google's, so their programme links point to the wrong address.",
+      "evidence": "brlcad (brl-cad), cernhsf, dorars, fortranlang, ml4sci, qcdevs, gnu-project, wikimedia-foundation and others, compared with the 2026 programme endpoint.",
+      "severity": "low"
+    },
+    {
+      "summary": "The landing page still sells filters that were removed as guesses.",
+      "evidence": "landing.html:357, 359, 448 mention filtering by codebase complexity and competition; docs/TECHNICAL.md says both were removed.",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "A test that pins every programme date to the official schedule (tests/timeline.test.js, Apache-2.0).",
+    "Refusing to publish a new data file when too many fetches failed (scripts/fetch-issues.js, Apache-2.0).",
+    "Showing project size only when the ideas page states it, with source and fetch date (scripts/extract-project-facts.js, Apache-2.0).",
+    "Linking each organisation to real accepted proposals (data/accepted-proposals.json, Apache-2.0)."
+  ],
+  "needs_token": [
+    "The daily issue job uses a repository token in GitHub Actions; not run here. Its published output was read instead."
+  ],
+  "safety_notes": [
+    "GET requests only towards GitHub. A GitHub username typed by the visitor goes to the site's own edge function; resume text stays in the browser.",
+    "Loads Tailwind from a CDN without a fixed version, and organisation logos from third parties; the deployed site has Vercel speed measurement.",
+    "Drafts and watchlist are kept in localStorage. No sign-in."
+  ],
+  "injection_attempts": []
+}

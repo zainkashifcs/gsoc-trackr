@@ -1,0 +1,27 @@
+# Founding snapshot, brief and personal profile. Never commit: contains the user's
+# personal details and absolute paths. Integrity is tracked by provenance/founding-2027.sha256
+private/
+
+# Third-party competitor checkouts, sandboxes and build trees
+.work/
+
+# Local state
+*.sqlite
+*.sqlite-*
+*.db
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/

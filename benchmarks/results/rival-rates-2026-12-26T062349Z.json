@@ -1,0 +1,140 @@
+{
+ "kind": "rival-rates",
+ "at": "2026-12-26T06:23:49Z",
+ "commit": "ba4a764ab18a24f5f3ee6a8825f2ad1b21ab1936",
+ "uncommitted": [],
+ "protocol_sha256": "4a94fb488614e183a481d184407509f6fc49397e94641572ebd1ffa0261d2d2e",
+ "seconds": 3063.5,
+ "note": "rabbive census with the no-scope token, same reference as Radar's newcomer run",
+ "result": {
+  "tool": "rabbive/contrib-scout",
+  "reference_sha256": "f20514e50da3cac04093984cf1e79be2b03d82ce0ab8ec7f96a09390ad0ce130",
+  "census": {
+   "root-project/root": {
+    "window": {
+     "start": "2026-06-01",
+     "end": "2026-12-20",
+     "days": 202,
+     "basis": "closed_at, half-open UTC"
+    },
+    "invariant": {
+     "aggregate": 1959,
+     "fetched": 1959,
+     "drift": 0.0,
+     "ok": true
+    },
+    "truncated": false,
+    "bots_excluded": 0,
+    "first_timers": {
+     "definition": "no merged PR in this repo before the author's earliest PR in window",
+     "true_first_timers": 81,
+     "their_merged": 53,
+     "their_merge_rate": 65.4,
+     "returning_contributors": 38,
+     "raw_association_firsttimers": 0,
+     "note": "compare true_first_timers against raw_association_firsttimers — the gap is the read-time relabelling bias"
+    }
+   },
+   "lfortran/lfortran": {
+    "error": "exit 1",
+    "output": "_census.py\", line 390, in <module>\n    main()\n  File \"/work/tool/scripts/pr_census.py\", line 352, in main\n    items, truncated = census(repo, start, end, ckpt, resume=not args.no_resume)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/tool/scripts/pr_census.py\", line 130, in census\n    _save_ckpt(ckpt_path, repo, start, end, done, items)\n  File \"/work/tool/scripts/pr_census.py\", line 139, in _save_ckpt\n    os.replace(tmp, path)\nFileNotFoundError: [Errno 2] No such file or directory: '/work/tmp/census.json.ckpt.tmp' -> '/work/tmp/census.json.ckpt'\n"
+   },
+   "TheHPXProject/hpx": {
+    "error": "exit 1",
+    "output": "_census.py\", line 390, in <module>\n    main()\n  File \"/work/tool/scripts/pr_census.py\", line 352, in main\n    items, truncated = census(repo, start, end, ckpt, resume=not args.no_resume)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/tool/scripts/pr_census.py\", line 130, in census\n    _save_ckpt(ckpt_path, repo, start, end, done, items)\n  File \"/work/tool/scripts/pr_census.py\", line 139, in _save_ckpt\n    os.replace(tmp, path)\nFileNotFoundError: [Errno 2] No such file or directory: '/work/tmp/census.json.ckpt.tmp' -> '/work/tmp/census.json.ckpt'\n"
+   },
+   "vgvassilev/clad": {
+    "error": "exit 1",
+    "output": "_census.py\", line 390, in <module>\n    main()\n  File \"/work/tool/scripts/pr_census.py\", line 352, in main\n    items, truncated = census(repo, start, end, ckpt, resume=not args.no_resume)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/tool/scripts/pr_census.py\", line 130, in census\n    _save_ckpt(ckpt_path, repo, start, end, done, items)\n  File \"/work/tool/scripts/pr_census.py\", line 139, in _save_ckpt\n    os.replace(tmp, path)\nFileNotFoundError: [Errno 2] No such file or directory: '/work/tmp/census.json.ckpt.tmp' -> '/work/tmp/census.json.ckpt'\n"
+   },
+   "AIDASoft/podio": {
+    "error": "exit 0",
+    "output": " 41)\n  [93/202] 2026-09-01: +0 (total 41)\n  [94/202] 2026-09-02: +4 (total 45)\n  ! 403 — sleeping 23s (retry 1/5)\n  [95/202] 2026-09-03: +0 (total 45)\n  [96/202] 2026-09-04: +0 (total 45)\n  [97/202] 2026-09-05: +0 (total 45)\n  [98/202] 2026-09-06: +0 (total 45)\n  [99/202] 2026-09-07: +0 (total 45)\n  [100/202] 2026-09-08: +0 (total 45)\n  [101/202] 2026-09-09: +0 (total 45)\n  [102/202] 2026-09-10: +0 (total 45)\n  [103/202] 2026-09-11: +0 (total 45)\n  [104/202] 2026-09-12: +0 (total 45)\n  [105/202] 2026-09-13: +0 (total 45)\n  [106/202] 2026-09-14: +4 (total 49)\n  ! 403 — sleeping 25s (retry 1/5)\n"
+   },
+   "p4lang/behavioral-model": {
+    "error": "exit 15",
+    "output": "repo=p4lang/behavioral-model window=[2026-06-01, 2026-12-20) slices=202 auth=yes search=30/min ~418s minimum for the census\n  ! 403 — sleeping 23s (retry 1/5)\n"
+   }
+  },
+  "against_reference": {
+   "root-project/root": {
+    "rate": 0.654,
+    "newcomers": 81,
+    "reference": {
+     "of_all_opened": 0.5128205128205128,
+     "of_all_closed": 0.5882352941176471,
+     "newcomers": 78
+    },
+    "absolute_error": {
+     "of_all_opened": 0.14117948717948725,
+     "of_all_closed": 0.06576470588235295
+    }
+   },
+   "lfortran/lfortran": {
+    "rate": null,
+    "newcomers": null,
+    "reference": {
+     "of_all_opened": 0.21428571428571427,
+     "of_all_closed": 0.47368421052631576,
+     "newcomers": 42
+    },
+    "absolute_error": {
+     "of_all_opened": null,
+     "of_all_closed": null
+    }
+   },
+   "TheHPXProject/hpx": {
+    "rate": null,
+    "newcomers": null,
+    "reference": {
+     "of_all_opened": 0.6428571428571429,
+     "of_all_closed": 0.75,
+     "newcomers": 42
+    },
+    "absolute_error": {
+     "of_all_opened": null,
+     "of_all_closed": null
+    }
+   },
+   "vgvassilev/clad": {
+    "rate": null,
+    "newcomers": null,
+    "reference": {
+     "of_all_opened": 0.2972972972972973,
+     "of_all_closed": 0.4583333333333333,
+     "newcomers": 37
+    },
+    "absolute_error": {
+     "of_all_opened": null,
+     "of_all_closed": null
+    }
+   },
+   "AIDASoft/podio": {
+    "rate": null,
+    "newcomers": null,
+    "reference": {
+     "of_all_opened": 0.4166666666666667,
+     "of_all_closed": 1.0,
+     "newcomers": 12
+    },
+    "absolute_error": {
+     "of_all_opened": null,
+     "of_all_closed": null
+    }
+   },
+   "p4lang/behavioral-model": {
+    "rate": null,
+    "newcomers": null,
+    "reference": {
+     "of_all_opened": 0.5384615384615384,
+     "of_all_closed": 0.7777777777777778,
+     "newcomers": 13
+    },
+    "absolute_error": {
+     "of_all_opened": null,
+     "of_all_closed": null
+    }
+   }
+  }
+ }
+}

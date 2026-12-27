@@ -1,0 +1,350 @@
+{
+  "repo": "ManasBhaintwal/gsoc-repo-recommender",
+  "commit": "e92d0f11f6ef7d79e4ad171a212abb3a14fdaaa2",
+  "licence": "Apache-2.0",
+  "audited_at": "2026-12-26T00:53:18Z",
+  "kind": "Early back-end skeleton (FastAPI and Postgres) for an 'AI-driven' organisation and repository recommender; the recommending, scoring and web parts named in the README are not there.",
+  "ran": true,
+  "how_run": "WSL sandbox, private copy, committed .env file deleted unread, embedded Postgres (pgserver) loaded with the project's own schema.sql. Called the org-collector, repo-analytics and user-profile services with FastAPI's TestClient, called fetch_master_orgs, fetch_yearly_orgs and upsert_org directly, and started user-profile-service with uvicorn from the three plausible folders.",
+  "gsoc_specific": true,
+  "cells": {
+    "F1": {
+      "status": "absent",
+      "evidence": "grep -rniE 'probab|predict|score|sklearn' backend --include=*.py --include=*.sql -> 0 relevant hits; ls backend -> org-collector-service, repo-analytics-service, repo-collector-service, user-profile-service, database; the README's scoring-ml-service, embeddings-rag-service and recommendation-orchestrator do not exist",
+      "note": "README promises a prediction of whether an organisation will take part next year."
+    },
+    "F2": {
+      "status": "absent",
+      "evidence": "ls backend -> org-collector-service, repo-analytics-service, repo-collector-service, user-profile-service, database; the README's scoring-ml-service, embeddings-rag-service and recommendation-orchestrator do not exist",
+      "note": ""
+    },
+    "F3": {
+      "status": "absent",
+      "evidence": "ls backend -> org-collector-service, repo-analytics-service, repo-collector-service, user-profile-service, database; the README's scoring-ml-service, embeddings-rag-service and recommendation-orchestrator do not exist",
+      "note": ""
+    },
+    "F4": {
+      "status": "observed_defect",
+      "evidence": "upsert_org(first 2024 organisation) on the project's own schema -> UndefinedColumn: column \"description_html\" of relation \"orgs\" does not exist; GET /orgs/count afterwards -> {\"orgs\": 0}",
+      "note": "The code is written to store years_participated, but nothing can be stored."
+    },
+    "F5": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'theme (forecast|predict|trend)|predict(ed)? (themes|topics)|trending topic' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "F6": {
+      "status": "absent",
+      "evidence": "ls backend -> org-collector-service, repo-analytics-service, repo-collector-service, user-profile-service, database; the README's scoring-ml-service, embeddings-rag-service and recommendation-orchestrator do not exist",
+      "note": ""
+    },
+    "D1": {
+      "status": "observed_defect",
+      "evidence": "fetch_yearly_orgs(2024) -> 195 organisations (correct); storing them fails (see F4) and GET /orgs/ -> 200 {\"status\":\"ok\",\"data\":[]}",
+      "note": "The fetch works for 2016-2024. No interface returns the data."
+    },
+    "D2": {
+      "status": "documented_only",
+      "evidence": "services/org_details.py and upsert_project read past projects from the official archive",
+      "note": "Not run beyond the organisation upsert, which fails first; schema.sql also lacks the columns that upsert_project writes."
+    },
+    "D3": {
+      "status": "absent",
+      "evidence": "read sync_pipeline.py: stores project_code_url per project; no mapping to repositories",
+      "note": ""
+    },
+    "D4": {
+      "status": "absent",
+      "evidence": "grep -rliIE '2027-|february|march (1|3)|timeline' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "D5": {
+      "status": "observed_defect",
+      "evidence": "fetch_yearly_orgs(2024) -> ideas_list_url filled for 195 of 195; schema.sql has no such column, so the upsert fails",
+      "note": ""
+    },
+    "R1": {
+      "status": "absent",
+      "evidence": "curl-equivalent TestClient GET /repos/ -> 200 {'status': 'ok', 'data': []}; repo_analytics/services/github_client.py and all five repo-collector files are 0 bytes",
+      "note": "README claims repository analytics; no code provides it."
+    },
+    "R2": {
+      "status": "absent",
+      "evidence": "curl-equivalent TestClient GET /repos/ -> 200 {'status': 'ok', 'data': []}; repo_analytics/services/github_client.py and all five repo-collector files are 0 bytes",
+      "note": "README claims repository analytics; no code provides it."
+    },
+    "R3": {
+      "status": "absent",
+      "evidence": "curl-equivalent TestClient GET /repos/ -> 200 {'status': 'ok', 'data': []}; repo_analytics/services/github_client.py and all five repo-collector files are 0 bytes",
+      "note": "README claims repository analytics; no code provides it."
+    },
+    "R4": {
+      "status": "absent",
+      "evidence": "curl-equivalent TestClient GET /repos/ -> 200 {'status': 'ok', 'data': []}; repo_analytics/services/github_client.py and all five repo-collector files are 0 bytes",
+      "note": "README claims repository analytics; no code provides it."
+    },
+    "R5": {
+      "status": "absent",
+      "evidence": "curl-equivalent TestClient GET /repos/ -> 200 {'status': 'ok', 'data': []}; repo_analytics/services/github_client.py and all five repo-collector files are 0 bytes",
+      "note": "README claims repository analytics; no code provides it."
+    },
+    "R6": {
+      "status": "absent",
+      "evidence": "curl-equivalent TestClient GET /repos/ -> 200 {'status': 'ok', 'data': []}; repo_analytics/services/github_client.py and all five repo-collector files are 0 bytes",
+      "note": "README claims repository analytics; no code provides it."
+    },
+    "R7": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'ai[ -]?(policy|generated|assisted)|llm policy|generative ai' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "R8": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'ai[ -]?(policy|generated|assisted)|llm policy|generative ai' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "R9": {
+      "status": "absent",
+      "evidence": "grep -rniE 'mentor' backend -> mentor_names stored per project only",
+      "note": ""
+    },
+    "I1": {
+      "status": "absent",
+      "evidence": "curl-equivalent TestClient GET /repos/ -> 200 {'status': 'ok', 'data': []}; repo_analytics/services/github_client.py and all five repo-collector files are 0 bytes",
+      "note": "README claims repository analytics; no code provides it."
+    },
+    "I2": {
+      "status": "absent",
+      "evidence": "curl-equivalent TestClient GET /repos/ -> 200 {'status': 'ok', 'data': []}; repo_analytics/services/github_client.py and all five repo-collector files are 0 bytes",
+      "note": "README claims repository analytics; no code provides it."
+    },
+    "I3": {
+      "status": "absent",
+      "evidence": "curl-equivalent TestClient GET /repos/ -> 200 {'status': 'ok', 'data': []}; repo_analytics/services/github_client.py and all five repo-collector files are 0 bytes",
+      "note": "README claims repository analytics; no code provides it."
+    },
+    "I4": {
+      "status": "absent",
+      "evidence": "curl-equivalent TestClient GET /repos/ -> 200 {'status': 'ok', 'data': []}; repo_analytics/services/github_client.py and all five repo-collector files are 0 bytes",
+      "note": "README claims repository analytics; no code provides it."
+    },
+    "I5": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'gitlab|bugzilla|jira|gerrit' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "E1": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'tree-sitter|import ast|architecture of|dependency graph' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "E2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'prerequisite' -> README install section only",
+      "note": ""
+    },
+    "E3": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'docker (build|run)|devcontainer|sandbox' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "E4": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'docker (build|run)|devcontainer|sandbox' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "E5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'reproduc' over source, docs and notebooks -> 1 hit, the word REPRODUCTION in LICENSE",
+      "note": ""
+    },
+    "S1": {
+      "status": "absent",
+      "evidence": "user-profile-service stores languages, experience_level and interests; no code compares them with organisations",
+      "note": "README's 'personalized recommendations' are not implemented."
+    },
+    "S2": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'fallback (org|target)|backup org|primary target|hedge' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "S3": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'roadmap|phase|step-by-step|week [0-9]' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "S4": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'switch (org|target)|pivot' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "S5": {
+      "status": "absent",
+      "evidence": "grep -rliIE '(my|your|own) (prs|pull requests)|contributions of' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "S6": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'stipend|project size|175|350 ?h|hours' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "S7": {
+      "status": "absent",
+      "evidence": "grep -rniE 'proposal' -> README.md only",
+      "note": ""
+    },
+    "S8": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'ai[ -]?(policy|generated|assisted)|llm policy|generative ai' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "S9": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'preflight|pre-submi|before (you )?submit' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "P1": {
+      "status": "observed_defect",
+      "evidence": "schema.sql loads into Postgres, but the sync cannot write to it (UndefinedColumn, see F4)",
+      "note": ""
+    },
+    "P2": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'snapshot|changelog of|diff(erence)? (since|between)' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "P3": {
+      "status": "observed_defect",
+      "evidence": "GET /orgs/last-sync -> 500 Internal Server Error",
+      "note": "sync_status.py reads a sync_status table that schema.sql never creates."
+    },
+    "P4": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'source_url|evidence|lastChecked|observed_at|fetched_at|as_of' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "P5": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'confidence' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "P6": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'notification|telegram|webhook|rss|newsletter|subscribe' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "P7": {
+      "status": "not_applicable",
+      "evidence": "the project makes no GitHub calls",
+      "note": ""
+    },
+    "X1": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'argparse|import click|typer|sys\\.argv|process\\.argv' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "X2": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'modelcontextprotocol|mcp' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "X3": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'SKILL\\.md' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    },
+    "X4": {
+      "status": "absent",
+      "evidence": "git ls-files -> no frontend folder, although README documents frontend/frontend-web-app",
+      "note": ""
+    },
+    "X5": {
+      "status": "absent",
+      "evidence": "README.md gives no hosted address",
+      "note": ""
+    },
+    "X6": {
+      "status": "absent",
+      "evidence": "README.md documents docker compose -f docker-compose.dev.yml up --build; git ls-files | grep -i docker -> 0 files",
+      "note": ""
+    },
+    "X7": {
+      "status": "not_applicable",
+      "evidence": "not an agent tool",
+      "note": ""
+    },
+    "X8": {
+      "status": "absent",
+      "evidence": "read all routers: no scoring to configure",
+      "note": ""
+    },
+    "X9": {
+      "status": "observed",
+      "evidence": "two of three services started on Linux (WSL Ubuntu, Python 3.12): GET / -> {\"message\":\"Org Collector Service Running\"}",
+      "note": ""
+    },
+    "X10": {
+      "status": "observed",
+      "evidence": "services started and the official archive was read with no token",
+      "note": ""
+    },
+    "X11": {
+      "status": "absent",
+      "evidence": "find . -name 'test_*' -> 0 files",
+      "note": ""
+    },
+    "X12": {
+      "status": "absent",
+      "evidence": "grep -rliIE 'first pull request|git clone|how gsoc works|what is gsoc' over source, docs and notebooks (lock and data files excluded) -> 0 files",
+      "note": ""
+    }
+  },
+  "extra": [
+    "Withheld: a security finding of which the owner has not been told yet."
+  ],
+  "strengths": [
+    "The official archive reader is correct: 195 organisations for 2024 with website, technologies, description and ideas link for each.",
+    "Withheld: a security finding of which the owner has not been told yet.",
+    "The planned split into collector, analytics, scoring and profile services is clearly described."
+  ],
+  "defects": [
+    {
+      "summary": "Nearly everything the README offers is missing: return prediction, repository scoring, question answering, recommendations, frontend, Docker files, documentation.",
+      "evidence": "ls backend -> org-collector-service, repo-analytics-service, repo-collector-service, user-profile-service, database; the README's scoring-ml-service, embeddings-rag-service and recommendation-orchestrator do not exist; docker/, docs/ and frontend/ are absent too.",
+      "severity": "high"
+    },
+    {
+      "summary": "The data sync cannot store a single organisation.",
+      "evidence": "upsert_org on a database created from schema.sql -> UndefinedColumn: column \"description_html\" of relation \"orgs\" does not exist.",
+      "severity": "high"
+    },
+    {
+      "summary": "The main list source is gone.",
+      "evidence": "Withheld: a security finding of which the owner has not been told yet.",
+      "severity": "high"
+    },
+    {
+      "summary": "Anyone can change any user's profile.",
+      "evidence": "PATCH /user/1 with no Authorization header -> 200, experience_level changed to 'senior'. routes/users.py has no auth check on GET or PATCH.",
+      "severity": "high"
+    },
+    {
+      "summary": "Withheld: a security finding of which the owner has not been told yet.",
+      "evidence": "Withheld: a security finding of which the owner has not been told yet.",
+      "severity": "high"
+    },
+    {
+      "summary": "The user service does not start as laid out, and returns 500 for reads once repaired.",
+      "evidence": "uvicorn main:app -> ImportError: attempted relative import with no known parent package; from src -> ModuleNotFoundError: No module named 'backend'. After fixing paths, GET /user/1 -> ResponseValidationError on created_at (datetime given, string expected).",
+      "severity": "medium"
+    }
+  ],
+  "ideas_worth_crediting": [],
+  "needs_token": [],
+  "safety_notes": [
+    "Withheld: a security finding of which the owner has not been told yet.",
+    "Outgoing requests: the official archive and gsocorganizations.dev only. No telemetry.",
+    "The repository also ships compiled .pyc files; they were not used."
+  ],
+  "injection_attempts": []
+}

@@ -1,0 +1,17 @@
+{
+  "note": "Commands for PROTOCOL.md section 9, each run inside the sandbox. Every cold run gets a new copy of the arm's workspace as it was after setup, and `clear` empties the tool's own web cache in it. Data that a tool installs or downloads in its documented setup stays. gsoc-radar reads the participation history from the archive it imported at setup, git-into-gsoc from data it ships, contrib-scout from Google's site each time. Repositories are ones that neither tool ships data for.",
+  "clear": {
+    "A1": "git-into-gsoc cache clear >/dev/null 2>&1 || true",
+    "A2": "find /work -name '*.cache' -delete; rm -rf /work/home/.cache/contrib-scout /work/tool/.cache",
+    "A3": "rm -f /work/home/.local/share/gsoc-radar/http-cache.sqlite*"
+  },
+  "operations": {
+    "start-up": {"A1": "git-into-gsoc --help", "A2": "python3 tool/scripts/gsoc_orgs.py --help", "A3": "gsoc-radar --help"},
+    "organisation lookup": {"A1": "git-into-gsoc org Zulip", "A3": "gsoc-radar org Zulip"},
+    "participation history": {"A1": "git-into-gsoc org Zulip --output json", "A2": "python3 tool/scripts/gsoc_orgs.py --history 2022 2026 --match zulip", "A3": "gsoc-radar org Zulip --json"},
+    "2027 estimate, all organisations": {"A1": "git-into-gsoc orgs --year 2027 --limit 10000 --output json", "A3": "gsoc-radar forecast --limit 1000 --json"},
+    "issue search in one repository": {"A1": "git-into-gsoc issues --repo checkstyle/checkstyle", "A2": "python3 tool/scripts/issue_inventory.py checkstyle/checkstyle", "A3": "gsoc-radar issues checkstyle/checkstyle"},
+    "newcomer pull requests, one repository": {"A1": "git-into-gsoc repo checkstyle/checkstyle", "A2": "python3 tool/scripts/pr_census.py checkstyle/checkstyle --days 180 --no-resume", "A3": "gsoc-radar repo checkstyle/checkstyle"},
+    "MCP start and tool list": {"A1": "MCP git-into-gsoc mcp", "A3": "MCP gsoc-radar mcp"}
+  }
+}

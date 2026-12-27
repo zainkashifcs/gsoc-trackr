@@ -1,0 +1,494 @@
+{
+ "kind": "forecast-claims",
+ "at": "2026-12-27T03:32:01Z",
+ "commit": "4465dc33485ad47a86bb02b836aeeff35c172916",
+ "uncommitted": [
+  "M benchmarks/AMENDMENTS.md",
+  "?? benchmarks/claims_forecast.py"
+ ],
+ "protocol_sha256": "4a94fb488614e183a481d184407509f6fc49397e94641572ebd1ffa0261d2d2e",
+ "seconds": 0.0,
+ "note": "",
+ "result": {
+  "from": "forecast-2026-12-26T052558Z.json",
+  "from_sha256": "3ce9762dad041c40b2521d4e2e2885cbe2c93e01920458ad72c4b494fdb47c20",
+  "tools": {
+   "C1": {
+    "incumbent": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "auc",
+     "radar": 0.7335578574141467,
+     "other": 0.7240080593091018,
+     "difference": {
+      "years": 5,
+      "mean": -0.009549798105044815,
+      "low": -0.03690641610648229,
+      "high": 0.01780681989639266,
+      "years_better": 4,
+      "relative": 0.013190182045981488,
+      "sign_flip_p": 0.3125
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    }
+   },
+   "C2a": {
+    "incumbent": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "brier",
+     "radar": 0.15600949792635468,
+     "other": 0.17222305323288628,
+     "difference": {
+      "years": 5,
+      "mean": -0.01621355530653159,
+      "low": -0.033988933719932474,
+      "high": 0.001561823106869295,
+      "years_better": 4,
+      "relative": -0.09414277010062659,
+      "sign_flip_p": 0.125
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    },
+    "dormant": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "brier",
+     "radar": 0.060262032201069314,
+     "other": 0.06726469105653524,
+     "difference": {
+      "years": 5,
+      "mean": -0.007002658855465917,
+      "low": -0.012398104642757514,
+      "high": -0.001607213068174321,
+      "years_better": 5,
+      "relative": -0.10410601380121197,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    },
+    "all": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "brier",
+     "radar": 0.10126551096219208,
+     "other": 0.11282445382772437,
+     "difference": {
+      "years": 5,
+      "mean": -0.011558942865532298,
+      "low": -0.020265665484970746,
+      "high": -0.002852220246093851,
+      "years_better": 5,
+      "relative": -0.10245068753607312,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    }
+   },
+   "C2b": {
+    "incumbent": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "brier",
+     "radar": 0.15600949792635468,
+     "other": 0.1686208788518781,
+     "difference": {
+      "years": 5,
+      "mean": -0.012611380925523413,
+      "low": -0.028736798877639094,
+      "high": 0.0035140370265922677,
+      "years_better": 4,
+      "relative": -0.07479133670393005,
+      "sign_flip_p": 0.125
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    },
+    "dormant": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "brier",
+     "radar": 0.03130192542788184,
+     "other": 0.0338073482521846,
+     "difference": {
+      "years": 5,
+      "mean": -0.0025054228243027556,
+      "low": -0.003966609292620811,
+      "high": -0.0010442363559847007,
+      "years_better": 5,
+      "relative": -0.07410882408207978,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    },
+    "all": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "brier",
+     "radar": 0.06531042155453184,
+     "other": 0.07078153324538089,
+     "difference": {
+      "years": 5,
+      "mean": -0.005471111690849033,
+      "low": -0.010170210955055142,
+      "high": -0.0007720124266429257,
+      "years_better": 5,
+      "relative": -0.07729574989400319,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    }
+   },
+   "C3": {
+    "incumbent": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "brier",
+     "radar": 0.15600949792635468,
+     "other": 0.1787491896888307,
+     "difference": {
+      "years": 5,
+      "mean": -0.022739691762476016,
+      "low": -0.04470676116371259,
+      "high": -0.0007726223612394417,
+      "years_better": 5,
+      "relative": -0.12721563550616155,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    },
+    "dormant": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "brier",
+     "radar": 0.08869687125927347,
+     "other": 0.11874319079334716,
+     "difference": {
+      "years": 5,
+      "mean": -0.030046319534073673,
+      "low": -0.050376948133785376,
+      "high": -0.009715690934361972,
+      "years_better": 5,
+      "relative": -0.2530361474483561,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    },
+    "all": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "brier",
+     "radar": 0.12514019447014174,
+     "other": 0.15111860671079577,
+     "difference": {
+      "years": 5,
+      "mean": -0.02597841224065403,
+      "low": -0.046159125184206104,
+      "high": -0.005797699297101961,
+      "years_better": 5,
+      "relative": -0.17190743619262178,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    }
+   },
+   "C4": {
+    "incumbent": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "auc",
+     "radar": 0.72458472712696,
+     "other": 0.672325047811895,
+     "difference": {
+      "years": 5,
+      "mean": -0.05225967931506499,
+      "low": -0.1025765048414102,
+      "high": -0.0019428537887197853,
+      "years_better": 5,
+      "relative": 0.07772978187432689,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    },
+    "dormant": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "auc",
+     "radar": 0.6399404761904762,
+     "other": 0.5604047619047619,
+     "difference": {
+      "years": 5,
+      "mean": -0.07953571428571432,
+      "low": -0.1988298878513287,
+      "high": 0.03975845927990007,
+      "years_better": 4,
+      "relative": 0.14192547903301192,
+      "sign_flip_p": 0.125
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    },
+    "all": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "auc",
+     "radar": 0.8101503384381218,
+     "other": 0.7526651635410165,
+     "difference": {
+      "years": 5,
+      "mean": -0.05748517489710532,
+      "low": -0.08471797375163771,
+      "high": -0.030252376042572925,
+      "years_better": 5,
+      "relative": 0.07637549561435583,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    }
+   },
+   "C4x": {
+    "incumbent": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "auc",
+     "radar": 0.7335578574141467,
+     "other": 0.715655149754431,
+     "difference": {
+      "years": 5,
+      "mean": -0.017902707659715623,
+      "low": -0.0495929474199029,
+      "high": 0.01378753210047166,
+      "years_better": 4,
+      "relative": 0.02501583013251387,
+      "sign_flip_p": 0.1875
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    }
+   },
+   "C5": {
+    "incumbent": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "auc",
+     "radar": 0.7335578574141467,
+     "other": 0.6856066033085046,
+     "difference": {
+      "years": 5,
+      "mean": -0.04795125410564207,
+      "low": -0.10108467732341497,
+      "high": 0.005182169112130826,
+      "years_better": 4,
+      "relative": 0.0699398953776781,
+      "sign_flip_p": 0.125
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    },
+    "dormant": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "auc",
+     "radar": 0.7733310213498312,
+     "other": 0.7304746021452595,
+     "difference": {
+      "years": 5,
+      "mean": -0.04285641920457171,
+      "low": -0.0829856201512299,
+      "high": -0.0027272182579135065,
+      "years_better": 5,
+      "relative": 0.05866928032639448,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    },
+    "all": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "auc",
+     "radar": 0.8996700507346194,
+     "other": 0.8650705625473071,
+     "difference": {
+      "years": 5,
+      "mean": -0.03459948818731236,
+      "low": -0.053557263678312185,
+      "high": -0.01564171269631253,
+      "years_better": 5,
+      "relative": 0.039996145615485854,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    }
+   },
+   "C6": {
+    "incumbent": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "brier",
+     "radar": 0.15600949792635468,
+     "other": 0.1724884997215117,
+     "difference": {
+      "years": 5,
+      "mean": -0.016479001795157027,
+      "low": -0.03336236924864647,
+      "high": 0.00040436565833241664,
+      "years_better": 4,
+      "relative": -0.09553681446451741,
+      "sign_flip_p": 0.125
+     },
+     "claim_rule_met": false,
+     "worse_by_the_same_rule": false
+    },
+    "dormant": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "brier",
+     "radar": 0.03130192542788184,
+     "other": 0.10888198761081044,
+     "difference": {
+      "years": 5,
+      "mean": -0.07758006218292861,
+      "low": -0.08900999692687603,
+      "high": -0.06615012743898119,
+      "years_better": 5,
+      "relative": -0.71251511737857,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    },
+    "all": {
+     "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "judged_by": "brier",
+     "radar": 0.06531042155453184,
+     "other": 0.1264277289040392,
+     "difference": {
+      "years": 5,
+      "mean": -0.06111730734950734,
+      "low": -0.0718706710189865,
+      "high": -0.05036394368002818,
+      "years_better": 5,
+      "relative": -0.4834169519559781,
+      "sign_flip_p": 0.0625
+     },
+     "claim_rule_met": true,
+     "worse_by_the_same_rule": false
+    }
+   }
+  }
+ }
+}

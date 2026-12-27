@@ -1,0 +1,347 @@
+{
+  "repo": "freesialuo/contrib-scout",
+  "commit": "0f58b7de17c4b91c02f26f8d3f59fe6630cc9c85",
+  "licence": "MIT OR Apache-2.0",
+  "audited_at": "2026-12-26T00:00:17Z",
+  "kind": "Rust CLI plus agent skill: a shared local cache and notebook so several AI agents can scout repositories and issues without repeating reads",
+  "ran": true,
+  "how_run": "In the sandbox: Rust 1.100.1 via rustup, cargo test --locked --workspace, cargo build, node --test scripts/*.test.mjs. Then cs-bin search/mark/marks/tags/policy with CONTRIB_SCOUT_GH pointing at read-only stand-ins I wrote: unauthenticated REST search for `search`, shallow public git clones for `policy`. No real gh login was used.",
+  "gsoc_specific": false,
+  "cells": {
+    "F1": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'forecast|predict|probabilit|likelihood|will participate|calibrat|brier|backtest' (lock files and licences excluded) -> 0 hits",
+      "note": ""
+    },
+    "F2": {
+      "status": "absent",
+      "evidence": "same search as F1 -> 0 hits",
+      "note": ""
+    },
+    "F3": {
+      "status": "absent",
+      "evidence": "same search as F1 -> 0 hits",
+      "note": ""
+    },
+    "F4": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gsoc|summer of code|summerofcode' -> 0 hits",
+      "note": ""
+    },
+    "F5": {
+      "status": "absent",
+      "evidence": "same searches as F1 and F4 -> 0 hits",
+      "note": ""
+    },
+    "F6": {
+      "status": "absent",
+      "evidence": "same searches as F1 and F4 -> 0 hits",
+      "note": ""
+    },
+    "D1": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gsoc|summer of code|summerofcode' -> 0 hits",
+      "note": ""
+    },
+    "D2": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'projects_archive|past projects|/projects/|successful projects|selected projects' (lock files and licences excluded) -> 0 hits",
+      "note": ""
+    },
+    "D3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'umbrella|sub-?org' (lock files and licences excluded) -> 0 hits",
+      "note": ""
+    },
+    "D4": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gsoc|summer of code|summerofcode' -> 0 hits",
+      "note": ""
+    },
+    "D5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gsoc|summer of code|summerofcode' -> 0 hits",
+      "note": ""
+    },
+    "R1": {
+      "status": "absent",
+      "evidence": "github.rs and main.rs read: no duration is computed anywhere; `issues` returns a boolean `maintainer_replied` and `last_human_comment`",
+      "note": "It says whether a maintainer replied, not how long it took."
+    },
+    "R2": {
+      "status": "absent",
+      "evidence": "cs-bin --help lists search, policy, maintainers, issues, issue, mark, unmark, marks, tags; none measures pull requests by author experience",
+      "note": "`maintainers` looks only at OWNER, MEMBER and COLLABORATOR accounts."
+    },
+    "R3": {
+      "status": "absent",
+      "evidence": "no newcomer group exists (see R2)",
+      "note": ""
+    },
+    "R4": {
+      "status": "not_applicable",
+      "evidence": "no merge or rejection rate is computed (see R2)",
+      "note": "It does keep `closed_unmerged_prs` apart from open ones, and its docs say a close is not proof of rejection."
+    },
+    "R5": {
+      "status": "documented_only",
+      "evidence": "cs-bin maintainers --help: 'Recent human maintainer PRs and reviews (30-day sample), changed paths and the repository's CODEOWNERS file, when available'",
+      "note": "Lists who reviews; it does not compute a concentration figure. Uses GitHub GraphQL, which has no unauthenticated access: through the stand-in it returned {\"error\":\"GitHub GraphQL error:  (gh: HTTP 401)\"}. Covered here only by the passing unit tests."
+    },
+    "R6": {
+      "status": "documented_only",
+      "evidence": "`issues` groups by mark and returns linked_prs; `issue` returns linked_prs, mentioned_in_prs, closed_unmerged_prs",
+      "note": "Per-issue competition only, no repository-level crowding measure. Uses GitHub GraphQL, which has no unauthenticated access: through the stand-in it returned {\"error\":\"GitHub GraphQL error:  (gh: HTTP 401)\"}. Covered here only by the passing unit tests."
+    },
+    "R7": {
+      "status": "observed",
+      "evidence": "CONTRIB_SCOUT_GH=<stand-in> cs-bin policy zulip/zulip -> files AGENTS.md (17532 bytes), CONTRIBUTING.md (34446), .github/pull_request_template.md, docs/contributing/*; not_read []. policy matplotlib/matplotlib -> README.md section 'Contribute', .github/CONTRIBUTING.md, .github/PULL_REQUEST_TEMPLATE.md, doc/devel/contribute.rst (contains 'Use of Generative AI'). policy sympy/sympy -> AGENTS.md, CLAUDE.md, CONTRIBUTING.md, PR template, and links[0] = doc/src/contributing/ai-generated-code-policy.rst",
+      "note": "Found the AI rules, or a link to them, for zulip, matplotlib and sympy. My stand-in answered the GraphQL file queries from shallow public git clones, so the files are real but normal use needs an authenticated gh. It returns text and does not classify a stance; that is left to the agent."
+    },
+    "R8": {
+      "status": "observed",
+      "evidence": "cs-bin policy matplotlib/matplotlib -> files[].text holds the verbatim text ('## AI Disclosure', 'Use of Generative AI ...'), files[].path = doc/devel/contribute.rst, meta.fetched_at = 2026-12-25T23:57:37.407Z",
+      "note": "Full verbatim text with path and fetch time. No commit hash and no date of the policy itself. Same stand-in as R7."
+    },
+    "R9": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'mentor|introduce yourself' -> 0 relevant hits (1 match inside 'DisplayHelpOnMissingArgument...')",
+      "note": ""
+    },
+    "I1": {
+      "status": "observed",
+      "evidence": "cs-bin search issues 'repo:sympy/sympy label:\"Easy to Fix\" is:open is:issue' --limit 2 -> sympy#20031 'Issues with Geometric random variables', sympy#15877 'Add support for configuration of the MathML printers', each with assignees, comments, labels, url and mark",
+      "note": "The tool calls the GitHub CLI for everything. I set CONTRIB_SCOUT_GH to a read-only stand-in for gh; the tool's own code is unmodified. The richer `issues OWNER/REPO` command needs GraphQL and was not exercised."
+    },
+    "I2": {
+      "status": "documented_only",
+      "evidence": "SKILL.md: `linked_prs`, `mentioned_in_prs`, `cross_referenced_prs`, `closed_unmerged_prs`; tests such as github::counts::tests::graphql_errors_prevent_a_complete_answer pass",
+      "note": "`search issues` does return assignees. The pull request links are in `issues` and `issue`. Uses GitHub GraphQL, which has no unauthenticated access: through the stand-in it returned {\"error\":\"GitHub GraphQL error:  (gh: HTTP 401)\"}. Covered here only by the passing unit tests."
+    },
+    "I3": {
+      "status": "observed",
+      "evidence": "cs-bin search issues accepts any GitHub search expression (ran a label that is not good-first-issue: \"Easy to Fix\"); `issues` lists all open issues regardless of label",
+      "note": "The filter is the user's or agent's query; the tool does not suggest non-labelled work itself."
+    },
+    "I4": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'difficult|effort|complexity|350|175' (lock files and licences excluded) -> 0 hits",
+      "note": "The skill suggests tags such as issue:small and issue:too-large for an agent to apply by hand."
+    },
+    "I5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'gitlab|jira|bugzilla|launchpad|codeberg|phabricator' (lock files and licences excluded) -> 0 hits",
+      "note": ""
+    },
+    "E1": {
+      "status": "absent",
+      "evidence": "cs-bin --help: no source or dependency analysis command",
+      "note": ""
+    },
+    "E2": {
+      "status": "absent",
+      "evidence": "cs-bin --help and SKILL.md: no prerequisite or learning path output",
+      "note": ""
+    },
+    "E3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'docker|devcontainer|reproduc|set ?up locally' -> 1 hit, about its own release archives",
+      "note": ""
+    },
+    "E4": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "E5": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "S1": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'profile|your skills' -> 6 hits, all rustup toolchain profiles",
+      "note": ""
+    },
+    "S2": {
+      "status": "absent",
+      "evidence": "cs-bin --help: no planning command",
+      "note": ""
+    },
+    "S3": {
+      "status": "absent",
+      "evidence": "cs-bin --help: no planning command",
+      "note": ""
+    },
+    "S4": {
+      "status": "absent",
+      "evidence": "cs-bin --help: no advice; README: 'The tool assists and never decides'",
+      "note": ""
+    },
+    "S5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'author:@me|my PRs|your PRs|track(ing)? (your|my)' -> 0 hits",
+      "note": "It tracks agents' reading progress (marks), not the contributor's pull requests."
+    },
+    "S6": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'stipend|payout' (lock files and licences excluded) -> 0 hits",
+      "note": ""
+    },
+    "S7": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'proposal' (lock files and licences excluded) -> 0 hits",
+      "note": ""
+    },
+    "S8": {
+      "status": "absent",
+      "evidence": "no proposal help exists (see S7)",
+      "note": ""
+    },
+    "S9": {
+      "status": "absent",
+      "evidence": "cs-bin --help: no pre-submission check",
+      "note": ""
+    },
+    "P1": {
+      "status": "observed",
+      "evidence": "ran the same `search repos` twice -> second answer '\"cached\": true, \"fetched_at\": \"2026-12-25T23:49:39.999Z\"'; the stand-in logged one GitHub call in total",
+      "note": "SQLite; 6 h for searches, 24 h policy, 30 min issue lists, 10 min issues."
+    },
+    "P2": {
+      "status": "absent",
+      "evidence": "store.rs read: one row per key, overwritten on refresh; git grep 'snapshot' -> 3 hits, comments and test names",
+      "note": "`changed_since_marked` compares an issue's update time with the copy an agent read, but older copies are not kept."
+    },
+    "P3": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'etag|if-none-match|if-modified-since' -> 0 hits",
+      "note": "Expiry-based cache, full re-read after expiry."
+    },
+    "P4": {
+      "status": "observed",
+      "evidence": "every read returns meta.fetched_at and items carry url: '\"cached\": true, \"fetched_at\": \"2026-12-25T23:49:39.999Z\"' and '\"url\": \"https://github.com/sympy/sympy/issues/20031\"'",
+      "note": "Observation time is per answer, link is per item."
+    },
+    "P5": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'confidence' -> 1 hit, licence checker configuration",
+      "note": "It reports coverage instead: complete, truncated, capped, not_read, unavailable."
+    },
+    "P6": {
+      "status": "absent",
+      "evidence": "git grep -nIiE 'monitor|alert|webhook|notif' -> 1 hit, GH_NO_UPDATE_NOTIFIER",
+      "note": ""
+    },
+    "P7": {
+      "status": "observed",
+      "evidence": "gh.rs has two calls only: `api --method GET` and `api graphql`; all GraphQL documents in github.rs are queries (git grep -n 'mutation' -> 0 hits). My stand-in logged only GET searches and one GraphQL read.",
+      "note": "It inherits whatever rights the user's gh login has, but sends no write."
+    },
+    "X1": {
+      "status": "observed",
+      "evidence": "cs-bin --version -> contrib-scout 0.4.0; --help lists 9 commands",
+      "note": ""
+    },
+    "X2": {
+      "status": "absent",
+      "evidence": "git grep -nIiE '\\bmcp\\b|model context protocol' (lock files and licences excluded) -> 0 hits",
+      "note": ""
+    },
+    "X3": {
+      "status": "documented_only",
+      "evidence": "skills/contrib-scout/SKILL.md (59 lines) teaches agents the claim, read, mark loop",
+      "note": "The skill text is present and its commands exist; I did not run it inside an agent."
+    },
+    "X4": {
+      "status": "absent",
+      "evidence": "cs-bin --help: no server command",
+      "note": ""
+    },
+    "X5": {
+      "status": "absent",
+      "evidence": "README: 'Requires an authenticated gh' plus npm install or cargo install",
+      "note": ""
+    },
+    "X6": {
+      "status": "documented_only",
+      "evidence": "README: npm install -g @freesialuo/contrib-scout; registry lookup shows version 0.4.0 published 2026-12-12 with provenance attestation and no install scripts",
+      "note": "I checked the registry entry but built from the pinned source instead of installing the package."
+    },
+    "X7": {
+      "status": "documented_only",
+      "evidence": "SKILL.md format works for agents that load skills; `policy` reads AGENTS.md, CLAUDE.md and GEMINI.md of target projects",
+      "note": "No host is named in the install instructions, so nothing specific to Claude Code, Codex, Gemini CLI or Antigravity is claimed."
+    },
+    "X8": {
+      "status": "absent",
+      "evidence": "cs-bin --help: options are --agent, --db, --refresh; no scoring exists",
+      "note": ""
+    },
+    "X9": {
+      "status": "observed",
+      "evidence": "Linux x64: built and ran. npm/targets.json lists darwin-arm64, darwin-x64, linux-arm64, linux-x64, win32-x64",
+      "note": "Only Linux observed; macOS and Windows are documented by the release workflow."
+    },
+    "X10": {
+      "status": "absent",
+      "evidence": "ran without gh: {\"error\":\"gh not found (gh); install the GitHub CLI and run `gh auth login`\"}, exit 1",
+      "note": "Not a defect: the README states that an authenticated gh is required. mark, marks, unmark and tags work offline without gh."
+    },
+    "X11": {
+      "status": "observed",
+      "evidence": "cargo test --locked --workspace -> 'test result: ok. 121 passed; 0 failed' and 'ok. 1 passed'; node --test scripts/*.test.mjs -> 'pass 18, fail 0'",
+      "note": ""
+    },
+    "X12": {
+      "status": "absent",
+      "evidence": "README and SKILL.md read: aimed at agents, no Git or first pull request teaching",
+      "note": ""
+    }
+  },
+  "extra": [
+    "Atomic claims between agents: eight agents raced `mark o/r#9 --status wip`; exactly 1 won and 7 got held_by_others.",
+    "Marks with notes and tags shared by all agents on the machine; `tags` lists existing tags to avoid synonyms.",
+    "Reads owner/.github policy files as well as the repository's own, and README sections about contributing or AI.",
+    "Maintainer opinions on an issue as dated quotes with scope and stance (documented; needs a token).",
+    "Prebuilt binaries for five platforms with npm provenance (documented)."
+  ],
+  "strengths": [
+    "Best AI-policy reader of the five: for matplotlib it returned doc/devel/contribute.rst with the 'Use of Generative AI' section, and for sympy it surfaced the link to ai-generated-code-policy.rst. ahmad-punch's fixed file list reaches neither.",
+    "Says what it could not see: not_read, other_docs, readme_headings, complete, truncated, capped. A failed read is an error and is never cached as 'nothing found' (test failed_policy_read_is_an_error_and_not_cached).",
+    "Real cache behaviour verified: second identical search made no GitHub call.",
+    "Strong test suite: 121 Rust tests, 1 CLI test and 18 release-script tests pass."
+  ],
+  "defects": [
+    {
+      "summary": "Any login ending in 'bot' is treated as a bot, so a human called 'talbot' would be ignored as commenter or maintainer",
+      "evidence": "github.rs is_bot heuristics, line 166; the source comment and a test name 'talbot' as a known false positive",
+      "severity": "low"
+    },
+    {
+      "summary": "`policy` can return very long text (zulip: 34 KB CONTRIBUTING.md plus 17 KB AGENTS.md) and leaves finding the AI rule to the agent",
+      "evidence": "cs-bin policy zulip/zulip -> file_bytes 34446 and 17532; the skill itself warns about 30 to 50 KB files",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Explicit coverage fields (not_read, other_docs, complete, truncated) beside every answer: crates/contrib-scout/src/github.rs, MIT OR Apache-2.0",
+    "Following links from policy files and reading the owner's .github repository: crates/contrib-scout/src/github.rs, MIT OR Apache-2.0",
+    "changed_since_marked: re-surface an issue only when it changed after the copy that was judged: crates/contrib-scout/src/main.rs, MIT OR Apache-2.0",
+    "Atomic, expiring claims for parallel agents: crates/contrib-scout/src/store.rs, MIT OR Apache-2.0"
+  ],
+  "needs_token": [
+    "issues",
+    "issue",
+    "maintainers",
+    "policy in normal use (all GraphQL); search in normal use, because the tool requires an authenticated gh"
+  ],
+  "safety_notes": [
+    "Runs `gh`, so it uses the rights of the user's GitHub login; it only sends GET requests and GraphQL queries.",
+    "Writes one SQLite database in the user data directory, shared by every agent of that user. Another agent's note is shown to later agents, so a hostile note is a prompt-injection path between agents.",
+    "No telemetry seen. npm package has no install scripts according to the registry entry (not installed)."
+  ],
+  "injection_attempts": [
+    "None found in the repository. Its SKILL.md tells agents to follow rules that target projects address to agents; that is normal use, but it means text from target repositories is passed to the agent verbatim."
+  ]
+}

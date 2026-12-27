@@ -1,0 +1,149 @@
+{
+  "repo": "bhanu2006-24/GSOC-planner",
+  "commit": "c249c4bca022d3b44098a8b7e27da0a6b4afd6c8",
+  "licence": "None (README says MIT, no licence file)",
+  "audited_at": "2026-12-26T01:32:00Z",
+  "kind": "React website over the 504 organisations of GSoC 2016-2025: explorer, a fixed-step 'AI Predictor', statistics, 2026 timeline, proposal templates and a keyword chatbot.",
+  "ran": true,
+  "how_run": "WSL sandbox, private copy, Node 26.15.1, no token. npm ci (113 MB); npm run build; npm run lint. The built bundle was driven in jsdom (own script, no real browser, so layout was not judged): explorer, organisation window, predictor, statistics, timeline, guide, proposal generator, chatbot. Its data script was run on today's source file to get a 2027 output. Own backtest of the predictor rule for 2021-2026.",
+  "gsoc_specific": true,
+  "cells": {
+    "F1": {"status": "observed_defect", "evidence": "Menu > AI Predictor -> '2025 Acceptance Predictor', 50 cards, every one 'Confidence Score 95%'. Filter 'haskell' -> Haskell.org 75%, Open Bioinformatics Foundation 50%, Elm, Eta, Ganeti, coala 25%", "note": "Four fixed values from a count of 2022-2024 participation, titled for a year that has already happened, and described in the README as the user's 'acceptance probability'. It can only say something about an organisation returning. No 2026 or 2027 output."},
+    "F2": {"status": "absent", "evidence": "grep -rniE 'uncertain|calibrat|guarantee|disclaimer' src README.md -> 0 hits", "note": "My check: over 2021-2026, of organisations given 25%, 0-6% took part; of those given 95%, 81-87% did."},
+    "F3": {"status": "absent", "evidence": "grep -rniE 'backtest|accuracy|holdout' src README.md -> 1 hit, a sentence in a proposal template", "note": ""},
+    "F4": {"status": "observed", "evidence": "Zulip window -> '10 Years in GSoC', 'GSoC History 2025 2024 2023 2022 2021 2020 2019 2018 2017 2016'", "note": "Full list of years per organisation. 2026 is missing."},
+    "F5": {"status": "absent", "evidence": "grep -rniE 'theme|likely project' src README.md -> 1 hit, a documentation theme in a proposal template", "note": ""},
+    "F6": {"status": "absent", "evidence": "grep -rniE 'streak|declin|trend' src README.md -> 4 hits: a chatbot topic list and README text on charts", "note": ""},
+    "D1": {"status": "observed", "evidence": "Statistics page -> 504 organisations, 1,948 participations, 2016-2025; src/data/years/ holds one file per year", "note": "Stops at 2025; the home page says '2005-2024'. Re-running its script on today's source gives 514 organisations to 2026."},
+    "D2": {"status": "absent", "evidence": "src/data has organisations only; the window for Zulip shows technologies, years and similar organisations, no projects", "note": ""},
+    "D3": {"status": "absent", "evidence": "src/chatbot/apis/github.js uses the organisation's display name as its GitHub name; no mapping file in src/data", "note": ""},
+    "D4": {"status": "absent", "evidence": "Timeline page -> 2026 dates only (src/data/timeline_2026.js, 12 entries); 'Next Milestone: Results Announced ... Loading countdown...' never finishes because all dates have passed", "note": ""},
+    "D5": {"status": "absent", "evidence": "grep -rniE 'ideas_url|ideas list|ideas page' src README.md -> 0 hits in code (the data field is not shown)", "note": ""},
+    "R1": {"status": "absent", "evidence": "grep -rniE 'response time|time to first|review' src README.md -> 9 hits, all 'preview' or template text", "note": ""},
+    "R2": {"status": "absent", "evidence": "grep -rniE 'newcomer|first[- ]time contributor' src README.md -> 0 hits", "note": ""},
+    "R3": {"status": "absent", "evidence": "grep -rn 'author_association' src -> 0 hits", "note": ""},
+    "R4": {"status": "absent", "evidence": "grep -rniE 'censor|survival|merge rate' src -> 0 hits", "note": ""},
+    "R5": {"status": "absent", "evidence": "grep -rniE 'gini|bus factor|concentration' src/*.jsx src/pages src/components src/chatbot -> 0 hits", "note": ""},
+    "R6": {"status": "absent", "evidence": "grep -rniE 'competition|crowd|applicants' src README.md -> 0 hits", "note": ""},
+    "R7": {"status": "absent", "evidence": "grep -rniE 'ai (policy|tool)' src README.md -> 0 hits", "note": ""},
+    "R8": {"status": "absent", "evidence": "grep -rniE 'ai (policy|tool)' src README.md -> 0 hits", "note": ""},
+    "R9": {"status": "absent", "evidence": "grep -rniE 'mentor' src README.md -> 7 hits: template text and timeline entries", "note": ""},
+    "I1": {"status": "absent", "evidence": "grep -rniE '/issues|good first' src -> only guide text ('Solve Good First Issues')", "note": ""},
+    "I2": {"status": "absent", "evidence": "grep -rniE 'assignee|claimed' src -> 0 hits", "note": ""},
+    "I3": {"status": "absent", "evidence": "No issue search in the code (grep -rn '/issues' src -> 0 hits)", "note": ""},
+    "I4": {"status": "absent", "evidence": "grep -rniE 'difficulty|effort' src -> 0 hits in code", "note": ""},
+    "I5": {"status": "absent", "evidence": "grep -rniE 'gitlab|bugzilla|jira|gerrit' src/*.jsx src/pages src/components src/chatbot -> 0 hits", "note": ""},
+    "E1": {"status": "absent", "evidence": "grep -rniE 'tree-sitter|call graph|dependency graph' src -> 0 hits", "note": ""},
+    "E2": {"status": "absent", "evidence": "grep -rniE 'prerequisite' src README.md -> 1 hit, README on installing Node", "note": ""},
+    "E3": {"status": "absent", "evidence": "grep -rnE 'git clone|docker (build|run)' src -> 0 hits in code", "note": ""},
+    "E4": {"status": "absent", "evidence": "grep -rnE 'docker (build|run)|bubblewrap|podman' src/*.jsx src/pages src/components src/chatbot -> 0 hits", "note": ""},
+    "E5": {"status": "absent", "evidence": "grep -rniE 'reproduc' src README.md -> 1 hit, 'A reproducible training script' in a template", "note": ""},
+    "S1": {"status": "observed_defect", "evidence": "Chatbot 'Show me beginner Python orgs' -> random organisations including Mixxx (opengl, c++, qt). 'rust compiler' -> CCExtractor, matched 'c, rust'. 'trending' -> 52 North, matched technology 'r'", "note": "Search by technology in the explorer works. There is no profile; the chatbot matches substrings."},
+    "S2": {"status": "absent", "evidence": "grep -rniE 'fallback (org|target)|backup org|hours per week' src README.md -> 0 hits", "note": ""},
+    "S3": {"status": "absent", "evidence": "Guide page -> five fixed steps, the same for everyone; grep -rniE 'roadmap|my plan' src -> 0 hits in code", "note": ""},
+    "S4": {"status": "absent", "evidence": "grep -rniE 'switch (org|target)|pivot' src README.md -> 0 hits", "note": ""},
+    "S5": {"status": "absent", "evidence": "grep -rniE 'pull request|merge' src -> template text only; localStorage holds favourites (App.jsx:22)", "note": ""},
+    "S6": {"status": "absent", "evidence": "grep -rniE 'stipend|hours|175|350' src README.md -> 3 hits: two template sentences and the countdown code", "note": ""},
+    "S7": {"status": "observed_defect", "evidence": "Guide > Proposal Generator -> templates per domain with live Markdown preview and copy button work. The 'real-world accepted proposal examples' are invented: 'Alex Dev', 'alex.dev@example.com', 'Tech Institute of Science'", "note": "The templates are usable. The examples must not be read as accepted proposals."},
+    "S8": {"status": "absent", "evidence": "grep -rniE 'ai (policy|tool)|chatgpt' src README.md -> 0 hits", "note": ""},
+    "S9": {"status": "absent", "evidence": "grep -rniE 'self-review|pre-?submi|review your diff' src README.md -> 0 hits", "note": ""},
+    "P1": {"status": "observed", "evidence": "src/App.jsx:22-28 keeps favourites in localStorage ('gsoc_favorites'); all organisation data ships inside the bundle (npm run build -> 571 kB main chunk)", "note": "Answers from GitHub, Wikipedia and Stack Overflow are not cached."},
+    "P2": {"status": "absent", "evidence": "grep -rniE 'snapshot|changed since' src README.md -> 0 hits", "note": ""},
+    "P3": {"status": "absent", "evidence": "grep -rniE 'etag|if-none-match|if-modified-since' src -> 0 hits", "note": ""},
+    "P4": {"status": "absent", "evidence": "grep -rniE 'fetchedAt|updated_at' src --include=*.js* -> 0 hits in code; no data date on any page", "note": ""},
+    "P5": {"status": "observed_defect", "evidence": "The predictor card prints 'Confidence Score 95%' for the participation estimate itself (Predictor.jsx:47)", "note": "The word is used for the prediction, not for how sure the tool is. No other claim has a confidence."},
+    "P6": {"status": "absent", "evidence": "grep -rniE 'notify|webhook|reminder' src/*.jsx src/pages src/components src/chatbot -> 0 hits", "note": ""},
+    "P7": {"status": "observed", "evidence": "Calls seen while driving the site: GET https://api.github.com/orgs/Zulip/repos, GitHub search, Wikipedia, Stack Exchange; grep -rnE 'method:' src -> 0 hits", "note": ""},
+    "X1": {"status": "absent", "evidence": "package.json has no 'bin' entry", "note": ""},
+    "X2": {"status": "absent", "evidence": "grep -rniE 'modelcontextprotocol|mcp' src README.md package.json -> 0 hits", "note": ""},
+    "X3": {"status": "absent", "evidence": "find . -iname 'SKILL.md' -> 0 files", "note": ""},
+    "X4": {"status": "observed", "evidence": "npm run build -> built in 3.72 s. In jsdom: search 'zulip' -> 1 card; window with Wikipedia summary and similar organisations; statistics; sortable data table", "note": "Compare shows category, years and technologies only; the README promises community size and repositories."},
+    "X5": {"status": "observed", "evidence": "curl https://gsoc-planner.pages.dev/ -> 200", "note": ""},
+    "X6": {"status": "not_applicable", "evidence": "", "note": "A website; nothing to install for users."},
+    "X7": {"status": "absent", "evidence": "No skill, MCP server or agent configuration in the repository", "note": ""},
+    "X8": {"status": "absent", "evidence": "Predictor.jsx has fixed years and values; the only input is a technology filter", "note": ""},
+    "X9": {"status": "observed", "evidence": "Linux (WSL, Node 26.15.1): npm ci, npm run build and the built page in jsdom ran", "note": "A website, so other systems should work; only Linux was observed."},
+    "X10": {"status": "observed", "evidence": "Explorer, predictor, statistics, guide and chatbot ran with no token", "note": "Live repository lists need the visitor's 60 anonymous GitHub calls an hour; that limit was used up during the audit, so the window said 'No live repository data available directly.'"},
+    "X11": {"status": "absent", "evidence": "find . -name '*.test.*' -o -name '*.spec.*' (node_modules excluded) -> 0 files; no 'test' script. npm run lint -> 34 errors", "note": ""},
+    "X12": {"status": "observed", "evidence": "Guide page -> five steps from choosing an organisation to submitting; chatbot 'learn react' style questions return learning links", "note": "Short and general."}
+  },
+  "forecast_method": {
+    "predicts": "Labelled '2025 Acceptance Predictor' and, in the README, the user's 'acceptance probability'. What is computed is a guess that the organisation takes part again.",
+    "data_years": "Participation in 2024, 2023 and 2022, hard-coded at src/predictor/Predictor.jsx:13. The 2025 data in the same repository is not used.",
+    "model": "No model. n = number of the three years with participation (Predictor.jsx:11-19); percent = n==3 ? 95 : n==2 ? 75 : n==1 ? 50 : 25 (Predictor.jsx:47). Sorted by n; only the first 50 are shown (Predictor.jsx:40).",
+    "outputs_are_probabilities": "Shown as percentages ('Confidence Score'), but the four values are made up.",
+    "backtested": "No.",
+    "claim_holds": "No. README: 'calculates your acceptance probability based on an organization's history, slot consistency, and tech stack popularity'. Slots and technology popularity are not used, and nothing is about the user. As a ranking of organisations the rule is good (AUC .84-.91); as probabilities it is far too high at 50% and 25%.",
+    "leaks_future_data": "No, if the three years before the target are used. An organisation needs at least one earlier year.",
+    "rolling_backtest": "My run of the rule with years T-1, T-2, T-3 on the merged 2016-2026 history. AUC/Brier (observed rate at 95/75/50/25): 2021 n=360 .844/.202 (.85/.39/.27/.00). 2022 n=400 .856/.185 (.85/.51/.24/.06). 2023 n=433 .889/.184 (.81/.44/.19/.01). 2024 n=452 .900/.158 (.87/.54/.22/.03). 2025 n=486 .900/.149 (.87/.49/.36/.02). 2026 n=500 .908/.140 (.86/.57/.37/.03). Mean prediction .51-.66 against an observed .34-.45.",
+    "extract_2027": [
+      "# The tool has no 2027 output. Closest: its own data script on today's source, then its own rule moved to the last three years.",
+      "mkdir -p regen/scripts regen/src/data && cp src/scripts_used/processData.cjs regen/scripts/ && cd regen",
+      "curl -s https://api.gsocorganizations.dev/organizations.json -o src/data/all_orgs.json && node scripts/processData.cjs",
+      "node -e 'const d=require(\"./src/data/master_orgs.json\"),R=[2026,2025,2024],P=[25,50,75,95];for(const o of d)console.log(JSON.stringify([o.name,P[R.filter(y=>o.years.includes(y)).length]]))'",
+      "# Unchanged tool (target 2025), from the repository root: the same node line with R=[2024,2023,2022]"
+    ],
+    "extract_2027_note": "No token or packages needed. Moved to 2027: 514 organisations, 128 at 95, 55 at 75, 69 at 50, 262 at 25; the values add up to 263 organisations, about 1.4 times a real list. Unchanged for 2025: 504 organisations, 117 / 57 / 100 / 230. master_orgs.json from 2026-12-25 has sha256 0c7d746b0f00eca682027dbd1449f8cc2491ace3fd1e790bda4b364e02a00587. The moved version is my reading of the rule, not something the tool shows, and should be labelled so.",
+    "past_years": "Yes: set the three years to T-1, T-2, T-3 and keep organisations with a year before T."
+  },
+  "extra": [
+    "Similar organisations by shared technologies, and a Wikipedia summary, in each organisation window.",
+    "Chatbot with Stack Overflow questions, learning links, quotes, jokes and a quiz.",
+    "Data table over all organisations with sorting."
+  ],
+  "strengths": [
+    "Ten years of participation for 504 organisations in one page, with the full year list for each.",
+    "The simple three-year count ranks returning organisations well: AUC .84-.91 in my backtest.",
+    "Proposal templates for several domains with live Markdown preview.",
+    "Builds in seconds, runs without a token, no sign-in and no tracking code."
+  ],
+  "defects": [
+    {
+      "summary": "The 'AI Predictor' prints invented percentages and calls them acceptance probability.",
+      "evidence": "Predictor.jsx:11-19 and :47: participation in 2022-2024 counted 3/2/1/0 -> 95/75/50/25. No AI, no slots, no technology popularity, nothing about the user. In my backtest organisations given 25% took part 0-6% of the time, those given 50% 19-37%.",
+      "severity": "high"
+    },
+    {
+      "summary": "The predictor is for 2025 and shows the same number on every card.",
+      "evidence": "Title '2025 Acceptance Predictor' in December 2026. 117 organisations have the top score and only 50 cards are shown, so without a filter every card says 95%.",
+      "severity": "high"
+    },
+    {
+      "summary": "'Real-world accepted proposal examples' are invented.",
+      "evidence": "src/data/proposal_examples.js: 'Alex Dev', alex.dev@example.com, 'Tech Institute of Science'. README calls them real and accepted.",
+      "severity": "high"
+    },
+    {
+      "summary": "The chatbot fails on the README's own example question.",
+      "evidence": "'Explain the tech stack of KDE' -> five Stack Overflow questions about SQL EXPLAIN. 'github zulip' -> CGAL Project.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The timeline ends in 2026 and its countdown never loads.",
+      "evidence": "Timeline page -> 'Next Milestone: Results Announced ... Loading countdown...'; the last entry is 2026-11-02.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The card's star shows the number of repositories, not stars.",
+      "evidence": "OrgCard.jsx prints a star followed by public_repos.",
+      "severity": "medium"
+    },
+    {
+      "summary": "Live repositories use the display name as the GitHub name.",
+      "evidence": "src/chatbot/apis/github.js getOrgRepos: name goes straight into /orgs/<name>/repos, so any organisation with a space in its name cannot work. Read in code; the request for Zulip was seen.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The data scripts cannot run where they are shipped.",
+      "evidence": "node src/scripts_used/processData.cjs -> ENOENT .../src/src/data/all_orgs.json",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [],
+  "needs_token": [],
+  "safety_notes": [
+    "Client-side only. GET requests to api.github.com, Wikipedia, Stack Exchange and quote and joke services; no credentials.",
+    "No licence file, so no code or data may be reused."
+  ],
+  "injection_attempts": []
+}

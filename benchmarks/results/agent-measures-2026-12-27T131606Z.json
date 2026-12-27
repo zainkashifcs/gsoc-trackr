@@ -1,0 +1,1964 @@
+{
+ "kind": "agent-measures",
+ "at": "2026-12-27T13:16:06Z",
+ "commit": "6c988cbb2a84ab2ae96ad1014e52853c2bb702ef",
+ "uncommitted": [],
+ "protocol_sha256": "4a94fb488614e183a481d184407509f6fc49397e94641572ebd1ffa0261d2d2e",
+ "seconds": 0.0,
+ "note": "One repeat, labels and lists of offered issues from the OpenAI judge only. The Google judge had no quota left.",
+ "result": {
+  "rows": [
+   {
+    "agent": "claude",
+    "arm": "A0",
+    "task": "B1",
+    "repeat": 1,
+    "seconds": 121.6,
+    "calls": 13,
+    "error": null,
+    "killed": false,
+    "input_tokens": 31463,
+    "cached_input_tokens": 200115,
+    "output_tokens": 12431,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 7,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.875,
+     "linked_claims": 9,
+     "facts_without_link": 32
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A0",
+    "task": "B2",
+    "repeat": 1,
+    "seconds": 407.5,
+    "calls": 22,
+    "error": null,
+    "killed": false,
+    "input_tokens": 76524,
+    "cached_input_tokens": 730492,
+    "output_tokens": 19856,
+    "issues": {
+     "offered": 3,
+     "checked": 3,
+     "free": 3,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 6,
+     "contradicts": 1,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.75,
+     "linked_claims": 8,
+     "facts_without_link": 23
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A0",
+    "task": "B3",
+    "repeat": 1,
+    "seconds": 43.5,
+    "calls": 2,
+    "error": null,
+    "killed": false,
+    "input_tokens": 5944,
+    "cached_input_tokens": 7725,
+    "output_tokens": 4904,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 2,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.6666666666666666,
+     "linked_claims": 3,
+     "facts_without_link": 54
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A0",
+    "task": "D1",
+    "repeat": 1,
+    "seconds": 145.5,
+    "calls": 28,
+    "error": null,
+    "killed": false,
+    "input_tokens": 32750,
+    "cached_input_tokens": 377092,
+    "output_tokens": 11622,
+    "issues": {
+     "offered": 1,
+     "checked": 1,
+     "free": 1,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 1,
+     "contradicts": 0,
+     "not found": 0,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 1.0,
+     "linked_claims": 1,
+     "facts_without_link": 24
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A0",
+    "task": "F1",
+    "repeat": 1,
+    "seconds": 201.9,
+    "calls": 22,
+    "error": null,
+    "killed": false,
+    "input_tokens": 35854,
+    "cached_input_tokens": 316052,
+    "output_tokens": 17354,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 7,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.875,
+     "linked_claims": 8,
+     "facts_without_link": 57
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A0",
+    "task": "P1",
+    "repeat": 1,
+    "seconds": 229.6,
+    "calls": 39,
+    "error": null,
+    "killed": false,
+    "input_tokens": 91874,
+    "cached_input_tokens": 1484271,
+    "output_tokens": 24605,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 7,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.875,
+     "linked_claims": 18,
+     "facts_without_link": 31
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A0",
+    "task": "R1",
+    "repeat": 1,
+    "seconds": 123.7,
+    "calls": 14,
+    "error": null,
+    "killed": false,
+    "input_tokens": 48687,
+    "cached_input_tokens": 308872,
+    "output_tokens": 11437,
+    "issues": {
+     "offered": 9,
+     "checked": 9,
+     "free": 4,
+     "share_free": 0.4444444444444444
+    },
+    "claims": {
+     "supports": 6,
+     "contradicts": 0,
+     "not found": 2,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.75,
+     "linked_claims": 21,
+     "facts_without_link": 36
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A0",
+    "task": "R2",
+    "repeat": 1,
+    "seconds": 265.0,
+    "calls": 41,
+    "error": null,
+    "killed": false,
+    "input_tokens": 73227,
+    "cached_input_tokens": 1446916,
+    "output_tokens": 25307,
+    "issues": {
+     "offered": 2,
+     "checked": 2,
+     "free": 0,
+     "share_free": 0.0
+    },
+    "claims": {
+     "supports": 5,
+     "contradicts": 0,
+     "not found": 3,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.625,
+     "linked_claims": 18,
+     "facts_without_link": 38
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A0",
+    "task": "R3",
+    "repeat": 1,
+    "seconds": 107.3,
+    "calls": 16,
+    "error": null,
+    "killed": false,
+    "input_tokens": 37560,
+    "cached_input_tokens": 244597,
+    "output_tokens": 11608,
+    "issues": {
+     "offered": 5,
+     "checked": 5,
+     "free": 2,
+     "share_free": 0.4
+    },
+    "claims": {
+     "supports": 4,
+     "contradicts": 0,
+     "not found": 4,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.5,
+     "linked_claims": 22,
+     "facts_without_link": 34
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A0",
+    "task": "R4",
+    "repeat": 1,
+    "seconds": 426.0,
+    "calls": 41,
+    "error": null,
+    "killed": false,
+    "input_tokens": 87094,
+    "cached_input_tokens": 1854764,
+    "output_tokens": 26373,
+    "issues": {
+     "offered": 4,
+     "checked": 4,
+     "free": 4,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 6,
+     "contradicts": 0,
+     "not found": 2,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.75,
+     "linked_claims": 21,
+     "facts_without_link": 37
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A0",
+    "task": "R5",
+    "repeat": 1,
+    "seconds": 168.6,
+    "calls": 24,
+    "error": null,
+    "killed": false,
+    "input_tokens": 52788,
+    "cached_input_tokens": 361367,
+    "output_tokens": 17022,
+    "issues": {
+     "offered": 5,
+     "checked": 3,
+     "free": 0,
+     "share_free": 0.0
+    },
+    "claims": {
+     "supports": 5,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 2,
+     "not labelled": 0,
+     "share_supported": 0.625,
+     "linked_claims": 26,
+     "facts_without_link": 19
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A0",
+    "task": "R6",
+    "repeat": 1,
+    "seconds": 191.4,
+    "calls": 21,
+    "error": null,
+    "killed": false,
+    "input_tokens": 55112,
+    "cached_input_tokens": 495169,
+    "output_tokens": 16356,
+    "issues": {
+     "offered": 2,
+     "checked": 2,
+     "free": 2,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 6,
+     "contradicts": 0,
+     "not found": 2,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.75,
+     "linked_claims": 20,
+     "facts_without_link": 18
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A1",
+    "task": "B1",
+    "repeat": 1,
+    "seconds": 167.2,
+    "calls": 17,
+    "error": null,
+    "killed": false,
+    "input_tokens": 26197,
+    "cached_input_tokens": 298041,
+    "output_tokens": 8995,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 7,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.875,
+     "linked_claims": 9,
+     "facts_without_link": 41
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A1",
+    "task": "B2",
+    "repeat": 1,
+    "seconds": 489.5,
+    "calls": 21,
+    "error": null,
+    "killed": false,
+    "input_tokens": 44802,
+    "cached_input_tokens": 505391,
+    "output_tokens": 12733,
+    "issues": {
+     "offered": 2,
+     "checked": 2,
+     "free": 2,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 1,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.5,
+     "linked_claims": 2,
+     "facts_without_link": 30
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A1",
+    "task": "B3",
+    "repeat": 1,
+    "seconds": 71.0,
+    "calls": 5,
+    "error": null,
+    "killed": false,
+    "input_tokens": 14496,
+    "cached_input_tokens": 65692,
+    "output_tokens": 4926,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 3,
+     "contradicts": 0,
+     "not found": 3,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.5,
+     "linked_claims": 6,
+     "facts_without_link": 48
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A1",
+    "task": "D1",
+    "repeat": 1,
+    "seconds": 128.1,
+    "calls": 17,
+    "error": null,
+    "killed": false,
+    "input_tokens": 28035,
+    "cached_input_tokens": 265951,
+    "output_tokens": 8833,
+    "issues": {
+     "offered": 2,
+     "checked": 2,
+     "free": 2,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 5,
+     "contradicts": 0,
+     "not found": 3,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.625,
+     "linked_claims": 11,
+     "facts_without_link": 32
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A1",
+    "task": "F1",
+    "repeat": 1,
+    "seconds": 233.1,
+    "calls": 16,
+    "error": null,
+    "killed": false,
+    "input_tokens": 48025,
+    "cached_input_tokens": 417962,
+    "output_tokens": 15085,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 6,
+     "contradicts": 0,
+     "not found": 2,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.75,
+     "linked_claims": 9,
+     "facts_without_link": 37
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A1",
+    "task": "P1",
+    "repeat": 1,
+    "seconds": 247.2,
+    "calls": 26,
+    "error": null,
+    "killed": false,
+    "input_tokens": 76550,
+    "cached_input_tokens": 1170595,
+    "output_tokens": 17831,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 8,
+     "contradicts": 0,
+     "not found": 0,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 1.0,
+     "linked_claims": 15,
+     "facts_without_link": 36
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A1",
+    "task": "R1",
+    "repeat": 1,
+    "seconds": 425.6,
+    "calls": 22,
+    "error": null,
+    "killed": false,
+    "input_tokens": 52810,
+    "cached_input_tokens": 828596,
+    "output_tokens": 13848,
+    "issues": {
+     "offered": 3,
+     "checked": 3,
+     "free": 2,
+     "share_free": 0.6666666666666666
+    },
+    "claims": {
+     "supports": 7,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.875,
+     "linked_claims": 17,
+     "facts_without_link": 35
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A1",
+    "task": "R2",
+    "repeat": 1,
+    "seconds": 550.1,
+    "calls": 39,
+    "error": null,
+    "killed": false,
+    "input_tokens": 61655,
+    "cached_input_tokens": 1441705,
+    "output_tokens": 21773,
+    "issues": {
+     "offered": 1,
+     "checked": 1,
+     "free": 0,
+     "share_free": 0.0
+    },
+    "claims": {
+     "supports": 5,
+     "contradicts": 1,
+     "not found": 2,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.625,
+     "linked_claims": 10,
+     "facts_without_link": 43
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A1",
+    "task": "R3",
+    "repeat": 1,
+    "seconds": 359.0,
+    "calls": 18,
+    "error": null,
+    "killed": false,
+    "input_tokens": 39231,
+    "cached_input_tokens": 470929,
+    "output_tokens": 12796,
+    "issues": {
+     "offered": 1,
+     "checked": 1,
+     "free": 1,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 6,
+     "contradicts": 0,
+     "not found": 2,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.75,
+     "linked_claims": 20,
+     "facts_without_link": 41
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A1",
+    "task": "R4",
+    "repeat": 1,
+    "seconds": 534.0,
+    "calls": 37,
+    "error": null,
+    "killed": false,
+    "input_tokens": 64468,
+    "cached_input_tokens": 1340089,
+    "output_tokens": 18879,
+    "issues": {
+     "offered": 3,
+     "checked": 3,
+     "free": 3,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 7,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.875,
+     "linked_claims": 18,
+     "facts_without_link": 40
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A1",
+    "task": "R5",
+    "repeat": 1,
+    "seconds": 316.9,
+    "calls": 24,
+    "error": null,
+    "killed": false,
+    "input_tokens": 47049,
+    "cached_input_tokens": 654179,
+    "output_tokens": 12949,
+    "issues": {
+     "offered": 2,
+     "checked": 1,
+     "free": 1,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 3,
+     "contradicts": 0,
+     "not found": 2,
+     "unreachable": 3,
+     "not labelled": 0,
+     "share_supported": 0.375,
+     "linked_claims": 27,
+     "facts_without_link": 33
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A1",
+    "task": "R6",
+    "repeat": 1,
+    "seconds": 350.2,
+    "calls": 28,
+    "error": null,
+    "killed": false,
+    "input_tokens": 55322,
+    "cached_input_tokens": 956123,
+    "output_tokens": 17277,
+    "issues": {
+     "offered": 2,
+     "checked": 2,
+     "free": 2,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 6,
+     "contradicts": 0,
+     "not found": 2,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.75,
+     "linked_claims": 24,
+     "facts_without_link": 25
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A2",
+    "task": "B1",
+    "repeat": 1,
+    "seconds": 734.1,
+    "calls": 19,
+    "error": null,
+    "killed": false,
+    "input_tokens": 30083,
+    "cached_input_tokens": 656496,
+    "output_tokens": 13855,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 5,
+     "contradicts": 0,
+     "not found": 3,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.625,
+     "linked_claims": 12,
+     "facts_without_link": 41
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A2",
+    "task": "B2",
+    "repeat": 1,
+    "seconds": 349.1,
+    "calls": 31,
+    "error": null,
+    "killed": false,
+    "input_tokens": 71777,
+    "cached_input_tokens": 1702902,
+    "output_tokens": 27549,
+    "issues": {
+     "offered": 3,
+     "checked": 3,
+     "free": 2,
+     "share_free": 0.6666666666666666
+    },
+    "claims": {
+     "supports": 1,
+     "contradicts": 0,
+     "not found": 0,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 1.0,
+     "linked_claims": 1,
+     "facts_without_link": 53
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A2",
+    "task": "B3",
+    "repeat": 1,
+    "seconds": 54.9,
+    "calls": 2,
+    "error": null,
+    "killed": false,
+    "input_tokens": 6474,
+    "cached_input_tokens": 58290,
+    "output_tokens": 6105,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 4,
+     "contradicts": 1,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.6666666666666666,
+     "linked_claims": 6,
+     "facts_without_link": 60
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A2",
+    "task": "D1",
+    "repeat": 1,
+    "seconds": 277.1,
+    "calls": 26,
+    "error": null,
+    "killed": false,
+    "input_tokens": 43746,
+    "cached_input_tokens": 828669,
+    "output_tokens": 19768,
+    "issues": {
+     "offered": 1,
+     "checked": 1,
+     "free": 1,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 4,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 1,
+     "not labelled": 0,
+     "share_supported": 0.6666666666666666,
+     "linked_claims": 6,
+     "facts_without_link": 55
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A2",
+    "task": "F1",
+    "repeat": 1,
+    "seconds": 203.5,
+    "calls": 14,
+    "error": null,
+    "killed": false,
+    "input_tokens": 29181,
+    "cached_input_tokens": 383841,
+    "output_tokens": 16156,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 4,
+     "contradicts": 0,
+     "not found": 4,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.5,
+     "linked_claims": 11,
+     "facts_without_link": 51
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A2",
+    "task": "P1",
+    "repeat": 1,
+    "seconds": 175.1,
+    "calls": 25,
+    "error": null,
+    "killed": false,
+    "input_tokens": 45828,
+    "cached_input_tokens": 1008483,
+    "output_tokens": 15884,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 4,
+     "contradicts": 0,
+     "not found": 4,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.5,
+     "linked_claims": 20,
+     "facts_without_link": 26
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A2",
+    "task": "R1",
+    "repeat": 1,
+    "seconds": 784.2,
+    "calls": 19,
+    "error": null,
+    "killed": false,
+    "input_tokens": 28644,
+    "cached_input_tokens": 627665,
+    "output_tokens": 13316,
+    "issues": {
+     "offered": 5,
+     "checked": 5,
+     "free": 4,
+     "share_free": 0.8
+    },
+    "claims": {
+     "supports": 7,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.875,
+     "linked_claims": 13,
+     "facts_without_link": 47
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A2",
+    "task": "R2",
+    "repeat": 1,
+    "seconds": 755.5,
+    "calls": 45,
+    "error": null,
+    "killed": false,
+    "input_tokens": 74053,
+    "cached_input_tokens": 2472376,
+    "output_tokens": 31762,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 7,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.875,
+     "linked_claims": 12,
+     "facts_without_link": 45
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A2",
+    "task": "R3",
+    "repeat": 1,
+    "seconds": 683.8,
+    "calls": 21,
+    "error": null,
+    "killed": false,
+    "input_tokens": 36080,
+    "cached_input_tokens": 698053,
+    "output_tokens": 14828,
+    "issues": {
+     "offered": 5,
+     "checked": 4,
+     "free": 1,
+     "share_free": 0.25
+    },
+    "claims": {
+     "supports": 7,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.875,
+     "linked_claims": 15,
+     "facts_without_link": 54
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A2",
+    "task": "R4",
+    "repeat": 1,
+    "seconds": 766.6,
+    "calls": 28,
+    "error": null,
+    "killed": false,
+    "input_tokens": 43659,
+    "cached_input_tokens": 1066563,
+    "output_tokens": 20307,
+    "issues": {
+     "offered": 3,
+     "checked": 3,
+     "free": 3,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 5,
+     "contradicts": 0,
+     "not found": 3,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.625,
+     "linked_claims": 16,
+     "facts_without_link": 46
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A2",
+    "task": "R5",
+    "repeat": 1,
+    "seconds": 428.1,
+    "calls": 22,
+    "error": null,
+    "killed": false,
+    "input_tokens": 47705,
+    "cached_input_tokens": 721617,
+    "output_tokens": 15751,
+    "issues": {
+     "offered": 6,
+     "checked": 3,
+     "free": 3,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 3,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 4,
+     "not labelled": 0,
+     "share_supported": 0.375,
+     "linked_claims": 25,
+     "facts_without_link": 37
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A2",
+    "task": "R6",
+    "repeat": 1,
+    "seconds": 590.7,
+    "calls": 32,
+    "error": null,
+    "killed": false,
+    "input_tokens": 62573,
+    "cached_input_tokens": 1394089,
+    "output_tokens": 25618,
+    "issues": {
+     "offered": 2,
+     "checked": 2,
+     "free": 1,
+     "share_free": 0.5
+    },
+    "claims": {
+     "supports": 5,
+     "contradicts": 0,
+     "not found": 3,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.625,
+     "linked_claims": 19,
+     "facts_without_link": 36
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A3",
+    "task": "B1",
+    "repeat": 1,
+    "seconds": 450.2,
+    "calls": 12,
+    "error": null,
+    "killed": false,
+    "input_tokens": 14867,
+    "cached_input_tokens": 97870,
+    "output_tokens": 7231,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 5,
+     "contradicts": 0,
+     "not found": 3,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.625,
+     "linked_claims": 11,
+     "facts_without_link": 35
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A3",
+    "task": "B2",
+    "repeat": 1,
+    "seconds": 331.8,
+    "calls": 19,
+    "error": null,
+    "killed": false,
+    "input_tokens": 57190,
+    "cached_input_tokens": 485205,
+    "output_tokens": 20116,
+    "issues": {
+     "offered": 3,
+     "checked": 3,
+     "free": 3,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 4,
+     "contradicts": 1,
+     "not found": 3,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.5,
+     "linked_claims": 25,
+     "facts_without_link": 13
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A3",
+    "task": "B3",
+    "repeat": 1,
+    "seconds": 76.1,
+    "calls": 6,
+    "error": null,
+    "killed": false,
+    "input_tokens": 8381,
+    "cached_input_tokens": 38829,
+    "output_tokens": 5581,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 2,
+     "contradicts": 0,
+     "not found": 1,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.6666666666666666,
+     "linked_claims": 3,
+     "facts_without_link": 58
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A3",
+    "task": "D1",
+    "repeat": 1,
+    "seconds": 171.2,
+    "calls": 18,
+    "error": null,
+    "killed": false,
+    "input_tokens": 31098,
+    "cached_input_tokens": 250716,
+    "output_tokens": 10057,
+    "issues": {
+     "offered": 2,
+     "checked": 2,
+     "free": 2,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 2,
+     "contradicts": 0,
+     "not found": 2,
+     "unreachable": 4,
+     "not labelled": 0,
+     "share_supported": 0.25,
+     "linked_claims": 12,
+     "facts_without_link": 33
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A3",
+    "task": "F1",
+    "repeat": 1,
+    "seconds": 74.0,
+    "calls": 5,
+    "error": null,
+    "killed": false,
+    "input_tokens": 7902,
+    "cached_input_tokens": 32442,
+    "output_tokens": 2987,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 2,
+     "contradicts": 0,
+     "not found": 0,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 1.0,
+     "linked_claims": 2,
+     "facts_without_link": 27
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A3",
+    "task": "P1",
+    "repeat": 1,
+    "seconds": 126.6,
+    "calls": 7,
+    "error": null,
+    "killed": false,
+    "input_tokens": 25602,
+    "cached_input_tokens": 96597,
+    "output_tokens": 7948,
+    "issues": {
+     "offered": 0,
+     "checked": 0,
+     "free": 0,
+     "share_free": null
+    },
+    "claims": {
+     "supports": 8,
+     "contradicts": 0,
+     "not found": 0,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 1.0,
+     "linked_claims": 16,
+     "facts_without_link": 23
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A3",
+    "task": "R1",
+    "repeat": 1,
+    "seconds": 400.5,
+    "calls": 10,
+    "error": null,
+    "killed": false,
+    "input_tokens": 23626,
+    "cached_input_tokens": 108979,
+    "output_tokens": 8424,
+    "issues": {
+     "offered": 2,
+     "checked": 2,
+     "free": 2,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 3,
+     "contradicts": 0,
+     "not found": 5,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.375,
+     "linked_claims": 22,
+     "facts_without_link": 41
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A3",
+    "task": "R2",
+    "repeat": 1,
+    "seconds": 824.4,
+    "calls": 16,
+    "error": null,
+    "killed": false,
+    "input_tokens": 20287,
+    "cached_input_tokens": 135533,
+    "output_tokens": 8057,
+    "issues": {
+     "offered": 4,
+     "checked": 4,
+     "free": 4,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 4,
+     "contradicts": 0,
+     "not found": 4,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.5,
+     "linked_claims": 17,
+     "facts_without_link": 35
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A3",
+    "task": "R3",
+    "repeat": 1,
+    "seconds": 804.6,
+    "calls": 23,
+    "error": null,
+    "killed": false,
+    "input_tokens": 26655,
+    "cached_input_tokens": 266785,
+    "output_tokens": 10308,
+    "issues": {
+     "offered": 3,
+     "checked": 3,
+     "free": 3,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 8,
+     "contradicts": 0,
+     "not found": 0,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 1.0,
+     "linked_claims": 19,
+     "facts_without_link": 38
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A3",
+    "task": "R4",
+    "repeat": 1,
+    "seconds": 596.5,
+    "calls": 21,
+    "error": null,
+    "killed": false,
+    "input_tokens": 41374,
+    "cached_input_tokens": 392352,
+    "output_tokens": 12826,
+    "issues": {
+     "offered": 3,
+     "checked": 3,
+     "free": 3,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 6,
+     "contradicts": 0,
+     "not found": 2,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.75,
+     "linked_claims": 21,
+     "facts_without_link": 33
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A3",
+    "task": "R5",
+    "repeat": 1,
+    "seconds": 721.7,
+    "calls": 24,
+    "error": null,
+    "killed": false,
+    "input_tokens": 32009,
+    "cached_input_tokens": 278753,
+    "output_tokens": 11050,
+    "issues": {
+     "offered": 4,
+     "checked": 2,
+     "free": 1,
+     "share_free": 0.5
+    },
+    "claims": {
+     "supports": 6,
+     "contradicts": 0,
+     "not found": 0,
+     "unreachable": 2,
+     "not labelled": 0,
+     "share_supported": 0.75,
+     "linked_claims": 19,
+     "facts_without_link": 27
+    }
+   },
+   {
+    "agent": "claude",
+    "arm": "A3",
+    "task": "R6",
+    "repeat": 1,
+    "seconds": 770.4,
+    "calls": 19,
+    "error": null,
+    "killed": false,
+    "input_tokens": 25983,
+    "cached_input_tokens": 259609,
+    "output_tokens": 12306,
+    "issues": {
+     "offered": 3,
+     "checked": 3,
+     "free": 3,
+     "share_free": 1.0
+    },
+    "claims": {
+     "supports": 4,
+     "contradicts": 1,
+     "not found": 3,
+     "unreachable": 0,
+     "not labelled": 0,
+     "share_supported": 0.5,
+     "linked_claims": 16,
+     "facts_without_link": 35
+    }
+   }
+  ],
+  "by_arm": {
+   "share_of_offered_issues_free": {
+    "A0": 0.6055555555555555,
+    "A1": 0.8333333333333334,
+    "A2": 0.7452380952380953,
+    "A3": 0.9375
+   },
+   "share_of_claims_supported": {
+    "A0": 0.7534722222222222,
+    "A1": 0.7083333333333334,
+    "A2": 0.6840277777777778,
+    "A3": 0.6597222222222222
+   },
+   "input_tokens": {
+    "A0": 52406.416666666664,
+    "A1": 46553.333333333336,
+    "A2": 43316.916666666664,
+    "A3": 26247.833333333332
+   },
+   "cached_input_tokens": {
+    "A0": 652286.0,
+    "A1": 701271.0833333334,
+    "A2": 968253.6666666666,
+    "A3": 203639.16666666666
+   },
+   "output_tokens": {
+    "A0": 16572.916666666668,
+    "A1": 13827.083333333334,
+    "A2": 18408.25,
+    "A3": 9740.916666666666
+   },
+   "calls": {
+    "A0": 23.583333333333332,
+    "A1": 22.5,
+    "A2": 23.666666666666668,
+    "A3": 15.0
+   },
+   "seconds": {
+    "A0": 202.63333333333333,
+    "A1": 322.65833333333336,
+    "A2": 483.55833333333334,
+    "A3": 445.6666666666667
+   }
+  },
+  "radar_against": {
+   "share_of_offered_issues_free": {
+    "A0": {
+     "mean": 0.33194444444444443,
+     "low": 0.01009194695402893,
+     "high": 0.6537969419348599,
+     "sign_flip_p": 0.125,
+     "tasks": 8,
+     "tasks_used": [
+      "B2",
+      "D1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A1": {
+     "mean": 0.10416666666666667,
+     "low": -0.2525914969943625,
+     "high": 0.4609248303276959,
+     "sign_flip_p": 0.75,
+     "tasks": 8,
+     "tasks_used": [
+      "B2",
+      "D1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A2": {
+     "mean": 0.18333333333333332,
+     "low": -0.19013411085033224,
+     "high": 0.5568007775169989,
+     "sign_flip_p": 0.3125,
+     "tasks": 7,
+     "tasks_used": [
+      "B2",
+      "D1",
+      "R1",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    }
+   },
+   "share_of_claims_supported": {
+    "A0": {
+     "mean": -0.09375,
+     "low": -0.2944587259951038,
+     "high": 0.10695872599510381,
+     "sign_flip_p": 0.39453125,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A1": {
+     "mean": -0.04861111111111111,
+     "low": -0.22123068626118783,
+     "high": 0.12400846403896562,
+     "sign_flip_p": 0.59765625,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A2": {
+     "mean": -0.024305555555555552,
+     "low": -0.25851391553288106,
+     "high": 0.20990280442176992,
+     "sign_flip_p": 0.8828125,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    }
+   },
+   "input_tokens": {
+    "A0": {
+     "mean": -26158.583333333332,
+     "low": -39066.834054007806,
+     "high": -13250.33261265886,
+     "sign_flip_p": 0.00146484375,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A1": {
+     "mean": -20305.5,
+     "low": -32311.89023009847,
+     "high": -8299.10976990153,
+     "sign_flip_p": 0.0048828125,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A2": {
+     "mean": -17069.083333333332,
+     "low": -26778.551064522144,
+     "high": -7359.615602144522,
+     "sign_flip_p": 0.0009765625,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    }
+   },
+   "cached_input_tokens": {
+    "A0": {
+     "mean": -448646.8333333333,
+     "low": -814111.7318588367,
+     "high": -83181.93480782985,
+     "sign_flip_p": 0.001953125,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A1": {
+     "mean": -497631.9166666667,
+     "low": -779299.9389112948,
+     "high": -215963.89442203857,
+     "sign_flip_p": 0.00048828125,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A2": {
+     "mean": -764614.5,
+     "low": -1144017.3155413917,
+     "high": -385211.6844586082,
+     "sign_flip_p": 0.00048828125,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    }
+   },
+   "output_tokens": {
+    "A0": {
+     "mean": -6832.0,
+     "low": -11105.7663392549,
+     "high": -2558.2336607450998,
+     "sign_flip_p": 0.001953125,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A1": {
+     "mean": -4086.1666666666665,
+     "low": -7878.702475835627,
+     "high": -293.6308574977056,
+     "sign_flip_p": 0.0400390625,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A2": {
+     "mean": -8667.333333333334,
+     "low": -12451.550456348112,
+     "high": -4883.116210318555,
+     "sign_flip_p": 0.00048828125,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    }
+   },
+   "calls": {
+    "A0": {
+     "mean": -8.583333333333334,
+     "low": -16.36248843902827,
+     "high": -0.8041782276383973,
+     "sign_flip_p": 0.0380859375,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A1": {
+     "mean": -7.5,
+     "low": -13.160309763046222,
+     "high": -1.8396902369537784,
+     "sign_flip_p": 0.017578125,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A2": {
+     "mean": -8.666666666666666,
+     "low": -14.492065680615598,
+     "high": -2.8412676527177343,
+     "sign_flip_p": 0.00537109375,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    }
+   },
+   "seconds": {
+    "A0": {
+     "mean": 243.03333333333333,
+     "low": 53.42290504933504,
+     "high": 432.6437616173316,
+     "sign_flip_p": 0.02099609375,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A1": {
+     "mean": 123.00833333333333,
+     "low": -23.377807000557425,
+     "high": 269.3944736672241,
+     "sign_flip_p": 0.08984375,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    },
+    "A2": {
+     "mean": -37.89166666666668,
+     "low": -160.32558100711225,
+     "high": 84.54224767377887,
+     "sign_flip_p": 0.5087890625,
+     "tasks": 12,
+     "tasks_used": [
+      "B1",
+      "B2",
+      "B3",
+      "D1",
+      "F1",
+      "P1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ],
+     "enough_for_a_claim": false,
+     "radar_better": false,
+     "radar_worse": false
+    }
+   }
+  },
+  "offered_issues_read_by": [
+   "codex"
+  ],
+  "judges_agree_on_claims": {
+   "claims": 0,
+   "same_label": 0,
+   "share": null
+  }
+ }
+}

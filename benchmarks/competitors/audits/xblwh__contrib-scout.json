@@ -1,0 +1,345 @@
+{
+  "repo": "xblwh/contrib-scout",
+  "commit": "8ce8f7c4d99e356dcc6ee623b4dc1e4e31c526f1",
+  "licence": "MIT",
+  "audited_at": "2026-12-26T01:43:47Z",
+  "kind": "Python command line and local web page (Chinese) that researches one GitHub repository or issue and writes an evidence report; optional LLM summary",
+  "ran": true,
+  "how_run": "Sandbox workspace xblwh-scout. python3 -m unittest discover -s tests; research --demo in both formats; serve with GET and POST probes; uv pip install .; npm ci, check and build of the page; live research of kornia/kornia through the local server without a token (15 requests).",
+  "gsoc_specific": false,
+  "cells": {
+    "F1": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' contrib_scout frontend README.md -> 0 hits; grep -rniE 'forecast|backtest|probability' contrib_scout frontend README.md -> 0 hits",
+      "note": "Researches one repository's issues; not about GSoC."
+    },
+    "F2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' contrib_scout frontend README.md -> 0 hits; grep -rniE 'forecast|backtest|probability' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "F3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' contrib_scout frontend README.md -> 0 hits; grep -rniE 'forecast|backtest|probability' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "F4": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' contrib_scout frontend README.md -> 0 hits; grep -rniE 'forecast|backtest|probability' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "F5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' contrib_scout frontend README.md -> 0 hits; grep -rniE 'forecast|backtest|probability' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "F6": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' contrib_scout frontend README.md -> 0 hits; grep -rniE 'forecast|backtest|probability' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "D1": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "D2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "D3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "D4": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "D5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "R1": {
+      "status": "absent",
+      "evidence": "report keys: version, repository, stack, documents, candidates, warnings, coverage, metrics, ai, target, policy, selection; no response time anywhere",
+      "note": "'metrics' holds only github_requests and elapsed_seconds."
+    },
+    "R2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'first-time|newcomer' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "R3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'author_association' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "R4": {
+      "status": "absent",
+      "evidence": "contrib_scout/research.py uses open and closed pull requests only to find work linked to an issue; no acceptance figure is computed",
+      "note": ""
+    },
+    "R5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'merged_by|bus factor' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "R6": {
+      "status": "absent",
+      "evidence": "no repository-level crowding measure; claims and linked pull requests are reported per issue (see I2)",
+      "note": ""
+    },
+    "R7": {
+      "status": "observed",
+      "evidence": "live run on kornia/kornia (POST /api/research, stack Python, limit 2) -> documents README.md, CONTRIBUTING.md, AGENTS.md, AI_POLICY.md; 12 findings, 5 of them tagged 'AI 使用规则线索' (AI rule clue): README.md:34, CONTRIBUTING.md:184, CONTRIBUTING.md:205, AGENTS.md:95, AI_POLICY.md:15",
+      "note": "Finds the policy files and points to the lines, by keyword and with status 'unreviewed'. Recall is partial: in AI_POLICY.md it tagged no line of hard rules 1 and 2, although CONTRIBUTING.md:184 repeats 'no AI on `good first issue`'. The README says it can miss or mismatch rules."
+    },
+    "R8": {
+      "status": "observed",
+      "evidence": "live run on kornia/kornia (POST /api/research, stack Python, limit 2) -> {'path': 'CONTRIBUTING.md', 'line': 184, 'quote': '(`Co-Authored-By:` also accepted), no AI on `good first issue`, bug reports with a minimal', 'url': 'https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md#L184'}, generated_at 2026-12-26T00:42:22Z",
+      "note": "Verbatim, with file, line and link; the date is the report time. Links point to the main branch, not to a fixed commit, and quotes are single lines, so a sentence can be cut in the middle."
+    },
+    "R9": {
+      "status": "absent",
+      "evidence": "grep -rniE 'mentor|导师' contrib_scout frontend README.md -> 0 hits",
+      "note": "It does flag 'discuss before a PR' rules, as a general category."
+    },
+    "I1": {
+      "status": "observed",
+      "evidence": "live run on kornia/kornia (POST /api/research, stack Python, limit 2) -> 'issues_scanned': 52, 'matched_available': 52; candidates #7157 'triangulate_points with the default eigh solver...' and #7153 'LoFTR accepts full attention...', 15 GitHub requests, 7.08 s",
+      "note": "One repository at a time, 1 to 8 results. It reads the 100 most recently updated issues and pull requests and says so when that does not cover all."
+    },
+    "I2": {
+      "status": "observed",
+      "evidence": "live #7157 -> 'timeline_scanned': 14, 'comments_scanned': 2, both complete, no claim or pull request found (correct: none was linked); tests: test_claim_comment_creates_cited_risk, test_withdrawn_claim_not_treated_as_current, test_cross_repository_closing_reference_preserves_solution_intent, test_cross_repository_mention_does_not_imply_solution_or_occupancy ... ok",
+      "note": "Assignees, claim comments, withdrawn claims and linked pull requests. The positive case was seen in its tests and demo, not on a live issue."
+    },
+    "I3": {
+      "status": "observed",
+      "evidence": "live run on kornia/kornia (POST /api/research, stack Python, limit 2) -> #7157 with labels ['bug :bug:', 'severity: medium', 'exoticness: medium', 'size:M'], #7153 with ['severity: medium', 'exoticness: high', 'size:S']",
+      "note": "Labels play no part in the selection; it matches the text against the chosen technologies."
+    },
+    "I4": {
+      "status": "absent",
+      "evidence": "grep -rniE 'difficulty' contrib_scout -> only disclaimers; report text: '不证明所需技能、难度或工作量' (does not prove required skill, difficulty or effort)",
+      "note": "A deliberate choice: the tool refuses to guess effort."
+    },
+    "I5": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gitlab|jira|gerrit|bugzilla' contrib_scout frontend README.md -> 0 hits; test_foreign_host_rejected ... ok",
+      "note": ""
+    },
+    "E1": {
+      "status": "absent",
+      "evidence": "coverage of every report: 'source_code_checked': False",
+      "note": "It does check that file paths named in an issue exist at a pinned commit and quotes the lines; see extra."
+    },
+    "E2": {
+      "status": "absent",
+      "evidence": "action_plan kinds in the demo report: inspect_files, reproduce, policy, verify_change; none covers skills or things to learn",
+      "note": ""
+    },
+    "E3": {
+      "status": "absent",
+      "evidence": "report warning: '未检查当前源码，也未运行任何复现或测试。' (source not checked, no reproduction or test run)",
+      "note": ""
+    },
+    "E4": {
+      "status": "absent",
+      "evidence": "no target build exists (see E3)",
+      "note": ""
+    },
+    "E5": {
+      "status": "absent",
+      "evidence": "live #7157 -> report note '未判断根因、运行源码或执行复现' (root cause not judged, source not run, no reproduction)",
+      "note": "It extracts the reporter's snippet and tells the user to reproduce it."
+    },
+    "S1": {
+      "status": "observed",
+      "evidence": "live run on kornia/kornia (POST /api/research, stack Python, limit 2) -> relevance 'direct', reasons ['问题文本有匹配线索', '代码块标注的语言：Python', '原文路径的扩展名：Python']; selection {'unmatched_excluded': 0, 'matched_available': 52}",
+      "note": "Matches a list of technologies, not a full profile. In a one-language repository every issue matches, so it does not narrow the list there."
+    },
+    "S2": {
+      "status": "absent",
+      "evidence": "no time or fallback planning in the report keys listed under R1",
+      "note": ""
+    },
+    "S3": {
+      "status": "absent",
+      "evidence": "live #7157 -> action_plan: inspect_files, reproduce, policy, verify_change",
+      "note": "A next-steps list for a single issue, not a path to a proposal."
+    },
+    "S4": {
+      "status": "absent",
+      "evidence": "no state between runs; each report stands alone",
+      "note": ""
+    },
+    "S5": {
+      "status": "absent",
+      "evidence": "no input for the user's own pull requests; research accepts only a repository or an issue ('该链接是 Pull Request…' -> 400)",
+      "note": ""
+    },
+    "S6": {
+      "status": "absent",
+      "evidence": "grep -rniE 'stipend|津贴' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "S7": {
+      "status": "absent",
+      "evidence": "grep -rniE 'gsoc|summer of code' contrib_scout frontend README.md -> 0 hits; no proposal feature in --help (research, serve)",
+      "note": ""
+    },
+    "S8": {
+      "status": "absent",
+      "evidence": "no proposal help (see S7)",
+      "note": ""
+    },
+    "S9": {
+      "status": "absent",
+      "evidence": "POST /api/research with a pull request URL -> 400 '该链接是 Pull Request…'",
+      "note": ""
+    },
+    "P1": {
+      "status": "absent",
+      "evidence": "contrib_scout/server.py keeps at most 20 jobs in memory; grep -rniE 'sqlite|if-none-match|etag' contrib_scout frontend README.md -> 0 hits",
+      "note": "Reports can be saved with --out or downloaded as Markdown and JSON, but a new run fetches everything again."
+    },
+    "P2": {
+      "status": "absent",
+      "evidence": "no stored history (see P1)",
+      "note": "Reports carry generated_at, so a user could compare two saved files by hand."
+    },
+    "P3": {
+      "status": "absent",
+      "evidence": "grep -rniE 'sqlite|if-none-match|etag' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "P4": {
+      "status": "observed",
+      "evidence": "live run on kornia/kornia (POST /api/research, stack Python, limit 2) -> every source has an id and a url, files are linked at commit 699394adf3ecf16109d8f1eed0d9e390694a219d, 'generated_at': '2026-12-26T00:42:22.977687+00:00'",
+      "note": "One time for the whole report, plus updated_at per issue."
+    },
+    "P5": {
+      "status": "absent",
+      "evidence": "no confidence field in the report; candidates carry a status (investigate, review, hold) and relevance a kind (direct, ...)",
+      "note": "It reports completeness instead: open_prs_complete, timeline_complete, comments_complete. Policy findings are always 'unreviewed'."
+    },
+    "P6": {
+      "status": "absent",
+      "evidence": "grep -rniE 'webhook|alert' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "P7": {
+      "status": "observed",
+      "evidence": "read contrib_scout/github.py: GitHub.get is the only method, accepts only 'repos/' paths, and the gh route is fixed to 'gh api -X GET'; the live run made GET requests only",
+      "note": "By construction: there is no code path that writes."
+    },
+    "X1": {
+      "status": "observed",
+      "evidence": "python3 -m contrib_scout --help -> 'usage: __main__.py [-h] {research,serve}'; python3 -m contrib_scout research --demo --format json -> 3 candidates (#42 investigate, #57 hold, #61 review)",
+      "note": "Messages and reports are in Chinese."
+    },
+    "X2": {
+      "status": "absent",
+      "evidence": "grep -rniE 'mcp' contrib_scout frontend README.md -> 0 hits",
+      "note": ""
+    },
+    "X3": {
+      "status": "absent",
+      "evidence": "git ls-files | grep -i skill.md -> 0 files",
+      "note": "AGENTS.md is for people working on the tool itself."
+    },
+    "X4": {
+      "status": "observed",
+      "evidence": "python3 -m contrib_scout serve --port 8765 -> 'GET / -> 200 text/html 7989', 'GET /case-study -> 200 text/html 7907', 'GET /api/demo -> 200 application/json 32440'; POST /api/research -> job id, report.json and report.md downloads",
+      "note": "Local page in Chinese. The API was exercised; the page was not looked at in a browser."
+    },
+    "X5": {
+      "status": "observed",
+      "evidence": "python3 -m contrib_scout research --demo ran straight from the checkout, with no package installed",
+      "note": "Standard library only. You still have to clone it, and there is no hosted version."
+    },
+    "X6": {
+      "status": "observed",
+      "evidence": "uv pip install . -> installed; contrib-scout research --demo -> report printed",
+      "note": "One command inside a clone. No package registry is claimed."
+    },
+    "X7": {
+      "status": "absent",
+      "evidence": "grep -rniE 'claude|codex|gemini|antigravity' contrib_scout frontend README.md -> 1 hit, 'claude.md' in a list of file names (source_hints.py:70)",
+      "note": "A plain command line with JSON output, so any agent with a shell can call it."
+    },
+    "X8": {
+      "status": "observed",
+      "evidence": "research --help -> --stack, --limit, --include-unmatched, --no-source-hints, --format, --out; the live run used stack Python and limit 2",
+      "note": "Options are the technology list, the number of results (1 to 8), unmatched issues and file checks. There is no score to weight."
+    },
+    "X9": {
+      "status": "observed",
+      "evidence": "Command line, tests and server ran on Linux (WSL Ubuntu, Python 3.12.3)",
+      "note": "Observed on Linux only. Pure standard library; the README gives a hint for Windows."
+    },
+    "X10": {
+      "status": "observed",
+      "evidence": "live run on kornia/kornia (POST /api/research, stack Python, limit 2) with no token -> complete report with 15 requests",
+      "note": "About four reports an hour within the public limit."
+    },
+    "X11": {
+      "status": "observed",
+      "evidence": "python3 -m unittest discover -s tests -> 'Ran 108 tests in 0.863s / OK'; frontend: npm ci, npm run check, npm run build -> git status clean",
+      "note": "The built page in the repository is reproducible from its source."
+    },
+    "X12": {
+      "status": "absent",
+      "evidence": "README.md and the page explain the report, not Git or a first pull request",
+      "note": ""
+    }
+  },
+  "extra": [
+    "Checks file paths named in an issue at a fixed commit and quotes the file: live #7157 -> 'tests/geometry/epipolar/test_triangulation.py' found at commit 699394ad, with the note that the path existing does not prove the root cause.",
+    "Next-steps list per issue tied to source ids: live #7157 -> inspect_files, reproduce, policy, verify_change; #7153, which names no file -> locate_scope first.",
+    "Optional AI summary with citation checks: a model answer is rejected when it cites a source that is not in the report or belongs to another issue (test_fabricated_source_rejected, test_missing_issue_citation_rejected, test_other_candidates_evidence_not_allowed ... ok). Not run live: it needs a model API key.",
+    "Tells a pull request that says it will fix an issue from one that only mentions it (test_refs_with_partial_scope_requires_review_without_claiming_a_fix ... ok), and drops claims that were withdrawn (test_withdrawn_claim_not_treated_as_current ... ok).",
+    "Extracts the reporter's code for reproduction and marks it as not executed: live #7157 -> section 'Minimal reproduction', language python.",
+    "Offline demo with data marked as fictional: --demo makes no network request ('github_requests': 0)."
+  ],
+  "strengths": [
+    "The only one of the five that reads a project's AI and contribution rules and quotes them with file, line and link (12 findings on kornia/kornia).",
+    "Cheap and quick: a full report on two issues took 15 requests and 7 seconds without a token.",
+    "States what it did not check: 'source_code_checked': False, 'policy_reviewed': False, plus complete or incomplete flags for pull requests, timelines and comments.",
+    "Local server hardened: bound to 127.0.0.1, request without token -> 403 '请求来源校验失败', foreign Host header -> 403 'Host 不允许。', strict Content-Security-Policy.",
+    "108 tests pass, no runtime dependency, and the built page matches its source."
+  ],
+  "defects": [
+    {
+      "summary": "On a repository with more than 100 closed pull requests no issue can be reported as free: the incomplete list alone moves every issue to 'review'.",
+      "evidence": "Live kornia/kornia: 'closed_prs_scanned': 100, 'closed_prs_complete': False; #7157 and #7153 had complete timelines, comments and open pull requests and no other risk, yet both are 'review' with '部分列表未完整读取，不能据此排除重复 PR 或认领。' (contrib_scout/research.py:185-188). It errs on the safe side, but the status then no longer tells issues apart.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The policy search misses rules and flags unrelated text.",
+      "evidence": "AI_POLICY.md of kornia/kornia: hard rules 1 (commit trailer) and 2 ('**No AI on `good first issue`.**') got no finding, while README.md:34, a product description, was tagged as an AI rule. The README and the report both warn about this.",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Quoting contribution rules with file, line and category while keeping the status 'unreviewed' until a person reads them (contrib_scout/policy.py, MIT).",
+    "Checking that file paths named in an issue still exist at a pinned commit, with a link to the line (contrib_scout/source_hints.py, MIT).",
+    "Rejecting model text that cites evidence outside the collected set (contrib_scout/llm.py, MIT).",
+    "Completeness flags next to each negative finding, so 'no linked PR found' is read with its search window (MIT)."
+  ],
+  "needs_token": [
+    "--ai summary: needs a model API key (documented_only; its citation checks were seen in the tests).",
+    "--use-gh: needs a signed-in GitHub command line."
+  ],
+  "safety_notes": [
+    "Default use sends no credentials. --use-gh calls the local GitHub command line, fixed to GET.",
+    "--ai sends public report text to the model service set in environment variables; --demo --ai is refused (rc=2).",
+    "Writes only the file given with --out. No telemetry found."
+  ],
+  "injection_attempts": []
+}

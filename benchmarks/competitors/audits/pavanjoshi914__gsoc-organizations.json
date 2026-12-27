@@ -1,0 +1,119 @@
+{
+  "repo": "pavanjoshi914/gsoc-organizations",
+  "commit": "f0cbc8967ea5878aad8f5c2f87cabf02ae64638c",
+  "licence": "none declared",
+  "audited_at": "2026-12-26T00:53:18Z",
+  "kind": "React single-page directory of 519 organisations with a 'Beginner Friendliness' score, live good-first-issue lookup, comparison and shortlist export.",
+  "ran": true,
+  "how_run": "WSL sandbox without network, copy with Linux line endings: npm ci; npm test; npm run build; recomputed the published scoring rules over the shipped data; sent the page's own GitHub query for two organisations. The page was not opened in a browser by me.",
+  "gsoc_specific": true,
+  "cells": {
+    "F1": {"status": "absent", "evidence": "grep -rniE 'predict|probab|forecast' src -> 0 hits", "note": ""},
+    "F2": {"status": "absent", "evidence": "grep -rliIE 'confidence' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F3": {"status": "absent", "evidence": "grep -rliIE 'backtest|calibrat|brier' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F4": {"status": "observed", "evidence": "node over public/data/organizations.json -> 519 organisations with years, years_count and projects_by_year for 2016-2026", "note": ""},
+    "F5": {"status": "absent", "evidence": "grep -rliIE 'theme (forecast|predict|trend)|predict(ed)? (themes|topics)|trending topic' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "F6": {"status": "absent", "evidence": "read AnalyticsModal.tsx: totals per year; no signal per organisation over time", "note": ""},
+    "D1": {"status": "observed_defect", "evidence": "node over public/data/organizations.json -> 2023: 168, 2026: 183; official archive 171 and 184", "note": "Same gaps as nishantwrp's data (organisations with no archived project are missing)."},
+    "D2": {"status": "observed", "evidence": "ls public/data/orgs -> one file per organisation with title, description, contributor, code_url and project_url per project", "note": ""},
+    "D3": {"status": "observed", "evidence": "read OrganizationDetailModal.tsx:721-727: 'View Project Code' link per project; code_url present in public/data/orgs/*.json", "note": "Partial: links per project; no repository list per umbrella."},
+    "D4": {"status": "absent", "evidence": "grep -rniE 'timeline|2027' src -> 1 hit, a style comment in OrganizationCard.tsx; no programme dates", "note": ""},
+    "D5": {"status": "observed", "evidence": "node over public/data/organizations.json -> ideas_url for 224 of 519 organisations", "note": ""},
+    "R1": {"status": "observed_defect", "evidence": "node over the data -> response_time_desc has four texts: '< 24 hours' 194, '1-2 days' 148, '3-7 days' 132, '2-3 days' 45", "note": "The number is a fixed value in the data file; no code computes it, and it has no source or date. The page calls it an 'Objective multi-factor score based on ... response latency'."},
+    "R2": {"status": "observed_defect", "evidence": "node over the data -> Zulip pr_merge_rate_pct 75, shown as '75% newcomer pull requests merged'; merge-rate points match the published rule for 68 of 384 organisations", "note": "The number is a fixed value in the data file; no code computes it, and it has no source or date."},
+    "R3": {"status": "absent", "evidence": "grep -rniE 'author_association|first_time|search/issues' src -> 0 hits; nothing builds a newcomer group", "note": ""},
+    "R4": {"status": "absent", "evidence": "read BeginnerMethodologyModal.tsx: merge rate as a percentage; no word on open pull requests", "note": ""},
+    "R5": {"status": "absent", "evidence": "grep -rliIE 'reviewer|requested_reviewers|bus factor' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R6": {"status": "absent", "evidence": "read BeginnerFriendlinessData: issue count, merge rate, response, onboarding; nothing on other applicants", "note": ""},
+    "R7": {"status": "absent", "evidence": "grep -rliIE 'ai[ -]?(policy|generated|assisted)|llm policy|generative ai' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R8": {"status": "absent", "evidence": "grep -rliIE 'ai[ -]?(policy|generated|assisted)|llm policy|generative ai' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "R9": {"status": "absent", "evidence": "read BeginnerMethodologyModal.tsx: general advice to join the chat and introduce yourself; no rule per organisation", "note": ""},
+    "I1": {"status": "observed", "evidence": "the page's own query for oppia/oppia (labels=good first issue, sort=updated, per_page=5) -> 5 open issues, e.g. #26833 '[Feature Request]: Migrate acceptance tests...'; for zulip/zulip -> 0", "note": "Query sent by hand from the sandbox; the page itself was not opened."},
+    "I2": {"status": "observed_defect", "evidence": "same query -> #18781 has an assignee and passes the page's filter, which drops only pull requests and closed issues (OrganizationDetailModal.tsx:117)", "note": "Claimed issues are shown as free."},
+    "I3": {"status": "absent", "evidence": "read OrganizationDetailModal.tsx:107: the label 'good first issue' is fixed in the address", "note": ""},
+    "I4": {"status": "absent", "evidence": "read src/types.ts interface GoodFirstIssue: number, title, url, repo, labels, comments, created_at, updated_at; no effort or difficulty field", "note": "The score is per organisation, not per issue."},
+    "I5": {"status": "absent", "evidence": "grep -rliIE 'gitlab|bugzilla|jira|gerrit' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E1": {"status": "absent", "evidence": "grep -rliIE 'tree-sitter|import ast|architecture of|dependency graph' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E2": {"status": "absent", "evidence": "read BeginnerMethodologyModal.tsx: general advice only", "note": ""},
+    "E3": {"status": "absent", "evidence": "grep -rliIE 'docker (build|run)|devcontainer|sandbox' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E4": {"status": "absent", "evidence": "grep -rliIE 'docker (build|run)|devcontainer|sandbox' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "E5": {"status": "absent", "evidence": "grep -rliIE 'reproduc' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S1": {"status": "absent", "evidence": "read FilterSidebar.tsx: year, category, technology, topic and beginner-tier filters; no profile", "note": ""},
+    "S2": {"status": "absent", "evidence": "grep -rliIE 'fallback (org|target)|backup org|primary target|hedge' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S3": {"status": "absent", "evidence": "grep -rliIE 'roadmap|phase|step-by-step|week [0-9]' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S4": {"status": "absent", "evidence": "grep -rliIE 'switch (org|target)|pivot' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S5": {"status": "absent", "evidence": "grep -rliIE '(my|your|own) (prs|pull requests)|contributions of' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "S6": {"status": "absent", "evidence": "grep -rniE 'stipend|project size' src -> 0 hits", "note": ""},
+    "S7": {"status": "absent", "evidence": "grep -rniE 'proposal' src -> tips and the title of the Markdown shortlist export; no proposal help", "note": ""},
+    "S8": {"status": "absent", "evidence": "no proposal help and no AI policy (see R7, S7)", "note": ""},
+    "S9": {"status": "absent", "evidence": "read BeginnerMethodologyModal.tsx: a tip to ask before submitting code; no check", "note": ""},
+    "P1": {"status": "observed", "evidence": "read OrganizationDetailModal.tsx:86-132: issue results kept in sessionStorage; npm test -> hidden-organisation list in localStorage works (21 passed)", "note": ""},
+    "P2": {"status": "absent", "evidence": "grep -rliIE 'snapshot|changelog of|diff(erence)? (since|between)' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P3": {"status": "absent", "evidence": "grep -rliIE 'etag|if-none-match|if-modified-since|incremental|last_sync' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P4": {"status": "absent", "evidence": "grep -rliIE 'source_url|evidence|lastChecked|observed_at|fetched_at|as_of' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": "The beginner score carries no source or date."},
+    "P5": {"status": "absent", "evidence": "grep -rliIE 'confidence' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "P6": {"status": "absent", "evidence": "grep -rniE 'telegram|webhook|newsletter' src -> 0 hits", "note": ""},
+    "P7": {"status": "observed", "evidence": "grep -rnE \"method: ?'(POST|PUT|PATCH|DELETE)'\" src -> 0 hits; GitHub calls are plain GET requests", "note": ""},
+    "X1": {"status": "absent", "evidence": "grep -rliIE 'argparse|import click|typer|sys\\.argv|process\\.argv' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "X2": {"status": "absent", "evidence": "grep -rliIE 'modelcontextprotocol|mcp' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "X3": {"status": "absent", "evidence": "grep -rliIE 'SKILL\\.md' over source, docs and notebooks (lock and data files excluded) -> 0 files", "note": ""},
+    "X4": {"status": "observed", "evidence": "npm run build -> exit 0, 355 kB of JavaScript in dist/", "note": ""},
+    "X5": {"status": "absent", "evidence": "README.md gives only http://localhost:3000; no hosted address", "note": ""},
+    "X6": {"status": "observed_defect", "evidence": "run.sh and README.md 'Quick Start' change into a folder on the author's own computer and use the author's Node path", "note": "npm ci && npm run dev is the general way."},
+    "X7": {"status": "not_applicable", "evidence": "not an agent tool", "note": ""},
+    "X8": {"status": "observed", "evidence": "npm test -> hide and unhide organisations, 21 passed; FilterSidebar.tsx filters", "note": "No control over the score."},
+    "X9": {"status": "observed", "evidence": "tests and build ran on Linux (WSL Ubuntu)", "note": "Windows and macOS not tried."},
+    "X10": {"status": "observed", "evidence": "beginner-issue query answered without a token", "note": "The visitor's own 60 requests per hour apply; on failure the page shows 'GitHub rate limit reached or repository issues disabled'."},
+    "X11": {"status": "observed", "evidence": "npm test -> 21 passed", "note": "All 21 cover hiding organisations; nothing tests the data or the score."},
+    "X12": {"status": "absent", "evidence": "read BeginnerMethodologyModal.tsx: three tips on choosing an organisation; no Git, pull request or programme basics", "note": ""}
+  },
+  "extra": [
+    "Hide organisations you are not interested in, and restore them (tests pass).",
+    "Export the shortlist as Markdown or CSV (ShortlistModal.tsx, read).",
+    "Compare up to four organisations and an 11-year analytics view (read)."
+  ],
+  "strengths": [
+    "The only finder audited that tries to show, beside each organisation, how newcomers are treated.",
+    "Publishes its scoring rules in the page.",
+    "Live open beginner issues inside the organisation page, without a login.",
+    "Shortlist export and hiding of organisations are practical while choosing."
+  ],
+  "defects": [
+    {
+      "summary": "The Beginner Friendliness score has no traceable origin and breaks its own published rules.",
+      "evidence": "No script or source in the repository produces it. Recomputed from the page's rules: issue points match for 40 of 430 organisations, merge-rate points for 68 of 384. Zulip: 3 open beginner issues give 20 points where the rule says 25; 75% merge rate gives 22 where the rule says 25.",
+      "severity": "high"
+    },
+    {
+      "summary": "Response times and newcomer merge rates are shown as measurements with no source, method or date.",
+      "evidence": "Four fixed text values across 519 organisations; 'recent_issues' is empty for all of them. Zulip is shown with 3 beginner issues, while the page's own live query returned 0 on 2026-12-26.",
+      "severity": "high"
+    },
+    {
+      "summary": "Assigned issues are listed as open to take.",
+      "evidence": "oppia/oppia #18781 has an assignee and is not filtered out.",
+      "severity": "medium"
+    },
+    {
+      "summary": "Accepted organisations without archived projects are missing.",
+      "evidence": "2023: 168 of 171; 2026: 183 of 184.",
+      "severity": "medium"
+    },
+    {
+      "summary": "The documented quick start works only on the author's computer.",
+      "evidence": "README.md and run.sh use absolute paths.",
+      "severity": "low"
+    }
+  ],
+  "ideas_worth_crediting": [
+    "Putting newcomer treatment (merge rate, response time, onboarding) beside each organisation (idea only; no licence, copy nothing).",
+    "Hide list and shortlist export (idea only; no licence)."
+  ],
+  "needs_token": [],
+  "safety_notes": [
+    "No licence: nothing may be reused. README says the data come from the official archive; field names and gaps are the same as in nishantwrp's GPL-3.0 data, but the origin is not established.",
+    "The visitor's browser calls api.github.com directly. No analytics found in src or index.html.",
+    "run.sh serves on 0.0.0.0, so the page is visible on the local network."
+  ],
+  "injection_attempts": []
+}

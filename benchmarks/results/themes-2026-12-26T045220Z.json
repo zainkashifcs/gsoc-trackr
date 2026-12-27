@@ -1,0 +1,817 @@
+{
+ "kind": "themes",
+ "at": "2026-12-26T04:52:20Z",
+ "commit": "c547d6d3c27c61536cb155aefb04888c0ef1c836",
+ "uncommitted": [
+  "?? benchmarks/policy_key.json"
+ ],
+ "protocol_sha256": "4a94fb488614e183a481d184407509f6fc49397e94641572ebd1ffa0261d2d2e",
+ "seconds": 188.6,
+ "note": "first theme run after the freeze",
+ "targets": [
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "hold_out_looks_before": 2,
+ "result": {
+  "targets": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "means": {
+   "T0": {
+    "brier": 0.14002020527846337,
+    "recall_top5": 0.341331158714677
+   },
+   "T1": {
+    "brier": 0.1037747256055351,
+    "recall_top5": 0.43492247630718717
+   },
+   "themes-v1": {
+    "brier": 0.09889995036119445,
+    "recall_top5": 0.43839652094064036
+   }
+  },
+  "yearly": {
+   "T0": [
+    {
+     "model": "T0",
+     "year": 2018,
+     "organisations": 145,
+     "brier": 0.12762539184952978,
+     "recall_top5": 0.3268251707979059
+    },
+    {
+     "model": "T0",
+     "year": 2019,
+     "organisations": 146,
+     "brier": 0.13517434620174346,
+     "recall_top5": 0.3149832227722694
+    },
+    {
+     "model": "T0",
+     "year": 2020,
+     "organisations": 147,
+     "brier": 0.12383580705009277,
+     "recall_top5": 0.35233456580575245
+    },
+    {
+     "model": "T0",
+     "year": 2021,
+     "organisations": 144,
+     "brier": 0.12821022727272727,
+     "recall_top5": 0.3619899798344071
+    },
+    {
+     "model": "T0",
+     "year": 2022,
+     "organisations": 142,
+     "brier": 0.1393437900128041,
+     "recall_top5": 0.33301474093075056
+    },
+    {
+     "model": "T0",
+     "year": 2023,
+     "organisations": 139,
+     "brier": 0.1392069980379333,
+     "recall_top5": 0.35382725553093847
+    },
+    {
+     "model": "T0",
+     "year": 2024,
+     "organisations": 135,
+     "brier": 0.15022727272727274,
+     "recall_top5": 0.3508271210054836
+    },
+    {
+     "model": "T0",
+     "year": 2025,
+     "organisations": 152,
+     "brier": 0.15752392344497607,
+     "recall_top5": 0.3294933089997537
+    },
+    {
+     "model": "T0",
+     "year": 2026,
+     "organisations": 144,
+     "brier": 0.1590340909090909,
+     "recall_top5": 0.34868506275483174
+    }
+   ],
+   "T1": [
+    {
+     "model": "T1",
+     "year": 2018,
+     "organisations": 145,
+     "brier": 0.09007026673019157,
+     "recall_top5": 0.40838284252839857
+    },
+    {
+     "model": "T1",
+     "year": 2019,
+     "organisations": 146,
+     "brier": 0.09643161497164908,
+     "recall_top5": 0.43045032835093683
+    },
+    {
+     "model": "T1",
+     "year": 2020,
+     "organisations": 147,
+     "brier": 0.08959766989624132,
+     "recall_top5": 0.44509354647276245
+    },
+    {
+     "model": "T1",
+     "year": 2021,
+     "organisations": 144,
+     "brier": 0.09270567885716033,
+     "recall_top5": 0.4226834955550126
+    },
+    {
+     "model": "T1",
+     "year": 2022,
+     "organisations": 142,
+     "brier": 0.09986482055652077,
+     "recall_top5": 0.45887904316805056
+    },
+    {
+     "model": "T1",
+     "year": 2023,
+     "organisations": 139,
+     "brier": 0.10298219411972151,
+     "recall_top5": 0.47111445045812533
+    },
+    {
+     "model": "T1",
+     "year": 2024,
+     "organisations": 135,
+     "brier": 0.11135942590096454,
+     "recall_top5": 0.43931723445856
+    },
+    {
+     "model": "T1",
+     "year": 2025,
+     "organisations": 152,
+     "brier": 0.12613988683963762,
+     "recall_top5": 0.4262763548440028
+    },
+    {
+     "model": "T1",
+     "year": 2026,
+     "organisations": 144,
+     "brier": 0.12482097257772928,
+     "recall_top5": 0.4121049909288353
+    }
+   ],
+   "themes-v1": [
+    {
+     "model": "themes-v1",
+     "year": 2018,
+     "organisations": 145,
+     "brier": 0.0880772296243226,
+     "recall_top5": 0.4266049488891911
+    },
+    {
+     "model": "themes-v1",
+     "year": 2019,
+     "organisations": 146,
+     "brier": 0.09453937858720994,
+     "recall_top5": 0.42300294814493594
+    },
+    {
+     "model": "themes-v1",
+     "year": 2020,
+     "organisations": 147,
+     "brier": 0.08689328054919221,
+     "recall_top5": 0.4619866906107081
+    },
+    {
+     "model": "themes-v1",
+     "year": 2021,
+     "organisations": 144,
+     "brier": 0.08948030943832651,
+     "recall_top5": 0.43654945630564823
+    },
+    {
+     "model": "themes-v1",
+     "year": 2022,
+     "organisations": 142,
+     "brier": 0.09714737660790915,
+     "recall_top5": 0.4651183722330099
+    },
+    {
+     "model": "themes-v1",
+     "year": 2023,
+     "organisations": 139,
+     "brier": 0.0979768724420482,
+     "recall_top5": 0.47265037696184914
+    },
+    {
+     "model": "themes-v1",
+     "year": 2024,
+     "organisations": 135,
+     "brier": 0.10637251840188354,
+     "recall_top5": 0.4280662734853768
+    },
+    {
+     "model": "themes-v1",
+     "year": 2025,
+     "organisations": 152,
+     "brier": 0.11615564732365788,
+     "recall_top5": 0.42023835311063673
+    },
+    {
+     "model": "themes-v1",
+     "year": 2026,
+     "organisations": 144,
+     "brier": 0.11345694027620001,
+     "recall_top5": 0.41135126872440747
+    }
+   ]
+  },
+  "comparisons": {
+   "T0": {
+    "years": 9,
+    "mean": -0.04112025491726892,
+    "low": -0.04312556200802436,
+    "high": -0.03911494782651349,
+    "years_better": 9,
+    "relative": -0.2936737225566235,
+    "sign_flip_p": 0.00390625,
+    "claim_rule_met": true,
+    "recall_top5_difference": {
+     "years": 9,
+     "mean": -0.09706536222596338,
+     "low": -0.11448739817304404,
+     "high": -0.07964332627888271,
+     "years_better": 9,
+     "relative": 0.28437299012335854,
+     "sign_flip_p": 0.00390625
+    }
+   },
+   "T1": {
+    "years": 9,
+    "mean": -0.0048747752443406645,
+    "low": -0.007558674885080851,
+    "high": -0.002190875603600478,
+    "years_better": 9,
+    "relative": -0.04697459054597255,
+    "sign_flip_p": 0.00390625,
+    "claim_rule_met": true,
+    "recall_top5_difference": {
+     "years": 9,
+     "mean": -0.003474044633453213,
+     "low": -0.011900630428409246,
+     "high": 0.004952541161502821,
+     "years_better": 5,
+     "relative": 0.00798773303911634,
+     "sign_flip_p": 0.36328125
+    }
+   }
+  },
+  "without_hand_made_links": {
+   "scored_with_them": {
+    "targets": [
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "means": {
+     "T0": {
+      "brier": 0.14002020527846337,
+      "recall_top5": 0.341331158714677
+     },
+     "T1": {
+      "brier": 0.10378902951603455,
+      "recall_top5": 0.4350257644332691
+     },
+     "themes-v1": {
+      "brier": 0.09891650819974304,
+      "recall_top5": 0.4381633935019399
+     }
+    },
+    "yearly": {
+     "T0": [
+      {
+       "model": "T0",
+       "year": 2018,
+       "organisations": 145,
+       "brier": 0.12762539184952978,
+       "recall_top5": 0.3268251707979059
+      },
+      {
+       "model": "T0",
+       "year": 2019,
+       "organisations": 146,
+       "brier": 0.13517434620174346,
+       "recall_top5": 0.3149832227722694
+      },
+      {
+       "model": "T0",
+       "year": 2020,
+       "organisations": 147,
+       "brier": 0.12383580705009277,
+       "recall_top5": 0.35233456580575245
+      },
+      {
+       "model": "T0",
+       "year": 2021,
+       "organisations": 144,
+       "brier": 0.12821022727272727,
+       "recall_top5": 0.3619899798344071
+      },
+      {
+       "model": "T0",
+       "year": 2022,
+       "organisations": 142,
+       "brier": 0.1393437900128041,
+       "recall_top5": 0.33301474093075056
+      },
+      {
+       "model": "T0",
+       "year": 2023,
+       "organisations": 139,
+       "brier": 0.1392069980379333,
+       "recall_top5": 0.35382725553093847
+      },
+      {
+       "model": "T0",
+       "year": 2024,
+       "organisations": 135,
+       "brier": 0.15022727272727274,
+       "recall_top5": 0.3508271210054836
+      },
+      {
+       "model": "T0",
+       "year": 2025,
+       "organisations": 152,
+       "brier": 0.15752392344497607,
+       "recall_top5": 0.3294933089997537
+      },
+      {
+       "model": "T0",
+       "year": 2026,
+       "organisations": 144,
+       "brier": 0.1590340909090909,
+       "recall_top5": 0.34868506275483174
+      }
+     ],
+     "T1": [
+      {
+       "model": "T1",
+       "year": 2018,
+       "organisations": 145,
+       "brier": 0.09043127584993191,
+       "recall_top5": 0.4080178790247489
+      },
+      {
+       "model": "T1",
+       "year": 2019,
+       "organisations": 146,
+       "brier": 0.09651896733820947,
+       "recall_top5": 0.43045032835093683
+      },
+      {
+       "model": "T1",
+       "year": 2020,
+       "organisations": 147,
+       "brier": 0.0896301792199203,
+       "recall_top5": 0.44871673487855956
+      },
+      {
+       "model": "T1",
+       "year": 2021,
+       "organisations": 144,
+       "brier": 0.09260871074454607,
+       "recall_top5": 0.4226834955550126
+      },
+      {
+       "model": "T1",
+       "year": 2022,
+       "organisations": 142,
+       "brier": 0.09978856803151949,
+       "recall_top5": 0.4572917415807489
+      },
+      {
+       "model": "T1",
+       "year": 2023,
+       "organisations": 139,
+       "brier": 0.10303309043989524,
+       "recall_top5": 0.4706278324532591
+      },
+      {
+       "model": "T1",
+       "year": 2024,
+       "organisations": 135,
+       "brier": 0.11127460485453626,
+       "recall_top5": 0.43931723445856
+      },
+      {
+       "model": "T1",
+       "year": 2025,
+       "organisations": 152,
+       "brier": 0.1261323340503618,
+       "recall_top5": 0.42602164266876075
+      },
+      {
+       "model": "T1",
+       "year": 2026,
+       "organisations": 144,
+       "brier": 0.1246835351153904,
+       "recall_top5": 0.4121049909288353
+      }
+     ],
+     "themes-v1": [
+      {
+       "model": "themes-v1",
+       "year": 2018,
+       "organisations": 145,
+       "brier": 0.08814058817626642,
+       "recall_top5": 0.4266049488891911
+      },
+      {
+       "model": "themes-v1",
+       "year": 2019,
+       "organisations": 146,
+       "brier": 0.09466169495857829,
+       "recall_top5": 0.4205891550414877
+      },
+      {
+       "model": "themes-v1",
+       "year": 2020,
+       "organisations": 147,
+       "brier": 0.08692023701941838,
+       "recall_top5": 0.46319442007930717
+      },
+      {
+       "model": "themes-v1",
+       "year": 2021,
+       "organisations": 144,
+       "brier": 0.08943279638150473,
+       "recall_top5": 0.4356303386585894
+      },
+      {
+       "model": "themes-v1",
+       "year": 2022,
+       "organisations": 142,
+       "brier": 0.09710305413555151,
+       "recall_top5": 0.4651183722330099
+      },
+      {
+       "model": "themes-v1",
+       "year": 2023,
+       "organisations": 139,
+       "brier": 0.09801872000385081,
+       "recall_top5": 0.470825559443601
+      },
+      {
+       "model": "themes-v1",
+       "year": 2024,
+       "organisations": 135,
+       "brier": 0.10633331562381314,
+       "recall_top5": 0.4299181253372286
+      },
+      {
+       "model": "themes-v1",
+       "year": 2025,
+       "organisations": 152,
+       "brier": 0.11622275430551476,
+       "recall_top5": 0.42023835311063673
+      },
+      {
+       "model": "themes-v1",
+       "year": 2026,
+       "organisations": 144,
+       "brier": 0.11341541319318935,
+       "recall_top5": 0.41135126872440747
+      }
+     ]
+    },
+    "comparisons": {
+     "T0": {
+      "years": 9,
+      "mean": -0.04110369707872033,
+      "low": -0.04312705204529123,
+      "high": -0.03908034211214943,
+      "years_better": 9,
+      "relative": -0.29355546934798366,
+      "sign_flip_p": 0.00390625,
+      "claim_rule_met": true,
+      "recall_top5_difference": {
+       "years": 9,
+       "mean": -0.0968322347872629,
+       "low": -0.1139990058064862,
+       "high": -0.0796654637680396,
+       "years_better": 9,
+       "relative": 0.2836899952289623,
+       "sign_flip_p": 0.00390625
+      }
+     },
+     "T1": {
+      "years": 9,
+      "mean": -0.004872521316291507,
+      "low": -0.007512926715454421,
+      "high": -0.0022321159171285938,
+      "years_better": 9,
+      "relative": -0.04694640020252567,
+      "sign_flip_p": 0.00390625,
+      "claim_rule_met": true,
+      "recall_top5_difference": {
+       "years": 9,
+       "mean": -0.003137629068670785,
+       "low": -0.011358215430885277,
+       "high": 0.005082957293543706,
+       "years_better": 5,
+       "relative": 0.007212513200817747,
+       "sign_flip_p": 0.40234375
+      }
+     }
+    }
+   },
+   "scored_without_them": {
+    "targets": [
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "means": {
+     "T0": {
+      "brier": 0.14004151113785931,
+      "recall_top5": 0.3414993894000913
+     },
+     "T1": {
+      "brier": 0.10380597802289088,
+      "recall_top5": 0.4349546532490176
+     },
+     "themes-v1": {
+      "brier": 0.09890477297403527,
+      "recall_top5": 0.43834511848313523
+     }
+    },
+    "yearly": {
+     "T0": [
+      {
+       "model": "T0",
+       "year": 2018,
+       "organisations": 144,
+       "brier": 0.12735795454545454,
+       "recall_top5": 0.32702241470083165
+      },
+      {
+       "model": "T0",
+       "year": 2019,
+       "organisations": 145,
+       "brier": 0.13538401253918494,
+       "recall_top5": 0.3136983840415213
+      },
+      {
+       "model": "T0",
+       "year": 2020,
+       "organisations": 147,
+       "brier": 0.12383580705009277,
+       "recall_top5": 0.35233456580575245
+      },
+      {
+       "model": "T0",
+       "year": 2021,
+       "organisations": 144,
+       "brier": 0.12821022727272727,
+       "recall_top5": 0.3619899798344071
+      },
+      {
+       "model": "T0",
+       "year": 2022,
+       "organisations": 142,
+       "brier": 0.1393437900128041,
+       "recall_top5": 0.33301474093075056
+      },
+      {
+       "model": "T0",
+       "year": 2023,
+       "organisations": 138,
+       "brier": 0.13945652173913042,
+       "recall_top5": 0.3564289265274895
+      },
+      {
+       "model": "T0",
+       "year": 2024,
+       "organisations": 135,
+       "brier": 0.15022727272727274,
+       "recall_top5": 0.3508271210054836
+      },
+      {
+       "model": "T0",
+       "year": 2025,
+       "organisations": 152,
+       "brier": 0.15752392344497607,
+       "recall_top5": 0.3294933089997537
+      },
+      {
+       "model": "T0",
+       "year": 2026,
+       "organisations": 144,
+       "brier": 0.1590340909090909,
+       "recall_top5": 0.34868506275483174
+      }
+     ],
+     "T1": [
+      {
+       "model": "T1",
+       "year": 2018,
+       "organisations": 144,
+       "brier": 0.09019126637037515,
+       "recall_top5": 0.408812128135225
+      },
+      {
+       "model": "T1",
+       "year": 2019,
+       "organisations": 145,
+       "brier": 0.09670313501135022,
+       "recall_top5": 0.4299673445200406
+      },
+      {
+       "model": "T1",
+       "year": 2020,
+       "organisations": 147,
+       "brier": 0.0896301792199203,
+       "recall_top5": 0.44871673487855956
+      },
+      {
+       "model": "T1",
+       "year": 2021,
+       "organisations": 144,
+       "brier": 0.09260871074454607,
+       "recall_top5": 0.4226834955550126
+      },
+      {
+       "model": "T1",
+       "year": 2022,
+       "organisations": 142,
+       "brier": 0.09978856803151949,
+       "recall_top5": 0.4572917415807489
+      },
+      {
+       "model": "T1",
+       "year": 2023,
+       "organisations": 138,
+       "brier": 0.1032414688080181,
+       "recall_top5": 0.46967656651541545
+      },
+      {
+       "model": "T1",
+       "year": 2024,
+       "organisations": 135,
+       "brier": 0.11127460485453626,
+       "recall_top5": 0.43931723445856
+      },
+      {
+       "model": "T1",
+       "year": 2025,
+       "organisations": 152,
+       "brier": 0.1261323340503618,
+       "recall_top5": 0.42602164266876075
+      },
+      {
+       "model": "T1",
+       "year": 2026,
+       "organisations": 144,
+       "brier": 0.1246835351153904,
+       "recall_top5": 0.4121049909288353
+      }
+     ],
+     "themes-v1": [
+      {
+       "model": "themes-v1",
+       "year": 2018,
+       "organisations": 144,
+       "brier": 0.08784638264803687,
+       "recall_top5": 0.42680057351337625
+      },
+      {
+       "model": "themes-v1",
+       "year": 2019,
+       "organisations": 145,
+       "brier": 0.09487300312545777,
+       "recall_top5": 0.42003769084038695
+      },
+      {
+       "model": "themes-v1",
+       "year": 2020,
+       "organisations": 147,
+       "brier": 0.08692023701941838,
+       "recall_top5": 0.46319442007930717
+      },
+      {
+       "model": "themes-v1",
+       "year": 2021,
+       "organisations": 144,
+       "brier": 0.08943279638150473,
+       "recall_top5": 0.4356303386585894
+      },
+      {
+       "model": "themes-v1",
+       "year": 2022,
+       "organisations": 142,
+       "brier": 0.09710305413555151,
+       "recall_top5": 0.4651183722330099
+      },
+      {
+       "model": "themes-v1",
+       "year": 2023,
+       "organisations": 138,
+       "brier": 0.09799600033383087,
+       "recall_top5": 0.4728169238512745
+      },
+      {
+       "model": "themes-v1",
+       "year": 2024,
+       "organisations": 135,
+       "brier": 0.10633331562381314,
+       "recall_top5": 0.4299181253372286
+      },
+      {
+       "model": "themes-v1",
+       "year": 2025,
+       "organisations": 152,
+       "brier": 0.11622275430551476,
+       "recall_top5": 0.42023835311063673
+      },
+      {
+       "model": "themes-v1",
+       "year": 2026,
+       "organisations": 144,
+       "brier": 0.11341541319318935,
+       "recall_top5": 0.41135126872440747
+      }
+     ]
+    },
+    "comparisons": {
+     "T0": {
+      "years": 9,
+      "mean": -0.041136738163824044,
+      "low": -0.04316057370074251,
+      "high": -0.039112902626905574,
+      "years_better": 9,
+      "relative": -0.2937467457297595,
+      "sign_flip_p": 0.00390625,
+      "claim_rule_met": true,
+      "recall_top5_difference": {
+       "years": 9,
+       "mean": -0.09684572908304394,
+       "low": -0.113989150812852,
+       "high": -0.07970230735323587,
+       "years_better": 9,
+       "relative": 0.28358975766595634,
+       "sign_flip_p": 0.00390625
+      }
+     },
+     "T1": {
+      "years": 9,
+      "mean": -0.004901205048855604,
+      "low": -0.007541597269857989,
+      "high": -0.002260812827853219,
+      "years_better": 9,
+      "relative": -0.04721505583979769,
+      "sign_flip_p": 0.00390625,
+      "claim_rule_met": true,
+      "recall_top5_difference": {
+       "years": 9,
+       "mean": -0.003390465234117642,
+       "low": -0.01149536541399654,
+       "high": 0.004714434945761256,
+       "years_better": 5,
+       "relative": 0.007794985543416071,
+       "sign_flip_p": 0.34765625
+      }
+     }
+    }
+   }
+  }
+ }
+}

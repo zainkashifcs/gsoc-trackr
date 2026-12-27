@@ -1,0 +1,4848 @@
+{
+ "kind": "rivals-2027",
+ "at": "2026-12-26T04:52:19Z",
+ "commit": "c547d6d3c27c61536cb155aefb04888c0ef1c836",
+ "uncommitted": [
+  "?? benchmarks/policy_key.json"
+ ],
+ "protocol_sha256": "4a94fb488614e183a481d184407509f6fc49397e94641572ebd1ffa0261d2d2e",
+ "seconds": 77.5,
+ "note": "same day as Radar's 2027 forecast",
+ "result": {
+  "anandkaranubc/git-into-gsoc": {
+   "commit": "e60c3a5c1d4d3e7a17019ed1058de1422e14555a (package 0.30.0)",
+   "licence": "MIT",
+   "command": "set -e; export GIG_DATA_DIR=$(mktemp -d) GIG_CACHE_DIR=$(mktemp -d) GIG_USE_GH_CLI=false; uvx git-into-gsoc@0.30.0 orgs --year 2027 --limit 10000 --output json > /work/orgs.json",
+   "workspace": "rec27-anandkaranubc-git-into-gsoc",
+   "states": "order",
+   "says": "The list is the official one of 2026, 'the best predictor of who returns'. Its order is meant as a fit, not as a chance.",
+   "exit": 0,
+   "seconds": 8.0,
+   "files": {
+    "orgs.json": {
+     "sha256": "ef54f012ca8753825dc93cb97afc7ac7191b14cb1de156f2f0322ba248fb8730",
+     "bytes": 421751
+    }
+   },
+   "organisations": 183,
+   "different_names": 183,
+   "rows": [
+    [
+     "CERN-HSF",
+     null
+    ],
+    [
+     "The Linux Foundation",
+     null
+    ],
+    [
+     "INCF",
+     null
+    ],
+    [
+     "The Mifos Initiative",
+     null
+    ],
+    [
+     "Zulip",
+     null
+    ],
+    [
+     "Liquid Galaxy project",
+     null
+    ],
+    [
+     "R project for statistical computing",
+     null
+    ],
+    [
+     "rocket.chat",
+     null
+    ],
+    [
+     "Python Software Foundation",
+     null
+    ],
+    [
+     "NumFOCUS",
+     null
+    ],
+    [
+     "BRL-CAD",
+     null
+    ],
+    [
+     "RTEMS Project",
+     null
+    ],
+    [
+     "The Honeynet Project",
+     null
+    ],
+    [
+     "LLVM Compiler Infrastructure",
+     null
+    ],
+    [
+     "VideoLAN",
+     null
+    ],
+    [
+     "CGAL Project",
+     null
+    ],
+    [
+     "Open Technologies Alliance - GFOSS",
+     null
+    ],
+    [
+     "Apache Software Foundation",
+     null
+    ],
+    [
+     "AOSSIE",
+     null
+    ],
+    [
+     "The Julia Language",
+     null
+    ],
+    [
+     "The FreeBSD Project",
+     null
+    ],
+    [
+     "OpenMRS",
+     null
+    ],
+    [
+     "GNOME Foundation",
+     null
+    ],
+    [
+     "OSGeo (Open Source Geospatial Foundation)",
+     null
+    ],
+    [
+     "OpenVINO Toolkit",
+     null
+    ],
+    [
+     "The NetBSD Foundation",
+     null
+    ],
+    [
+     "Jenkins",
+     null
+    ],
+    [
+     "cBioPortal for Cancer Genomics",
+     null
+    ],
+    [
+     "Machine Learning for Science (ML4SCI)",
+     null
+    ],
+    [
+     "OWASP Foundation",
+     null
+    ],
+    [
+     "GNU Image Manipulation Program",
+     null
+    ],
+    [
+     "Unikraft",
+     null
+    ],
+    [
+     "Blender Foundation",
+     null
+    ],
+    [
+     "Sugar Labs",
+     null
+    ],
+    [
+     "MetaBrainz Foundation Inc",
+     null
+    ],
+    [
+     "Open Robotics",
+     null
+    ],
+    [
+     "JdeRobot",
+     null
+    ],
+    [
+     "GNU Compiler Collection (GCC)",
+     null
+    ],
+    [
+     "KDE Community",
+     null
+    ],
+    [
+     "Oppia Foundation",
+     null
+    ],
+    [
+     "The ns-3 Network Simulator Project",
+     null
+    ],
+    [
+     "Ceph",
+     null
+    ],
+    [
+     "CircuitVerse.org",
+     null
+    ],
+    [
+     "CNCF",
+     null
+    ],
+    [
+     "MDAnalysis",
+     null
+    ],
+    [
+     "International Catrobat Association",
+     null
+    ],
+    [
+     "Git",
+     null
+    ],
+    [
+     "SageMath",
+     null
+    ],
+    [
+     "Fortran-lang",
+     null
+    ],
+    [
+     "Processing Foundation",
+     null
+    ],
+    [
+     "Learning Equality",
+     null
+    ],
+    [
+     "52°North Spatial Information Research GmbH",
+     null
+    ],
+    [
+     "GNU Octave",
+     null
+    ],
+    [
+     "openSUSE Project",
+     null
+    ],
+    [
+     "checkstyle",
+     null
+    ],
+    [
+     "OpenStreetMap",
+     null
+    ],
+    [
+     "Swift",
+     null
+    ],
+    [
+     "CCExtractor Development",
+     null
+    ],
+    [
+     "OpenAstronomy",
+     null
+    ],
+    [
+     "National Resource for Network Biology (NRNB)",
+     null
+    ],
+    [
+     "Jitsi",
+     null
+    ],
+    [
+     "FFmpeg",
+     null
+    ],
+    [
+     "UC OSPO",
+     null
+    ],
+    [
+     "Free and Open Source Silicon Foundation",
+     null
+    ],
+    [
+     "OpenWISP",
+     null
+    ],
+    [
+     "PEcAn Project",
+     null
+    ],
+    [
+     "Rizin",
+     null
+    ],
+    [
+     "MIT App Inventor",
+     null
+    ],
+    [
+     "Synfig",
+     null
+    ],
+    [
+     "PostgreSQL",
+     null
+    ],
+    [
+     "Drupal Association",
+     null
+    ],
+    [
+     "Eclipse Foundation",
+     null
+    ],
+    [
+     "Dart",
+     null
+    ],
+    [
+     "FOSSASIA",
+     null
+    ],
+    [
+     "MetaCall",
+     null
+    ],
+    [
+     "FLARE",
+     null
+    ],
+    [
+     "GRAME",
+     null
+    ],
+    [
+     "SymPy",
+     null
+    ],
+    [
+     "DBpedia",
+     null
+    ],
+    [
+     "ScummVM",
+     null
+    ],
+    [
+     "Ste||ar group",
+     null
+    ],
+    [
+     "LibreOffice",
+     null
+    ],
+    [
+     "Django Software Foundation",
+     null
+    ],
+    [
+     "Kiwix",
+     null
+    ],
+    [
+     "Wikimedia Foundation",
+     null
+    ],
+    [
+     "GeomScale",
+     null
+    ],
+    [
+     "Alaska",
+     null
+    ],
+    [
+     "CRIU",
+     null
+    ],
+    [
+     "ArduPilot",
+     null
+    ],
+    [
+     "omegaUp",
+     null
+    ],
+    [
+     "AboutCode",
+     null
+    ],
+    [
+     "Debian",
+     null
+    ],
+    [
+     "The Rust Foundation",
+     null
+    ],
+    [
+     "MariaDB",
+     null
+    ],
+    [
+     "GNU Radio",
+     null
+    ],
+    [
+     "Mixxx",
+     null
+    ],
+    [
+     "The JPF team",
+     null
+    ],
+    [
+     "AnkiDroid",
+     null
+    ],
+    [
+     "Kotlin Foundation",
+     null
+    ],
+    [
+     "JabRef e.V.",
+     null
+    ],
+    [
+     "Genome Assembly and Annotation",
+     null
+    ],
+    [
+     "FreeCAD",
+     null
+    ],
+    [
+     "Haskell.org",
+     null
+    ],
+    [
+     "IOOS",
+     null
+    ],
+    [
+     "GNU Project",
+     null
+    ],
+    [
+     "Accord Project",
+     null
+    ],
+    [
+     "Data for the Common Good",
+     null
+    ],
+    [
+     "JSON Schema",
+     null
+    ],
+    [
+     "The P4 Language Consortium",
+     null
+    ],
+    [
+     "Invesalius",
+     null
+    ],
+    [
+     "Global Alliance for Genomics and Health",
+     null
+    ],
+    [
+     "Haiku",
+     null
+    ],
+    [
+     "Submitty",
+     null
+    ],
+    [
+     "TARDIS RT Collaboration",
+     null
+    ],
+    [
+     "libssh",
+     null
+    ],
+    [
+     "QEMU",
+     null
+    ],
+    [
+     "gprMax",
+     null
+    ],
+    [
+     "Metasploit",
+     null
+    ],
+    [
+     "Project Mesa",
+     null
+    ],
+    [
+     "Ruby",
+     null
+    ],
+    [
+     "Open Science Initiative for Perfusion Imaging",
+     null
+    ],
+    [
+     "Open Science Labs",
+     null
+    ],
+    [
+     "stdlib",
+     null
+    ],
+    [
+     "Open Genome Informatics",
+     null
+    ],
+    [
+     "HumanAI",
+     null
+    ],
+    [
+     "QC-Devs",
+     null
+    ],
+    [
+     "KubeVirt",
+     null
+    ],
+    [
+     "FOSSology",
+     null
+    ],
+    [
+     "Stichting SU2",
+     null
+    ],
+    [
+     "LabLua",
+     null
+    ],
+    [
+     "C2SI",
+     null
+    ],
+    [
+     "JBoss Community",
+     null
+    ],
+    [
+     "Graphite",
+     null
+    ],
+    [
+     "Joplin",
+     null
+    ],
+    [
+     "Pharo Consortium",
+     null
+    ],
+    [
+     "DeepChem",
+     null
+    ],
+    [
+     "Joomla!",
+     null
+    ],
+    [
+     "Neutralinojs",
+     null
+    ],
+    [
+     "Meshery",
+     null
+    ],
+    [
+     "Open Transit Software Foundation",
+     null
+    ],
+    [
+     "LibreHealth",
+     null
+    ],
+    [
+     "OpenELIS Global",
+     null
+    ],
+    [
+     "Uramaki LAB",
+     null
+    ],
+    [
+     "NixOS Foundation",
+     null
+    ],
+    [
+     "KolibriOS Project Team",
+     null
+    ],
+    [
+     "webpack",
+     null
+    ],
+    [
+     "LibreCube Initiative",
+     null
+    ],
+    [
+     "Open Food Facts",
+     null
+    ],
+    [
+     "API Dash",
+     null
+    ],
+    [
+     "OpenAFS",
+     null
+    ],
+    [
+     "Kubeflow",
+     null
+    ],
+    [
+     "dora-rs",
+     null
+    ],
+    [
+     "Internet Archive",
+     null
+    ],
+    [
+     "SW360",
+     null
+    ],
+    [
+     "Neuroinformatics Unit",
+     null
+    ],
+    [
+     "Gambit: The package for computation in game theory",
+     null
+    ],
+    [
+     "Cuneiform Digital Library Initiative (CDLI)",
+     null
+    ],
+    [
+     "Typelevel",
+     null
+    ],
+    [
+     "Open HealthCare Network",
+     null
+    ],
+    [
+     "GNU Mailman",
+     null
+    ],
+    [
+     "The Libreswan Project",
+     null
+    ],
+    [
+     "D Language Foundation",
+     null
+    ],
+    [
+     "Neovim",
+     null
+    ],
+    [
+     "Gemini CLI",
+     null
+    ],
+    [
+     "MoganLab",
+     null
+    ],
+    [
+     "German Center for Open Source AI",
+     null
+    ],
+    [
+     "preCICE",
+     null
+    ],
+    [
+     "St. Jude Children's Research Hospital",
+     null
+    ],
+    [
+     "Qubes OS",
+     null
+    ],
+    [
+     "MLLAM",
+     null
+    ],
+    [
+     "Kornia",
+     null
+    ],
+    [
+     "OpenMS Inc",
+     null
+    ],
+    [
+     "Tiled",
+     null
+    ],
+    [
+     "Boa",
+     null
+    ],
+    [
+     "MalariaGEN",
+     null
+    ],
+    [
+     "United Nations Office of Information Communication Technology",
+     null
+    ],
+    [
+     "The OpenROAD Initiative",
+     null
+    ],
+    [
+     "Konflux",
+     null
+    ],
+    [
+     "MoFA Org",
+     null
+    ],
+    [
+     "Metaflow",
+     null
+    ],
+    [
+     "EROFS filesystem",
+     null
+    ],
+    [
+     "Wagtail",
+     null
+    ],
+    [
+     "Learning Unlimited",
+     null
+    ]
+   ]
+  },
+  "ChetanDevv06/gsoc-2027-org-predictor": {
+   "commit": "1b3e8f398a3a91292bb619cf8b520da88781af20",
+   "licence": "MIT",
+   "command": "set -e; cd /work; rm -rf src; mkdir src; curl -fsSL https://codeload.github.com/ChetanDevv06/gsoc-2027-org-predictor/tar.gz/1b3e8f398a3a91292bb619cf8b520da88781af20 | tar -xz --strip-components=1 -C src; cd src; uv venv -q --python 3.12 .venv; uv pip install -q --python .venv/bin/python requests pandas scikit-learn==1.10.0; mkdir -p data/raw data/processed; (cd scripts && ../.venv/bin/python importer.py); .venv/bin/python scripts/build_features.py; .venv/bin/python scripts/train_model.py",
+   "workspace": "rec27-ChetanDevv06-gsoc-2027-org-predictor",
+   "states": "probability",
+   "says": "",
+   "exit": 0,
+   "seconds": 25.1,
+   "files": {
+    "src/data/processed/predictions_2027.csv": {
+     "sha256": "fcaca21e4e1d86e0b2f9d22ee2cc863811f310fefc0cc0126ef7683a907aa3f5",
+     "bytes": 55879
+    },
+    "src/data/raw/organizations.json": {
+     "sha256": "6e6e242e89d7caa0403dc9ab070a01250abdb46c270927af47707c53fdee2b41",
+     "bytes": 14682075
+    }
+   },
+   "organisations": 514,
+   "different_names": 514,
+   "lowest": 0.0006224695851894993,
+   "highest": 0.9786304267855681,
+   "sum": 164.7892792956066,
+   "rows": [
+    [
+     "Oppia Foundation",
+     0.9786304267855681
+    ],
+    [
+     "MariaDB",
+     0.978169815358628
+    ],
+    [
+     "The Linux Foundation",
+     0.969066848893182
+    ],
+    [
+     "LLVM Compiler Infrastructure",
+     0.9667857884900998
+    ],
+    [
+     "Sugar Labs",
+     0.966025527773321
+    ],
+    [
+     "OpenMRS",
+     0.9650246477304563
+    ],
+    [
+     "Python Software Foundation",
+     0.9646725292370063
+    ],
+    [
+     "BRL-CAD",
+     0.9635452155061746
+    ],
+    [
+     "ScummVM",
+     0.9621787683228059
+    ],
+    [
+     "OSGeo (Open Source Geospatial Foundation)",
+     0.9602225909787955
+    ],
+    [
+     "OpenWISP",
+     0.9598356418945253
+    ],
+    [
+     "The Julia Language",
+     0.959772095055678
+    ],
+    [
+     "The Honeynet Project",
+     0.9584956599210999
+    ],
+    [
+     "Git",
+     0.9550422847700769
+    ],
+    [
+     "GNU Radio",
+     0.9547655018401102
+    ],
+    [
+     "SageMath",
+     0.9544606558222433
+    ],
+    [
+     "SymPy",
+     0.9530739107280315
+    ],
+    [
+     "MetaBrainz Foundation Inc",
+     0.952761528058828
+    ],
+    [
+     "Blender Foundation",
+     0.9498764016798039
+    ],
+    [
+     "OWASP Foundation",
+     0.9466934777620168
+    ],
+    [
+     "KDE Community",
+     0.9465626460326476
+    ],
+    [
+     "NumFOCUS",
+     0.9459604293030108
+    ],
+    [
+     "R project for statistical computing",
+     0.9453549058924372
+    ],
+    [
+     "Django Software Foundation",
+     0.9453419583221634
+    ],
+    [
+     "LibreOffice",
+     0.945187779883446
+    ],
+    [
+     "Open Robotics",
+     0.9444735172473139
+    ],
+    [
+     "CERN-HSF",
+     0.9443725580123222
+    ],
+    [
+     "GNU Octave",
+     0.9432878689779174
+    ],
+    [
+     "CircuitVerse.org",
+     0.9431822378135813
+    ],
+    [
+     "52°North Spatial Information Research GmbH",
+     0.9423415467265548
+    ],
+    [
+     "Ceph Foundation",
+     0.9419518105956148
+    ],
+    [
+     "VideoLAN",
+     0.9418454478712389
+    ],
+    [
+     "International Catrobat Association",
+     0.9415839631789539
+    ],
+    [
+     "The NetBSD Foundation",
+     0.940927746959539
+    ],
+    [
+     "FFmpeg",
+     0.9402413049850641
+    ],
+    [
+     "MIT App Inventor",
+     0.9397388352580882
+    ],
+    [
+     "Free and Open Source Silicon Foundation",
+     0.9377923506820118
+    ],
+    [
+     "The FreeBSD Project",
+     0.9367450969501496
+    ],
+    [
+     "The Apache Software Foundation",
+     0.9365184699358075
+    ],
+    [
+     "The ns-3 Network Simulator Project",
+     0.9364705723755448
+    ],
+    [
+     "AOSSIE",
+     0.9355105923008932
+    ],
+    [
+     "ArduPilot",
+     0.933853655040134
+    ],
+    [
+     "DBpedia",
+     0.9325778993357392
+    ],
+    [
+     "CNCF",
+     0.9324277963247639
+    ],
+    [
+     "CCExtractor Development",
+     0.9320175920427122
+    ],
+    [
+     "PostgreSQL",
+     0.9303179257746199
+    ],
+    [
+     "JdeRobot",
+     0.9298390927200598
+    ],
+    [
+     "OpenVINO Toolkit",
+     0.928541996721316
+    ],
+    [
+     "PEcAn Project",
+     0.9285405793459416
+    ],
+    [
+     "rocket.chat",
+     0.9281579985461522
+    ],
+    [
+     "GeomScale",
+     0.9262996125715813
+    ],
+    [
+     "OpenAstronomy",
+     0.9257775906834838
+    ],
+    [
+     "OpenStreetMap",
+     0.9240659132560166
+    ],
+    [
+     "MDAnalysis",
+     0.921608937510072
+    ],
+    [
+     "Open Technologies Alliance - GFOSS",
+     0.9201978805540239
+    ],
+    [
+     "TARDIS RT Collaboration",
+     0.9188584221775955
+    ],
+    [
+     "GNOME Foundation",
+     0.9176066154413706
+    ],
+    [
+     "INCF",
+     0.9129565090302458
+    ],
+    [
+     "FOSSology",
+     0.9111164829810517
+    ],
+    [
+     "RTEMS Project",
+     0.9078025669965661
+    ],
+    [
+     "CGAL Project",
+     0.9061987231213348
+    ],
+    [
+     "GNU Compiler Collection (GCC)",
+     0.9047775775539584
+    ],
+    [
+     "National Resource for Network Biology (NRNB)",
+     0.9022279402148915
+    ],
+    [
+     "JabRef e.V.",
+     0.9018789148695874
+    ],
+    [
+     "Ste||ar group",
+     0.9011102495164434
+    ],
+    [
+     "Machine Learning for Science (ML4SCI)",
+     0.8980752772305989
+    ],
+    [
+     "FLARE",
+     0.8956483458351658
+    ],
+    [
+     "Fortran-lang",
+     0.894460672633694
+    ],
+    [
+     "Stichting SU2",
+     0.8928974744892112
+    ],
+    [
+     "The JPF team",
+     0.8902061871828262
+    ],
+    [
+     "Swift",
+     0.8885567081000545
+    ],
+    [
+     "Open Science Labs",
+     0.8872046749812407
+    ],
+    [
+     "Eclipse Foundation",
+     0.8854547200567131
+    ],
+    [
+     "gprMax",
+     0.8853154169146358
+    ],
+    [
+     "QC-Devs",
+     0.8834433822777725
+    ],
+    [
+     "Wikimedia Foundation",
+     0.8813272242860174
+    ],
+    [
+     "Synfig",
+     0.8809404711389242
+    ],
+    [
+     "Gambit: The package for computation in game theory",
+     0.879434825462657
+    ],
+    [
+     "Zulip",
+     0.8784065956047417
+    ],
+    [
+     "Liquid Galaxy project",
+     0.8776295010020486
+    ],
+    [
+     "QEMU",
+     0.8772638170893601
+    ],
+    [
+     "Rizin",
+     0.8716935900393357
+    ],
+    [
+     "Haskell.org",
+     0.871460299110906
+    ],
+    [
+     "Dart",
+     0.8712583255836158
+    ],
+    [
+     "CRIU",
+     0.8691227506724284
+    ],
+    [
+     "Drupal Association",
+     0.8683700654455229
+    ],
+    [
+     "OpenMS",
+     0.8660350137003969
+    ],
+    [
+     "checkstyle",
+     0.8650798222633291
+    ],
+    [
+     "Debian",
+     0.8649178243203907
+    ],
+    [
+     "dora-rs",
+     0.8579215326377602
+    ],
+    [
+     "Invesalius",
+     0.854444582682296
+    ],
+    [
+     "Haiku",
+     0.8522552059644586
+    ],
+    [
+     "Learning Equality",
+     0.8492615455150628
+    ],
+    [
+     "IOOS",
+     0.8434080870952689
+    ],
+    [
+     "stdlib",
+     0.8373694504034522
+    ],
+    [
+     "FOSSASIA",
+     0.8361897984193923
+    ],
+    [
+     "Open Science Initiative for Perfusion Imaging",
+     0.8339114570254055
+    ],
+    [
+     "Open Genome Informatics",
+     0.8252044625708556
+    ],
+    [
+     "LabLua",
+     0.8234234794820599
+    ],
+    [
+     "Alaska",
+     0.8199738131973792
+    ],
+    [
+     "The Rust Foundation",
+     0.8188086151627382
+    ],
+    [
+     "LibreHealth",
+     0.8044258213533336
+    ],
+    [
+     "Global Alliance for Genomics and Health",
+     0.8038001033291226
+    ],
+    [
+     "omegaUp",
+     0.8027744911497935
+    ],
+    [
+     "Open Food Facts",
+     0.8013261425612815
+    ],
+    [
+     "Kiwix",
+     0.7988890900484604
+    ],
+    [
+     "MLLAM",
+     0.7983356392334343
+    ],
+    [
+     "API Dash",
+     0.7982741679378891
+    ],
+    [
+     "St. Jude Children's Research Hospital",
+     0.7973421325092528
+    ],
+    [
+     "Processing Foundation",
+     0.795668804462045
+    ],
+    [
+     "Internet Archive",
+     0.7946145729911438
+    ],
+    [
+     "The Mifos Initiative",
+     0.7879619398862298
+    ],
+    [
+     "AnkiDroid",
+     0.7856495504443234
+    ],
+    [
+     "The P4 Language Consortium",
+     0.7801415860154546
+    ],
+    [
+     "Submitty",
+     0.7796668525902667
+    ],
+    [
+     "Mixxx",
+     0.767410126759102
+    ],
+    [
+     "GNU Image Manipulation Program",
+     0.7668724161965733
+    ],
+    [
+     "OpenELIS Global",
+     0.7668657511478847
+    ],
+    [
+     "Pharo Consortium",
+     0.762908581335473
+    ],
+    [
+     "Open HealthCare Network",
+     0.761740785526789
+    ],
+    [
+     "Neovim",
+     0.7580045797892964
+    ],
+    [
+     "Neuroinformatics Unit",
+     0.7523456601706886
+    ],
+    [
+     "HumanAI",
+     0.7474640569262248
+    ],
+    [
+     "GRAME",
+     0.744914758980513
+    ],
+    [
+     "Data for the Common Good",
+     0.7434139042090795
+    ],
+    [
+     "DeepChem",
+     0.743209590442628
+    ],
+    [
+     "Project Mesa",
+     0.7415910981518324
+    ],
+    [
+     "GNU Project",
+     0.7390284914883718
+    ],
+    [
+     "Open Transit Software Foundation",
+     0.7344630606556304
+    ],
+    [
+     "Kornia",
+     0.7309667107403511
+    ],
+    [
+     "Wagtail",
+     0.7243223495935945
+    ],
+    [
+     "Joomla!",
+     0.718562099991707
+    ],
+    [
+     "The Libreswan Project",
+     0.7171582486169188
+    ],
+    [
+     "AboutCode",
+     0.7154145868396223
+    ],
+    [
+     "Jitsi",
+     0.7140666408551406
+    ],
+    [
+     "MetaCall",
+     0.711897122036067
+    ],
+    [
+     "FreeCAD",
+     0.7107994504682714
+    ],
+    [
+     "KubeVirt",
+     0.7106120810444717
+    ],
+    [
+     "Graphite",
+     0.7061079224185736
+    ],
+    [
+     "webpack",
+     0.6999766459372683
+    ],
+    [
+     "Ruby",
+     0.692625931078205
+    ],
+    [
+     "openSUSE Project",
+     0.6885837898005887
+    ],
+    [
+     "C2SI",
+     0.6868078997131503
+    ],
+    [
+     "Kotlin Foundation",
+     0.6750596861281875
+    ],
+    [
+     "Uramaki LAB",
+     0.6722734424133617
+    ],
+    [
+     "libssh",
+     0.6687514005186049
+    ],
+    [
+     "Qubes OS",
+     0.6623001875407859
+    ],
+    [
+     "The OpenROAD Initiative",
+     0.6582919468001536
+    ],
+    [
+     "UC OSPO",
+     0.656438734239584
+    ],
+    [
+     "Metasploit",
+     0.6443208187075202
+    ],
+    [
+     "OpenAFS",
+     0.639021436509415
+    ],
+    [
+     "Jenkins",
+     0.6379246222608153
+    ],
+    [
+     "Typelevel",
+     0.6359215524915174
+    ],
+    [
+     "Boa",
+     0.6271647030519881
+    ],
+    [
+     "Learning Unlimited",
+     0.6260346161325119
+    ],
+    [
+     "Unikraft",
+     0.6245206966655674
+    ],
+    [
+     "Kubeflow",
+     0.6243434739865376
+    ],
+    [
+     "Tiled",
+     0.6095896538695782
+    ],
+    [
+     "JSON Schema",
+     0.6049294145950522
+    ],
+    [
+     "MalariaGEN",
+     0.5928132670401248
+    ],
+    [
+     "Accord Project",
+     0.5916532847170004
+    ],
+    [
+     "SW360",
+     0.5906351418718795
+    ],
+    [
+     "LibreCube Initiative",
+     0.569360212199331
+    ],
+    [
+     "BeagleBoard.org",
+     0.5616884146564155
+    ],
+    [
+     "Konflux",
+     0.5496549727263155
+    ],
+    [
+     "preCICE",
+     0.5422925327429137
+    ],
+    [
+     "Meshery",
+     0.5385402282309222
+    ],
+    [
+     "GNU Mailman Project",
+     0.5341835906179878
+    ],
+    [
+     "Genome Assembly and Annotation",
+     0.5341402151395523
+    ],
+    [
+     "Cuneiform Digital Library Initiative (CDLI)",
+     0.5309514321665837
+    ],
+    [
+     "D Language Foundation",
+     0.5298834385887043
+    ],
+    [
+     "Joplin",
+     0.5080713658381623
+    ],
+    [
+     "EROFS filesystem",
+     0.4998979802661174
+    ],
+    [
+     "cBioPortal for Cancer Genomics",
+     0.4753244097739882
+    ],
+    [
+     "Inkscape",
+     0.47404776314933594
+    ],
+    [
+     "Metaflow",
+     0.46092678270100523
+    ],
+    [
+     "United Nations Office of Information Communication Technology",
+     0.45460135787221867
+    ],
+    [
+     "Neutralinojs",
+     0.4509114016956149
+    ],
+    [
+     "Open Climate Fix",
+     0.44992783816930304
+    ],
+    [
+     "GNSS-SDR",
+     0.43118118393511656
+    ],
+    [
+     "KolibriOS Project Team",
+     0.42589615280805965
+    ],
+    [
+     "MoFA Org",
+     0.4231481063979211
+    ],
+    [
+     "Electron",
+     0.4195607986313144
+    ],
+    [
+     "NixOS Foundation",
+     0.4060787914548008
+    ],
+    [
+     "JBoss Community",
+     0.40524679339460346
+    ],
+    [
+     "Wellcome Sanger Tree of Life",
+     0.4000050755977146
+    ],
+    [
+     "Gemini CLI",
+     0.3953143850732863
+    ],
+    [
+     "Internet Health Report",
+     0.3925526010871133
+    ],
+    [
+     "freifunk",
+     0.3783994435737989
+    ],
+    [
+     "Department of Biomedical Informatics, Emory University",
+     0.3772503443812939
+    ],
+    [
+     "MBDyn",
+     0.37289588137107194
+    ],
+    [
+     "AFLplusplus",
+     0.364371960611148
+    ],
+    [
+     "Chromium",
+     0.36377804348455667
+    ],
+    [
+     "MoganLab",
+     0.3481261507511091
+    ],
+    [
+     "Zendalona",
+     0.34727762748957497
+    ],
+    [
+     "The Tor Project",
+     0.34342126972861087
+    ],
+    [
+     "Scala Center",
+     0.3408857283686786
+    ],
+    [
+     "Red Hen Lab",
+     0.33145537257264646
+    ],
+    [
+     "Checker Framework",
+     0.3298660758497304
+    ],
+    [
+     "Waycrate",
+     0.3291340237275149
+    ],
+    [
+     "Plone Foundation",
+     0.3147576783190792
+    ],
+    [
+     "Society for Arts and Technology (SAT)",
+     0.3075479190012591
+    ],
+    [
+     "Organic Maps",
+     0.2998116953269931
+    ],
+    [
+     "CloudCV",
+     0.2821004521881823
+    ],
+    [
+     "GitLab",
+     0.26626366164540616
+    ],
+    [
+     "Center for Translational Data Science",
+     0.2609331760436835
+    ],
+    [
+     "Prometheus-Operator",
+     0.24854723688857466
+    ],
+    [
+     "Software and Computational Systems Lab at LMU Munich",
+     0.23912623605543518
+    ],
+    [
+     "Keploy",
+     0.23884562084345856
+    ],
+    [
+     "kro | Kube Resource Orchestrator",
+     0.22276720280543216
+    ],
+    [
+     "CVAT",
+     0.22268202346436033
+    ],
+    [
+     "ReactOS Foundation",
+     0.22030460608947913
+    ],
+    [
+     "Unicode, Inc.",
+     0.2087622933007654
+    ],
+    [
+     "German Center for Open Source AI",
+     0.20842178156707672
+    ],
+    [
+     "Apertium",
+     0.20622612487594927
+    ],
+    [
+     "XWiki",
+     0.19627669041902102
+    ],
+    [
+     "Stratosphere Laboratory, Czech Technical University in Prague",
+     0.1944549400122572
+    ],
+    [
+     "Kodi",
+     0.1872300665354217
+    ],
+    [
+     "Performance Co-Pilot",
+     0.1778833611668923
+    ],
+    [
+     "The Palisadoes Foundation",
+     0.17125256335807906
+    ],
+    [
+     "Open Chemistry",
+     0.16367514336225195
+    ],
+    [
+     "FreeType",
+     0.1623960617529171
+    ],
+    [
+     "Google DeepMind",
+     0.15381709947982194
+    ],
+    [
+     "MoveIt",
+     0.15238755321558065
+    ],
+    [
+     "Mathesar",
+     0.14941687744999732
+    ],
+    [
+     "Rspamd",
+     0.14822045391837876
+    ],
+    [
+     "Creative Commons",
+     0.14690406075955403
+    ],
+    [
+     "Gentoo Foundation",
+     0.14497321791547274
+    ],
+    [
+     "Open Chromosome Collective",
+     0.1417083852988814
+    ],
+    [
+     "SCoRe Lab",
+     0.1416558643731379
+    ],
+    [
+     "AsyncAPI",
+     0.13587801956667023
+    ],
+    [
+     "Fedora Project",
+     0.12809996631203283
+    ],
+    [
+     "XMPP Standards Foundation",
+     0.1271243439269628
+    ],
+    [
+     "CHIPS Alliance",
+     0.12394486275868735
+    ],
+    [
+     "CHAOSS",
+     0.12319693991977328
+    ],
+    [
+     "Casbin",
+     0.12239451613269006
+    ],
+    [
+     "SQLancer",
+     0.11726764559863384
+    ],
+    [
+     "coreboot",
+     0.1171857205069754
+    ],
+    [
+     "libvirt",
+     0.1042108873690527
+    ],
+    [
+     "3DTK",
+     0.10318945984839306
+    ],
+    [
+     "OpenCV",
+     0.10268516897610991
+    ],
+    [
+     "caMicroscope",
+     0.10249562090343708
+    ],
+    [
+     "Godot Engine",
+     0.10238680728277533
+    ],
+    [
+     "Mayor's Office of New Urban Mechanics",
+     0.09777708133361614
+    ],
+    [
+     "Polypheny",
+     0.09763511018084967
+    ],
+    [
+     "Microkernel devroom",
+     0.09373172599677039
+    ],
+    [
+     "Postman",
+     0.09081935507868247
+    ],
+    [
+     "mlpack",
+     0.08809108149412863
+    ],
+    [
+     "Computational Science and Engineering at TU Wien",
+     0.084766293438759
+    ],
+    [
+     "ASCEND",
+     0.08133158634795255
+    ],
+    [
+     "Open Ephys",
+     0.08092296793368736
+    ],
+    [
+     "Open Detection",
+     0.07919297204620705
+    ],
+    [
+     "Distributed and Unified Numerics Environment (DUNE)",
+     0.07905332794046593
+    ],
+    [
+     "sktime",
+     0.07855710198640785
+    ],
+    [
+     "Purr Data",
+     0.07853832826647682
+    ],
+    [
+     "Pitivi",
+     0.07769200793558706
+    ],
+    [
+     "X.Org Foundation",
+     0.07087152770104403
+    ],
+    [
+     "LEAP Encryption Access Project",
+     0.06882292797291897
+    ],
+    [
+     "The ENIGMA Team",
+     0.0683843172626582
+    ],
+    [
+     "Indic Project",
+     0.06740456180844898
+    ],
+    [
+     "Netfilter project",
+     0.06529697788082262
+    ],
+    [
+     "Inria Foundation",
+     0.06497136630773202
+    ],
+    [
+     "Pocket Science Lab",
+     0.06298016511028631
+    ],
+    [
+     "TensorFlow",
+     0.06185029402815877
+    ],
+    [
+     "Xfce",
+     0.0603487673276924
+    ],
+    [
+     "libcamera",
+     0.0602060919534619
+    ],
+    [
+     "MuseScore",
+     0.05929934171192876
+    ],
+    [
+     "Mautic",
+     0.0560286643980035
+    ],
+    [
+     "Matrix.org",
+     0.055321317771258975
+    ],
+    [
+     "JAX and Keras",
+     0.05082831491462234
+    ],
+    [
+     "CERN SFT",
+     0.0507759703393435
+    ],
+    [
+     "Unitex/GramLab",
+     0.05005741547019548
+    ],
+    [
+     "Apache DataFusion",
+     0.04980992680682621
+    ],
+    [
+     "MacPorts",
+     0.0461919692674746
+    ],
+    [
+     "OpenRefine",
+     0.045649107726217795
+    ],
+    [
+     "PLASMA-UMass",
+     0.045404405228414796
+    ],
+    [
+     "Polly Labs",
+     0.04409323238180359
+    ],
+    [
+     "Robolectric",
+     0.043753288652418114
+    ],
+    [
+     "Micro Electronics Research Lab - UITU",
+     0.043677433210175615
+    ],
+    [
+     "Soletta Project",
+     0.04209439372394324
+    ],
+    [
+     "Mono Project",
+     0.04160466261918469
+    ],
+    [
+     "Nmap Security Scanner",
+     0.0411699729037867
+    ],
+    [
+     "Public Lab",
+     0.04069252014552408
+    ],
+    [
+     "TianoCore",
+     0.03979859081301486
+    ],
+    [
+     "Ivy (lets-unify.ai)",
+     0.03746996504556369
+    ],
+    [
+     "Copyleft Games",
+     0.03524113424163898
+    ],
+    [
+     "Xen Project",
+     0.03380862098384566
+    ],
+    [
+     "PRISM Model Checker",
+     0.03344709089554882
+    ],
+    [
+     "Open Bioinformatics Foundation (OBF)",
+     0.03287335841846732
+    ],
+    [
+     "OpenSIPS",
+     0.031247114365655672
+    ],
+    [
+     "syslog-ng",
+     0.030799511079957237
+    ],
+    [
+     "RADAR-base",
+     0.030780912953275244
+    ],
+    [
+     "Homebrew",
+     0.03051881363825444
+    ],
+    [
+     "Orcasound",
+     0.029661961805488652
+    ],
+    [
+     "Bazel",
+     0.02831135746475837
+    ],
+    [
+     "Scalable Parallel Computing Laboratory",
+     0.02795229374626829
+    ],
+    [
+     "Software Heritage",
+     0.027485157695469917
+    ],
+    [
+     "GPAC",
+     0.027349286723628578
+    ],
+    [
+     "Forschungszentrum Jülich",
+     0.027231709251205338
+    ],
+    [
+     "Audacity",
+     0.027229422633548037
+    ],
+    [
+     "Point Cloud Library",
+     0.027163075703487062
+    ],
+    [
+     "strace",
+     0.026917431270877076
+    ],
+    [
+     "City of Boston",
+     0.02621402091560902
+    ],
+    [
+     "Seastar",
+     0.026202113728215848
+    ],
+    [
+     "Wayland",
+     0.02602818144917631
+    ],
+    [
+     "Intel Video and Audio for Linux",
+     0.025936028678136665
+    ],
+    [
+     "Institute for Artificial Intelligence",
+     0.025075157757084618
+    ],
+    [
+     "Wireshark",
+     0.023361529509140135
+    ],
+    [
+     "CMU Sphinx",
+     0.023294046445899358
+    ],
+    [
+     "The Perl Foundation",
+     0.02272055349947545
+    ],
+    [
+     "Flashrom",
+     0.02261669493508486
+    ],
+    [
+     "DatenLord",
+     0.021432676380720682
+    ],
+    [
+     "Open3D team",
+     0.02077878514566812
+    ],
+    [
+     "Jina AI",
+     0.02066303939562199
+    ],
+    [
+     "Center for Research in Open Source Software (CROSS)",
+     0.020132962541311538
+    ],
+    [
+     "gVisor",
+     0.01965243298379242
+    ],
+    [
+     "ZynAddSubFX",
+     0.01932372446689656
+    ],
+    [
+     "Mozilla",
+     0.01867925213354091
+    ],
+    [
+     "SPDX",
+     0.018475968447798082
+    ],
+    [
+     "Amahi",
+     0.01841764848534744
+    ],
+    [
+     "Developers Italia",
+     0.018057848089838856
+    ],
+    [
+     "Internet Systems Consortium",
+     0.018057848089838856
+    ],
+    [
+     "The Terasology Foundation",
+     0.017889619579528372
+    ],
+    [
+     "Nightwatch.js",
+     0.01783496187662577
+    ],
+    [
+     "Our World In Data",
+     0.017717645171532216
+    ],
+    [
+     "MZmine and MS-DIAL",
+     0.01770712205775956
+    ],
+    [
+     "Embox",
+     0.01752961316054614
+    ],
+    [
+     "PAL Robotics",
+     0.017234769996294672
+    ],
+    [
+     "Apertus Association",
+     0.017124618790582084
+    ],
+    [
+     "Radare",
+     0.016333121202366154
+    ],
+    [
+     "eunomia-bpf",
+     0.015780025503016326
+    ],
+    [
+     "Scilab",
+     0.01554226063887122
+    ],
+    [
+     "Inclusive Design Institute",
+     0.014936958996046362
+    ],
+    [
+     "Academy Software Foundation",
+     0.014493467072842228
+    ],
+    [
+     "CiviCRM",
+     0.014406659021311337
+    ],
+    [
+     "TEAMMATES @ National University of Singapore",
+     0.014135900654545518
+    ],
+    [
+     "wxWidgets",
+     0.01305435984567155
+    ],
+    [
+     "Tarantool",
+     0.012475005883505487
+    ],
+    [
+     "FRRouting",
+     0.012469768298795113
+    ],
+    [
+     "Named Data Networking Project",
+     0.012293920218518072
+    ],
+    [
+     "The Qt Project",
+     0.01196003173011153
+    ],
+    [
+     "ArchC",
+     0.011632283815664937
+    ],
+    [
+     "Kart Project",
+     0.011595841414844243
+    ],
+    [
+     "Keptn",
+     0.011051103996823557
+    ],
+    [
+     "MZmine",
+     0.010951235824174817
+    ],
+    [
+     "Plan 9 Foundation",
+     0.010924504289738747
+    ],
+    [
+     "Android Graphics Tools Team",
+     0.010875606631032078
+    ],
+    [
+     "LAPPIS",
+     0.010729162546948319
+    ],
+    [
+     "Hydra Ecosystem",
+     0.010258575720634667
+    ],
+    [
+     "SeaQL",
+     0.010243590279641081
+    ],
+    [
+     "Zenodo",
+     0.009307061342584392
+    ],
+    [
+     "Cockpit Project",
+     0.0091227896671275
+    ],
+    [
+     "Responsible AI and Human Centred Technology",
+     0.009106623624033552
+    ],
+    [
+     "P2PSP.org",
+     0.00886388440648516
+    ],
+    [
+     "GnuTLS",
+     0.008710847296908783
+    ],
+    [
+     "Open Data Kit",
+     0.008467085722040338
+    ],
+    [
+     "AerospaceResearch.net",
+     0.008365752697888196
+    ],
+    [
+     "BioJS",
+     0.008280772553602702
+    ],
+    [
+     "Ruby Science Foundation",
+     0.008262433439179921
+    ],
+    [
+     "GCP Scanner",
+     0.008252662199159476
+    ],
+    [
+     "Halide",
+     0.008126528214298616
+    ],
+    [
+     "BuildmLearn",
+     0.008075103313587476
+    ],
+    [
+     "languagetool.org",
+     0.007934702553850244
+    ],
+    [
+     "Mobile Robot Programming Toolkit (MRPT)",
+     0.007913079852056948
+    ],
+    [
+     "Health Information Systems Programme",
+     0.007820681902680118
+    ],
+    [
+     "Sigmah",
+     0.007791894327604313
+    ],
+    [
+     "ViSP",
+     0.007711345115932137
+    ],
+    [
+     "Moodle",
+     0.007673319869527582
+    ],
+    [
+     "Stony Brook University Biomedical Informatics",
+     0.007664062866576497
+    ],
+    [
+     "GDevelop",
+     0.0076507343477600935
+    ],
+    [
+     "Qdrant",
+     0.007405494116336669
+    ],
+    [
+     "Pidgin Instant Messenger",
+     0.007144830018663518
+    ],
+    [
+     "Libre Space Foundation",
+     0.007104886492657152
+    ],
+    [
+     "lowRISC",
+     0.007006516124701957
+    ],
+    [
+     "BioGears",
+     0.006963158884414925
+    ],
+    [
+     "Eclipse Vert.x",
+     0.006671138305694575
+    ],
+    [
+     "Discourse",
+     0.006487391257163812
+    ],
+    [
+     "Monado",
+     0.00643437533905314
+    ],
+    [
+     "RoboComp",
+     0.006388776783845465
+    ],
+    [
+     "Celluloid",
+     0.006364758864377439
+    ],
+    [
+     "xpra",
+     0.006363598545477075
+    ],
+    [
+     "Mantis",
+     0.006327636672225331
+    ],
+    [
+     "Orange – Data Mining Fruitful & Fun",
+     0.006230811355000237
+    ],
+    [
+     "vitrivr",
+     0.005966753243496781
+    ],
+    [
+     "Urban Energy Systems Laboratory, Empa",
+     0.005916868100282744
+    ],
+    [
+     "Carbon Language",
+     0.005719026057220197
+    ],
+    [
+     "xrdesktop",
+     0.0055637052102311905
+    ],
+    [
+     "LuaRocks",
+     0.0055133308924263935
+    ],
+    [
+     "Tokio",
+     0.005335137160205721
+    ],
+    [
+     "TimVideos.us",
+     0.005306165429831645
+    ],
+    [
+     "CBMI@UTHSC",
+     0.005286405787104313
+    ],
+    [
+     "Xiph.Org Foundation",
+     0.005129037238053885
+    ],
+    [
+     "Xi Editor",
+     0.0050442988156648915
+    ],
+    [
+     "WorldBrain.io - Verifying the Internet",
+     0.004994949907229109
+    ],
+    [
+     "moja global",
+     0.004929601622430085
+    ],
+    [
+     "Semi Technologies",
+     0.004919521712827663
+    ],
+    [
+     "Shogun",
+     0.00486613842034654
+    ],
+    [
+     "Netty",
+     0.004787846143246667
+    ],
+    [
+     "Canadian Centre for Computational Genomics",
+     0.004730298961052757
+    ],
+    [
+     "GENIVI Alliance",
+     0.004641095004493226
+    ],
+    [
+     "Quill.org",
+     0.0046004612190763145
+    ],
+    [
+     "Cadasta",
+     0.00453452492199226
+    ],
+    [
+     "The Vega Project at the University of Washington",
+     0.004526496695168753
+    ],
+    [
+     "Tungsten Fabric",
+     0.0045230228922609065
+    ],
+    [
+     "MediaPipe",
+     0.004336066460337711
+    ],
+    [
+     "Environmental Data And Governance Initiative",
+     0.004323079460358781
+    ],
+    [
+     "SymbiFlow",
+     0.004316427393739788
+    ],
+    [
+     "The Center for Connected Learning and Computer-Based Modeling",
+     0.004315934901841356
+    ],
+    [
+     "Genes, Genomes and Variation",
+     0.004309910042409889
+    ],
+    [
+     "Jenkins X",
+     0.004255489833007773
+    ],
+    [
+     "Xapian Search Engine Library",
+     0.004231557057871033
+    ],
+    [
+     "Google FHIR SDK",
+     0.004141499496380807
+    ],
+    [
+     "illumos.org",
+     0.0041095537660497
+    ],
+    [
+     "Green Navigation",
+     0.004041014666432635
+    ],
+    [
+     "OpenMined",
+     0.003988248629407706
+    ],
+    [
+     "OpenEMR",
+     0.003984291639009802
+    ],
+    [
+     "Physical Web Project",
+     0.0038967981391619328
+    ],
+    [
+     "FOSDEM",
+     0.003875338291303214
+    ],
+    [
+     "Boost C++ Libraries",
+     0.0038029926061881655
+    ],
+    [
+     "UCSC Xena",
+     0.0037184372962836094
+    ],
+    [
+     "Kapitan",
+     0.0036978893284335475
+    ],
+    [
+     "Bench-Routes",
+     0.0036699051068524112
+    ],
+    [
+     "NV Access",
+     0.003629442616782765
+    ],
+    [
+     "Boston University / XIA",
+     0.003576937150826884
+    ],
+    [
+     "PowerDNS",
+     0.003568963673000921
+    ],
+    [
+     "JGraphT",
+     0.0035180257281021473
+    ],
+    [
+     "ownCloud",
+     0.0034940357621682946
+    ],
+    [
+     "phpBB Forum Software",
+     0.0034684931063067334
+    ],
+    [
+     "Digital Impact Alliance (DIAL) at UN Foundation",
+     0.0034634521388411084
+    ],
+    [
+     "Chapel",
+     0.003428130355049085
+    ],
+    [
+     "Beam Community",
+     0.003424965834863558
+    ],
+    [
+     "Streetmix",
+     0.0034109733299743463
+    ],
+    [
+     "CLiPS, University of Antwerp",
+     0.0033786413190034503
+    ],
+    [
+     "FrameNet Brasil (UFJF)",
+     0.0033699565630774613
+    ],
+    [
+     "Earth Science Information Partners",
+     0.0033692256407324246
+    ],
+    [
+     "Elm Software Foundation",
+     0.0033450862669846303
+    ],
+    [
+     "Babel",
+     0.0033450862669846303
+    ],
+    [
+     "jQuery Foundation",
+     0.003334178936510336
+    ],
+    [
+     "coala",
+     0.0032703881469641873
+    ],
+    [
+     "Buildroot",
+     0.0032575017668120465
+    ],
+    [
+     "K-9 Mail",
+     0.003230013102529244
+    ],
+    [
+     "Salesforce",
+     0.003219878412750104
+    ],
+    [
+     "The Monarch Initiative",
+     0.0032164732832325486
+    ],
+    [
+     "Moira",
+     0.0031822018363958354
+    ],
+    [
+     "Open Roberta",
+     0.003174989308804783
+    ],
+    [
+     "Timelab Technologies Ltd.",
+     0.0030257923541578448
+    ],
+    [
+     "Erlang Ecosystem Foundation",
+     0.0029699503983241274
+    ],
+    [
+     "aimacode",
+     0.002964850119484667
+    ],
+    [
+     "BeeWare Project",
+     0.002951854223372719
+    ],
+    [
+     "Read the Docs",
+     0.0029279416604404843
+    ],
+    [
+     "WSO2",
+     0.0028743081744863185
+    ],
+    [
+     "Computational Biology @ University of Nebraska-Lincoln",
+     0.0028683550607462604
+    ],
+    [
+     "Linkerd",
+     0.0028598700046649334
+    ],
+    [
+     "JSK Robotics Laboratory / The University of Tokyo",
+     0.002838328850191037
+    ],
+    [
+     "Conversations.im",
+     0.0028318382091129437
+    ],
+    [
+     "Portland State University",
+     0.0028292983953816186
+    ],
+    [
+     "Clojure",
+     0.002770210543021769
+    ],
+    [
+     "Arduino",
+     0.002753055557575287
+    ],
+    [
+     "Percona",
+     0.002741733289822137
+    ],
+    [
+     "Peragro",
+     0.00270809770727716
+    ],
+    [
+     "OpenHMD",
+     0.0026952558560751076
+    ],
+    [
+     "Ruby on Rails",
+     0.002684283199006879
+    ],
+    [
+     "InterMine",
+     0.0026656790789092383
+    ],
+    [
+     "GitHub",
+     0.0026461388948444643
+    ],
+    [
+     "Continuous Delivery Foundation",
+     0.002616670570381571
+    ],
+    [
+     "MGGG Redistricting Lab",
+     0.0025621982379557258
+    ],
+    [
+     "Stemformatics",
+     0.002536031310248488
+    ],
+    [
+     "CVXPY",
+     0.0025356051544007784
+    ],
+    [
+     "Free UK Genealogy",
+     0.0024787634186084523
+    ],
+    [
+     "Samba",
+     0.002476895210141589
+    ],
+    [
+     "phpMyAdmin",
+     0.002458089558616007
+    ],
+    [
+     "Classical Language Toolkit",
+     0.002423206575452631
+    ],
+    [
+     "McGill Space Institute",
+     0.0024065423425430068
+    ],
+    [
+     "PMD",
+     0.002358851739560538
+    ],
+    [
+     "Elastic",
+     0.0023523969944498103
+    ],
+    [
+     "gRPC",
+     0.0023490036195177684
+    ],
+    [
+     "CASTOR",
+     0.00233951738601324
+    ],
+    [
+     "KNIME",
+     0.0023191227091999907
+    ],
+    [
+     "oVirt",
+     0.002305354524537731
+    ],
+    [
+     "Navidrome",
+     0.002303036199107302
+    ],
+    [
+     "Systers Community",
+     0.002257491617042672
+    ],
+    [
+     "Cilium",
+     0.0022325198636461794
+    ],
+    [
+     "ModSecurity",
+     0.0021509894329061695
+    ],
+    [
+     "Media Cloud",
+     0.002106846077966479
+    ],
+    [
+     "OpenCensus",
+     0.0020711693871547296
+    ],
+    [
+     "appleseed",
+     0.0020648702025812646
+    ],
+    [
+     "OpenKeychain (OpenPGP for Android)",
+     0.0020455806839236273
+    ],
+    [
+     "OW2",
+     0.0020347016697081196
+    ],
+    [
+     "Eta",
+     0.0019975610998232913
+    ],
+    [
+     "Institut für Angewandte Informatik (InfAI) e.V.",
+     0.0019968696004746575
+    ],
+    [
+     "Frescobaldi",
+     0.0018825790868871707
+    ],
+    [
+     "Shaka Player",
+     0.0018132802808414985
+    ],
+    [
+     "The Wine Project",
+     0.0018130892259477281
+    ],
+    [
+     "Project PANOPTES",
+     0.0017851469866425312
+    ],
+    [
+     "Berkman Klein Center for Internet and Society",
+     0.001709667585096609
+    ],
+    [
+     "API Client Tools at Google",
+     0.0016720663745480352
+    ],
+    [
+     "MapAction",
+     0.0016423771955129866
+    ],
+    [
+     "Ganeti",
+     0.0016330462578469554
+    ],
+    [
+     "OSU Open Source Lab",
+     0.0016014801883898464
+    ],
+    [
+     "Open States",
+     0.0015695232257508813
+    ],
+    [
+     "Hazelcast",
+     0.0015188060275586454
+    ],
+    [
+     "GRR Rapid Response",
+     0.0014400491682001954
+    ],
+    [
+     "mypy",
+     0.001306028569500197
+    ],
+    [
+     "Space @ Virginia Tech",
+     0.0012791540514726183
+    ],
+    [
+     "Probot",
+     0.001246827723128456
+    ],
+    [
+     "React Native Elements",
+     0.0012333919458810362
+    ],
+    [
+     "TLA+",
+     0.0012221906648802782
+    ],
+    [
+     "GraphQL Foundation",
+     0.0011380149184152977
+    ],
+    [
+     "DeepPavlov",
+     0.0010543839410530643
+    ],
+    [
+     "Elm Tooling",
+     0.0009761402006989844
+    ],
+    [
+     "The Postgres Operator",
+     0.0009587896967167293
+    ],
+    [
+     "AnitaB.org Open Source",
+     0.0008649352747102113
+    ],
+    [
+     "OpnTec",
+     0.0008237897244245587
+    ],
+    [
+     "Project WikiLoop",
+     0.0006224695851894993
+    ]
+   ]
+  },
+  "starDust1703/Orglytics": {
+   "commit": "b20139be59497c7a925291454edc9d2d12c21cd9",
+   "licence": null,
+   "command": "set -e; cd /work; rm -rf src; mkdir src; curl -fsSL https://codeload.github.com/starDust1703/Orglytics/tar.gz/b20139be59497c7a925291454edc9d2d12c21cd9 | tar -xz --strip-components=1 -C src; cd src; cp src/backend/gsoc_t_year_predictions.csv /work/published.csv",
+   "workspace": "rec27-starDust1703-Orglytics",
+   "states": "probability",
+   "says": "",
+   "exit": 0,
+   "seconds": 1.1,
+   "files": {
+    "published.csv": {
+     "sha256": "7161d7c11b181c9f3d950312164f4f547dbcdac804d4835a2b8b196c00c25777",
+     "bytes": 362798
+    }
+   },
+   "organisations": 308,
+   "different_names": 308,
+   "lowest": 0.1705,
+   "highest": 0.7792,
+   "sum": 160.9461,
+   "rows": "not published: the tool has no licence"
+  },
+  "hemant-rgb/gsoc-2027-radar": {
+   "commit": "f018732bc0fb6f88ba14f176c01a04e448e960da",
+   "licence": "MIT",
+   "command": "set -e; cd /work; rm -rf src; mkdir src; curl -fsSL https://codeload.github.com/hemant-rgb/gsoc-2027-radar/tar.gz/f018732bc0fb6f88ba14f176c01a04e448e960da | tar -xz --strip-components=1 -C src; cd src; uv venv -q --python 3.12 .venv; uv pip install -q --python .venv/bin/python -e .; .venv/bin/python - <<'STEP'\nimport asyncio, json\nfrom gsoc_radar.gsoc_fetcher import GSoCFetcher\nfound = asyncio.run(GSoCFetcher().get_predicted_organizations(force_refresh=True))\njson.dump(found, open(\"/work/predicted.json\", \"w\"), default=str)\nSTEP",
+   "workspace": "rec27-hemant-rgb-gsoc-2027-radar",
+   "states": "order",
+   "says": "",
+   "exit": 0,
+   "seconds": 7.6,
+   "files": {
+    "predicted.json": {
+     "sha256": "d58a0cf01c11862b2c4fd7bec1aa8e35b2211d9d83a5eefe2133ad944a4cdf6f",
+     "bytes": 168986
+    }
+   },
+   "organisations": 171,
+   "different_names": 171,
+   "lowest": 35.5,
+   "highest": 100.0,
+   "sum": 13159.73,
+   "rows": [
+    [
+     "NumFOCUS",
+     100.0
+    ],
+    [
+     "The Apache Software Foundation",
+     100.0
+    ],
+    [
+     "Machine Learning for Science (ML4SCI)",
+     100.0
+    ],
+    [
+     "CERN-HSF",
+     100.0
+    ],
+    [
+     "R project for statistical computing",
+     100.0
+    ],
+    [
+     "INCF",
+     100.0
+    ],
+    [
+     "UC OSPO",
+     100.0
+    ],
+    [
+     "The Linux Foundation",
+     100.0
+    ],
+    [
+     "Zulip",
+     100.0
+    ],
+    [
+     "AOSSIE",
+     100.0
+    ],
+    [
+     "HumanAI",
+     100.0
+    ],
+    [
+     "OWASP Foundation",
+     100.0
+    ],
+    [
+     "National Resource for Network Biology (NRNB)",
+     100.0
+    ],
+    [
+     "rocket.chat",
+     100.0
+    ],
+    [
+     "The Honeynet Project",
+     99.68
+    ],
+    [
+     "OSGeo (Open Source Geospatial Foundation)",
+     99.05
+    ],
+    [
+     "FOSSASIA",
+     99.0
+    ],
+    [
+     "The Mifos Initiative",
+     99.0
+    ],
+    [
+     "OpenVINO Toolkit",
+     97.9
+    ],
+    [
+     "OpenMRS",
+     97.14
+    ],
+    [
+     "Python Software Foundation",
+     97.0
+    ],
+    [
+     "The Rust Foundation",
+     97.0
+    ],
+    [
+     "Debian",
+     96.89
+    ],
+    [
+     "Sugar Labs",
+     96.5
+    ],
+    [
+     "VideoLAN",
+     95.41
+    ],
+    [
+     "KDE Community",
+     95.0
+    ],
+    [
+     "The Julia Language",
+     95.0
+    ],
+    [
+     "LLVM Compiler Infrastructure",
+     95.0
+    ],
+    [
+     "Processing Foundation",
+     95.0
+    ],
+    [
+     "Open Technologies Alliance - GFOSS",
+     94.56
+    ],
+    [
+     "Liquid Galaxy project",
+     94.4
+    ],
+    [
+     "International Catrobat Association",
+     92.55
+    ],
+    [
+     "CNCF",
+     91.0
+    ],
+    [
+     "OpenAstronomy",
+     90.77
+    ],
+    [
+     "Oppia Foundation",
+     90.73
+    ],
+    [
+     "BRL-CAD",
+     90.45
+    ],
+    [
+     "Kubeflow",
+     90.38
+    ],
+    [
+     "GNOME Foundation",
+     89.0
+    ],
+    [
+     "Alaska",
+     88.33
+    ],
+    [
+     "Blender Foundation",
+     87.91
+    ],
+    [
+     "Eclipse Foundation",
+     87.2
+    ],
+    [
+     "DeepChem",
+     87.17
+    ],
+    [
+     "JSON Schema",
+     87.17
+    ],
+    [
+     "LibreOffice",
+     86.64
+    ],
+    [
+     "MetaBrainz Foundation Inc",
+     86.32
+    ],
+    [
+     "DBpedia",
+     86.0
+    ],
+    [
+     "openSUSE Project",
+     85.65
+    ],
+    [
+     "Chromium",
+     85.0
+    ],
+    [
+     "OpenCV",
+     85.0
+    ],
+    [
+     "PostgreSQL",
+     84.95
+    ],
+    [
+     "IOOS",
+     84.6
+    ],
+    [
+     "Wikimedia Foundation",
+     84.55
+    ],
+    [
+     "FOSSology",
+     84.06
+    ],
+    [
+     "JdeRobot",
+     83.55
+    ],
+    [
+     "Open Robotics",
+     83.55
+    ],
+    [
+     "cBioPortal for Cancer Genomics",
+     83.38
+    ],
+    [
+     "CGAL Project",
+     82.75
+    ],
+    [
+     "RTEMS Project",
+     82.18
+    ],
+    [
+     "GeomScale",
+     82.0
+    ],
+    [
+     "SymPy",
+     81.64
+    ],
+    [
+     "CCExtractor Development",
+     81.36
+    ],
+    [
+     "Open Science Initiative for Perfusion Imaging",
+     81.33
+    ],
+    [
+     "stdlib",
+     81.33
+    ],
+    [
+     "Invesalius",
+     80.75
+    ],
+    [
+     "OpenStreetMap",
+     80.27
+    ],
+    [
+     "Jitsi",
+     80.17
+    ],
+    [
+     "Data for the Common Good",
+     80.17
+    ],
+    [
+     "OpenELIS Global",
+     80.17
+    ],
+    [
+     "The P4 Language Consortium",
+     80.17
+    ],
+    [
+     "Kotlin Foundation",
+     79.88
+    ],
+    [
+     "Jenkins",
+     79.78
+    ],
+    [
+     "MariaDB",
+     79.64
+    ],
+    [
+     "Open Transit Software Foundation",
+     79.17
+    ],
+    [
+     "ArduPilot",
+     79.0
+    ],
+    [
+     "Fortran-lang",
+     79.0
+    ],
+    [
+     "MIT App Inventor",
+     78.8
+    ],
+    [
+     "The ns-3 Network Simulator Project",
+     78.3
+    ],
+    [
+     "AboutCode",
+     78.22
+    ],
+    [
+     "Ceph Foundation",
+     78.22
+    ],
+    [
+     "SageMath",
+     78.14
+    ],
+    [
+     "Graphite",
+     77.83
+    ],
+    [
+     "freifunk",
+     77.78
+    ],
+    [
+     "Accord Project",
+     77.6
+    ],
+    [
+     "GNU Project",
+     77.56
+    ],
+    [
+     "ScummVM",
+     77.09
+    ],
+    [
+     "Joomla!",
+     77.06
+    ],
+    [
+     "Uramaki LAB",
+     76.83
+    ],
+    [
+     "checkstyle",
+     76.81
+    ],
+    [
+     "Project Mesa",
+     76.67
+    ],
+    [
+     "Haskell.org",
+     76.5
+    ],
+    [
+     "Internet Archive",
+     76.28
+    ],
+    [
+     "Learning Equality",
+     76.08
+    ],
+    [
+     "Pharo Consortium",
+     76.0
+    ],
+    [
+     "FreeCAD",
+     75.5
+    ],
+    [
+     "QC-Devs",
+     75.5
+    ],
+    [
+     "Stichting SU2",
+     75.5
+    ],
+    [
+     "The JPF team",
+     75.27
+    ],
+    [
+     "The Palisadoes Foundation",
+     75.2
+    ],
+    [
+     "GNU Compiler Collection (GCC)",
+     75.17
+    ],
+    [
+     "OpenWISP",
+     74.85
+    ],
+    [
+     "Ste||ar group",
+     74.7
+    ],
+    [
+     "Wagtail",
+     74.5
+    ],
+    [
+     "MDAnalysis",
+     74.5
+    ],
+    [
+     "Open HealthCare Network",
+     74.33
+    ],
+    [
+     "gprMax",
+     74.25
+    ],
+    [
+     "Kiwix",
+     73.75
+    ],
+    [
+     "CRIU",
+     73.62
+    ],
+    [
+     "Drupal Association",
+     73.4
+    ],
+    [
+     "GRAME",
+     73.4
+    ],
+    [
+     "Mixxx",
+     73.31
+    ],
+    [
+     "QEMU",
+     72.75
+    ],
+    [
+     "JabRef e.V.",
+     72.58
+    ],
+    [
+     "omegaUp",
+     72.58
+    ],
+    [
+     "Rizin",
+     72.58
+    ],
+    [
+     "webpack",
+     72.58
+    ],
+    [
+     "MetaCall",
+     72.5
+    ],
+    [
+     "The FreeBSD Project",
+     72.36
+    ],
+    [
+     "Global Alliance for Genomics and Health",
+     72.15
+    ],
+    [
+     "API Dash",
+     72.0
+    ],
+    [
+     "GNU Radio",
+     71.68
+    ],
+    [
+     "TARDIS RT Collaboration",
+     71.38
+    ],
+    [
+     "Swift",
+     71.28
+    ],
+    [
+     "Synfig",
+     71.12
+    ],
+    [
+     "CircuitVerse.org",
+     70.62
+    ],
+    [
+     "52°North Spatial Information Research GmbH",
+     70.59
+    ],
+    [
+     "Joplin",
+     70.4
+    ],
+    [
+     "FLARE",
+     69.62
+    ],
+    [
+     "Django Software Foundation",
+     69.32
+    ],
+    [
+     "Unikraft",
+     68.6
+    ],
+    [
+     "Department of Biomedical Informatics, Emory University",
+     68.0
+    ],
+    [
+     "GNU Octave",
+     67.95
+    ],
+    [
+     "PEcAn Project",
+     67.55
+    ],
+    [
+     "Open Food Facts",
+     66.38
+    ],
+    [
+     "Submitty",
+     66.0
+    ],
+    [
+     "Free and Open Source Silicon Foundation",
+     65.36
+    ],
+    [
+     "LabLua",
+     62.5
+    ],
+    [
+     "Plone Foundation",
+     62.5
+    ],
+    [
+     "AnkiDroid",
+     62.4
+    ],
+    [
+     "FFmpeg",
+     61.55
+    ],
+    [
+     "KubeVirt",
+     61.5
+    ],
+    [
+     "Haiku",
+     61.28
+    ],
+    [
+     "CloudCV",
+     60.89
+    ],
+    [
+     "Open Genome Informatics",
+     60.5
+    ],
+    [
+     "Ruby",
+     60.38
+    ],
+    [
+     "LibreHealth",
+     60.31
+    ],
+    [
+     "OpenAFS",
+     60.17
+    ],
+    [
+     "Inkscape",
+     59.1
+    ],
+    [
+     "LibreCube Initiative",
+     58.75
+    ],
+    [
+     "Dart",
+     58.5
+    ],
+    [
+     "Software and Computational Systems Lab at LMU Munich",
+     58.4
+    ],
+    [
+     "Genome Assembly and Annotation",
+     58.38
+    ],
+    [
+     "The NetBSD Foundation",
+     58.36
+    ],
+    [
+     "Neutralinojs",
+     58.17
+    ],
+    [
+     "Keploy",
+     56.67
+    ],
+    [
+     "GNSS-SDR",
+     55.89
+    ],
+    [
+     "MBDyn",
+     55.69
+    ],
+    [
+     "Internet Health Report",
+     55.12
+    ],
+    [
+     "GNU Image Manipulation Program",
+     54.8
+    ],
+    [
+     "Scala Center",
+     54.5
+    ],
+    [
+     "Wellcome Sanger Tree of Life",
+     54.33
+    ],
+    [
+     "Git",
+     53.27
+    ],
+    [
+     "Organic Maps",
+     52.88
+    ],
+    [
+     "Metasploit",
+     51.5
+    ],
+    [
+     "The Tor Project",
+     50.3
+    ],
+    [
+     "libssh",
+     49.9
+    ],
+    [
+     "Electron",
+     49.67
+    ],
+    [
+     "Society for Arts and Technology (SAT)",
+     49.0
+    ],
+    [
+     "BeagleBoard.org",
+     45.05
+    ],
+    [
+     "AFLplusplus",
+     44.25
+    ],
+    [
+     "GitLab",
+     41.12
+    ],
+    [
+     "Micro Electronics Research Lab - UITU",
+     35.5
+    ]
+   ]
+  },
+  "AmrendraTheCoder/orgscout": {
+   "commit": "9fb11bef4b5de72d8fcd65ae52f12fd1b411c64c",
+   "licence": "MIT",
+   "command": "set -e; cd /work; rm -rf src; mkdir src; curl -fsSL https://codeload.github.com/AmrendraTheCoder/orgscout/tar.gz/9fb11bef4b5de72d8fcd65ae52f12fd1b411c64c | tar -xz --strip-components=1 -C src; cd src; python3 -m orgscout fetch; python3 -m orgscout rank --skills python --all --top 100000 --json > /work/rank.json",
+   "workspace": "rec27-AmrendraTheCoder-orgscout",
+   "states": "order",
+   "says": "",
+   "exit": 0,
+   "seconds": 33.9,
+   "files": {
+    "rank.json": {
+     "sha256": "677386dddd5da64d4f8ac046990d6232f15678223396b814736007aa2da92b0c",
+     "bytes": 127864
+    }
+   },
+   "organisations": 312,
+   "different_names": 308,
+   "lowest": 0.067,
+   "highest": 1.0,
+   "sum": 184.738,
+   "rows": [
+    [
+     "CERN-HSF",
+     1.0
+    ],
+    [
+     "INCF",
+     1.0
+    ],
+    [
+     "Machine Learning for Science (ML4SCI)",
+     1.0
+    ],
+    [
+     "NumFOCUS",
+     1.0
+    ],
+    [
+     "Python Software Foundation",
+     1.0
+    ],
+    [
+     "OWASP Foundation",
+     1.0
+    ],
+    [
+     "AOSSIE",
+     1.0
+    ],
+    [
+     "UC OSPO",
+     1.0
+    ],
+    [
+     "Zulip",
+     1.0
+    ],
+    [
+     "Sugar Labs",
+     1.0
+    ],
+    [
+     "OpenVINO Toolkit",
+     1.0
+    ],
+    [
+     "International Catrobat Association",
+     1.0
+    ],
+    [
+     "National Resource for Network Biology (NRNB)",
+     1.0
+    ],
+    [
+     "Open Technologies Alliance - GFOSS",
+     1.0
+    ],
+    [
+     "Oppia Foundation",
+     1.0
+    ],
+    [
+     "The Honeynet Project",
+     1.0
+    ],
+    [
+     "openSUSE Project",
+     1.0
+    ],
+    [
+     "PostgreSQL",
+     1.0
+    ],
+    [
+     "FOSSology",
+     1.0
+    ],
+    [
+     "MetaBrainz Foundation Inc",
+     1.0
+    ],
+    [
+     "OSGeo (Open Source Geospatial Foundation)",
+     1.0
+    ],
+    [
+     "BRL-CAD",
+     1.0
+    ],
+    [
+     "OpenAstronomy",
+     1.0
+    ],
+    [
+     "Blender Foundation",
+     1.0
+    ],
+    [
+     "MariaDB",
+     1.0
+    ],
+    [
+     "RTEMS Project",
+     1.0
+    ],
+    [
+     "JdeRobot",
+     1.0
+    ],
+    [
+     "The Rust Foundation",
+     0.8
+    ],
+    [
+     "FOSSASIA",
+     0.8
+    ],
+    [
+     "GeomScale",
+     1.0
+    ],
+    [
+     "Open Robotics",
+     1.0
+    ],
+    [
+     "SageMath",
+     1.0
+    ],
+    [
+     "HumanAI",
+     0.8
+    ],
+    [
+     "DBpedia",
+     1.0
+    ],
+    [
+     "LibreOffice",
+     1.0
+    ],
+    [
+     "SymPy",
+     1.0
+    ],
+    [
+     "OpenStreetMap",
+     1.0
+    ],
+    [
+     "ArduPilot",
+     1.0
+    ],
+    [
+     "Fortran-lang",
+     1.0
+    ],
+    [
+     "AboutCode",
+     1.0
+    ],
+    [
+     "Learning Equality",
+     1.0
+    ],
+    [
+     "ScummVM",
+     1.0
+    ],
+    [
+     "Kubeflow",
+     0.8
+    ],
+    [
+     "TARDIS RT Collaboration",
+     1.0
+    ],
+    [
+     "The ns-3 Network Simulator Project",
+     1.0
+    ],
+    [
+     "Chromium",
+     0.667
+    ],
+    [
+     "Invesalius",
+     0.933
+    ],
+    [
+     "IOOS",
+     0.867
+    ],
+    [
+     "Ceph",
+     1.0
+    ],
+    [
+     "CRIU",
+     1.0
+    ],
+    [
+     "Wagtail",
+     1.0
+    ],
+    [
+     "Debian",
+     0.867
+    ],
+    [
+     "Django Software Foundation",
+     1.0
+    ],
+    [
+     "MDAnalysis",
+     1.0
+    ],
+    [
+     "OpenWISP",
+     1.0
+    ],
+    [
+     "gprMax",
+     0.933
+    ],
+    [
+     "Internet Archive",
+     0.933
+    ],
+    [
+     "Alaska",
+     0.8
+    ],
+    [
+     "omegaUp",
+     1.0
+    ],
+    [
+     "DeepChem",
+     0.8
+    ],
+    [
+     "JSON Schema",
+     0.8
+    ],
+    [
+     "GNU Radio",
+     1.0
+    ],
+    [
+     "FreeCAD",
+     0.933
+    ],
+    [
+     "Rizin",
+     1.0
+    ],
+    [
+     "Synfig",
+     1.0
+    ],
+    [
+     "FLARE",
+     0.933
+    ],
+    [
+     "Kiwix",
+     0.933
+    ],
+    [
+     "QEMU",
+     0.8
+    ],
+    [
+     "Open Science Initiative for Perfusion Imaging",
+     0.8
+    ],
+    [
+     "OpenCV",
+     0.667
+    ],
+    [
+     "Global Alliance for Genomics and Health",
+     0.733
+    ],
+    [
+     "Accord Project",
+     0.8
+    ],
+    [
+     "Data for the Common Good",
+     0.8
+    ],
+    [
+     "The Palisadoes Foundation",
+     0.667
+    ],
+    [
+     "MetaCall",
+     0.733
+    ],
+    [
+     "C2SI",
+     0.533
+    ],
+    [
+     "Uramaki LAB",
+     0.8
+    ],
+    [
+     "Project Mesa",
+     0.8
+    ],
+    [
+     "freifunk",
+     0.667
+    ],
+    [
+     "QC-Devs",
+     0.8
+    ],
+    [
+     "Stichting SU2",
+     0.8
+    ],
+    [
+     "Department of Biomedical Informatics, Emory University",
+     0.667
+    ],
+    [
+     "Open HealthCare Network",
+     0.8
+    ],
+    [
+     "Submitty",
+     0.733
+    ],
+    [
+     "Apache Software Foundation",
+     1.0
+    ],
+    [
+     "API Dash",
+     0.8
+    ],
+    [
+     "Open Science Labs",
+     0.6
+    ],
+    [
+     "Internet Health Report",
+     0.667
+    ],
+    [
+     "Open Food Facts",
+     0.667
+    ],
+    [
+     "Plone Foundation",
+     0.667
+    ],
+    [
+     "The Linux Foundation",
+     1.0
+    ],
+    [
+     "Genome Assembly and Annotation",
+     0.533
+    ],
+    [
+     "Google DeepMind",
+     0.267
+    ],
+    [
+     "Inkscape",
+     0.667
+    ],
+    [
+     "Red Hen Lab",
+     0.4
+    ],
+    [
+     "OpenAFS",
+     0.667
+    ],
+    [
+     "Keploy",
+     0.6
+    ],
+    [
+     "LibreHealth",
+     0.533
+    ],
+    [
+     "dora-rs",
+     0.6
+    ],
+    [
+     "Software and Computational Systems Lab at LMU Munich",
+     0.6
+    ],
+    [
+     "The Mifos Initiative",
+     1.0
+    ],
+    [
+     "LibreCube Initiative",
+     0.6
+    ],
+    [
+     "Neuroinformatics Unit",
+     0.6
+    ],
+    [
+     "Open Climate Fix",
+     0.467
+    ],
+    [
+     "Zendalona",
+     0.467
+    ],
+    [
+     "SCoRe Lab",
+     0.2
+    ],
+    [
+     "CloudCV",
+     0.6
+    ],
+    [
+     "Open Chemistry",
+     0.4
+    ],
+    [
+     "Society for Arts and Technology (SAT)",
+     0.467
+    ],
+    [
+     "Wellcome Sanger Tree of Life",
+     0.533
+    ],
+    [
+     "The Tor Project",
+     0.467
+    ],
+    [
+     "St. Jude Children's Research Hospital",
+     0.6
+    ],
+    [
+     "Open Genome Informatics",
+     0.533
+    ],
+    [
+     "Free and Open Source Silicon Foundation",
+     1.0
+    ],
+    [
+     "German Center for Open Source AI",
+     0.333
+    ],
+    [
+     "Metasploit",
+     0.533
+    ],
+    [
+     "cBioPortal for Cancer Genomics",
+     1.0
+    ],
+    [
+     "Jenkins",
+     1.0
+    ],
+    [
+     "Ste||ar group",
+     1.0
+    ],
+    [
+     "MBDyn",
+     0.533
+    ],
+    [
+     "Wikimedia Foundation",
+     0.2
+    ],
+    [
+     "Apertium",
+     0.333
+    ],
+    [
+     "CHAOSS",
+     0.333
+    ],
+    [
+     "United Nations Office of Information Communication Technology",
+     0.333
+    ],
+    [
+     "MoveIt",
+     0.4
+    ],
+    [
+     "Gambit: The package for computation in game theory",
+     0.333
+    ],
+    [
+     "GNU Mailman",
+     0.333
+    ],
+    [
+     "Konflux",
+     0.333
+    ],
+    [
+     "Learning Unlimited",
+     0.333
+    ],
+    [
+     "OpenMS Inc",
+     0.333
+    ],
+    [
+     "Qubes OS",
+     0.333
+    ],
+    [
+     "Scalable Parallel Computing Laboratory",
+     0.333
+    ],
+    [
+     "The OpenROAD Initiative",
+     0.333
+    ],
+    [
+     "JAX and Keras",
+     0.267
+    ],
+    [
+     "sktime",
+     0.267
+    ],
+    [
+     "52°North Spatial Information Research GmbH",
+     1.0
+    ],
+    [
+     "caMicroscope",
+     0.333
+    ],
+    [
+     "Creative Commons",
+     0.333
+    ],
+    [
+     "MalariaGEN",
+     0.333
+    ],
+    [
+     "Metaflow",
+     0.333
+    ],
+    [
+     "MLLAM",
+     0.333
+    ],
+    [
+     "MoFA Org",
+     0.333
+    ],
+    [
+     "preCICE",
+     0.333
+    ],
+    [
+     "City of Boston",
+     0.2
+    ],
+    [
+     "LAPPIS",
+     0.2
+    ],
+    [
+     "Liquid Galaxy project",
+     1.0
+    ],
+    [
+     "Gentoo Foundation",
+     0.2
+    ],
+    [
+     "Mayor's Office of New Urban Mechanics",
+     0.2
+    ],
+    [
+     "Open Chromosome Collective",
+     0.2
+    ],
+    [
+     "Apache DataFusion",
+     0.267
+    ],
+    [
+     "OpenMS",
+     0.267
+    ],
+    [
+     "PAL Robotics",
+     0.267
+    ],
+    [
+     "The P4 Language Consortium",
+     0.8
+    ],
+    [
+     "Mathesar",
+     0.2
+    ],
+    [
+     "Matrix.org",
+     0.067
+    ],
+    [
+     "Open Bioinformatics Foundation (OBF)",
+     0.067
+    ],
+    [
+     "RoboComp",
+     0.067
+    ],
+    [
+     "SPDX",
+     0.2
+    ],
+    [
+     "Stratosphere Laboratory, Czech Technical University in Prague",
+     0.333
+    ],
+    [
+     "GCP Scanner",
+     0.133
+    ],
+    [
+     "Ivy (lets-unify.ai)",
+     0.133
+    ],
+    [
+     "CVAT",
+     0.2
+    ],
+    [
+     "Forschungszentrum Jülich",
+     0.067
+    ],
+    [
+     "Orcasound",
+     0.067
+    ],
+    [
+     "Responsible AI and Human Centred Technology",
+     0.067
+    ],
+    [
+     "Fedora Project",
+     0.267
+    ],
+    [
+     "moja global",
+     0.067
+    ],
+    [
+     "Open3D team",
+     0.067
+    ],
+    [
+     "TianoCore",
+     0.067
+    ],
+    [
+     "Weaviate",
+     0.067
+    ],
+    [
+     "Cockpit Project",
+     0.133
+    ],
+    [
+     "Pitivi",
+     0.133
+    ],
+    [
+     "Qdrant",
+     0.133
+    ],
+    [
+     "BeagleBoard.org",
+     0.667
+    ],
+    [
+     "Eclipse Foundation",
+     1.0
+    ],
+    [
+     "CCExtractor Development",
+     1.0
+    ],
+    [
+     "Micro Electronics Research Lab - UITU",
+     0.667
+    ],
+    [
+     "Our World In Data",
+     0.067
+    ],
+    [
+     "syslog-ng",
+     0.067
+    ],
+    [
+     "Wikimedia Foundation",
+     0.533
+    ],
+    [
+     "Jina AI",
+     0.133
+    ],
+    [
+     "JBoss Community",
+     0.4
+    ],
+    [
+     "Organic Maps",
+     0.667
+    ],
+    [
+     "CNCF",
+     1.0
+    ],
+    [
+     "Kart Project",
+     0.067
+    ],
+    [
+     "Kodi",
+     0.067
+    ],
+    [
+     "Software Heritage",
+     0.067
+    ],
+    [
+     "Unicode, Inc.",
+     0.467
+    ],
+    [
+     "GNSS-SDR",
+     0.533
+    ],
+    [
+     "Cuneiform Digital Library Initiative (CDLI)",
+     0.4
+    ],
+    [
+     "GNU Octave",
+     1.0
+    ],
+    [
+     "Unikraft",
+     1.0
+    ],
+    [
+     "KDE Community",
+     1.0
+    ],
+    [
+     "TensorFlow",
+     0.067
+    ],
+    [
+     "CHIPS Alliance",
+     0.4
+    ],
+    [
+     "PEcAn Project",
+     1.0
+    ],
+    [
+     "GNU Project",
+     0.333
+    ],
+    [
+     "Center for Translational Data Science",
+     0.333
+    ],
+    [
+     "Postman",
+     0.133
+    ],
+    [
+     "R project for statistical computing",
+     1.0
+    ],
+    [
+     "Casbin",
+     0.067
+    ],
+    [
+     "GNU Image Manipulation Program",
+     1.0
+    ],
+    [
+     "LLVM Compiler Infrastructure",
+     1.0
+    ],
+    [
+     "TensorFlow",
+     0.133
+    ],
+    [
+     "Gemini CLI",
+     0.333
+    ],
+    [
+     "Open Transit Software Foundation",
+     0.8
+    ],
+    [
+     "X.Org Foundation",
+     0.2
+    ],
+    [
+     "libvirt",
+     0.267
+    ],
+    [
+     "GNOME Foundation",
+     1.0
+    ],
+    [
+     "rocket.chat",
+     1.0
+    ],
+    [
+     "RADAR-base",
+     0.067
+    ],
+    [
+     "Drupal Association",
+     1.0
+    ],
+    [
+     "Intel Video and Audio for Linux",
+     0.067
+    ],
+    [
+     "CGAL Project",
+     1.0
+    ],
+    [
+     "VideoLAN",
+     1.0
+    ],
+    [
+     "GRAME",
+     1.0
+    ],
+    [
+     "LEAP Encryption Access Project",
+     0.067
+    ],
+    [
+     "AnkiDroid",
+     0.867
+    ],
+    [
+     "Mixxx",
+     0.867
+    ],
+    [
+     "NixOS Foundation",
+     0.533
+    ],
+    [
+     "SQLancer",
+     0.4
+    ],
+    [
+     "The Julia Language",
+     1.0
+    ],
+    [
+     "checkstyle",
+     1.0
+    ],
+    [
+     "The NetBSD Foundation",
+     1.0
+    ],
+    [
+     "Swift",
+     1.0
+    ],
+    [
+     "Kotlin Foundation",
+     0.933
+    ],
+    [
+     "The FreeBSD Project",
+     1.0
+    ],
+    [
+     "OpenELIS Global",
+     0.8
+    ],
+    [
+     "GNU Compiler Collection (GCC)",
+     1.0
+    ],
+    [
+     "Jitsi",
+     0.867
+    ],
+    [
+     "Purr Data",
+     0.4
+    ],
+    [
+     "Scala Center",
+     0.667
+    ],
+    [
+     "Pharo Consortium",
+     0.733
+    ],
+    [
+     "OpenMRS",
+     1.0
+    ],
+    [
+     "CircuitVerse.org",
+     1.0
+    ],
+    [
+     "MIT App Inventor",
+     1.0
+    ],
+    [
+     "Dart",
+     1.0
+    ],
+    [
+     "FFmpeg",
+     1.0
+    ],
+    [
+     "Git",
+     1.0
+    ],
+    [
+     "Haskell.org",
+     0.867
+    ],
+    [
+     "mlpack",
+     0.4
+    ],
+    [
+     "Processing Foundation",
+     0.8
+    ],
+    [
+     "stdlib",
+     0.8
+    ],
+    [
+     "libssh",
+     1.0
+    ],
+    [
+     "Graphite",
+     0.8
+    ],
+    [
+     "LabLua",
+     0.8
+    ],
+    [
+     "JabRef e.V.",
+     0.867
+    ],
+    [
+     "KubeVirt",
+     0.933
+    ],
+    [
+     "The JPF team",
+     0.8
+    ],
+    [
+     "Haiku",
+     0.733
+    ],
+    [
+     "webpack",
+     0.8
+    ],
+    [
+     "Joomla!",
+     0.667
+    ],
+    [
+     "Joplin",
+     0.6
+    ],
+    [
+     "AsyncAPI",
+     0.467
+    ],
+    [
+     "Meshery",
+     0.6
+    ],
+    [
+     "Typelevel",
+     0.6
+    ],
+    [
+     "Ruby",
+     0.533
+    ],
+    [
+     "AFLplusplus",
+     0.667
+    ],
+    [
+     "D Language Foundation",
+     0.6
+    ],
+    [
+     "Neovim",
+     0.6
+    ],
+    [
+     "SW360",
+     0.6
+    ],
+    [
+     "Neutralinojs",
+     0.6
+    ],
+    [
+     "Kornia",
+     0.6
+    ],
+    [
+     "GitLab",
+     0.467
+    ],
+    [
+     "KolibriOS Project Team",
+     0.533
+    ],
+    [
+     "Waycrate",
+     0.467
+    ],
+    [
+     "GNU Project",
+     0.333
+    ],
+    [
+     "Prometheus-Operator",
+     0.467
+    ],
+    [
+     "Electron",
+     0.533
+    ],
+    [
+     "FreeType",
+     0.4
+    ],
+    [
+     "The ENIGMA Team",
+     0.4
+    ],
+    [
+     "EROFS filesystem",
+     0.333
+    ],
+    [
+     "The Libreswan Project",
+     0.333
+    ],
+    [
+     "MuseScore",
+     0.4
+    ],
+    [
+     "Polypheny",
+     0.267
+    ],
+    [
+     "XMPP Standards Foundation",
+     0.4
+    ],
+    [
+     "Boa",
+     0.333
+    ],
+    [
+     "MoganLab",
+     0.333
+    ],
+    [
+     "Tiled",
+     0.333
+    ],
+    [
+     "Robolectric",
+     0.267
+    ],
+    [
+     "Checker Framework",
+     0.267
+    ],
+    [
+     "kro | Kube Resource Orchestrator",
+     0.267
+    ],
+    [
+     "libcamera",
+     0.2
+    ],
+    [
+     "eunomia-bpf",
+     0.2
+    ],
+    [
+     "Mautic",
+     0.2
+    ],
+    [
+     "Nightwatch.js",
+     0.2
+    ],
+    [
+     "The JPF team",
+     0.2
+    ],
+    [
+     "Rspamd",
+     0.267
+    ],
+    [
+     "Godot Engine",
+     0.067
+    ],
+    [
+     "Keptn",
+     0.067
+    ],
+    [
+     "Public Lab",
+     0.067
+    ],
+    [
+     "Xfce",
+     0.067
+    ],
+    [
+     "Carbon Language",
+     0.133
+    ],
+    [
+     "GnuTLS",
+     0.133
+    ],
+    [
+     "Mantis",
+     0.133
+    ],
+    [
+     "MZmine and MS-DIAL",
+     0.133
+    ],
+    [
+     "coreboot",
+     0.2
+    ],
+    [
+     "DatenLord",
+     0.2
+    ],
+    [
+     "OpenRefine",
+     0.2
+    ],
+    [
+     "XWiki",
+     0.2
+    ],
+    [
+     "Jenkins X",
+     0.067
+    ],
+    [
+     "Monado",
+     0.067
+    ],
+    [
+     "Performance Co-Pilot",
+     0.067
+    ],
+    [
+     "Audacity",
+     0.067
+    ],
+    [
+     "Flashrom",
+     0.067
+    ],
+    [
+     "FRRouting",
+     0.067
+    ],
+    [
+     "Homebrew",
+     0.067
+    ],
+    [
+     "MZmine",
+     0.067
+    ],
+    [
+     "PowerDNS",
+     0.067
+    ],
+    [
+     "strace",
+     0.067
+    ],
+    [
+     "ReactOS Foundation",
+     0.067
+    ],
+    [
+     "SeaQL",
+     0.067
+    ]
+   ]
+  }
+ }
+}

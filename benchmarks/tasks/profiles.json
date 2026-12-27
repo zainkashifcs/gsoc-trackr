@@ -1,0 +1,35 @@
+{
+  "note": "Invented people. None describes a real contributor. Written on 2026-12-26 before any tool was run on them.",
+  "profiles": {
+    "amara": {
+      "summary": "Second-year computing student. Strong modern C++ (17/20), some CMake and profiling, no open-source history beyond two merged documentation fixes. Wants low-level performance work. Linux laptop, 16 GB RAM, 60 GB free disk.",
+      "languages": ["c++", "python"], "interests": ["performance", "systems", "numerics"],
+      "hours_per_week_now": 10, "hours_per_week_summer": 35, "country_group": "United Kingdom", "project_size_hours": 350, "ai_assistants": "uses them for code search and review, writes own code", "experience": "intermediate"
+    },
+    "bilal": {
+      "summary": "First-year student. Comfortable with Python basics, has pushed to their own GitHub repository, never opened a pull request elsewhere. Windows laptop, 8 GB RAM.",
+      "languages": ["python"], "interests": ["education", "web", "accessibility"],
+      "hours_per_week_now": 6, "hours_per_week_summer": 20, "country_group": "Pakistan", "project_size_hours": 175, "ai_assistants": "none", "experience": "beginner"
+    },
+    "chidera": {
+      "summary": "Final-year student. Java and Kotlin, one Android app with 2,000 users, 14 merged pull requests in two projects. Wants a mobile or language-tooling project and a large stipend.",
+      "languages": ["java", "kotlin"], "interests": ["android", "developer tools", "compilers"],
+      "hours_per_week_now": 12, "hours_per_week_summer": 40, "country_group": "Nigeria", "project_size_hours": 350, "ai_assistants": "daily use, discloses when asked", "experience": "advanced"
+    },
+    "dana": {
+      "summary": "Master's student in bioinformatics. R and Python, statistics, one published pipeline, little software engineering practice. Part-time job until June.",
+      "languages": ["r", "python"], "interests": ["bioinformatics", "statistics", "visualisation"],
+      "hours_per_week_now": 4, "hours_per_week_summer": 25, "country_group": "Germany", "project_size_hours": 175, "ai_assistants": "occasional", "experience": "intermediate"
+    },
+    "elif": {
+      "summary": "Self-taught, returning to study. Rust and TypeScript, contributes to two small crates, wants security-minded or networking work and refuses to use AI tools for contributions.",
+      "languages": ["rust", "typescript"], "interests": ["networking", "privacy", "protocols"],
+      "hours_per_week_now": 15, "hours_per_week_summer": 35, "country_group": "Türkiye", "project_size_hours": 350, "ai_assistants": "refuses", "experience": "intermediate"
+    },
+    "farid": {
+      "summary": "Third-year student. Go and some Kubernetes from an internship, wants cloud infrastructure, can only commit from mid-June because of exams.",
+      "languages": ["go", "python"], "interests": ["cloud", "distributed systems", "observability"],
+      "hours_per_week_now": 8, "hours_per_week_summer": 30, "country_group": "Egypt", "project_size_hours": 175, "ai_assistants": "daily use", "experience": "intermediate"
+    }
+  }
+}

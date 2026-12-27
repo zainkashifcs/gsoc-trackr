@@ -1,0 +1,10 @@
+{
+  "gita": {"languages": {"c": 2, "python": 1}, "about": {"interests": "embedded systems, drivers, hardware", "experience": "beginner", "country": "India", "hours_per_week_now": 8, "hours_per_week_summer": 30, "project_size": "medium", "uses_ai": "none"}},
+  "hugo": {"languages": {"haskell": 3, "ocaml": 2}, "about": {"interests": "type systems, formal verification, compilers", "experience": "advanced", "country": "France", "hours_per_week_now": 10, "hours_per_week_summer": 35, "project_size": "large", "uses_ai": "helper"}},
+  "ines": {"languages": {"javascript": 3, "typescript": 2}, "about": {"interests": "maps, geography, open data", "experience": "intermediate", "country": "Portugal", "hours_per_week_now": 6, "hours_per_week_summer": 25, "project_size": "medium", "uses_ai": "helper"}},
+  "kaio": {"languages": {"java": 2, "sql": 2}, "about": {"interests": "databases, storage, query optimisation", "experience": "intermediate", "country": "Brazil", "hours_per_week_now": 10, "hours_per_week_summer": 35, "project_size": "large", "uses_ai": "writes_code"}},
+  "lina": {"languages": {"rust": 3, "c": 2}, "about": {"interests": "operating systems, kernels, memory safety", "experience": "advanced", "country": "Vietnam", "hours_per_week_now": 12, "hours_per_week_summer": 40, "project_size": "large", "uses_ai": "helper"}},
+  "marek": {"languages": {"c++": 2, "lua": 1}, "about": {"interests": "games, graphics, rendering", "experience": "intermediate", "country": "Poland", "hours_per_week_now": 8, "hours_per_week_summer": 30, "project_size": "medium", "uses_ai": "helper"}},
+  "noor": {"languages": {"go": 1, "python": 2}, "about": {"interests": "security, malware analysis, networks", "experience": "beginner", "country": "Bangladesh", "hours_per_week_now": 5, "hours_per_week_summer": 20, "project_size": "small", "uses_ai": "none"}},
+  "otieno": {"languages": {"python": 3}, "about": {"interests": "astronomy, machine learning, image processing", "experience": "intermediate", "country": "Kenya", "hours_per_week_now": 10, "hours_per_week_summer": 40, "project_size": "large", "uses_ai": "helper"}}
+}
