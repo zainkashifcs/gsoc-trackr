@@ -1,4 +1,4 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+
 
 # GSoC Trackr
 
@@ -99,4 +99,4 @@ The benchmarks refuse to run on changed files unless the change is explained in 
 
 [MIT](LICENSE). [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) names what others contributed, and [docs/DATA.md](docs/DATA.md) says why Google's archive is not included. GSoC Trackr is an independent project. Google has not reviewed or endorsed it.
 
-Created in [T3 Code](https://t3.codes).
+
