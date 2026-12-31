@@ -6,8 +6,8 @@ from collections import Counter
 from typing import Any
 from urllib.parse import urlsplit
 
-from gsoc_trackr.repo.facts import RepoFacts, repo_in_link, store_facts, with_roots
-from gsoc_trackr.repo.mapping import Link, Project, true_links
+from gsoc_trackr.repo.facts import RepoFacts, load_facts, repo_in_link, store_facts, with_roots
+from gsoc_trackr.repo.mapping import Link, Mapper, Project, true_links
 from gsoc_trackr.services.context import Trackr
 from gsoc_trackr.services.organisations import OrgCard, archive_page, find
 from gsoc_trackr.strategy.matching import PastProject
@@ -93,6 +93,43 @@ def linked_repositories(trackr: Trackr, card: OrgCard) -> dict[str, Any]:
     return {**value, "evidence": evidence}
 
 
+def _unlinked(trackr: Trackr, card: OrgCard, rows: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
+    """Separate suggestions from verified counts. No network calls or invented evidence links."""
+    projects = past_projects(trackr, card)
+    unknown = [p for p in projects if not p.code_url]
+    if not unknown:
+        return []
+    facts = {}
+    for row in rows:
+        saved = load_facts(trackr.view, row["repo"])
+        if saved:
+            facts[row["repo"].lower()] = saved[0]
+
+    def query(p: PastProject) -> Project:
+        return Project(
+            p.id, card.id, p.year, p.title, p.summary, p.tags, p.evidence, card.website, card.ideas_url
+        )
+
+    links = [
+        Link(query(p), repo.lower())
+        for p in projects
+        if (repo := repo_in_link(p.code_url)) and repo.lower() in facts
+    ]
+    mapper = Mapper({card.id: links}, {card.id: list(facts.values())}).fit()
+    suggestions = []
+    for project in sorted(unknown, key=lambda p: (-p.year, p.id))[:limit]:
+        guesses = mapper.rank(query(project))
+        suggestions.append(
+            {
+                "project": project.id,
+                "evidence": project.evidence,
+                "status": "experimental",
+                "candidates": [{"repo": g.repo, "reasons": list(g.reasons)} for g in guesses[:3]],
+            }
+        )
+    return suggestions
+
+
 def subprojects(trackr: Trackr, name: str, *, limit: int = 15) -> dict[str, Any]:
     """Repositories that past projects of this organisation worked on, from their final code links."""
     card = find(trackr, name)
@@ -104,5 +141,11 @@ def subprojects(trackr: Trackr, name: str, *, limit: int = 15) -> dict[str, Any]
         **found,
         "total": len(found["repositories"]),
         "repositories": found["repositories"][:limit],
-        "note": "Counted from the code links of archived projects. Forks are followed to the original repository.",
+        "experimental": True,
+        "unlinked": _unlinked(trackr, card, found["repositories"], limit),
+        "note": (
+            "Repository counts use archived code links, following forks to their original repositories. "
+            "Suggestions for projects without links are experimental and uncertain. "
+            "The correct repository may be missing. Suggestions never contribute to the counts."
+        ),
     }

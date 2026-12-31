@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, replace
+from hashlib import sha256
 from typing import Any
 from urllib.parse import urldefrag, urlsplit
 
 from gsoc_trackr.net import Client, FetchError, RateBudgetError
+from gsoc_trackr.net.client import Response
 from gsoc_trackr.timeutil import to_utc
 
 DAY = 86400
@@ -36,6 +38,38 @@ class Document:
     # Date of the last commit that changed a file, or of a forum post.
     written_at: str | None = None
     dated_by: str = "git"
+    etag: str | None = None
+    last_modified: str | None = None
+    raw_sha256: str | None = None
+    commit: str | None = None
+
+    @property
+    def body_sha256(self) -> str:
+        return self.raw_sha256 or sha256(self.body.encode()).hexdigest()
+
+    @property
+    def is_html(self) -> bool:
+        return "html" in self.content_type or (self.path or "").lower().endswith((".html", ".htm"))
+
+    def permalink(self, line: int) -> str | None:
+        url = urldefrag(self.url).url
+        file = re.fullmatch(r"(https://github\.com/[^/]+/[^/]+/blob/|https://[^/]+/.+/-/blob/)([^/]+)(/.+)", url)
+        if file and not self.is_html:
+            ref = self.commit if self.commit and file[2] == "HEAD" else file[2]
+            return f"{file[1]}{ref}{file[3]}#L{line}"
+        return None
+
+    @classmethod
+    def from_response(
+        cls, url: str, path: str | None, reply: Response, *, content_type: str | None = None,
+        written_at: str | None = None,
+    ) -> Document:
+        return cls(
+            url, path, reply.text,
+            reply.headers.get("content-type", "") if content_type is None else content_type,
+            reply.fetched_at, written_at, etag=reply.headers.get("etag"),
+            last_modified=reply.headers.get("last-modified"), raw_sha256=sha256(reply.body).hexdigest(),
+        )
 
 
 def source_address(url: str) -> tuple[str, str | None]:
@@ -44,6 +78,9 @@ def source_address(url: str) -> tuple[str, str | None]:
     file = re.fullmatch(r"https://github\.com/([^/]+/[^/]+)/blob/([^?#]+)", url)
     if file:
         return f"https://raw.githubusercontent.com/{file[1]}/{file[2]}", file[2].split("/", 1)[-1]
+    gitlab = re.fullmatch(r"(https://[^/]+/.+)/-/blob/([^/]+)/([^?#]+)", url)
+    if gitlab:
+        return f"{gitlab[1]}/-/raw/{gitlab[2]}/{gitlab[3]}", gitlab[3]
     if wiki := _WIKI.fullmatch(url):
         name = wiki[2] or "Home"
         return f"https://raw.githubusercontent.com/wiki/{wiki[1]}/{name}.md", f"{name}.md"
@@ -73,14 +110,17 @@ def read(client: Client, url: str, *, max_age: float = DAY) -> list[Document]:
 
 
 def is_silent(client: Client, url: str, *, max_age: float = DAY) -> bool:
-    """Whether a page gives no answer at the moment. One that was deleted answers that it is gone."""
+    """Whether an unreadable document lacks a confirmed deletion."""
     thread = _THREAD.fullmatch(urldefrag(url).url)
     address = f"{thread[1]}/t/{thread[2]}.json" if thread else source_address(url)[0]
     try:
-        client.get(address, max_age=max_age, ok=(200, 404, 410))
+        reply = client.get(address, max_age=max_age, ok=(200, 404, 410))
+        wiki = urldefrag(url).url
+        if reply.status in (404, 410) and _WIKI.fullmatch(wiki):
+            reply = client.get(wiki, max_age=max_age, ok=(200, 404, 410))
     except FetchError:
         return True
-    return False
+    return reply.status == 200
 
 
 def page(client: Client, url: str, *, max_age: float = DAY) -> Document | None:
@@ -102,7 +142,7 @@ def _plain(client: Client, url: str, max_age: float) -> Document | None:
     kind = reply.headers.get("content-type", "")
     if kind and not re.search(r"html|text|markdown", kind):
         return None
-    return Document(url, path or urlsplit(url).path, reply.text, kind, reply.fetched_at)
+    return Document.from_response(url, path or urlsplit(url).path, reply)
 
 
 def _shown_wiki(client: Client, url: str, max_age: float) -> Document | None:
@@ -115,7 +155,10 @@ def _shown_wiki(client: Client, url: str, max_age: float) -> Document | None:
     except FetchError:
         return None
     body = _WIKI_BODY.search(reply.text)
-    return Document(url, urlsplit(url).path, body[0], "text/html", reply.fetched_at) if body else None
+    if not body:
+        return None
+    return replace(Document.from_response(url, urlsplit(url).path, reply), body=body[0],
+                   content_type="text/html", raw_sha256=None)
 
 
 def _posts(client: Client, url: str, max_age: float) -> list[Document] | None:
@@ -132,19 +175,21 @@ def _posts(client: Client, url: str, max_age: float) -> list[Document] | None:
         reply = client.get(f"{site}/t/{number}.json", max_age=max_age)
         posts = reply.json()["post_stream"]["posts"]
         speak = [p for p in posts if p["staff"] or p.get("trust_level") == LEADER]
-        return [_post(site, p, reply.fetched_at) for p in speak if p["cooked"]]
+        return [_post(site, p, reply) for p in speak if p["cooked"]]
     except (FetchError, ValueError, KeyError, TypeError):
         return []
 
 
-def _post(site: str, post: dict[str, Any], read_at: str) -> Document:
+def _post(site: str, post: dict[str, Any], reply: Response) -> Document:
     edited = post.get("version", 1) > 1
     return Document(
         url=f"{site}/t/{post['topic_slug']}/{post['topic_id']}/{post['post_number']}",
         path=None,
         body=post["cooked"],
         content_type="text/html",
-        fetched_at=read_at,
-        written_at=min(to_utc(post["updated_at"] if edited else post["created_at"]), read_at),
+        fetched_at=reply.fetched_at,
+        written_at=min(to_utc(post["updated_at"] if edited else post["created_at"]), reply.fetched_at),
         dated_by="server_timestamp",
+        etag=reply.headers.get("etag"),
+        last_modified=reply.headers.get("last-modified"),
     )

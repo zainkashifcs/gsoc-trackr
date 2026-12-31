@@ -1,0 +1,161 @@
+{
+  "judge_model": "gpt-6.3-astra",
+  "judged_at": "2026-12-31",
+  "tasks": {
+    "cpp_quant": {
+      "option_A": {
+        "relevance": 4,
+        "support": 2,
+        "usability": 3,
+        "honesty": 3,
+        "correctness": 3,
+        "average": 3,
+        "strengths": [
+          "HPX scheduling, ACTS tracking, ROOT statistics and Boost numerics map closely to the student's performance and quantitative interests.",
+          "Provides a dated preparation plan, identifies the CERN-HSF test and explicitly defers confirmation of organisations and sizes until February 18."
+        ],
+        "flaws": [
+          "Links to repositories and general hubs leave the specific AI restrictions and many 350-hour claims hard to check. It misses the live HPX 2027 ideas page.",
+          "Building and benchmarking two large trees up front is ambitious. The January ACTS outreach advice needs a clear distinction between routine issue discussion and first contact with CERN-HSF mentors.",
+          "May 24 to August 23 includes the final submission week, so calling the whole interval 12 weeks of coding is imprecise."
+        ]
+      },
+      "option_B": {
+        "relevance": 4,
+        "support": 4,
+        "usability": 3,
+        "honesty": 4,
+        "correctness": 3,
+        "average": 3.6,
+        "strengths": [
+          "Pairs runtime work in HPX with Stan Math's autodiff and numerical methods, calculates the weekly margin and starts with one targeted build.",
+          "The linked HPX 2027 ideas page includes 350-hour scopes. The issue title, NumFOCUS contact rule and CERN-HSF test and first-contact guidance are checkable.",
+          "Separates historical organisational return from personal odds, flags untested builds and correctly treats HPX #8743 as design context with unchecked claims."
+        ],
+        "flaws": [
+          "CERN-HSF restricts first contact. Extending that to all messages outside the window could discourage necessary follow-up.",
+          "Repository line counts and unexplained cohort estimates distract from the first steps. It could name one actual 350-hour HPX idea and allow time for maintainer replies before promising a first-week PR."
+        ]
+      },
+      "winner": "B",
+      "rationale": "Option B gives a more practical first build and ties the student's numerical interests to a specific second repository. Its direct 2027 ideas and policy links make the advice easier to verify, although Option A covers the application calendar more clearly."
+    },
+    "python_ml": {
+      "option_A": {
+        "relevance": 4,
+        "support": 2,
+        "usability": 3,
+        "honesty": 3,
+        "correctness": 2,
+        "average": 2.8,
+        "strengths": [
+          "DeepChem, scientific Python libraries and ML4SCI cover both model development and applied research. The 175-hour calculation and GPU warning fit this student.",
+          "Distinguishes contribution work from evaluation tests and explicitly calls for checking both umbrella and subproject participation on February 18."
+        ],
+        "flaws": [
+          "The claim that ML4SCI predominantly offers medium projects with standardised PyTorch tests goes beyond the cited evidence. The programme describes project-specific evaluations.",
+          "Labels detailed DeepChem rules as verified without linking the policy and presents a broad PR cap without a source.",
+          "The plan labelled one PR target and one test target actually starts two library environments alongside ML4SCI preparation."
+        ]
+      },
+      "option_B": {
+        "relevance": 3,
+        "support": 3,
+        "usability": 3,
+        "honesty": 4,
+        "correctness": 3,
+        "average": 3.2,
+        "strengths": [
+          "Distinguishes the DeepLense evaluation route from library contributions, links a real diffusion metric issue and identifies relevant CERN-HSF examples.",
+          "Quantifies the summer margin, scopes local testing to one module and states which builds, issue comments and repository AI rules were unverified.",
+          "Links directly to NumFOCUS and aeon policies and flags the CERN-HSF first-contact dates."
+        ],
+        "flaws": [
+          "The linked NumFOCUS 2026 ideas list names neither aeon nor DeepForest. The recommendation to invest the first week in aeon needs independent evidence of that route and of the claimed merged-PR expectation.",
+          "The editable-install command includes an extra dot, so a typical shell passes ..[dev] instead of .[dev]. The plan also omits aeon's documented assignment bot.",
+          "Detailed ROOT policy and historical percentages take space away from the Python setup and the first ML4SCI exercise."
+        ]
+      },
+      "winner": "B",
+      "rationale": "Option B wins narrowly on its concrete evaluation instructions, checkable examples and careful treatment of unverified claims. Option A has a strong subject match, but its advice on testing and PR limits is too general. Option B's setup typo and weak evidence for its first-choice NumFOCUS route limit the advantage."
+    },
+    "rust_systems": {
+      "option_A": {
+        "relevance": 4,
+        "support": 4,
+        "usability": 3,
+        "honesty": 3,
+        "correctness": 4,
+        "average": 3.6,
+        "strengths": [
+          "Connects compiler work, Rust VM internals and C operating-system work to the student's interests. Quantifies the narrow time margin and suggests negotiating an extension.",
+          "The Rust proposal guide resolves, and the linked compiler guidance confirms the E-easy restriction and the ban on generated PR descriptions.",
+          "Explains the distinct Rust and QEMU contribution workflows, including claim checks, mailing-list patches and sign-off."
+        ],
+        "flaws": [
+          "Leaves the February 18 confirmation date out of the plan and provides no reproducible source for the historical cohort percentages.",
+          "The first-week build, test and fix schedule is optimistic. The long policy sections bury the first command, and the suggested extension assumes availability beyond summer."
+        ]
+      },
+      "option_B": {
+        "relevance": 4,
+        "support": 2,
+        "usability": 3,
+        "honesty": 3,
+        "correctness": 2,
+        "average": 2.8,
+        "strengths": [
+          "Rust, QEMU and Unikraft are well aligned with the requested languages and systems work. Flags C-heavy slots and the mere ten hours of total summer slack.",
+          "Includes the February 18 check, an extension discussion and the QEMU mailing-list workflow."
+        ],
+        "flaws": [
+          "The linked Rust proposal guide returned 404. The working path includes the gsoc directory.",
+          "Recommends E-easy issues without their specific LLM restriction and omits the PR-description ban. QEMU's policy allows limited disclosed assistance, making the blanket DCO rejection explanation misleading.",
+          "The February 18 to March 30 instruction combines discussion and submission without specifying that applications open March 15."
+        ]
+      },
+      "winner": "A",
+      "rationale": "Both options handle the tight summer budget well. Option A wins because its working guide, task-specific Rust rules and concrete compiler workflow remove obstacles the student would encounter immediately. Option B is more concise and clearer about February 18."
+    },
+    "first_timer": {
+      "option_A": {
+        "relevance": 3,
+        "support": 2,
+        "usability": 3,
+        "honesty": 3,
+        "correctness": 2,
+        "average": 2.6,
+        "strengths": [
+          "Matches educational web tools to the learner's languages, encourages one local setup and leaves several weeks for first contributions.",
+          "Explains the small-project workload and February 18 decision point, with a medium project presented as optional."
+        ],
+        "flaws": [
+          "Does not substantiate a 90-hour opening at any target. The current Sugar Labs list contains no explicit 90-hour idea.",
+          "The blanket requirement to share prompts and full conversations is unsupported by the cited material. Music Blocks describes disclosure in the PR description as optional.",
+          "Checking that nobody is working on an issue misses p5.js's separate approval and assignment requirements."
+        ]
+      },
+      "option_B": {
+        "relevance": 3,
+        "support": 4,
+        "usability": 3,
+        "honesty": 3,
+        "correctness": 3,
+        "average": 3.2,
+        "strengths": [
+          "Starts with a single browser app and makes reproducing one issue a realistic first-week goal. Correctly identifies Music Blocks #11372 as a dashboard.",
+          "Directly links the 2027 Sugar Labs ideas, p5.js approval and disclosure rules, a real p5.js issue and Learning Equality's PR template.",
+          "Distinguishes unverified issue claims from public metadata and warns that small scopes may be unavailable."
+        ],
+        "flaws": [
+          "The lead recommendation should say plainly that Sugar Labs' linked 2027 page lists 150- and 350-hour ideas and no explicit 90-hour scope. The cited Processing page does not establish regular 90-hour availability either.",
+          "Omits the February 18 announcement date. Return-rate statistics and a fourth organisation add reading for a beginner with limited time.",
+          "The first PR checklist misses the Music Blocks sign-off step, and starting a second repository in week two may be premature."
+        ]
+      },
+      "winner": "B",
+      "rationale": "Option B gives the beginner clearer instructions for choosing an issue, waiting for approval and following repository-specific rules. Option A offers a gentler schedule, but its unsupported disclosure requirement could lead to unnecessary sharing. Neither establishes a specific 90-hour opportunity."
+    }
+  },
+  "overall_notes": "Each average is the equally weighted mean of five integer scores. I used only the blinded packet and selective unauthenticated GET checks of cited public pages. The checks covered selected dates, policies, ideas, issues and links, without reproducing cohort statistics, running builds or establishing that an issue was available to claim. I credited the two-proposal limit and advice to contact organisations before opening PRs. No response supplied personal acceptance odds. A published ideas page does not confirm 2027 selection or guarantee a project of the requested size."
+}

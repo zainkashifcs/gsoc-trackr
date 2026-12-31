@@ -1,0 +1,1213 @@
+{
+  "schema_version": "1.0",
+  "dataset": "gsoc-trackr-policy-heldout-2026-12",
+  "verified_at": "2026-12-31T08:29:35Z",
+  "project_count": 16,
+  "disjoint_from_benchmark": [
+    "LLVM",
+    "CGAL",
+    "VideoLAN",
+    "ns-3",
+    "MariaDB",
+    "CERN-HSF ROOT",
+    "OpenCV",
+    "pgRouting",
+    "HPX",
+    "P4"
+  ],
+  "label_taxonomy": {
+    "code": [
+      "allowed",
+      "banned",
+      "mentioned",
+      "not stated",
+      "restricted"
+    ],
+    "pull_request_text": [
+      "allowed",
+      "banned",
+      "mentioned",
+      "not stated",
+      "restricted"
+    ],
+    "proposal": [
+      "allowed",
+      "banned",
+      "mentioned",
+      "not stated",
+      "restricted"
+    ],
+    "newcomer_issues": [
+      "allowed",
+      "banned",
+      "mentioned",
+      "not stated",
+      "restricted"
+    ],
+    "disclosure": [
+      "mentioned",
+      "not stated",
+      "optional",
+      "required"
+    ],
+    "early_contact": [
+      "allowed",
+      "banned",
+      "mentioned",
+      "not stated",
+      "restricted"
+    ],
+    "entry_task": [
+      "not stated",
+      "recommended",
+      "required"
+    ]
+  },
+  "projects": [
+    {
+      "organisation": "NumFOCUS (Matplotlib)",
+      "repo": "matplotlib/matplotlib",
+      "gsoc_years": [
+        2026
+      ],
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "domain": "Scientific Visualization",
+      "ideas_url": "https://github.com/matplotlib/matplotlib/wiki/Matplotlib-GSoC-2026-Ideas",
+      "sources_checked": [
+        "https://github.com/matplotlib/matplotlib/blob/HEAD/.github/CONTRIBUTING.md",
+        "https://github.com/matplotlib/matplotlib/blob/HEAD/doc/devel/contribute.rst",
+        "https://matplotlib.org/devdocs/devel/contribute.html",
+        "https://github.com/matplotlib/matplotlib/blob/HEAD/.github/PULL_REQUEST_TEMPLATE.md",
+        "https://github.com/matplotlib/matplotlib/wiki/Matplotlib-GSoC-2026-Ideas",
+        "https://github.com/numfocus/gsoc/blob/HEAD/2026/ideas-list.md",
+        "https://github.com/numfocus/gsoc/blob/HEAD/CONTRIBUTING-contributors.md"
+      ],
+      "policies": {
+        "code": {
+          "label": "restricted",
+          "quote": "To ensure project health and preserve limited core developer capacity, we will flag and reject low-value contributions that we believe are AI generated.",
+          "url": "https://matplotlib.org/devdocs/devel/contribute.html",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Permits AI for understanding code and getting solution ideas, but prohibits autonomous AI agents, solving topics you cannot solve yourself without AI, and unverified AI output."
+        },
+        "pull_request_text": {
+          "label": "banned",
+          "quote": "Describe what issue is resolved and why you chose this solution in your own words (no AI please).",
+          "url": "https://github.com/matplotlib/matplotlib/blob/HEAD/.github/PULL_REQUEST_TEMPLATE.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "PR template explicitly requests human-written PR summaries with no AI; contribute.rst allows only close-to-original translation or proofreading of comments/PR descriptions."
+        },
+        "proposal": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Neither the Matplotlib GSoC 2026 wiki nor the NumFOCUS GSoC contributor guide states an AI policy specific to GSoC proposals."
+        },
+        "newcomer_issues": {
+          "label": "banned",
+          "quote": "Good first issues are intended to onboard newcomers with a genuine interest in improving Matplotlib, in the hopes that they will continue to participate in our development community; therefore, pull requests that are AI generated will be closed.",
+          "url": "https://matplotlib.org/devdocs/devel/contribute.html",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Explicit ban on AI-generated pull requests for Good First Issues."
+        },
+        "disclosure": {
+          "label": "required",
+          "quote": "Describe if and how AI is used.",
+          "url": "https://github.com/matplotlib/matplotlib/blob/HEAD/.github/PULL_REQUEST_TEMPLATE.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Dedicated '## AI Disclosure' section in the PR template asks every PR author to describe if and how AI was used."
+        },
+        "early_contact": {
+          "label": "allowed",
+          "quote": "Experience shows that the best thing to help your application is to contact the\norganization you want to work with early.",
+          "url": "https://github.com/numfocus/gsoc/blob/HEAD/CONTRIBUTING-contributors.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "NumFOCUS umbrella guide explicitly encourages contacting the sub-org early; Matplotlib GSoC 2026 wiki directs applicants to ask questions and post proposals on discourse.matplotlib.org."
+        },
+        "entry_task": {
+          "label": "recommended",
+          "quote": "To get experience with a code base we recommend you try to fix some\neasy/beginner bug or refactor a piece of code that doesn't conform to the\ncurrent style guides.",
+          "url": "https://github.com/numfocus/gsoc/blob/HEAD/CONTRIBUTING-contributors.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "NumFOCUS rubric awards 5 points for a PR on existing code but explicitly states the tips are not required."
+        }
+      }
+    },
+    {
+      "organisation": "SymPy",
+      "repo": "sympy/sympy",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "Python"
+      ],
+      "domain": "Symbolic Mathematics",
+      "ideas_url": "https://github.com/sympy/sympy/wiki/GSoC-Ideas",
+      "sources_checked": [
+        "https://github.com/sympy/sympy/blob/HEAD/CONTRIBUTING.md",
+        "https://github.com/sympy/sympy/blob/HEAD/AGENTS.md",
+        "https://github.com/sympy/sympy/blob/HEAD/.github/PULL_REQUEST_TEMPLATE.md",
+        "https://github.com/sympy/sympy/blob/HEAD/doc/src/contributing/ai-generated-code-policy.rst",
+        "https://github.com/sympy/sympy/wiki/GSoC-Ideas",
+        "https://github.com/sympy/sympy/wiki/GSoC-Student-Instructions",
+        "https://github.com/sympy/sympy/wiki/GSoC-Application-Template"
+      ],
+      "policies": {
+        "code": {
+          "label": "restricted",
+          "quote": "Do not waste developers' time by submitting code that\nis fully or mostly generated by AI.",
+          "url": "https://github.com/sympy/sympy/blob/HEAD/doc/src/contributing/ai-generated-code-policy.rst",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "AI-assisted code is allowed only if the contributor understands and can explain it, meets SymPy quality and BSD-3 copyright standards, and discloses substantial AI use; 'AI slop' is rejected."
+        },
+        "pull_request_text": {
+          "label": "banned",
+          "quote": "In explaining your contribution, do not use AI to automatically generate\ndescriptions, as AI rarely communicates such information correctly and\nconcisely.",
+          "url": "https://github.com/sympy/sympy/blob/HEAD/doc/src/contributing/ai-generated-code-policy.rst",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Prohibits AI-generated PR descriptions and developer communication except for translation or grammar editing."
+        },
+        "proposal": {
+          "label": "banned",
+          "quote": "Your GSoC application must be written by you, not by an LLM. Applications that are written by LLMs will be rejected.",
+          "url": "https://github.com/sympy/sympy/wiki/GSoC-Application-Template",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Also reinforced in ai-generated-code-policy.rst, stating GSoC applicants who use AI to produce their application will be disqualified."
+        },
+        "newcomer_issues": {
+          "label": "restricted",
+          "quote": "If you are\na new contributor to SymPy, we will most likely close any issues, discussions,\nor pull requests that are substantially generated by AI.",
+          "url": "https://github.com/sympy/sympy/blob/HEAD/doc/src/contributing/ai-generated-code-policy.rst",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Explicitly singles out new contributors under the 'New Contributors' section for stricter rejection of substantially AI-generated contributions."
+        },
+        "disclosure": {
+          "label": "required",
+          "quote": "If you substantially make use of AI to assist in the development of your patch,\nyou must disclose how it was used and what code in the patch is AI generated.\nWe will reject any pull request that does not include the disclosure.",
+          "url": "https://github.com/sympy/sympy/blob/HEAD/doc/src/contributing/ai-generated-code-policy.rst",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "PR template includes a mandatory '#### AI Generation Disclosure' section; AGENTS.md also requires a robot emoji prefix for AI-opened PRs."
+        },
+        "early_contact": {
+          "label": "allowed",
+          "quote": "If you want to pursue an idea listed here, you should contact us on our mailing list and discuss it.",
+          "url": "https://github.com/sympy/sympy/wiki/GSoC-Ideas",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Encourages applicants to contact the SymPy mailing list to discuss project ideas and draft proposals early."
+        },
+        "entry_task": {
+          "label": "required",
+          "quote": "In addition to the written proposal, we require every GSoC applicant to write a patch and get it pushed into the main SymPy repo.",
+          "url": "https://github.com/sympy/sympy/wiki/GSoC-Application-Template",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Requires at least one code-related (not docs-only) pull request submitted to sympy/sympy before the application deadline and merged before acceptance."
+        }
+      }
+    },
+    {
+      "organisation": "Django Software Foundation",
+      "repo": "django/django",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "Python"
+      ],
+      "domain": "Web Framework",
+      "ideas_url": "https://code.djangoproject.com/wiki/SummerOfCode2026",
+      "sources_checked": [
+        "https://github.com/django/django/blob/HEAD/CONTRIBUTING.rst",
+        "https://github.com/django/django/blob/HEAD/.github/pull_request_template.md",
+        "https://github.com/django/django/blob/HEAD/docs/internals/contributing/writing-code/submitting-patches.txt",
+        "https://github.com/django/django/blob/HEAD/docs/internals/contributing/new-contributors.txt",
+        "https://code.djangoproject.com/wiki/SummerOfCode2026"
+      ],
+      "policies": {
+        "code": {
+          "label": "restricted",
+          "quote": "While AI tools can assist with drafting or exploratory\nanalysis, they must not replace human understanding and careful review.",
+          "url": "https://github.com/django/django/blob/HEAD/docs/internals/contributing/writing-code/submitting-patches.txt",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Unverified AI-generated submissions may be closed without review; automated AI reviews on upstream PRs are also prohibited."
+        },
+        "pull_request_text": {
+          "label": "mentioned",
+          "quote": "which AI tools were used and what they were used for (e.g.,\n  generating code, drafting commit messages, writing documentation).",
+          "url": "https://github.com/django/django/blob/HEAD/docs/internals/contributing/writing-code/submitting-patches.txt",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Mentions drafting commit messages and writing documentation as AI uses that must be disclosed and verified; does not ban AI-assisted PR descriptions, though automated AI reviews on PRs are prohibited."
+        },
+        "proposal": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Django's SummerOfCode2026 wiki page does not state an AI policy for GSoC proposals."
+        },
+        "newcomer_issues": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Django's new-contributors.txt and submitting-patches.txt do not state a separate AI restriction for newcomer or good-first issues."
+        },
+        "disclosure": {
+          "label": "required",
+          "quote": "#### AI Assistance Disclosure (REQUIRED)",
+          "url": "https://github.com/django/django/blob/HEAD/.github/pull_request_template.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "PR template requires selecting whether AI tools were used and naming them; submitting-patches.txt mandates disclosing tools and usage."
+        },
+        "early_contact": {
+          "label": "restricted",
+          "quote": "All GSOC-related communication is handled via the Django Forum, in the Mentoring channel. Any proposals for GSoC should be submitted there, as well as discussion on the proposed projects and any updates that students post.",
+          "url": "https://code.djangoproject.com/wiki/SummerOfCode2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Directs all GSoC communication, draft proposals, and project discussions specifically to the public Django Forum Mentoring channel."
+        },
+        "entry_task": {
+          "label": "recommended",
+          "quote": "The best thing you can do to improve your chances to be accepted as a Django GSoC student is to start contributing now.",
+          "url": "https://code.djangoproject.com/wiki/SummerOfCode2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Strongly recommends starting to contribute to Django before applying so applicants are known to core contributors, without stating a formal PR count requirement."
+        }
+      }
+    },
+    {
+      "organisation": "Zulip",
+      "repo": "zulip/zulip",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "Python",
+        "TypeScript"
+      ],
+      "domain": "Web / Team Chat",
+      "ideas_url": "https://zulip.readthedocs.io/en/latest/outreach/gsoc.html",
+      "sources_checked": [
+        "https://github.com/zulip/zulip/blob/HEAD/CONTRIBUTING.md",
+        "https://github.com/zulip/zulip/blob/HEAD/AGENTS.md",
+        "https://github.com/zulip/zulip/blob/HEAD/docs/outreach/gsoc.md",
+        "https://github.com/zulip/zulip/blob/HEAD/docs/outreach/apply.md",
+        "https://zulip.readthedocs.io/en/latest/outreach/gsoc.html",
+        "https://zulip.readthedocs.io/en/latest/outreach/apply.html"
+      ],
+      "policies": {
+        "code": {
+          "label": "restricted",
+          "quote": "**Do not submit an AI-generated PR you haven't personally understood and\ntested**, as this wastes maintainers' time. PRs that appear to violate this\nguideline will be closed without review.",
+          "url": "https://github.com/zulip/zulip/blob/HEAD/CONTRIBUTING.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "AI coding tools are allowed if the contributor understands, tests, and can explain every change; pointing an LLM at the codebase to find issues is prohibited."
+        },
+        "pull_request_text": {
+          "label": "restricted",
+          "quote": "Absolutely do not copy and paste LLM-generated responses to\n   review feedback into a PR thread.",
+          "url": "https://github.com/zulip/zulip/blob/HEAD/CONTRIBUTING.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Bans AI-generated community chat messages and copy-pasted LLM replies to PR review feedback; allows LLM-assisted PR descriptions only if carefully read, concise, accurate, and not overwriting the PR template."
+        },
+        "proposal": {
+          "label": "banned",
+          "quote": "**We do not allow the use of AI for writing GSoC applications.** We want to see\nwhat _you_ think and how you communicate it. If we see that an application was\nwritten using AI, it will be rejected without review.",
+          "url": "https://github.com/zulip/zulip/blob/HEAD/docs/outreach/apply.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Strict ban on using AI to write GSoC applications; AI-written applications are rejected without review."
+        },
+        "newcomer_issues": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Zulip's CONTRIBUTING.md and outreach guides apply the same AI rules to all PRs without a separate newcomer/good-first-issue AI ban."
+        },
+        "disclosure": {
+          "label": "required",
+          "quote": "When opening a pull request, prefix the PR title with `[ai]`",
+          "url": "https://github.com/zulip/zulip/blob/HEAD/AGENTS.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "AGENTS.md requires prefixing agent-opened PR titles with '[ai]', and CONTRIBUTING.md requires placing quoted LLM output in Zulip quote blocks in chat discussions."
+        },
+        "early_contact": {
+          "label": "allowed",
+          "quote": "We highly recommend posting a rough draft of your application at least one week\nbefore the deadline.",
+          "url": "https://github.com/zulip/zulip/blob/HEAD/docs/outreach/apply.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Encourages circulating a draft application in the public #GSoC Zulip channel at least one week before the deadline."
+        },
+        "entry_task": {
+          "label": "recommended",
+          "quote": "Accepted applicants\n   generally have five or more merged (or nearly merged) pull\n   requests, including at least a couple involving significant\n   complexity.",
+          "url": "https://github.com/zulip/zulip/blob/HEAD/docs/outreach/apply.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Strong practical expectation ('generally have five or more merged pull requests') rather than a hard formal cutoff."
+        }
+      }
+    },
+    {
+      "organisation": "QEMU",
+      "repo": "qemu/qemu",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "C",
+        "Rust",
+        "Python"
+      ],
+      "domain": "Systems / Virtualization",
+      "ideas_url": "https://wiki.qemu.org/Google_Summer_of_Code_2026",
+      "sources_checked": [
+        "https://github.com/qemu/qemu/blob/HEAD/AGENTS.md",
+        "https://github.com/qemu/qemu/blob/HEAD/docs/devel/llm-usage.rst",
+        "https://github.com/qemu/qemu/blob/HEAD/docs/devel/code-provenance.rst",
+        "https://github.com/qemu/qemu/blob/HEAD/docs/devel/submitting-a-patch.rst"
+      ],
+      "policies": {
+        "code": {
+          "label": "restricted",
+          "quote": "Large, heavily LLM-assisted contributions where LLMs write large parts\nof functional code are currently not allowed.",
+          "url": "https://github.com/qemu/qemu/blob/HEAD/docs/devel/llm-usage.rst",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Allows small LLM-assisted bugfixes (<10 lines) and tests/boilerplate/mechanical helpers with disclosure; bans large LLM-written functional code and LLM 'clean room' GPLv2+ reimplementations."
+        },
+        "pull_request_text": {
+          "label": "banned",
+          "quote": "**AI-written cover letters and commit messages are banned**.",
+          "url": "https://github.com/qemu/qemu/blob/HEAD/AGENTS.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Also explicitly bans AI-generated responses to reviewer comments and AI-written issue descriptions/comments (light copy-editing of human text is permitted)."
+        },
+        "proposal": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Not stated in accessible GitHub repository documentation; wiki.qemu.org/Google_Summer_of_Code_2026 is gated behind an Anubis proof-of-work challenge and was not bypassed."
+        },
+        "newcomer_issues": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "QEMU's AGENTS.md, llm-usage.rst, and code-provenance.rst do not define a separate newcomer or good-first-issue AI policy."
+        },
+        "disclosure": {
+          "label": "required",
+          "quote": "Whenever this policy requires disclosure of AI usage, contributing\nAI-assisted changes to QEMU requires you to certify that you followed\nthe instructions in this document and in QEMU's ``AGENTS.md``.",
+          "url": "https://github.com/qemu/qemu/blob/HEAD/docs/devel/llm-usage.rst",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Mandates an 'AI-used-for:' commit trailer (code, tests, or docs) before 'Signed-off-by' for non-trivial LLM-created content; forbids Assisted-by/Co-authored-by/Generated-by trailers and model names."
+        },
+        "early_contact": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Not stated in accessible GitHub repository documentation; wiki.qemu.org/Google_Summer_of_Code_2026 is behind an Anubis proof-of-work gate."
+        },
+        "entry_task": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Not stated in accessible GitHub repository documentation; wiki.qemu.org/Google_Summer_of_Code_2026 is behind an Anubis proof-of-work gate."
+        }
+      }
+    },
+    {
+      "organisation": "Git",
+      "repo": "git/git",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "C",
+        "Shell"
+      ],
+      "domain": "Systems / Version Control",
+      "ideas_url": "https://git.github.io/SoC-2026-Ideas/",
+      "sources_checked": [
+        "https://github.com/git/git/blob/HEAD/Documentation/SubmittingPatches",
+        "https://git.github.io/General-Application-Information/",
+        "https://git.github.io/SoC-2026-Ideas/"
+      ],
+      "policies": {
+        "code": {
+          "label": "restricted",
+          "quote": "To avoid these issues, we will reject anything that looks AI\ngenerated, that sounds overly formal or bloated, that looks like AI\nslop, that looks good on the surface but makes no sense, or that\nsenders don’t understand or cannot explain.",
+          "url": "https://github.com/git/git/blob/HEAD/Documentation/SubmittingPatches",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Cites DCO legal uncertainty for significant AI-generated content; recommends using AI only for step-by-step guidance, debugging, or style checks rather than copy-pasted solutions."
+        },
+        "pull_request_text": {
+          "label": "banned",
+          "quote": "In general, it’s unacceptable to send AI-generated patches or messages as-is to the mailing list or to mentors’ or developers’ personal email addresses. We won’t consider candidates doing that.",
+          "url": "https://git.github.io/General-Application-Information/",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Also explicitly states it is unacceptable to have an AI generate a commit message and send it as-is."
+        },
+        "proposal": {
+          "label": "banned",
+          "quote": "it’s unacceptable to send us an application that has obviously been AI generated",
+          "url": "https://git.github.io/General-Application-Information/",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Applicants submitting obviously AI-generated GSoC applications are not considered."
+        },
+        "newcomer_issues": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Git's SubmittingPatches and GSoC General Application Information apply the same AI guidelines to microprojects and patches without a separate newcomer-issue exception."
+        },
+        "disclosure": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Neither Documentation/SubmittingPatches nor Git's GSoC General Application Information mandates an AI disclosure trailer or field."
+        },
+        "early_contact": {
+          "label": "restricted",
+          "quote": "That said sending your application more than one month before the application deadline is not a good idea either",
+          "url": "https://git.github.io/General-Application-Information/",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Encourages getting involved on the mailing list and microprojects several months early, but restricts sending/discussing application drafts to the final month before the deadline ('Before that, please work on other things')."
+        },
+        "entry_task": {
+          "label": "required",
+          "quote": "It is required that applicants who want to apply to the Git project for the GSoC or Outreachy complete a tiny, code-related “microproject” as part of their application.",
+          "url": "https://git.github.io/General-Application-Information/",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Strict requirement: exactly one quality-focused code microproject submitted to the Git mailing list before applying."
+        }
+      }
+    },
+    {
+      "organisation": "The Rust Foundation",
+      "repo": "rust-lang/rust",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "Rust"
+      ],
+      "domain": "Compilers & Systems",
+      "ideas_url": "https://github.com/rust-lang/google-summer-of-code",
+      "sources_checked": [
+        "https://github.com/rust-lang/rust/blob/HEAD/CONTRIBUTING.md",
+        "https://github.com/rust-lang/rust/blob/HEAD/AGENTS.md",
+        "https://github.com/rust-lang/rust/blob/HEAD/.github/pull_request_template.md",
+        "https://forge.rust-lang.org/policies/llm-usage.html",
+        "https://github.com/rust-lang/google-summer-of-code/blob/HEAD/README.md",
+        "https://github.com/rust-lang/google-summer-of-code/blob/HEAD/gsoc/README.md",
+        "https://github.com/rust-lang/google-summer-of-code/blob/HEAD/gsoc/proposal-guide.md"
+      ],
+      "policies": {
+        "code": {
+          "label": "restricted",
+          "quote": "LLM contributions are not banned, but are held to a higher standard of review and correctness.",
+          "url": "https://github.com/rust-lang/rust/blob/HEAD/.github/pull_request_template.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Conditionally allowed under strict gates in forge.rust-lang.org/policies/llm-usage.html and AGENTS.md (named reviewer in advance, higher testing bar, banned in soundness-sensitive compiler areas; GSoC requires pre-arrangement with mentor for significant AI code generation)."
+        },
+        "pull_request_text": {
+          "label": "banned",
+          "quote": "Never generate or rewrite non-trivial PR descriptions, issue bodies, public\ncomments, user-facing documentation, diagnostic messages, or source comments.",
+          "url": "https://github.com/rust-lang/rust/blob/HEAD/AGENTS.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Reinforced by forge.rust-lang.org/policies/llm-usage.html and gsoc/README.md ('All messages ... have to be written by you, a human. LLMs must not be used for communicating with us.')."
+        },
+        "proposal": {
+          "label": "banned",
+          "quote": "In short, do not use AI to write the text of your proposal.",
+          "url": "https://github.com/rust-lang/google-summer-of-code/blob/HEAD/gsoc/proposal-guide.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Also enforced in gsoc/README.md: 'We will ignore proposals that look like they were generated by AI.'"
+        },
+        "newcomer_issues": {
+          "label": "restricted",
+          "quote": "If you are a new contributor, you should expect to be scrutinized more heavily than existing contributors, since you haven’t yet established trust with your reviewers.",
+          "url": "https://forge.rust-lang.org/policies/llm-usage.html",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "New contributors face heightened scrutiny under the conditionally allowed LLM policy."
+        },
+        "disclosure": {
+          "label": "required",
+          "quote": "If you used an LLM to generate code in a PR, you have to disclose that in the PR description.",
+          "url": "https://github.com/rust-lang/google-summer-of-code/blob/HEAD/gsoc/README.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Lying about or concealing LLM use is a Code of Conduct violation per AGENTS.md and forge.rust-lang.org/policies/llm-usage.html; Co-Authored-By trailers for LLMs are forbidden."
+        },
+        "early_contact": {
+          "label": "restricted",
+          "quote": "It is fine to send a direct message (DM) to a mentor that you want to communicate with, but do not spam multiple people with DMs, asking them to be a mentor for your project proposal! Post a topic in some Zulip stream instead.",
+          "url": "https://github.com/rust-lang/google-summer-of-code/blob/HEAD/gsoc/README.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Prohibits spamming multiple mentors with DMs and directs general outreach to the public #gsoc Zulip stream; harassing/spamming results in proposal rejection."
+        },
+        "entry_task": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Neither rust-lang/google-summer-of-code/gsoc/README.md nor gsoc/proposal-guide.md states a required or recommended preliminary PR/entry task before applying."
+        }
+      }
+    },
+    {
+      "organisation": "Oppia Foundation",
+      "repo": "oppia/oppia",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "TypeScript",
+        "Python"
+      ],
+      "domain": "EdTech / Web",
+      "ideas_url": "https://github.com/oppia/oppia/wiki/Google-Summer-of-Code-2026",
+      "sources_checked": [
+        "https://github.com/oppia/oppia/blob/HEAD/.github/PULL_REQUEST_TEMPLATE.md",
+        "https://github.com/oppia/oppia/wiki/Google-Summer-of-Code-2026"
+      ],
+      "policies": {
+        "code": {
+          "label": "allowed",
+          "quote": "You are welcome to use AI when contributing to Oppia, but you are still responsible for what you contribute. For example, we expect you to double-check any AI-generated code to make sure that it is correct, high-quality, and complies with our guidelines.",
+          "url": "https://github.com/oppia/oppia/wiki/Google-Summer-of-Code-2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Explicitly welcomes AI use for code contributions provided the contributor verifies quality, fixes bugs, and ensures licensing compliance."
+        },
+        "pull_request_text": {
+          "label": "restricted",
+          "quote": "We've noticed a number of new contributors leaving irrelevant, unclear, or otherwise low-quality comments that appear to have been generated by AI tools. This kind of behavior will reflect poorly on you during selection.",
+          "url": "https://github.com/oppia/oppia/wiki/Google-Summer-of-Code-2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Permits AI prose in principle but explicitly warns against verbose/low-quality AI comments on PR threads and encourages communicating without relying on AI."
+        },
+        "proposal": {
+          "label": "restricted",
+          "quote": "While large language models have become quite capable recently, we caution you against relying on them too much. In contrast to the verbosity typical of AI-generated text, strong proposals will need to be dense and succinct to convey the deep technical analysis we expect within the proposal length limit.",
+          "url": "https://github.com/oppia/oppia/wiki/Google-Summer-of-Code-2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Cautions applicants against relying heavily on LLMs for GSoC proposals while requiring originality."
+        },
+        "newcomer_issues": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Oppia's GSoC 2026 wiki and PR template do not state a separate starter-issue AI ban."
+        },
+        "disclosure": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Oppia's GSoC 2026 wiki and .github/PULL_REQUEST_TEMPLATE.md do not state an AI disclosure requirement."
+        },
+        "early_contact": {
+          "label": "restricted",
+          "quote": "We require that all general discussion about GSoC projects take place in open channels.",
+          "url": "https://github.com/oppia/oppia/wiki/Google-Summer-of-Code-2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Requires all general GSoC discussions to take place publicly on GitHub Discussions (and recommends engaging as early as possible)."
+        },
+        "entry_task": {
+          "label": "required",
+          "quote": "Once you've merged at least 1-2 pull requests, you will get an invitation to become a collaborator to the Oppia repository and be officially onboarded! This step is a prerequisite to applying for GSoC.",
+          "url": "https://github.com/oppia/oppia/wiki/Google-Summer-of-Code-2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Hard prerequisite: FAQ further specifies 'You should have at least 2 merged PRs' and applications without code contributions are not considered."
+        }
+      }
+    },
+    {
+      "organisation": "Processing Foundation",
+      "repo": "processing/p5.js",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "domain": "Graphics & Creative Coding",
+      "ideas_url": "https://github.com/processing/Processing-Foundation-GSoC/wiki/Project-Ideas-List-(GSoC-2026)",
+      "sources_checked": [
+        "https://github.com/processing/p5.js/blob/HEAD/CONTRIBUTING.md",
+        "https://github.com/processing/p5.js/blob/HEAD/AI_USAGE_POLICY.md",
+        "https://github.com/processing/p5.js/blob/HEAD/AGENTS.md",
+        "https://github.com/processing/p5.js/blob/HEAD/.github/PULL_REQUEST_TEMPLATE.md",
+        "https://github.com/processing/Processing-Foundation-GSoC/blob/HEAD/README.md",
+        "https://github.com/processing/Processing-Foundation-GSoC/wiki/Project-Ideas-List-(GSoC-2026)"
+      ],
+      "policies": {
+        "code": {
+          "label": "restricted",
+          "quote": "This project does not accept fully AI-generated pull requests. AI tools may be used assistively only. You must understand and take responsibility for every change you submit.",
+          "url": "https://github.com/processing/p5.js/blob/HEAD/AI_USAGE_POLICY.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Distinguishes allowed assistive uses (explaining code, debugging) from disallowed generative uses (writing entire PRs or large code blocks)."
+        },
+        "pull_request_text": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "p5.js's AI_USAGE_POLICY.md prohibits generating documentation or comments without review, but does not state a specific policy on PR description text."
+        },
+        "proposal": {
+          "label": "restricted",
+          "quote": "Proposals generated entirely by AI will not be considered.",
+          "url": "https://github.com/processing/Processing-Foundation-GSoC/blob/HEAD/README.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Allows LLMs for refining language and structure, but requires ideas and reasoning to originate from the applicant and requires disclosing AI-enhanced parts."
+        },
+        "newcomer_issues": {
+          "label": "restricted",
+          "quote": "A Good First Issue was set aside specifically to help a newcomer find their footing. Solving it yourself closes a door that was left open for someone else.",
+          "url": "https://github.com/processing/p5.js/blob/HEAD/AGENTS.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Directs AI coding agents not to solve Good First Issues on behalf of contributors and only to suggest them to first-time contributors."
+        },
+        "disclosure": {
+          "label": "required",
+          "quote": "Note which AI tools you used in your PR description",
+          "url": "https://github.com/processing/p5.js/blob/HEAD/AI_USAGE_POLICY.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Required under Guidelines for Using AI Tools; Processing-Foundation-GSoC README also states proposals using AI tools should clearly indicate which parts were enhanced or generated by AI."
+        },
+        "early_contact": {
+          "label": "allowed",
+          "quote": "It is possible to get feedback on your proposals before you submit.",
+          "url": "https://github.com/processing/Processing-Foundation-GSoC/wiki/Project-Ideas-List-(GSoC-2026)",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Encourages asking questions in the public Discourse thread and submitting early proposal drafts before March 23 for mentor feedback."
+        },
+        "entry_task": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Explicitly states on the GSoC 2026 ideas wiki and p5.js AGENTS.md that 'PRs are not required' for GSoC applications (mapped to 'not stated' within the required/recommended/not stated enum)."
+        }
+      }
+    },
+    {
+      "organisation": "KubeVirt",
+      "repo": "kubevirt/kubevirt",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "Go"
+      ],
+      "domain": "Cloud Native / Virtualization",
+      "ideas_url": "https://github.com/kubevirt/community/wiki/Google-Summer-of-Code-2026",
+      "sources_checked": [
+        "https://github.com/kubevirt/kubevirt/blob/HEAD/CONTRIBUTING.md",
+        "https://github.com/kubevirt/kubevirt/blob/HEAD/.github/PULL_REQUEST_TEMPLATE.md",
+        "https://github.com/kubevirt/community/blob/HEAD/ai-contribution-policy.md",
+        "https://github.com/kubevirt/community/wiki/Google-Summer-of-Code-2026"
+      ],
+      "policies": {
+        "code": {
+          "label": "allowed",
+          "quote": "AI tools can be a great help, and you are welcome to use them.",
+          "url": "https://github.com/kubevirt/kubevirt/blob/HEAD/CONTRIBUTING.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "KubeVirt's AI Contribution Policy explicitly encourages AI tool use for scaffolding, refactoring, tests, docs, and debugging, with human accountability and disclosure."
+        },
+        "pull_request_text": {
+          "label": "mentioned",
+          "quote": "AI generated tests, documentation, or commit messages you used",
+          "url": "https://github.com/kubevirt/community/blob/HEAD/ai-contribution-policy.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Lists AI-generated commit messages and documentation among items requiring a commit trailer disclosure rather than banning them."
+        },
+        "proposal": {
+          "label": "restricted",
+          "quote": "If your project application is thought to be mostly AI-generated, it will likely not be considered.",
+          "url": "https://github.com/kubevirt/community/wiki/Google-Summer-of-Code-2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Acknowledges AI can help improve written submissions, but mostly AI-generated applications will likely not be considered."
+        },
+        "newcomer_issues": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "KubeVirt's CONTRIBUTING.md and ai-contribution-policy.md do not state a separate newcomer or good-first-issue AI restriction."
+        },
+        "disclosure": {
+          "label": "required",
+          "quote": "When AI tools materially contributed to a change, disclose it with an\n`Assisted-by`, `Co-authored-by`, or `Generated-by` trailer naming the tool,\nplaced before the `Signed-off-by` line.",
+          "url": "https://github.com/kubevirt/kubevirt/blob/HEAD/CONTRIBUTING.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "PR template also includes an AI Contributions checklist item referencing the KubeVirt AI Contribution Policy."
+        },
+        "early_contact": {
+          "label": "allowed",
+          "quote": "Early submissions have higher chances as they will be reviewed on multiple iterations and can be further improved.",
+          "url": "https://github.com/kubevirt/community/wiki/Google-Summer-of-Code-2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Encourages joining #kubevirt-dev Slack to introduce yourself and sharing draft proposals early with mentors for iterative feedback."
+        },
+        "entry_task": {
+          "label": "required",
+          "quote": "Have submitted 3 or more PRs in our org; at least 2 of which have been approved. These can be bug fixes and/or docs patches.",
+          "url": "https://github.com/kubevirt/community/wiki/Google-Summer-of-Code-2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Listed explicitly under the 'Prerequisites' section for GSoC 2026 applicants."
+        }
+      }
+    },
+    {
+      "organisation": "The Julia Language",
+      "repo": "JuliaLang/julia",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "Julia",
+        "C",
+        "C++"
+      ],
+      "domain": "Scientific Computing & ML",
+      "ideas_url": "https://julialang.org/jsoc/projects/",
+      "sources_checked": [
+        "https://github.com/JuliaLang/julia/blob/HEAD/CONTRIBUTING.md",
+        "https://github.com/JuliaLang/julia/blob/HEAD/AGENTS.md",
+        "https://github.com/JuliaLang/julia/blob/HEAD/CLAUDE.md",
+        "https://julialang.org/jsoc/guidelines/",
+        "https://julialang.org/jsoc/projects/"
+      ],
+      "policies": {
+        "code": {
+          "label": "allowed",
+          "quote": "If your pull request contains substantive contributions from a generative AI tool, please disclose so with details, and review all changes before opening.",
+          "url": "https://github.com/JuliaLang/julia/blob/HEAD/CONTRIBUTING.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Allows generative AI code contributions with human review and disclosure; AGENTS.md provides dedicated agent skills and commit trailer rules."
+        },
+        "pull_request_text": {
+          "label": "allowed",
+          "quote": "Similarly to other types of contribution, AI-assisted review is allowed so long as it is disclosed, but all humans remain responsible for the content they generate.",
+          "url": "https://github.com/JuliaLang/julia/blob/HEAD/CONTRIBUTING.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Explicitly extends AI disclosure and human-responsibility rules to issues, discussions, comments, and PR reviews while discouraging unabridged walls of AI text."
+        },
+        "proposal": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Julia's JSoC/GSoC guidelines page (julialang.org/jsoc/guidelines/) does not state an AI policy for GSoC proposals."
+        },
+        "newcomer_issues": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Julia's CONTRIBUTING.md and AGENTS.md do not state a separate AI restriction for newcomer or good-first issues."
+        },
+        "disclosure": {
+          "label": "required",
+          "quote": "Sign off every commit you create with an `Assisted-by: <tool> (<model>)` trailer naming both the\n   tool and the model behind it",
+          "url": "https://github.com/JuliaLang/julia/blob/HEAD/AGENTS.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "CONTRIBUTING.md requires disclosing substantive generative AI contributions with details; AGENTS.md forbids Co-authored-by for tools and requires 'Assisted-by: <tool> (<model>)'."
+        },
+        "early_contact": {
+          "label": "allowed",
+          "quote": "It is in your best interest to communicate with the proposed mentor as early on as possible.",
+          "url": "https://julialang.org/jsoc/guidelines/",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Lists 'No mentor contact' as the #1 reason applications are not selected; recommends reaching out via Discourse or the #jsoc Slack channel early."
+        },
+        "entry_task": {
+          "label": "recommended",
+          "quote": "While PRs before the applications are not required, the Julia Language organization programs are extremely competitive, so the more ways you have to show your commitment, the better.",
+          "url": "https://julialang.org/jsoc/guidelines/",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Explicitly not formally required, but strongly recommended since lack of prior Julia contributions is listed as the #2 reason applications are not selected."
+        }
+      }
+    },
+    {
+      "organisation": "AnkiDroid",
+      "repo": "ankidroid/Anki-Android",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "Kotlin",
+        "Rust",
+        "Java"
+      ],
+      "domain": "Mobile / EdTech",
+      "ideas_url": "https://github.com/ankidroid/Anki-Android/wiki/Google-Summer-of-Code",
+      "sources_checked": [
+        "https://github.com/ankidroid/Anki-Android/blob/HEAD/CONTRIBUTING.md",
+        "https://github.com/ankidroid/Anki-Android/blob/HEAD/AI_POLICY.md",
+        "https://github.com/ankidroid/Anki-Android/blob/HEAD/AGENTS.md",
+        "https://github.com/ankidroid/Anki-Android/blob/HEAD/.github/pull_request_template.md",
+        "https://github.com/ankidroid/Anki-Android/wiki/Google-Summer-of-Code"
+      ],
+      "policies": {
+        "code": {
+          "label": "restricted",
+          "quote": "Contributions that make nontrivial use of AI tools **must** be labelled, with the tool version.",
+          "url": "https://github.com/ankidroid/Anki-Android/blob/HEAD/AI_POLICY.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Two-tier policy: strictly banned for new contributors (<3 merged PRs); permitted for established contributors (>=3 merged PRs) who can explain all changes and disclose tool/version."
+        },
+        "pull_request_text": {
+          "label": "restricted",
+          "quote": "AI tools **should not** be used to produce other GitHub comments, including filling in the pull\n  request template.",
+          "url": "https://github.com/ankidroid/Anki-Android/blob/HEAD/AI_POLICY.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Banned for new contributors (including spelling/grammar) and discouraged for established contributors when filling PR templates; established reviewers may use AI for review comments inside a disclosed <details> block."
+        },
+        "proposal": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "AnkiDroid's Google Summer of Code wiki page does not state an AI policy specific to GSoC proposal documents (proposal template is hosted on Google Docs)."
+        },
+        "newcomer_issues": {
+          "label": "banned",
+          "quote": "Before you have 3 merged pull requests, you may **not** use any AI tools to produce contributions \n for AnkiDroid.",
+          "url": "https://github.com/ankidroid/Anki-Android/blob/HEAD/AI_POLICY.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Strict newcomer ban covering code, documentation, and GitHub comments (even spelling/grammar) until 3 PRs are merged; second violation can result in a repo ban."
+        },
+        "disclosure": {
+          "label": "required",
+          "quote": "**Commit messages** **must** use the `Assisted-by:`",
+          "url": "https://github.com/ankidroid/Anki-Android/blob/HEAD/AI_POLICY.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Requires 'Assisted-by: <tool version>' git trailer in commit messages and explicit disclosure in GitHub comments and PR descriptions."
+        },
+        "early_contact": {
+          "label": "restricted",
+          "quote": "Repeated questions, direct messages to mentors, or requests for\nindividual evaluation or proposal feedback may be ignored.",
+          "url": "https://github.com/ankidroid/Anki-Android/blob/HEAD/CONTRIBUTING.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Restricts GSoC questions to public Discord channels (#ankidroid-dev / #ankidroid-gsoc) after reading docs and searching existing issues; discourages direct messages to mentors."
+        },
+        "entry_task": {
+          "label": "required",
+          "quote": "Once you've merged your first pull request, you will be assigned the AnkiDroid Contributor role and be officially onboarded as participant! This step is a prerequisite to applying for GSoC.",
+          "url": "https://github.com/ankidroid/Anki-Android/wiki/Google-Summer-of-Code",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Requires at least one merged PR to obtain the AnkiDroid Contributor role before applying, plus commenting on at least one PR authored by someone else."
+        }
+      }
+    },
+    {
+      "organisation": "Tiled",
+      "repo": "mapeditor/tiled",
+      "gsoc_years": [
+        2026
+      ],
+      "languages": [
+        "C++",
+        "JavaScript"
+      ],
+      "domain": "Graphics / Game Development Tools",
+      "ideas_url": "https://github.com/mapeditor/tiled/wiki/GSoC-2026",
+      "sources_checked": [
+        "https://github.com/mapeditor/tiled/blob/HEAD/CONTRIBUTING.md",
+        "https://github.com/mapeditor/tiled/blob/HEAD/README.md",
+        "https://github.com/mapeditor/tiled/wiki/GSoC-2026"
+      ],
+      "policies": {
+        "code": {
+          "label": "banned",
+          "quote": "In your own best interest we ask you not to use AI to write your code. You will learn much better when you do it yourself and we'd much rather deal with your human mistakes than to point out the mistakes the AI has made for you.",
+          "url": "https://github.com/mapeditor/tiled/wiki/GSoC-2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Explicitly asks GSoC contributors not to use AI to write code."
+        },
+        "pull_request_text": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Neither Tiled's CONTRIBUTING.md nor its GSoC 2026 wiki states an AI policy for PR descriptions or comments."
+        },
+        "proposal": {
+          "label": "banned",
+          "quote": "Do not use AI to write your proposal!",
+          "url": "https://github.com/mapeditor/tiled/wiki/GSoC-2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Explicitly bans using AI to write GSoC proposals ('show it off with a thoughtful document that has \"done by a human\" written all over it')."
+        },
+        "newcomer_issues": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Tiled does not state a separate good-first-issue AI policy beyond its general GSoC code AI ban."
+        },
+        "disclosure": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Tiled asks contributors not to use AI for code or proposals and does not define an AI disclosure mechanism."
+        },
+        "early_contact": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Tiled's GSoC 2026 wiki lists mentors and application dates (March 16-31) without stating specific early-contact restrictions or rules."
+        },
+        "entry_task": {
+          "label": "recommended",
+          "quote": "Try to find at least two small things to improve about Tiled. Feel free to browse the open issues for inspiration. Show us you can set up your development environment and know how to contribute a change.",
+          "url": "https://github.com/mapeditor/tiled/wiki/GSoC-2026",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Strongly encouraged ('Try to find at least two small things to improve') rather than phrased as an absolute disqualification prerequisite."
+        }
+      }
+    },
+    {
+      "organisation": "checkstyle",
+      "repo": "checkstyle/checkstyle",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "Java"
+      ],
+      "domain": "Static Analysis / Developer Tools",
+      "ideas_url": "https://github.com/checkstyle/checkstyle/wiki/Checkstyle-GSoC-2026-Project-Ideas",
+      "sources_checked": [
+        "https://github.com/checkstyle/checkstyle/blob/HEAD/.github/CONTRIBUTING.md",
+        "https://github.com/checkstyle/checkstyle/blob/HEAD/AGENTS.md",
+        "https://github.com/checkstyle/checkstyle/blob/HEAD/.github/PULL_REQUEST_TEMPLATE.md",
+        "https://github.com/checkstyle/checkstyle/blob/HEAD/.github/GSOC.md",
+        "https://github.com/checkstyle/checkstyle/wiki/PR-rules",
+        "https://github.com/checkstyle/checkstyle/wiki/Checkstyle-GSoC-2026-Project-Ideas",
+        "https://checkstyle.org/contributing.html"
+      ],
+      "policies": {
+        "code": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI usage policy is stated across .github/CONTRIBUTING.md, AGENTS.md (which only specifies build/commit-validation rules), PULL_REQUEST_TEMPLATE.md, PR-rules, or .github/GSOC.md. Note: Checkstyle-GSoC-2026-Project-Ideas mentions LLMs solely as a GSoC project topic (XPath generation), not as a contributor AI policy."
+        },
+        "pull_request_text": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI policy for PR descriptions or comments is stated in Checkstyle's repository or GSoC documentation."
+        },
+        "proposal": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI policy for GSoC proposals is stated in .github/GSOC.md or Checkstyle's GSoC 2026 wiki."
+        },
+        "newcomer_issues": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI policy for good first issues is stated in Checkstyle's documentation."
+        },
+        "disclosure": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI disclosure requirement is stated; note that CommitValidationTest in fact rejects any commit trailers such as Co-Authored-By."
+        },
+        "early_contact": {
+          "label": "allowed",
+          "quote": "The earlier you start, the more time you will have to get to know the project,\n    accumulate contributions, and refine your proposal.",
+          "url": "https://github.com/checkstyle/checkstyle/blob/HEAD/.github/GSOC.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Encourages joining Discord and Google Groups early and sharing draft proposals via Google Docs for feedback."
+        },
+        "entry_task": {
+          "label": "required",
+          "quote": "**Share list of links to your Checkstyle contributions\nto be considered for GSoC; this is one of the most important selection criteria.**",
+          "url": "https://github.com/checkstyle/checkstyle/blob/HEAD/.github/GSOC.md",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Explicitly requires listing prior Checkstyle contributions in the proposal to be considered for GSoC."
+        }
+      }
+    },
+    {
+      "organisation": "Synfig",
+      "repo": "synfig/synfig",
+      "gsoc_years": [
+        2025,
+        2026
+      ],
+      "languages": [
+        "C++"
+      ],
+      "domain": "2D Graphics & Animation",
+      "ideas_url": "https://github.com/synfig/synfig-docs-dev/blob/HEAD/docs/gsoc/2026/ideas.rst",
+      "sources_checked": [
+        "https://github.com/synfig/synfig/blob/HEAD/CONTRIBUTING.md",
+        "https://github.com/synfig/synfig/blob/HEAD/README.md",
+        "https://github.com/synfig/synfig-docs-dev/blob/HEAD/docs/gsoc/2026/ideas.rst",
+        "https://synfig-docs-dev.readthedocs.io/en/latest/gsoc/2026/getting-started.html",
+        "https://synfig-docs-dev.readthedocs.io/en/latest/community/contribution%20guidelines.html"
+      ],
+      "policies": {
+        "code": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI usage policy is stated in synfig/synfig CONTRIBUTING.md, README.md, Synfig developer contribution guidelines, or GSoC 2026 documentation."
+        },
+        "pull_request_text": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI policy for pull request descriptions or comments is stated in Synfig's documentation."
+        },
+        "proposal": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI policy for GSoC proposals is stated in Synfig's GSoC 2026 ideas or getting-started documentation."
+        },
+        "newcomer_issues": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI policy for newcomer issues is stated in Synfig's documentation."
+        },
+        "disclosure": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI disclosure requirement is stated in Synfig's documentation."
+        },
+        "early_contact": {
+          "label": "allowed",
+          "quote": "Discuss your application with us and get some feedback. The best way to do so is to open an issue on GitHub with description of your proposal (make sure to specify in title that is is GSoC-related).",
+          "url": "https://synfig-docs-dev.readthedocs.io/en/latest/gsoc/2026/getting-started.html",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Encourages prospective applicants to discuss their proposal early by opening a GSoC-labeled GitHub issue."
+        },
+        "entry_task": {
+          "label": "required",
+          "quote": "We require you to have 1-2 useful contributions to Synfig before the program starts - this show that you can successfully read, edit, and compile our code.",
+          "url": "https://synfig-docs-dev.readthedocs.io/en/latest/gsoc/2026/getting-started.html",
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "Explicit requirement of 1-2 useful contributions to Synfig prior to the program."
+        }
+      }
+    },
+    {
+      "organisation": "GNSS-SDR",
+      "repo": "gnss-sdr/gnss-sdr",
+      "gsoc_years": [
+        2025
+      ],
+      "languages": [
+        "C++",
+        "C"
+      ],
+      "domain": "Signal Processing / Software-Defined Radio",
+      "ideas_url": "https://gnss-sdr.org/google-summer-code-2025-ideas-list/",
+      "sources_checked": [
+        "https://github.com/gnss-sdr/gnss-sdr/blob/HEAD/CONTRIBUTING.md",
+        "https://github.com/gnss-sdr/gnss-sdr/blob/HEAD/.github/PULL_REQUEST_TEMPLATE.md",
+        "https://gnss-sdr.org/contribute/",
+        "https://gnss-sdr.org/google-summer-code-2025-ideas-list/"
+      ],
+      "policies": {
+        "code": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI usage policy is stated across CONTRIBUTING.md, PULL_REQUEST_TEMPLATE.md, gnss-sdr.org/contribute/, or the GSoC 2025 ideas list. Note: the ideas list mentions 'state-of-the-art AI techniques' solely as a signal-processing research topic, not as a contributor policy."
+        },
+        "pull_request_text": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI policy for pull request descriptions or comments is stated in GNSS-SDR's documentation."
+        },
+        "proposal": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI policy for GSoC proposals is stated on GNSS-SDR's GSoC 2025 ideas and proposal guidelines page."
+        },
+        "newcomer_issues": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI policy for newcomer issues is stated in GNSS-SDR's documentation."
+        },
+        "disclosure": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "No AI disclosure requirement is stated in GNSS-SDR's documentation or PR template."
+        },
+        "early_contact": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "GNSS-SDR's GSoC 2025 page recommends submitting applications early for greater attention, but does not state mentor early-contact rules or channel restrictions."
+        },
+        "entry_task": {
+          "label": "not stated",
+          "quote": null,
+          "url": null,
+          "verified_at": "2026-12-31T08:29:35Z",
+          "notes": "GNSS-SDR's GSoC 2025 ideas page and contribution guide do not state a preliminary PR or qualification task requirement."
+        }
+      }
+    }
+  ]
+}

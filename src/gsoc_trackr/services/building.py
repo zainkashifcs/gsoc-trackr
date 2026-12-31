@@ -35,7 +35,7 @@ def _recipe(
     url = repo_url(repo)
     if fetch or build or test:
         return custom(url, fetch=fetch or "", build=build or "true", test=test or "true", size_mb=size_mb)
-    systems = engineering.structure(trackr, repo)["prerequisites"]["build_systems"]
+    systems = engineering.structure(trackr, repo, allow_clone=True)["prerequisites"]["build_systems"]
     chosen = recipe_for([file for _, file in systems], url)
     if chosen is None:
         named = ", ".join(n for n, _ in systems) or "no known build file"

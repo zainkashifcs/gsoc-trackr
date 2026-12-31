@@ -1,0 +1,18 @@
+{
+  "cpp_quant": {
+    "A": "U",
+    "B": "T"
+  },
+  "python_ml": {
+    "A": "U",
+    "B": "T"
+  },
+  "rust_systems": {
+    "A": "T",
+    "B": "U"
+  },
+  "first_timer": {
+    "A": "U",
+    "B": "T"
+  }
+}

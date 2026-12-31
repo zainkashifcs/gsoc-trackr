@@ -237,7 +237,7 @@ def test_a_reading_is_stored_and_not_repeated_on_the_same_day(trackr):
     assert len(trackr.client.asked) == asked
     shown = "\n".join(render.news(found))
     assert f"Page for 2027: {NEW}" in shown
-    assert 'About 2027, limit: "We moved to an invitation-only process."' in shown
+    assert "About 2027, limit: ⟦data: We moved to an invitation-only process.⟧" in shown
 
 
 def test_an_unreadable_page_is_said_to_be_one(trackr):

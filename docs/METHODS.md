@@ -77,9 +77,12 @@ On GitLab, a maintainer is a member with the Developer role or higher.
 
 ## Change alerts
 
-The last 28 days of newcomers are compared with the 180 days before. From the older group comes the chance of an answer or merge for each day of waiting. Applied to the time each recent pull request has really waited, it gives an expected count. The observed count is compared with that by a negative binomial distribution, which allows for the older group being a sample too. An alert needs a chance below 0.003, at least two expected events and at least three older ones. A pull request that was closed without a merge keeps counting as not merged, so a project that turns everyone away at once is noticed.
+Two kinds of change detection are kept separate:
 
-The level was picked on simulated repositories: 0.05 to 0.22 false alarms per half year. If answers stopped, 57% (1.5 newcomers a week) to 100% (6 a week) of the cases were found within 30 days. If a project answered everyone and merged nobody, it was 0% to 92%. So silence from the detector means little in a quiet repository. Real projects have holidays and release freezes, so expect more false alarms.
+1. **Explicit document changes** (`policy` and `watch`): HTTP requests store `ETag`, `Last-Modified`, and `body_sha256` per document. Re-reads issue conditional requests, skip re-parsing unchanged documents, and record added, removed, changed, and stale URLs alongside stance transitions.
+2. **Inferred behavioural changes** (`repo` and `watch`): the last 28 days of newcomers are compared with the 180 days before. From the older group comes the chance of an answer or merge for each day of waiting. Applied to the time each recent pull request has really waited, it gives an expected count. The observed count is compared with that by a negative binomial distribution, which allows for the older group being a sample too. An alert needs a chance below 0.003, at least two expected events, and at least three older ones. A pull request that was closed without a merge keeps counting as not merged, so a project that turns everyone away at once is noticed. A one-sided Fisher exact test also compares the share of newcomers closed unmerged within 24 hours (eligible after a full day of follow-up), emitting `alert` below 0.003 or `watch` below 0.01. Every behavioural signal carries `kind = "inferred_behavioural"` and never claims an explicit policy change.
+
+The level was picked on simulated repositories: 0.05 to 0.22 false alarms per half year. In 200 paired synthetic runs across three traffic rates, adding the rapid-closure detector raised 30-day detection of sudden rejection spikes from 0% to 79.5% at 1.5 newcomers a week, 7.5% to 98.5% at 3 a week, and 38.5% to 100% at 6 a week, with null false-positive change between 0.0 and +1.5 percentage points. Silence from the detector still means little in a quiet repository, and real projects have holidays and release freezes.
 
 ## Review capacity
 
@@ -92,7 +95,9 @@ Merges by bots are listed as automation and not counted as people.
 
 ## Umbrella organisations
 
-`subprojects` counts the repositories behind the code links of archived projects. Forks are followed to the original. A personal repository that only one project links to is left out, because it is usually a contributor's own report. The number left out is shown.
+`subprojects` counts the repositories behind the verified `code_url` links of archived projects. Forks are followed to the original. A personal repository that only one project links to is left out, because it is usually a contributor's own report. The number left out is shown.
+
+Unlinked project-to-repository guesses (`repo/mapping.py`) use held-out Laplace probability calibration (`confident`, `uncertain`, `experimental`) and stay strictly separate from verified `code_url` counts. Because strict prospective zero-leakage mapping reached 22.9% top-1 accuracy on 2024 to 2026 projects (with 0 of 656 marked confident), unlinked repository guesses are labelled experimental rather than presented as established facts.
 
 ## Which repository to look at first
 
@@ -197,6 +202,16 @@ Stipends, dates and extensions come from Google's own tables. A size fits if its
 ## First steps
 
 `path` divides the hours before the proposal deadline: 15% for the set-up, 25% for a first change, 40% for a real one and 20% for the proposal. **These shares are a choice.** Build and test commands are copied from the project's CI files, from the workflow that tests on Linux first. Commands of jobs on Windows or macOS come last, and those that build something the step has just fetched, such as a library, are left out. They have not been tried unless you ran `build`. The project's rules on AI are quoted at the step they belong to, and so are the days for the first contact, a task it asks for, [Google's advice](https://developers.google.com/open-source/gsoc/faq) to talk to a project before the first pull request, and the proposal template that its pages link.
+
+## Onboarding, TLS, caching and terminal presentation
+
+First-time `update` (and automatic bootstrap on `recommend` or `match`) fetches the official modern Google GSoC archive (2016 to 2026) in parallel without requiring the Wayback Machine. Passing `--full-history` fetches 2009 to 2015 Melange snapshots best-effort and warns on partial coverage rather than aborting onboarding. Forecasts run cleanly on modern-only archives with an explicit coverage note.
+
+TLS verification stays mandatory (`CERT_REQUIRED` and `check_hostname = True`). The HTTP client respects `SSL_CERT_FILE`, `SSL_CERT_DIR`, `REQUESTS_CA_BUNDLE`, and `CURL_CA_BUNDLE`, uses optional `truststore` or `certifi` if installed, checks standard system CA paths, and reads `/System/Library/Keychains/SystemRootCertificates.keychain` on macOS via `/usr/bin/security` without a shell. TLS failures fail fast with actionable diagnostics rather than retrying or disabling verification. If an on-disk SQLite cache or evidence database is corrupted, it is quarantined with its WAL/SHM sidecars under a unique filename and rebuilt.
+
+`recommend` runs in fast tokenless mode by default when no GitHub token is set, using local archive ranking, raw GitHub policy reads, and unassigned REST issues marked `[unverified]`. When a read-only `GSOC_TRACKR_GITHUB_TOKEN` is set (or `--deep` is passed), Trackr runs GraphQL newcomer cohort analysis and full comment-thread claim verification, marking confirmed open issues `[verified free]`.
+
+Terminal output uses a small zero-dependency renderer (`src/gsoc_trackr/ui.py`) rather than adding a third-party library such as `rich`. Keeping runtime dependencies at zero keeps CLI startup around 38 ms, avoids transitive packaging failures across Python 3.11 to 3.14 on Windows, Linux, and macOS, and lets the renderer enforce a strict `⟦data: ...⟧` boundary so untrusted text from repositories cannot inject ANSI escapes, bare carriage returns, spoofed status badges, or clickable OSC-8 hyperlinks. All human and MCP renderers default to `detail = "summary"` (cutting mean `recommend` output by 66.6% characters and 65.4% estimated tokens on saved baseline captures), with full prose available via `-v` / `--verbose` or `detail = "full"`.
 
 ## Builds and bugs
 

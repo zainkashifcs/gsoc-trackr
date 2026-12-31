@@ -1,0 +1,220 @@
+{
+  "evaluated_at": "2026-12-31T13:11:35Z",
+  "cold_modern_update_seconds": 15.85,
+  "archive_summary": {
+    "years": [
+      2016,
+      2026
+    ],
+    "years_loaded": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "years_failed": [],
+    "failed_years": [],
+    "coverage": "modern",
+    "warnings": [],
+    "organisations": 508,
+    "projects": 12047,
+    "new_rows": 16317
+  },
+  "profiles": [
+    {
+      "id": "cpp_quant",
+      "label": "C++ quantitative developer",
+      "mode": "fast",
+      "seconds": 10.22,
+      "orgs": [
+        "NumFOCUS",
+        "Ste||ar group",
+        "CERN-HSF"
+      ],
+      "repos": [
+        "pvlib/pvlib-python",
+        "stellar-group/hpx",
+        "root-project/root"
+      ],
+      "has_policy_quotes": 1,
+      "has_issues": 3,
+      "summary_chars": 2734,
+      "summary_tokens": 1028,
+      "full_chars": 5076,
+      "full_tokens": 1898,
+      "summary_text": "Profile: intermediate, c++ 3, python 2; interests: C++, low-latency systems, numerical methods, HPC, parallel computing\n\nNumFOCUS\n  2027 98% https://summerofcode.withgoogle.com/archive/2026/organizations/numfocus\n  Fit: c++, python / ⟦data: Distributed Linear Solvers in LinearSolve.jl⟧ (2026)\n  Prereqs: c++, python, r, julia\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/pvlib/pvlib-python\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [unverified] (open/unassigned; thread not checked) #3077 ⟦data: get_nasa_power splits string parameters into si…⟧ https://github.com/pvlib/pvlib-python/issues/3077\n  Next: Read https://github.com/numfocus/gsoc/blob/master/2026/ideas-list.md, then run `gsoc-trackr policy pvlib/pvlib-python`\n\nSte||ar group\n  2027 88% (83% of 123 returned) https://summerofcode.withgoogle.com/archive/2026/organizations/stear-group\n  Fit: c++, python / ⟦data: Exposing HPX Using C++ 20 Modules⟧ (2025)\n  Prereqs: c++, python, hpc\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/stellar-group/hpx\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [unverified] (open/unassigned; thread not checked) #8743 ⟦data: Design: parcels-only direct collectives engine⟧ https://github.com/TheHPXProject/hpx/issues/8743\n  Next: Read https://github.com/STEllAR-GROUP/hpx/wiki/Google-Summer-of-Code-(GSoC)-2026#2026-hpx-project-ideas, then run `gsoc-trackr policy stellar-group/hpx`\n\nCERN-HSF\n  2027 97% https://summerofcode.withgoogle.com/archive/2026/organizations/cern-hsf\n  Fit: c++, python / ⟦data: Implement Differentiating of the Kokkos Framework in Clad⟧ (2024)\n  Prereqs: c++, python, c/c++, data analysis, artificial intelligence\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/root-project/root\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [WARN] AI code restricted (2026-12-31) / [WARN] disclosure required ⟦data: AI-assisted coding disclosure⟧ (2026-12-31) https://github.com/root-project/root/blob/HEAD/CONTRIBUTING.md\n  [UNK] No issues shortlisted\n  Next: Read https://hepsoftwarefoundation.org/gsoc/2026/summary.html, then run `gsoc-trackr policy root-project/root`\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\nForecasts are for organisations, not personal acceptance. Read contact rules and issue threads first."
+    },
+    {
+      "id": "python_ml",
+      "label": "Python machine learning student",
+      "mode": "fast",
+      "seconds": 5.18,
+      "orgs": [
+        "Machine Learning for Science (ML4SCI)",
+        "NumFOCUS",
+        "CERN-HSF"
+      ],
+      "repos": [
+        "ml4sci/deeplense",
+        "pvlib/pvlib-python",
+        "root-project/root"
+      ],
+      "has_policy_quotes": 1,
+      "has_issues": 4,
+      "summary_chars": 2818,
+      "summary_tokens": 1055,
+      "full_chars": 5033,
+      "full_tokens": 1871,
+      "summary_text": "Profile: intermediate, python 3; interests: Python, machine learning, deep learning, scientific computing\n\nMachine Learning for Science (ML4SCI)\n  2027 97% (93% of 83 returned) https://summerofcode.withgoogle.com/archive/2026/organizations/machine-learning-for-science-ml4sci\n  Fit: python / ⟦data: EXXA - Denoising Astronomical Observations of Protoplanetary…⟧ (2026)\n  Prereqs: python, machine learning, c++, data analysis, artificial intelligence\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/ml4sci/deeplense\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [unverified] (open/unassigned; thread not checked) #335 ⟦data: DeepLense_Diffusion_Rishi: scripts/run_fid_diff…⟧ https://github.com/ML4SCI/DeepLense/issues/335\n  Next: Read https://ml4sci.org/activities/gsoc2026.html, then run `gsoc-trackr policy ml4sci/deeplense`\n\nNumFOCUS\n  2027 98% https://summerofcode.withgoogle.com/archive/2026/organizations/numfocus\n  Fit: python / ⟦data: aeon - Developing Deep Learning Framework and Implementations…⟧ (2024)\n  Prereqs: python, c++, r, julia\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/pvlib/pvlib-python\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [unverified] (open/unassigned; thread not checked) #3077 ⟦data: get_nasa_power splits string parameters into si…⟧ https://github.com/pvlib/pvlib-python/issues/3077\n  Next: Read https://github.com/numfocus/gsoc/blob/master/2026/ideas-list.md, then run `gsoc-trackr policy pvlib/pvlib-python`\n\nCERN-HSF\n  2027 97% https://summerofcode.withgoogle.com/archive/2026/organizations/cern-hsf\n  Fit: python / ⟦data: SOFIE Developments - Inference Code Generation for Deep Learn…⟧ (2024)\n  Prereqs: python, c/c++, data analysis, artificial intelligence, container orchestration\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/root-project/root\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [WARN] AI code restricted (2026-12-31) / [WARN] disclosure required ⟦data: AI-assisted coding disclosure⟧ (2026-12-31) https://github.com/root-project/root/blob/HEAD/CONTRIBUTING.md\n  [UNK] No issues shortlisted\n  Next: Read https://hepsoftwarefoundation.org/gsoc/2026/summary.html, then run `gsoc-trackr policy root-project/root`\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\nForecasts are for organisations, not personal acceptance. Read contact rules and issue threads first."
+    },
+    {
+      "id": "bigtech_infra",
+      "label": "Big Tech infrastructure candidate",
+      "mode": "fast",
+      "seconds": 6.42,
+      "orgs": [
+        "Kubeflow",
+        "LLVM Compiler Infrastructure",
+        "CNCF"
+      ],
+      "repos": [
+        "kubeflow/katib",
+        "llvm/clangir",
+        "meshery/meshery"
+      ],
+      "has_policy_quotes": 0,
+      "has_issues": 1,
+      "summary_chars": 2418,
+      "summary_tokens": 887,
+      "full_chars": 4385,
+      "full_tokens": 1641,
+      "summary_text": "Profile: advanced, go 3, c++ 2, python 2; interests: distributed systems, cloud infrastructure, Kubernetes, compilers, Go\n\nKubeflow\n  2027 88% (90% of 129 returned) https://summerofcode.withgoogle.com/archive/2026/organizations/kubeflow\n  Fit: go, python / ⟦data: Integrate JAX with Kubeflow Training Operator⟧ (2024)\n  Prereqs: go, python, kubernetes, typescript, YAML\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/kubeflow/katib\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [unverified] (open/unassigned; thread not checked) #2822 ⟦data: Experiment webhook accepts a parameter with an…⟧ https://github.com/kubeflow/katib/issues/2822\n  Next: Read https://www.kubeflow.org/events/upcoming-events/gsoc-2026/, then run `gsoc-trackr policy kubeflow/katib`\n\nLLVM Compiler Infrastructure\n  2027 95% https://summerofcode.withgoogle.com/archive/2026/organizations/llvm-compiler-infrastructure\n  Fit: c++, python / ⟦data: LLVM Compiler Remarks Visualization Tool for Offloading⟧ (2025)\n  Prereqs: c++, python, llvm, clang, mlir\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/llvm/clangir\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [UNK] No issues shortlisted\n  Next: Read https://llvm.org/OpenProjects.html, then run `gsoc-trackr policy llvm/clangir`\n\nCNCF\n  2027 89% (83% of 123 returned) https://summerofcode.withgoogle.com/archive/2026/organizations/cncf\n  Fit: go, c++, python / ⟦data: Generic High-Performance Caching Library for etcd⟧ (2025)\n  Prereqs: go, c++, python, prometheus, kubernetes\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/meshery/meshery\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [UNK] No issues shortlisted\n  Next: Read https://github.com/cncf/mentoring/blob/main/programs/summerofcode/2026.md, then run `gsoc-trackr policy meshery/meshery`\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\nForecasts are for organisations, not personal acceptance. Read contact rules and issue threads first."
+    },
+    {
+      "id": "java_backend",
+      "label": "Java backend developer",
+      "mode": "fast",
+      "seconds": 5.48,
+      "orgs": [
+        "checkstyle",
+        "Apache Software Foundation",
+        "The JPF team"
+      ],
+      "repos": [
+        "checkstyle/checkstyle",
+        "apache/gora",
+        "javapathfinder/jpf-core"
+      ],
+      "has_policy_quotes": 0,
+      "has_issues": 4,
+      "summary_chars": 2502,
+      "summary_tokens": 922,
+      "full_chars": 4190,
+      "full_tokens": 1563,
+      "summary_text": "Profile: intermediate, java 3; interests: Java, backend services, databases, static analysis, APIs\n\ncheckstyle\n  2027 90% (94% of 105 returned) https://summerofcode.withgoogle.com/archive/2026/organizations/checkstyle\n  Fit: java / ⟦data: Refine Google Style Guide Implementation⟧ (2024)\n  Prereqs: java, antlr, artificial-intelligence\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/checkstyle/checkstyle\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [unverified] (open/unassigned; thread not checked) #5156 ⟦data: Checkstyle UTs don't validate all properties⟧ https://github.com/checkstyle/checkstyle/issues/5156\n  Next: Read https://github.com/checkstyle/checkstyle/wiki/Checkstyle-GSoC-2026-Project-Ideas, then run `gsoc-trackr policy checkstyle/checkstyle`\n\nApache Software Foundation\n  2027 98% https://summerofcode.withgoogle.com/archive/2026/organizations/apache-software-foundation\n  Fit: java / ⟦data: Implementing JDBC Driver for Apache Wayang⟧ (2026)\n  Prereqs: java, c, c++\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/apache/gora\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [UNK] No issues shortlisted\n  Next: Read https://s.apache.org/gsoc2026ideas, then run `gsoc-trackr policy apache/gora`\n\nThe JPF team\n  2027 82% https://summerofcode.withgoogle.com/archive/2026/organizations/the-jpf-team-hg\n  Fit: java / ⟦data: Support for Java 17 for jpf-core⟧ (2024)\n  Prereqs: java, android, distributed systems, jvm\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/javapathfinder/jpf-core\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [unverified] (open/unassigned; thread not checked) #235 ⟦data: Missing methods in the JPF model class of java.…⟧ https://github.com/javapathfinder/jpf-core/issues/235\n  Next: Read https://github.com/javapathfinder/jpf-core/wiki/GSoC-2026-Project-Ideas, then run `gsoc-trackr policy javapathfinder/jpf-core`\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\nForecasts are for organisations, not personal acceptance. Read contact rules and issue threads first."
+    },
+    {
+      "id": "rust_systems",
+      "label": "Rust systems programmer",
+      "mode": "fast",
+      "seconds": 4.24,
+      "orgs": [
+        "The Rust Foundation",
+        "GNU Compiler Collection (GCC)",
+        "The FreeBSD Project"
+      ],
+      "repos": [
+        null,
+        null,
+        null
+      ],
+      "has_policy_quotes": 0,
+      "has_issues": 0,
+      "summary_chars": 2142,
+      "summary_tokens": 787,
+      "full_chars": 3370,
+      "full_tokens": 1265,
+      "summary_text": "Profile: intermediate, rust 3, c 2; interests: Rust, compilers, operating systems, systems programming\n\nThe Rust Foundation\n  2027 91% (94% of 65 returned) https://summerofcode.withgoogle.com/archive/2026/organizations/the-rust-foundation\n  Fit: rust, c / ⟦data: Improve bootstrap⟧ (2025)\n  Prereqs: rust, c, python\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [UNK] No issues shortlisted\n  [UNK] ⟦data: No GitHub repository linked in archived projects. Check the organisation's ideas page.⟧\n  Next: Review past projects with `gsoc-trackr org the-rust-foundation`\n\nGNU Compiler Collection (GCC)\n  2027 89% (83% of 123 returned) https://summerofcode.withgoogle.com/archive/2026/organizations/gnu-compiler-collection-gcc\n  Fit: rust, c / ⟦data: Rewrite Rust lints to operate on frontend's HIR⟧ (2025)\n  Prereqs: rust, c, c/c++, gnu make, gnu autotools\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [UNK] No issues shortlisted\n  [UNK] ⟦data: No GitHub repository linked in archived projects. Check the organisation's ideas page.⟧\n  Next: Review past projects with `gsoc-trackr org gnu-compiler-collection-gcc`\n\nThe FreeBSD Project\n  2027 94% https://summerofcode.withgoogle.com/archive/2026/organizations/the-freebsd-project\n  Fit: rust, c / ⟦data: Testing & Development for Rust FreeBSD Device Drivers⟧ (2025)\n  Prereqs: rust, c, llvm, assembly, make\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [UNK] No issues shortlisted\n  [UNK] ⟦data: No GitHub repository linked in archived projects. Check the organisation's ideas page.⟧\n  Next: Review past projects with `gsoc-trackr org the-freebsd-project`\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\nForecasts are for organisations, not personal acceptance. Read contact rules and issue threads first."
+    },
+    {
+      "id": "ts_fullstack",
+      "label": "TypeScript full-stack developer",
+      "mode": "fast",
+      "seconds": 5.87,
+      "orgs": [
+        "The Mifos Initiative",
+        "Sugar Labs",
+        "Zulip"
+      ],
+      "repos": [
+        "openmf/android-client",
+        "sugarlabs/musicblocks",
+        null
+      ],
+      "has_policy_quotes": 1,
+      "has_issues": 2,
+      "summary_chars": 2819,
+      "summary_tokens": 1046,
+      "full_chars": 4826,
+      "full_tokens": 1803,
+      "summary_text": "Profile: intermediate, typescript 3, javascript 3, python 1; interests: TypeScript, web applications, education, developer tools, React\n\nThe Mifos Initiative\n  2027 95% (96% of 66 returned) https://summerofcode.withgoogle.com/archive/2026/organizations/the-mifos-initiative\n  Fit: javascript, typescript, python / ⟦data: Mifos X Web App React Version 2⟧ (2026)\n  Prereqs: javascript, typescript, python, android, java\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/openmf/android-client\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [unverified] (open/unassigned; thread not checked) #2733 ⟦data: fix(home): guard against missing due amount in…⟧ https://github.com/openMF/mifos-x-field-officer-app/issues/2733\n  Next: Read https://mifosforge.jira.com/wiki/spaces/RES/pages/5021990914/2026+Google+Summer+of+Code+Ideas+List, then run `gsoc-trackr policy openmf/android-client`\n\nSugar Labs\n  2027 94% https://summerofcode.withgoogle.com/archive/2026/organizations/sugar-labs\n  Fit: javascript, typescript, python / ⟦data: Music Blocks v4 Project Builder Integration⟧ (2024)\n  Prereqs: javascript, typescript, python, gtk, javascipt\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/sugarlabs/musicblocks\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [WARN] AI code restricted (2026-12-31) / disclosure optional ⟦data: Mentioning AI assistance in your pull request description i…⟧ (2026-12-31) https://github.com/sugarlabs/musicblocks/blob/HEAD/CONTRIBUTING.md\n  [unverified] (open/unassigned; thread not checked) #11372 ⟦data: Issue dashboard⟧ https://github.com/sugarlabs/musicblocks/issues/11372\n  Next: Read https://github.com/sugarlabs/GSoC/blob/master/Ideas-2026.md, then run `gsoc-trackr policy sugarlabs/musicblocks`\n\nZulip\n  2027 95% https://summerofcode.withgoogle.com/archive/2026/organizations/zulip\n  Fit: javascript, typescript, python / ⟦data: Migrate Zulip's JavaScript codebase to TypeScript⟧ (2024)\n  Prereqs: javascript, typescript, python, django, flutter\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [UNK] No issues shortlisted\n  [UNK] ⟦data: No GitHub repository linked in archived projects. Check the organisation's ideas page.⟧\n  Next: Review past projects with `gsoc-trackr org zulip`\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\nForecasts are for organisations, not personal acceptance. Read contact rules and issue threads first."
+    },
+    {
+      "id": "first_timer",
+      "label": "First-time open-source contributor",
+      "mode": "fast",
+      "seconds": 5.11,
+      "orgs": [
+        "Sugar Labs",
+        "Processing Foundation",
+        "Zulip"
+      ],
+      "repos": [
+        "sugarlabs/musicblocks",
+        "processing/p5.js",
+        null
+      ],
+      "has_policy_quotes": 2,
+      "has_issues": 3,
+      "summary_chars": 2997,
+      "summary_tokens": 1120,
+      "full_chars": 5418,
+      "full_tokens": 2023,
+      "summary_text": "Profile: beginner, python 1, javascript 1; interests: Python, JavaScript, web, education, beginner-friendly tools\n\nSugar Labs\n  2027 94% https://summerofcode.withgoogle.com/archive/2026/organizations/sugar-labs\n  Fit: javascript, python / ⟦data: Advanced JavaScript Editor with MusicBlocks Interactions⟧ (2025)\n  Prereqs: javascript, python, gtk, typescript, javascipt\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/sugarlabs/musicblocks\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [WARN] AI code restricted (2026-12-31) / disclosure optional ⟦data: Mentioning AI assistance in your pull request description i…⟧ (2026-12-31) https://github.com/sugarlabs/musicblocks/blob/HEAD/CONTRIBUTING.md\n  [unverified] (open/unassigned; thread not checked) #11372 ⟦data: Issue dashboard⟧ https://github.com/sugarlabs/musicblocks/issues/11372\n  Next: Read https://github.com/sugarlabs/GSoC/blob/master/Ideas-2026.md, then run `gsoc-trackr policy sugarlabs/musicblocks`\n\nProcessing Foundation\n  2027 90% (94% of 105 returned) https://summerofcode.withgoogle.com/archive/2026/organizations/processing-foundation\n  Fit: javascript / ⟦data: Context-Aware Autocomplete and Refactoring Enhancements for t…⟧ (2025)\n  Prereqs: javascript, java, typescript, webgl, GitHub Actions\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/processing/p5.js\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [WARN] AI code restricted (2026-12-31) / entry task recommended ⟦data: You should not file a pull request (or start working on cod…⟧ (2026-12-31) https://github.com/processing/p5.js/blob/HEAD/CONTRIBUTING.md\n  [unverified] (open/unassigned; thread not checked) #9390 ⟦data: [p5.js 2.0+ Bug Report]: setAttributes() refere…⟧ https://github.com/processing/p5.js/issues/9390\n  Next: Read https://github.com/processing/Processing-Foundation-GSoC/wiki/Project-Ideas-List-(GSoC-2026)#project-ideas-list, then run `gsoc-trackr policy processing/p5.js`\n\nZulip\n  2027 95% https://summerofcode.withgoogle.com/archive/2026/organizations/zulip\n  Fit: javascript, python / ⟦data: Migrate Zulip's JavaScript codebase to TypeScript⟧ (2024)\n  Prereqs: javascript, python, django, flutter, css\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [UNK] No issues shortlisted\n  [UNK] ⟦data: No GitHub repository linked in archived projects. Check the organisation's ideas page.⟧\n  Next: Review past projects with `gsoc-trackr org zulip`\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\nForecasts are for organisations, not personal acceptance. Read contact rules and issue threads first."
+    },
+    {
+      "id": "limited_hours",
+      "label": "Student with limited weekly availability",
+      "mode": "fast",
+      "seconds": 5.36,
+      "orgs": [
+        "NumFOCUS",
+        "Python Software Foundation",
+        "KDE Community"
+      ],
+      "repos": [
+        "pvlib/pvlib-python",
+        "open-mss/mss",
+        "kde/marble"
+      ],
+      "has_policy_quotes": 0,
+      "has_issues": 4,
+      "summary_chars": 2432,
+      "summary_tokens": 913,
+      "full_chars": 4053,
+      "full_tokens": 1519,
+      "summary_text": "Profile: beginner, python 2, c++ 1; interests: Python, data visualization, scientific plotting, small tools\n\nNumFOCUS\n  2027 98% https://summerofcode.withgoogle.com/archive/2026/organizations/numfocus\n  Fit: python, c++ / ⟦data: ArviZ Plotting Refactoring Python⟧ (2024)\n  Prereqs: python, c++, r, julia\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/pvlib/pvlib-python\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [unverified] (open/unassigned; thread not checked) #3077 ⟦data: get_nasa_power splits string parameters into si…⟧ https://github.com/pvlib/pvlib-python/issues/3077\n  Next: Read https://github.com/numfocus/gsoc/blob/master/2026/ideas-list.md, then run `gsoc-trackr policy pvlib/pvlib-python`\n\nPython Software Foundation\n  2027 95% https://summerofcode.withgoogle.com/archive/2026/organizations/python-software-foundation\n  Fit: python, c++ / ⟦data: MISSION SUPPORT SYSTEM(MSS): GUI FOR AUTOMATED PLOTTING⟧ (2024)\n  Prereqs: python, c++, javascript\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/open-mss/mss\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [unverified] (open/unassigned; thread not checked) #3456 ⟦data: test_config.py: three tests fail after test_edi…⟧ https://github.com/Open-MSS/MSS/issues/3456\n  Next: Read https://python-gsoc.org/ideas.html, then run `gsoc-trackr policy open-mss/mss`\n\nKDE Community\n  2027 95% https://summerofcode.withgoogle.com/archive/2026/organizations/kde-community\n  Fit: python, c++ / ⟦data: Improve Python Interoperability with LabPlot⟧ (2024)\n  Prereqs: python, c++, qt, qml, data structures\n  Repo: language unknown, most linked in archived GSoC projects https://github.com/kde/marble\n  [UNK] Newcomer rates not measured (add read-only token + --deep)\n  [UNK] No issues shortlisted\n  Next: Read https://community.kde.org/GSoC/2026/Ideas, then run `gsoc-trackr policy kde/marble`\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\n[WARN] Fast tokenless mode: skipped GraphQL newcomer cohort metrics and comment-thread claim checks. Set GSOC_TRACKR_GITHUB_TOKEN (no scopes) and run with --deep for full verification.\n\nForecasts are for organisations, not personal acceptance. Read contact rules and issue threads first."
+    }
+  ],
+  "mean_warm_seconds": 5.99,
+  "mean_summary_chars": 2607.8,
+  "mean_summary_tokens": 969.8,
+  "mean_full_tokens": 1697.9
+}

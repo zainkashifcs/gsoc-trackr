@@ -49,8 +49,11 @@ def test_guides_of_bundled_projects_translations_and_reports_are_left_out():
              "docs/project_wrapups/ann_gsoc_2023.md", "extern/zlib/CONTRIBUTING.md", "Documentation/SubmittingPatches",
              "lib/AI-Debugger-widget-guide.md", "src/doc/guide/src/llm-guidance.md"]  # fmt: skip
     assert candidate_paths(paths) == [
-        "src/doc/guide/src/llm-guidance.md", "tools/AGENTS.md", "Documentation/SubmittingPatches",
-    ]  # fmt: skip
+        "llvm/docs/AIToolPolicy.rst",
+        "src/doc/guide/src/llm-guidance.md",
+        "tools/AGENTS.md",
+        "Documentation/SubmittingPatches",
+    ]
 
 
 def test_the_comments_of_a_pull_request_template_are_instructions():

@@ -106,6 +106,95 @@ def languages_of(tags: Iterable[str]) -> set[str]:
     return {language for tag in tags for language in known.get(tag.strip().lower(), ())}
 
 
+_SHORT_AMBIGUOUS_LANGS = frozenset({"c", "r", "go"})
+
+
+def infer_languages_from_interests(interests: str) -> dict[str, int]:
+    """Detect programming languages explicitly named in a free-text interests string."""
+    known = _tag_languages()
+    found: dict[str, int] = {}
+    for chunk in re.split(r"[,;/]+", interests):
+        cleaned = chunk.strip().lower()
+        if not cleaned:
+            continue
+        # Exact chunk match allows short language names like "C", "R", or "Go" safely.
+        if cleaned in known:
+            for lang in known[cleaned]:
+                found.setdefault(lang, 2)
+            continue
+        for token in re.findall(r"[a-z0-9+#.-]+", cleaned):
+            if token in _SHORT_AMBIGUOUS_LANGS:
+                continue
+            for lang in known.get(token, ()):
+                found.setdefault(lang, 2)
+    return found
+
+
+def profile_from_inline(
+    *,
+    interests: str | None = None,
+    languages: str | None = None,
+    experience: str | None = None,
+    hours: float | None = None,
+    hours_now: float | None = None,
+    size: str | None = None,
+    country: str | None = None,
+    uses_ai: str | None = None,
+    base: Profile | None = None,
+) -> Profile:
+    """Build or override a Profile from inline CLI/MCP arguments without needing a file."""
+    data: dict[str, Any] = {}
+    if base is not None:
+        data = {
+            "languages": dict(base.languages),
+            "about": {
+                "interests": base.interests,
+                "experience": base.experience,
+                "country": base.country,
+                "hours_per_week_now": base.hours_per_week_now,
+                "hours_per_week_summer": base.hours_per_week_summer,
+                "project_size": base.project_size,
+                "uses_ai": base.uses_ai,
+                "github": base.github,
+                "from_date": base.from_date,
+            },
+            "weights": dict(base.weights),
+        }
+    about = dict(data.get("about") or {})
+    if interests is not None:
+        about["interests"] = interests
+    if experience is not None:
+        about["experience"] = experience
+    if hours is not None:
+        about["hours_per_week_summer"] = hours
+    if hours_now is not None:
+        about["hours_per_week_now"] = hours_now
+    if size is not None:
+        about["project_size"] = size
+    if country is not None:
+        about["country"] = country
+    if uses_ai is not None:
+        about["uses_ai"] = uses_ai
+    data["about"] = about
+    if languages is not None:
+        parsed_langs: dict[str, Any] = {}
+        for part in languages.split(","):
+            item = part.strip()
+            if not item:
+                continue
+            if ":" in item:
+                name, lvl = item.split(":", 1)
+                parsed_langs[name.strip()] = lvl.strip()
+            else:
+                parsed_langs[item] = 2
+        data["languages"] = parsed_langs
+    elif not data.get("languages") and interests:
+        inferred = infer_languages_from_interests(interests)
+        if inferred:
+            data["languages"] = inferred
+    return parse_profile(data)
+
+
 def _number(table: Mapping[str, Any], name: str, low: float, high: float, default: float) -> float:
     value = table.get(name, default)
     if isinstance(value, bool) or not isinstance(value, int | float) or not low <= value <= high:

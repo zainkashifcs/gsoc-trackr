@@ -13,9 +13,12 @@ import http.client
 import io
 import ipaddress
 import json
+import os
 import random
 import socket
 import ssl
+import subprocess
+import sys
 import threading
 import time
 import urllib.error
@@ -23,10 +26,12 @@ import urllib.request
 import zlib
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import nullcontext
+from contextlib import nullcontext, suppress
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
+from functools import lru_cache, wraps
+from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
@@ -52,6 +57,10 @@ class FetchError(RuntimeError):
     def __init__(self, message: str, status: int | None = None) -> None:
         super().__init__(message)
         self.status = status
+
+
+class TLSVerificationError(FetchError):
+    """The peer certificate could not be verified with the available trust roots."""
 
 
 class OutOfTimeError(RuntimeError):
@@ -88,6 +97,19 @@ class Response:
     body: bytes
     fetched_at: str
     from_cache: bool
+    changed: bool = False
+
+    @property
+    def body_sha256(self) -> str:
+        return hashlib.sha256(self.body).hexdigest()
+
+    @property
+    def etag(self) -> str | None:
+        return self.headers.get("etag")
+
+    @property
+    def last_modified(self) -> str | None:
+        return self.headers.get("last-modified")
 
     def json(self) -> Any:
         return json.loads(self.body)
@@ -183,8 +205,100 @@ def _connect(host: str, port: int, timeout: float) -> socket.socket:
     raise failure or FetchError(f"cannot resolve {host}")
 
 
-_TLS = ssl.create_default_context()
-_TLS.set_alpn_protocols(["http/1.1"])
+_CA_ENV = ("SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE")
+_CA_PATHS = (
+    "/etc/ssl/cert.pem",
+    "/opt/homebrew/etc/openssl@3/cert.pem",
+    "/usr/local/etc/openssl@3/cert.pem",
+    "/etc/ssl/certs/ca-certificates.crt",
+    "/etc/pki/tls/certs/ca-bundle.crt",
+)
+_KEYCHAIN = "/System/Library/Keychains/SystemRootCertificates.keychain"
+_TLS_LOCK = threading.Lock()
+
+
+def _build_tls_context() -> tuple[ssl.SSLContext, str]:
+    """Use Python's defaults plus locally available trust roots, without changing global SSL settings."""
+    ctx = ssl.create_default_context()
+    empty = True
+    with suppress(NotImplementedError):
+        empty = not ctx.cert_store_stats()["x509_ca"]
+    paths = ssl.get_default_verify_paths()
+    checked = ["Python default trust store", *(p for p in (paths.cafile, paths.capath) if p)]
+    supplement = empty or sys.platform == "darwin"
+    with suppress(ImportError, OSError):
+        import truststore
+
+        native = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        native.load_default_certs()
+        ctx = native
+        checked.append("truststore")
+        supplement = True
+    with suppress(ImportError, OSError):
+        import certifi
+
+        bundle = certifi.where()
+        checked.append(bundle)
+        supplement = True
+        ctx.load_verify_locations(cafile=bundle)
+    if supplement and sys.platform != "win32":
+        for path in _CA_PATHS:
+            checked.append(path)
+            if Path(path).is_file():
+                with suppress(OSError):
+                    ctx.load_verify_locations(cafile=path)
+    if sys.platform == "darwin":
+        checked.append(_KEYCHAIN)
+        with suppress(OSError, subprocess.SubprocessError, UnicodeError, ValueError):
+            roots = subprocess.run(  # noqa: S603 - fixed system executable and keychain
+                ["/usr/bin/security", "find-certificate", "-a", "-p", _KEYCHAIN],
+                capture_output=True,
+                text=True,
+                check=True,
+                timeout=5,
+            )
+            if roots.stdout:
+                ctx.load_verify_locations(cadata=roots.stdout)
+    for name in _CA_ENV:
+        if location := os.environ.get(name):
+            checked.append(f"{name}={location}")
+            try:
+                if name == "SSL_CERT_DIR" or Path(location).is_dir():
+                    ctx.load_verify_locations(capath=location)
+                else:
+                    ctx.load_verify_locations(cafile=location)
+            except OSError as error:
+                raise TLSVerificationError(
+                    f"Cannot load {name}={location} ({error}). Check the path or set SSL_CERT_FILE "
+                    "to a readable PEM bundle of trusted CA certificates."
+                ) from error
+    ctx.verify_mode = ssl.CERT_REQUIRED
+    ctx.check_hostname = True
+    ctx.set_alpn_protocols(["http/1.1"])
+    return ctx, ", ".join(checked)
+
+
+@lru_cache(maxsize=1)
+def _context_for(platform: str, locations: tuple[str | None, ...]) -> tuple[ssl.SSLContext, str]:
+    return _build_tls_context()
+
+
+def _tls_context_and_checked() -> tuple[ssl.SSLContext, str]:
+    with _TLS_LOCK:
+        return _context_for(sys.platform, tuple(os.environ.get(name) for name in _CA_ENV))
+
+
+def _tls_context() -> ssl.SSLContext:
+    return _tls_context_and_checked()[0]
+
+
+def _verification_error(url: str, error: BaseException) -> TLSVerificationError:
+    _, checked = _tls_context_and_checked()
+    return TLSVerificationError(
+        f"TLS certificate verification failed for {url} ({error}). Checked {checked}. "
+        "Set SSL_CERT_FILE to the path of a trusted PEM CA bundle, including your organisation's "
+        "root certificate if it inspects HTTPS."
+    )
 
 
 class _Plain(http.client.HTTPConnection):
@@ -194,7 +308,9 @@ class _Plain(http.client.HTTPConnection):
 
 class _Secure(http.client.HTTPSConnection):
     def connect(self) -> None:
-        self.sock = _TLS.wrap_socket(_connect(self.host, self.port, self.timeout), server_hostname=self.host)
+        self.sock = self._context.wrap_socket(
+            _connect(self.host, self.port, self.timeout), server_hostname=self.host
+        )
 
 
 class _Request(urllib.request.Request):
@@ -218,7 +334,7 @@ class _Http(urllib.request.HTTPHandler):
 class _Https(urllib.request.HTTPSHandler):
     def https_open(self, request: _Request) -> http.client.HTTPResponse:
         kind = http.client.HTTPSConnection if request.through_proxy else _Secure
-        return self.do_open(kind, request, context=_TLS)
+        return self.do_open(kind, request, context=_tls_context())
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -247,6 +363,9 @@ def urllib_transport(
             left = getattr(reply, "length", None)
             status, kept = reply.status, {k.lower(): v for k, v in reply.headers.items()}
     except (OSError, http.client.HTTPException, ValueError) as error:
+        reason = error.reason if isinstance(error, urllib.error.URLError) else error
+        if isinstance(reason, ssl.SSLCertVerificationError):
+            raise _verification_error(url, reason) from error
         raise FetchError(f"{method} {url} failed: {error or type(error).__name__}") from error
     if left and len(data) <= MAX_BODY_BYTES:
         raise FetchError(f"{method} {url} failed: the answer ended {left} bytes early")
@@ -286,6 +405,20 @@ def _next_hop(here: str, location: str) -> str:
     return target
 
 
+def _redact_errors(operation):
+    """Protect errors from transports, validators and cache reads, including chained exceptions."""
+
+    @wraps(operation)
+    def protected(self, *args, **kwargs):
+        try:
+            return operation(self, *args, **kwargs)
+        except Exception as error:
+            self._redact(error)
+            raise
+
+    return protected
+
+
 class Client:
     def __init__(
         self,
@@ -318,6 +451,20 @@ class Client:
     def __repr__(self) -> str:
         return f"Client(authenticated={self.authenticated})"
 
+    def _redact(self, error: Exception) -> None:
+        token = self.__token
+        if not token:
+            return
+        if token in str(error):
+            message = str(error).replace(token, "[redacted]")
+            if isinstance(error, (FetchError, OutOfTimeError, WriteRefusedError)):
+                error.args = (message,)
+            else:
+                raise FetchError(message) from None
+        # A lower-level exception can echo a credential even when the wrapper doesn't.
+        error.__cause__ = None
+        error.__suppress_context__ = True
+
     @property
     def authenticated(self) -> bool:
         return self.__token is not None
@@ -332,11 +479,12 @@ class Client:
         Nothing is sent after it, and a request that is still open then is given up.
         """
         bounded = copy.copy(self)
-        bounded._stop = moment
+        bounded._stop = moment if self._stop is None else min(self._stop, moment)
         return bounded
 
     # Reading
 
+    @_redact_errors
     def get(
         self,
         url: str,
@@ -347,6 +495,8 @@ class Client:
     ) -> Response:
         """GET a URL. Within ``max_age`` seconds the cache answers; after that it is revalidated."""
         key = f"GET {accept or ''} {url}"
+        if self.__token and self.__token in key:
+            raise FetchError("the request URL or Accept header contains the token")
         cached = self._read_cache(key)
         if cached and max_age > 0 and self._age(cached) < max_age:
             # Somebody who accepts "not found" may have left it there.
@@ -360,11 +510,12 @@ class Client:
         raw = self._send("GET", url, headers, None)
         if raw.status == 304 and cached:
             with self._lock:
-                held = self._cache.confirm(key, cached, self.now)
+                validators = {k.lower(): v for k, v in raw.headers.items() if k.lower() in _KEPT_HEADERS}
+                held = self._cache.confirm(key, cached, self.now, headers=validators)
             _expect(url, held, ok)
             return Response(url, held.status, held.headers, held.body, held.fetched_at, True)
         _expect(url, raw, ok)
-        return self._store(key, url, raw)
+        return self._store(key, url, raw, cached)
 
     def pages(self, url: str, *, limit: int | None = None, **options: Any) -> Iterator[Response]:
         """Follow ``Link: rel="next"``. Each page is cached, so an interrupted walk resumes."""
@@ -380,6 +531,7 @@ class Client:
         with ThreadPoolExecutor(max_workers=workers) as pool:
             return list(pool.map(lambda url: self.get(url, **options), urls))
 
+    @_redact_errors
     def graphql(
         self,
         query: str,
@@ -403,10 +555,11 @@ class Client:
             errors = [e for e in errors if e.get("type") != "NOT_FOUND"]
         if errors:
             raise FetchError(f"GraphQL errors: {errors[0].get('message', errors[0])}")
-        return self._store(key, GRAPHQL_URL, raw)
+        return self._store(key, GRAPHQL_URL, raw, cached)
 
     # Sending
 
+    @_redact_errors
     def _send(self, method: str, url: str, headers: Mapping[str, str], body: bytes | None) -> RawResponse:
         assert_read_only(method, url, body)
         hop = url
@@ -432,9 +585,17 @@ class Client:
                     raw = self._transport(
                         method, url, self._headers_for(url, headers), body, self._time_left()
                     )
-            except OutOfTimeError:
+            except (OutOfTimeError, TLSVerificationError):
                 raise
-            except FetchError:
+            except ssl.SSLCertVerificationError as error:
+                raise _verification_error(url, error) from error
+            except urllib.error.URLError as error:
+                if isinstance(error.reason, ssl.SSLCertVerificationError):
+                    raise _verification_error(url, error.reason) from error
+                raise FetchError(f"{method} {url} failed: {error}") from error
+            except FetchError as error:
+                if isinstance(error.__cause__, ssl.SSLCertVerificationError):
+                    raise _verification_error(url, error.__cause__) from error
                 self._time_left()  # what the end of the time cut off is no page that failed
                 if last:
                     raise
@@ -442,9 +603,9 @@ class Client:
                 continue
             with self._lock:
                 self._sent[0] += 1
+            self._refuse_repeated_token(raw)
             self._note_quota(url, raw)
             self._time_left()
-            self._refuse_repeated_token(raw)
             wait = self._retry_wait(raw, attempt)
             if wait is None:
                 return raw
@@ -567,8 +728,9 @@ class Client:
         with self._lock:
             self._cache.put(key, response)
 
-    def _store(self, key: str, url: str, raw: RawResponse) -> Response:
-        kept = {k: v for k, v in raw.headers.items() if k in _KEPT_HEADERS}
+    def _store(self, key: str, url: str, raw: RawResponse, previous: CachedResponse | None) -> Response:
+        kept = {k.lower(): v for k, v in raw.headers.items() if k.lower() in _KEPT_HEADERS}
         cached = CachedResponse(raw.status, kept, raw.body, self.now)
         self._write_cache(key, cached)
-        return Response(url, raw.status, kept, raw.body, cached.fetched_at, False)
+        changed = previous is None or previous.body_sha256 != cached.body_sha256
+        return Response(url, raw.status, kept, raw.body, cached.fetched_at, False, changed)

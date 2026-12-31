@@ -250,3 +250,8 @@ def _source(store: EvidenceStore, page: RawPage, dated_from: str) -> int:
 
 def archived_years() -> range:
     return range(FIRST_YEAR, LAST_ARCHIVED_YEAR + 1)
+
+
+def modern_years() -> range:
+    """Years available directly from Google's JSON archive."""
+    return range(FIRST_API_YEAR, LAST_ARCHIVED_YEAR + 1)

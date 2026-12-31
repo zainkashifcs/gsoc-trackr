@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
@@ -59,8 +60,20 @@ class Topics:
 
     def __init__(self, candidates: Iterable[Candidate]) -> None:
         candidates = tuple(candidates)
-        self._corpus = Corpus((p.text for c in candidates for p in c.projects), stems=True)
-        self._projects = {c.org: [(p, self._corpus.vector(p.text)) for p in c.projects] for c in candidates}
+        self._corpus = Corpus((), stems=True)
+        tokenized: dict[str, list[tuple[PastProject, Counter[str]]]] = {}
+        for c in candidates:
+            items = []
+            for p in c.projects:
+                counts = Counter(self._corpus._words(p.text))
+                self._corpus._seen.update(counts.keys())
+                self._corpus._size += 1
+                items.append((p, counts))
+            tokenized[c.org] = items
+        self._projects = {
+            org: [(p, self._corpus.vector_from_counts(counts)) for p, counts in items]
+            for org, items in tokenized.items()
+        }
         self._own = {c.org: self._corpus.vector(c.description) for c in candidates}
 
     def near(self, interests: str) -> dict[str, tuple[float, tuple[PastProject, ...]]]:

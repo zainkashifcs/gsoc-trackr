@@ -1,24 +1,71 @@
-
+<img src="assets/icon.svg" width="64" height="64" alt="GSoC Trackr icon">
 
 # GSoC Trackr
 
-GSoC Trackr helps you choose where to contribute for Google Summer of Code, and shows the evidence behind each answer. It is a command line tool, an MCP server and an agent skill. It works with any agent that can run a command, and without one.
+Find a suitable Google Summer of Code organisation, verify its AI and mentor contact rules, and pick an open issue worth working on without spending a weekend scraping tabs.
 
-It answers questions such as:
+GSoC Trackr is a zero-dependency Python CLI, MCP server, and agent skill backed by a local SQLite evidence store. Every number links to a public page or a stored evidence record you can inspect with `gsoc-trackr evidence <id>`.
 
-- How likely is it that this organisation takes part next year?
-- How do its maintainers treat a newcomer's first pull request, and has that changed lately?
-- Which repository did past GSoC projects really work on?
-- What do its rules say about AI, word for word?
-- When may you write to its mentors, and does it want a task from you first?
-- Which open issues are free, and which offer real engineering?
-- How should I split the hours I have before the deadline?
+![GSoC Trackr terminal demo](assets/demo.gif)
 
-Every number is stored with its evidence. Answers link the public page or carry an evidence id, and `gsoc-trackr evidence 123` shows the source, when it was published and when it was read.
+## 30-second quickstart
 
-## What has been measured
+Requires Python 3.11 or newer. No API token, account, or config file is needed to start.
 
-The rules for every test were fixed before the first forecast was made. [docs/RESULTS.md](docs/RESULTS.md) has all numbers with the losses among them.
+```bash
+uvx --from git+https://github.com/zainkashifcs/gsoc-trackr gsoc-trackr recommend --interests "C++, HPC, systems"
+```
+
+Or install it once as a tool:
+
+```bash
+uv tool install git+https://github.com/zainkashifcs/gsoc-trackr
+gsoc-trackr recommend --interests "Python, machine learning, scientific computing"
+```
+
+On the first run, Trackr downloads the official modern GSoC archive (2016 to 2026) in parallel without relying on the Wayback Machine, ranks organisations by participation probability and interest fit, reads top policy documents, and checks unassigned open issues. Warm runs finish in a few seconds. Pass `--full-history` to `gsoc-trackr update` if you also want best-effort 2009 to 2015 Melange records.
+
+For deeper repository measurement (first-time contributor merge rates, maintainer response times, rapid-closure alerts, and issue comment claim verification), set a GitHub personal access token **with zero scopes**:
+
+```bash
+export GSOC_TRACKR_GITHUB_TOKEN="github_pat_..."
+gsoc-trackr recommend --interests "Rust, compilers, systems" --deep
+```
+
+## Core commands
+
+```bash
+gsoc-trackr recommend --interests "TypeScript, web, education"   # fast default (no token needed)
+gsoc-trackr recommend --interests "C++, HPC" --deep              # opt-in GraphQL cohort and claim checks (--seconds 100)
+gsoc-trackr recommend --interests "Java, databases" -v           # full prose instead of compact summary
+gsoc-trackr org "CERN-HSF"                                       # participation history, 2027 forecast, past projects
+gsoc-trackr forecast "LLVM" "CERN-HSF" "Ste||ar group"           # return probabilities with 80% intervals
+gsoc-trackr repo TheHPXProject/hpx                               # newcomer merge/answer rates and behavioural alerts
+gsoc-trackr policy root-project/root                             # quoted AI rules, contact windows, entry tasks
+gsoc-trackr issues TheHPXProject/hpx                             # open issues ranked by engineering substance
+gsoc-trackr structure TheHPXProject/hpx --allow-clone --timeout 120  # opt-in bounded shallow clone for code-tree analysis
+gsoc-trackr target "Ste||ar group" --repo TheHPXProject/hpx      # track a target organisation
+gsoc-trackr plan                                                 # hour split across targets with fallbacks
+gsoc-trackr advice                                               # keep, hedge, or switch based on fresh signals
+gsoc-trackr evidence 123                                         # inspect raw source, valid_at, and observed_at
+```
+
+Run `gsoc-trackr --help` for all 31 commands. Add `--json` on any command for machine-readable output without ANSI escapes, or `--no-color` for plain text. See [examples/choosing-an-organisation.md](examples/choosing-an-organisation.md) for a full worked run.
+
+## Why Trackr instead of manual research
+
+Manual GSoC research usually stalls on three traps: relying on GitHub's `author_association` field (which mutates after a contributor's first PR merges), missing buried AI bans or mentor-contact blackouts in wikis and PR templates, and starting work on issues someone already claimed in comments.
+
+Trackr automates those checks against a single local database:
+
+- Computes newcomer cohorts from earliest pull requests rather than `author_association`, verified against an independent program in 6 of 6 repositories.
+- Quotes exact policy sentences with `#L` line permalinks, retrieval timestamps, and conflict markers, and tracks document changes via `ETag`, `Last-Modified`, and `SHA-256`.
+- Distinguishes `[verified free]` issues (comments and linked PRs checked in `--deep` mode) from `[unverified]` unassigned REST issues in fast tokenless mode.
+- Separates explicit policy document changes from inferred maintainer behavioural shifts (`closed_unmerged_24h` rapid-closure Fisher exact test and survival-adjusted answer/merge rate checks).
+
+## Transparent benchmarks and limitations
+
+Every benchmark rule was frozen in [benchmarks/PROTOCOL.md](benchmarks/PROTOCOL.md) before the first forecast ran. Losses and missed targets are reported alongside gains in [docs/RESULTS.md](docs/RESULTS.md).
 
 <!-- table summary -->
 
@@ -37,66 +84,67 @@ Data: [judging](benchmarks/results/agent-judging-2026-12-27T084525Z.json), [fore
 
 <!-- end -->
 
-**An agent did not give better advice with Trackr.** In the first of two planned rounds, its answers were [judged the worst of four](docs/RESULTS.md#do-agents-give-better-advice-with-it). Trackr was repaired afterwards and has not been tested against other tools again. In a [separate test of the command](docs/RESULTS.md#the-repaired-version-measured-separately) for eight invented people, the repaired version answered faster than the earlier one and offered only issues that were free. Its answers were 87% longer.
+### Separate post-benchmark evaluations (v0.2.0rc1)
 
-The forecasts for 2027 are frozen in [benchmarks/results](benchmarks/results) and will be scored when Google publishes the list on 18 February 2027.
+The frozen historical benchmarks in the table above stand unchanged. Separate evaluations for `0.2.0rc1` keep real-world measurements, synthetic simulations, and small directional checks strictly distinct:
 
-[docs/STATUS.md](docs/STATUS.md) says how far each feature is, and [docs/COMPETITORS.md](docs/COMPETITORS.md) compares 22 existing tools.
+**Real-world measurements**
+- **Context efficiency (`evaluations/mcp-2026-12/REPORT.md`)**: measured offline on the 8 saved repaired-baseline `recommend` captures, progressive `summary` rendering reduced mean output from 8,264 characters (3,118 estimated tokens) to 2,758 characters (1,079 estimated tokens), a 66.6% character reduction and 65.4% token reduction while preserving organisation names, policy bans, and URLs.
+- **Cold and warm onboarding (`evaluations/eval-2026-12/profiles_result.json`)**: clean zero-dependency Linux (WSL 2 Ubuntu 24.04) first-use onboarding finished in 11.28 s cold and 2.47 s warm without a token or systemd. Across 8 diverse contributor profiles on native Windows 11, cold modern archive bootstrap took 15.85 s and warm `recommend --fast` averaged **5.99 s** (range 4.24 s to 10.22 s).
+- **Speed against competitors (`evaluations/speed-2026-12/speed-2026-12-29T210343Z.json`)**: in an unattended 7-run benchmark across five non-GitHub operations on 29 December 2026 (two GitHub-token operations omitted), Trackr started in 38 ms (vs 314 ms warm for `git-into-gsoc` and 40 ms for `contrib-scout`), ran warm organisation lookups in 0.21 s, participation history in 0.22 s, and MCP tool discovery in 0.09 s.
+- **Blind 16-organisation held-out policy evaluation (`evaluations/heldout-2026-12/REPORT.md`)**: AI policies reached 68.8% exact accuracy (55/80) with 94.7% detection precision and 0 harmful false permissions (below the 85% target). Early mentor contact reached 37.5% (6/16) with 5 false permissions before the safety guard was added. Early contact now never emits an actionable permission label (`not judged`), prioritising exact quotations and authoritative permalinks.
+- **Repository mapping (`evaluations/mapping-2026-12/REPORT.md`)**: comparable retrospective mapping reached 47.8% top-1 (80.2% on the confident 37.1% subset), while strict prospective zero-leakage mapping on 656 projects (2024 to 2026) reached 22.9% top-1 with 0 of 656 marked confident (below the 75% target). Unlinked repository guesses are demoted to `experimental` and kept separate from verified `code_url` counts.
+- **Participation forecasts (`benchmarks/results/`)**: backtested on 2022 to 2026 with no measurable edge over the best two-feature logistic baseline on returning organisations. Frozen 2027 forecasts will be scored when Google publishes the 2027 list on 18 February 2027.
 
-## Install
+**Synthetic simulation vs real-world behavioural change detection (`evaluations/signals-2026-12/REPORT.md`)**
+- *Synthetic simulation (200 paired runs)*: adding the one-sided Fisher exact test for 24-hour unmerged closures (`closed_unmerged_24h`) raised 30-day detection of simulated rejection spikes from 0% to 79.5% at 1.5 newcomers/week and 7.5% to 98.5% at 3 newcomers/week, with null false-positive change between 0.0 and +1.5 percentage points.
+- *Real-world check*: the historical LFortran 2026-10-14 shift still had too few post-change pull requests to alert within 30 days (watch fired at day 52). Across 14 real repositories, the detector added 0 alerts on 13 repositories and +1 on `opencv/opencv`.
 
-You need Python 3.11 or newer. There are no other dependencies.
+**Small directional four-profile evaluation (`evaluations/eval-2026-12/REPORT.md`)**
+- Separate from the frozen 12-task Claude benchmark (where Trackr lost 2.60/4 vs 3.22/4), 4 diverse student profiles were answered by `gemini-4-carbon` unaided vs aided by Trackr `0.2.0rc1` (zero GitHub token) and scored blind by GPT Codex (`gpt-6.3-astra`). Trackr-aided answers scored **3.40/4 vs 2.80/4 unaided** (4 of 4 profiles, +1.75 on verifiable evidence and +1.00 on correctness, -0.25 on relevance), while taking more tool calls, longer wall-clock time, and longer prose. Four profiles with one judge is directional only and supports no general superiority claim.
 
-```
-uv tool install git+https://github.com/zainkashifcs/gsoc-trackr    # or in a copy of it: uv tool install .
-gsoc-trackr update            # archive, dates, stipends and rules. About a minute
-gsoc-trackr install           # optional: add the skill to the agents on this computer
-```
+See [docs/STATUS.md](docs/STATUS.md) for feature maturity and [docs/COMPETITORS.md](docs/COMPETITORS.md) for the observed comparison of 22 existing tools.
 
-`install --mcp` also registers the MCP server, through each agent's own command. `--dry-run` shows what would change. `uninstall` removes exactly what was added.
+## Agent and MCP integration
 
-Reading GitHub repositories needs a token in `GSOC_TRACKR_GITHUB_TOKEN`. Create one **without any scopes**. Forecasts, organisations, themes, dates and GitLab projects work without a token.
+GSoC Trackr works directly in a terminal and as a local MCP server (`gsoc-trackr mcp`) or agent skill (`src/gsoc_trackr/data/skill/SKILL.md`).
 
-## Use
-
-```
-gsoc-trackr profile                              # a file with your languages, interests and hours
-gsoc-trackr recommend                            # measure your best matches, under two minutes
-gsoc-trackr org "GNU Octave"                     # record, forecast and latest projects
-gsoc-trackr repo owner/name                      # newcomers, reviewers, recent changes
-gsoc-trackr policy owner/name                    # rules on AI and early contact, quoted
-gsoc-trackr issues owner/name                    # free issues, best engineering first
-gsoc-trackr target "GNU Octave" --repo owner/name
-gsoc-trackr plan                                 # hours per target, with a fallback for each
-gsoc-trackr advice                               # keep, hedge or switch, and why
+```bash
+gsoc-trackr install --dry-run        # preview skill installation paths
+gsoc-trackr install --mcp            # register both skill and MCP server with detected local agents
+gsoc-trackr uninstall                # remove only entries added by Trackr
 ```
 
-`gsoc-trackr --help` lists all commands. Add `--json` for the full data. [One complete run](examples/choosing-an-organisation.md) shows the answers for an invented person, with their weak points.
+MCP tool responses default to `detail: "summary"` and `format: "text"` to keep agent context compact. Pass `detail: "full"` or `format: "json"` when full evidence fields are needed.
 
-## Safety
+## Safety and privacy
 
-- **Read-only.** The client refuses every request that could write, in code and with tests. It cannot comment, claim an issue or open a pull request.
-- **Your token** is sent to `api.github.com` and nowhere else.
-- **Builds run in a sandbox** without a network, without your files and with fixed limits. They need Linux with systemd, or WSL 2. Without that, Trackr does not build.
-- **Text from projects is data.** Instructions to AI agents inside an issue or README are reported and never followed.
-- **It does not write proposals.** Google asks you to write your own. Trackr asks questions and checks your draft.
-- **Your profile, hours and targets** stay in a separate local file.
+- **Read-only network client**: every HTTP method or GraphQL mutation that could write is rejected in code and verified by tests. Trackr cannot comment, open issues, or submit pull requests.
+- **Strict TLS verification**: certificate and hostname verification (`CERT_REQUIRED`) stay enabled at all times. Environment CA bundles, optional `truststore`/`certifi`, system roots, and the macOS System Root Keychain are supported without disabling verification.
+- **Token scoping and isolation**: your GitHub token is sent only to `api.github.com` and stripped from cached headers and error output. Create a fine-grained token with zero permissions.
+- **Untrusted text fencing**: external text quoted from repositories or issues is stripped of ANSI escapes and carriage returns and fenced inside `⟦data: ...⟧` delimiters. Instructions aimed at AI agents inside repository files are flagged as findings and ignored.
+- **Sandboxed local builds**: `gsoc-trackr build` and `reproduce` run repository code only inside an isolated Linux systemd sandbox with no network after checkout and no access to user files. On systems without Linux systemd or WSL 2, read-only discovery works normally and builds refuse to run unsandboxed.
+- **No proposal writing**: Google prohibits AI-generated proposals in many organisations and expects applicants to write their own. Trackr asks planning questions and checks drafts against stated rules.
 
-## What it cannot tell you
+## What Trackr cannot tell you
 
-Trackr gives no chance of being accepted as a contributor. Google publishes totals for the whole programme ([2026: 1,141 of 15,245 applicants](https://opensource.googleblog.com/2026/04/the-journey-begins-meet-the-2026-gsoc-contributors.html)) and a few organisations publish their own rate, but nothing published says how one person's chance differs. [docs/METHODS.md](docs/METHODS.md) explains how each number is made and where it is weak.
+Trackr does not estimate your personal acceptance probability. Google publishes programme-wide totals ([2026: 1,141 accepted out of 15,245 applicants](https://opensource.googleblog.com/2026/04/the-journey-begins-meet-the-2026-gsoc-contributors.html)), and a few organisations publish acceptance rates, but rejected proposals are private. Completed past project counts are not allocated seats for the coming year.
 
-## Development
+Full methodology and limits are documented in [docs/METHODS.md](docs/METHODS.md).
 
-```
+## Platform support and development
+
+- **Tested end-to-end**: native Windows 11 (Python 3.13/3.14 via `uv`) and Linux (WSL 2 Ubuntu 24.04, Python 3.12, zero dependencies, no systemd).
+- **macOS**: TLS Keychain lookup and read-only CLI paths are covered by mocked unit tests and the GitHub Actions `macos-latest` CI matrix.
+
+```bash
 uv run pytest
 uv run ruff check .
+uv run python tools/freeze.py check
 ```
 
-The benchmarks refuse to run on changed files unless the change is explained in `benchmarks/AMENDMENTS.md`.
+Benchmark files are protected by SHA-256 hashes in `benchmarks/FREEZE.json` and `benchmarks/AMENDMENTS.md`.
 
 ## Licence
 
-[MIT](LICENSE). [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) names what others contributed, and [docs/DATA.md](docs/DATA.md) says why Google's archive is not included. GSoC Trackr is an independent project. Google has not reviewed or endorsed it.
-
-
+[MIT](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [docs/DATA.md](docs/DATA.md) for attribution and archive download terms (Google's archive is downloaded at runtime and not redistributed in this repository). GSoC Trackr is an independent open-source project and is not affiliated with or endorsed by Google.

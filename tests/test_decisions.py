@@ -296,7 +296,7 @@ def checkout(tmp_path, monkeypatch):
 
 
 def test_structure_is_stored_and_the_checkout_removed(trackr, checkout):
-    found = engineering.structure(trackr, "ice/compiler")
+    found = engineering.structure(trackr, "ice/compiler", allow_clone=True)
     assert found["prerequisites"]["build_systems"] == [["CMake", "CMakeLists.txt"]]
     assert found["source"].endswith(found["commit"])
     assert not checkout.exists()
@@ -314,7 +314,7 @@ def test_a_failed_clone_is_a_message_not_a_crash(trackr, monkeypatch):
 
     monkeypatch.setattr(engineering, "checkout", refuse)
     with pytest.raises(TrackrError, match="ice/compiler was not read: Less than 4 GB"):
-        engineering.structure(trackr, "ice/compiler")
+        engineering.structure(trackr, "ice/compiler", allow_clone=True)
 
 
 class FakeBox:

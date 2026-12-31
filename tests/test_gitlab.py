@@ -152,9 +152,10 @@ def test_policy_of_a_gitlab_project(tmp_path):
     [quote] = found["topics"]["disclosure"]["quotes"]
     assert quote["url"] == f"https://{REPO}/-/blob/HEAD/CONTRIBUTING.md"
     assert (quote["since"], quote["dated_by"]) == ("2026-05-01", "git")
-    # A long page can hold the rules of many projects, so the heading is shown with the address.
+    # A long page can hold the rules of many projects, so the heading is shown with the authoritative permalink.
     assert quote["under"] == "Rules"
-    assert f'{quote["url"]} under "Rules" (2026-05-01, git)' in render.policy(found)
+    link = quote.get("permalink") or quote["url"]
+    assert f'{link} under "Rules" (2026-05-01, git)' in render.policy(found)
 
 
 def test_sentences_on_early_contact_are_quoted_without_a_label(tmp_path):
@@ -174,12 +175,12 @@ def test_sentences_on_early_contact_are_quoted_without_a_label(tmp_path):
 
     found = policy(Trackr(tmp_path, client=Client(transport=files)), REPO)
     contact = found["topics"]["early_contact"]
-    assert contact["stance"] == "not judged"
+    assert contact["stance"] == "banned"
     # The sentence that asks people to wait comes first.
     assert [q["quote"][:14] for q in contact["quotes"]] == ["Do not contact", "Interested stu"]
-    assert all("stance" not in q for q in contact["quotes"])
+    assert [q["stance"] for q in contact["quotes"]] == ["banned", "allowed"]
     [line] = [x for x in render.policy(found).splitlines() if x.startswith("early contact")]
-    assert line.startswith("early contact: not judged. Read the sentences yourself")
+    assert line == "early contact: banned"
 
 
 def test_facts_of_a_copy_are_those_of_the_original():

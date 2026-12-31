@@ -6,7 +6,9 @@ import math
 import re
 from collections import Counter
 from collections.abc import Iterable, Mapping
+from functools import lru_cache
 
+_RAW_TOKEN = re.compile(r"[A-Za-z0-9+#]+")
 _WORD = re.compile(r"[a-z][a-z0-9+#]*|\d+[a-z]+")
 _CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 _PLURAL_ES = re.compile(r"(?:ss|sh|ch|x|zz)es$")
@@ -165,14 +167,21 @@ def clip(text: str, most: int) -> str:
 def words(text: str) -> list[str]:
     """Lower-case words. ``CamelCase`` and ``snake_case`` names give their parts and the whole."""
     found = []
-    for raw in re.findall(r"[A-Za-z0-9+#]+", text):
-        parts = _CAMEL.sub(" ", raw).lower().split()
-        found += _WORD.findall(raw.lower())
-        if len(parts) > 1:
-            found += [w for part in parts for w in _WORD.findall(part)]
+    for raw in _RAW_TOKEN.findall(text):
+        low = raw.lower()
+        if raw.islower() and raw.isalpha():
+            if len(low) > 1 and low not in STOP:
+                found.append(low)
+            continue
+        found += _WORD.findall(low)
+        if not raw.islower() and not raw.isupper():
+            parts = _CAMEL.sub(" ", raw).lower().split()
+            if len(parts) > 1:
+                found += [w for part in parts for w in _WORD.findall(part)]
     return [w for w in found if w not in STOP and len(w) > 1]
 
 
+@lru_cache(maxsize=65536)
 def stem(word: str) -> str:
     """The part that forms of one word share: "compiler", "compiling" and "compilation" give "compil".
 
@@ -218,7 +227,10 @@ class Corpus:
         return math.log((1 + self._size) / (1 + self._seen[word])) + 1
 
     def vector(self, text: str) -> dict[str, float]:
-        weights = {w: (1 + math.log(n)) * self.idf(w) for w, n in Counter(self._words(text)).items()}
+        return self.vector_from_counts(Counter(self._words(text)))
+
+    def vector_from_counts(self, counts: Mapping[str, int]) -> dict[str, float]:
+        weights = {w: (1 + math.log(n)) * self.idf(w) for w, n in counts.items()}
         length = math.sqrt(sum(v * v for v in weights.values()))
         return {w: v / length for w, v in weights.items()} if length else {}
 

@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import json
 import random
+import runpy
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -11,6 +14,7 @@ from gsoc_trackr.net import Client
 from gsoc_trackr.net.client import RawResponse
 from gsoc_trackr.repo.facts import RepoFacts, fetch_repositories, repo_in_link, with_roots
 from gsoc_trackr.repo.mapping import Link, Mapper, Project, in_test_set, true_links
+from gsoc_trackr.services import subprojects
 from gsoc_trackr.text import Corpus, cosine, words
 
 
@@ -95,6 +99,78 @@ def test_a_project_never_sees_its_own_link(umbrella):
     others = umbrella._other_links(first.project)
     assert len(others) == 59
     assert first not in others
+
+
+@pytest.mark.parametrize("slug", ["libRaster", "pyRaster", "rust-raster", "go_raster", "ras_ter"])
+def test_discovery_from_an_umbrella_alias_and_explicit_clues(slug):
+    mapper = Mapper({}, {"org:elsewhere": [facts(f"maps/{slug}")]})
+    query = Project(
+        "q",
+        "org:new",
+        2025,
+        "Faster raster",
+        "Work on Team/Widget",
+        (),
+        website="https://github.com/Example/Engine",
+        ideas_url="https://github.com/abc/new-ideas",
+    )
+    found = {f.name.lower() for f in mapper.candidate_repos(query)}
+    assert {f"maps/{slug.lower()}", "team/widget", "example/engine", "abc/new-ideas"} <= found
+
+
+def test_calibration_is_held_out_and_tracks_missing_targets(umbrella):
+    model = umbrella.fit()
+    p = Project("q", "org:umb", 2025, "Editor", "text editor plugins", ())
+    with pytest.raises(ValueError, match="held out"):
+        model.calibrate(umbrella.links["org:umb"])
+    assert model.rank(p)[0].status == "experimental"
+    model.calibration = model.calibrate([Link(p, "other/absent")])
+    first = model.rank(p)[0]
+    assert first.confidence == pytest.approx(1 / 3)
+    assert first.status == "uncertain"
+    model.calibration = {i: 0.9 for i in range(5)}
+    assert model.rank(p)[0].status == "confident"
+    model.weights = tuple(0 for _ in model.weights)
+    assert model.rank(p)[0].status == "uncertain"  # tied
+    solo = Mapper({}, {"org:umb": [facts("only/one")]}, model.weights, model.calibration)
+    assert solo.rank(p)[0].status == "uncertain"  # conditional probability 1 is insufficient
+
+
+def test_temporal_fit_cannot_see_target_links_future_metadata_or_other_test_queries():
+    harness = runpy.run_path(str(Path(__file__).parents[1] / "evaluations/mapping-2026-12/eval_mapping.py"))
+    history = [
+        (Project(str(i), "org:a", 2023, name, "", ()), f"old/{name}")
+        for i, name in enumerate(("router", "editor", "router"))
+    ]
+    query = Project("q", "org:a", 2024, "Improve routing", "", ())
+    future = Project("later", "org:a", 2025, "Some work", "", ())
+    train = harness["temporal_model"]
+    original = train(history, {}, 2024)
+    poisoned = train(
+        [*history, (query, "new/secret"), (future, "new/future")],
+        {("org:a", 2024): ("https://github.com/new/secret", None)},
+        2024,
+    )
+    assert original.weights == poisoned.weights
+    assert original.rank(query) == poisoned.rank(query)
+    assert {g.repo for g in poisoned.rank(query)} == {"old/editor", "old/router"}
+    assert all(not f.stars and not f.description for f in poisoned.candidate_repos(query))
+
+
+def test_unlinked_projects_do_not_contribute_to_verified_counts(monkeypatch):
+    card = SimpleNamespace(id="example", name="Example", website=None, ideas_url=None)
+    project = SimpleNamespace(
+        id="q", title="Example/Editor", summary="", tags=(), evidence=10, year=2026, code_url=None
+    )
+    monkeypatch.setattr(subprojects, "find", lambda *_: card)
+    monkeypatch.setattr(subprojects, "archive_page", lambda _: None)
+    monkeypatch.setattr(subprojects, "linked_repositories", lambda *_: {"repositories": [], "linked": 0})
+    monkeypatch.setattr(subprojects, "past_projects", lambda *_: [project])
+    result = subprojects.subprojects(None, "example")
+    assert result["experimental"] and "uncertain" in result["note"]
+    assert result["unlinked"][0]["status"] == "experimental"
+    assert result["unlinked"][0]["candidates"][0]["repo"] == "example/editor"
+    assert result["linked"] == result["total"] == 0
 
 
 def test_split_is_about_a_quarter():

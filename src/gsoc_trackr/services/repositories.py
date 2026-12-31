@@ -19,9 +19,9 @@ from gsoc_trackr.repo.model import PullRequest
 from gsoc_trackr.repo.names import elsewhere, repo_subject, split_name
 from gsoc_trackr.repo.newcomers import NewcomerReport, as_merged, newcomer_report, put_in_by_hand
 from gsoc_trackr.repo.opportunities import BEGINNER_WEIGHTS, DEFAULT_WEIGHTS, points, rank
-from gsoc_trackr.repo.policy import NOT_JUDGED, QUOTED_ONLY, TOPICS, settle
+from gsoc_trackr.repo.policy import NOT_JUDGED, TOPICS, conflicting_evidence, settle
 from gsoc_trackr.repo.policy_sources import METHOD as POLICY_METHOD
-from gsoc_trackr.repo.policy_sources import collect_policy, load_policy
+from gsoc_trackr.repo.policy_sources import collect_policy, load_policy, policy_evidence
 from gsoc_trackr.repo.signals import BASELINE_DAYS, RECENT_DAYS, Signal, compare
 from gsoc_trackr.repo.window import IN_FULL, collect_window
 from gsoc_trackr.services.belonging import Belonging, organisation_of, pages_about_gsoc
@@ -175,12 +175,21 @@ def _identity(trackr: Trackr, repo: str) -> tuple[str, str | None, str, int, lis
     return facts.name, facts.branch, f"https://github.com/{facts.name}/pulls", facts.open_pulls, [facts_id]
 
 
+_SIGNAL_NAMES = {
+    "answered": "newcomers answered",
+    "merged": "newcomers merged",
+    "closed_unmerged_24h": "newcomers rapid unmerged closures",
+}
+
+
 def changes(signals: Iterable[Signal]) -> list[dict[str, Any]]:
     """Alerts as plain rows. ``worse`` is what later decisions rest on, never the wording."""
     return [
         {
-            "what": f"newcomers {s.measure} {s.direction}",
-            "worse": s.direction == "fell",
+            "what": f"{_SIGNAL_NAMES.get(s.measure, f'newcomers {s.measure}')} {s.direction}",
+            "worse": (s.direction == "rose") if s.measure == "closed_unmerged_24h" else (s.direction == "fell"),
+            "severity": s.severity,
+            "kind": s.kind,
             "since": s.recent_from[:10],
             "seen": s.observed,
             "expected": round(s.expected, 1),
@@ -312,38 +321,73 @@ def policy(
     )
     if refresh or not fresh:
         home = behind.card.website if behind else None
-        collect_policy(trackr.client, trackr.store, repo, pages=pages, home=home)
+        collect_policy(
+            trackr.client, trackr.store, repo, pages=pages, home=home,
+            organisation=behind.card.name if behind else None, max_age=0,
+        )
     rows = _rules_before_reasons(load_policy(trackr.view, repo))
     readings = trackr.view.select("policy_read", repo_subject(repo))
-    order = ("banned", "restricted", "required", "allowed", "mentioned")
+    reading = readings[-1].value if readings else {}
+    order = ("banned", "restricted", "required", "recommended", "allowed", "optional", "uncertain", "mentioned")
     labels = settle(rows)
+    conflicts = conflicting_evidence(rows)
     topics = {}
+    organisation = behind.card.name if behind else None
     for topic in TOPICS:
         # Evidence is stored in the order of reading: the project's own files first, then newer threads before older.
         about = sorted((r for r in rows if r["topic"] == topic), key=lambda r: r["evidence"])
         chosen = _varied(sorted(about, key=lambda r: (order.index(r["stance"]), _is_fragment(r["quote"]))))
-        quotes = [
-            {"stance": r["stance"], "quote": r["quote"], "under": _heading(r["heading"]), "url": r["url"],
-             "since": r["since"][:10], "dated_by": r["dated_by"], "evidence": r["evidence"]}
-            for r in chosen[:4]
-        ]  # fmt: skip
+        quotes = [_policy_quote(r, organisation) for r in chosen[:4]]
         if topic == "early_contact":
-            quotes = [{**q, "window": _window(trackr, q["quote"])} for q in quotes]
-        topics[topic] = _unlabelled({"stance": labels[topic], "quotes": quotes}, topic)
+            quotes = [{**q, "window": _window(trackr, q["quote"], q["programme_year"])} for q in quotes]
+        disputed = conflicts.get(topic, [])
+        stance = labels[topic]
+        score = max((q["confidence"] for q in quotes if q["stance"] == stance), default=0.0)
+        if disputed:
+            score = min(score, 0.65) if score else 0.65
+        uncertainty = None
+        experimental = topic == "early_contact"
+        if experimental and stance in {"allowed", "optional", "recommended", "mentioned", "uncertain"}:
+            # Never emit actionable permission from experimental early-contact extraction.
+            stance = NOT_JUDGED
+            score = min(score, 0.5) if score else 0.0
+            uncertainty = (
+                "Experimental topic: do not treat as permission to contact mentors; "
+                "read the exact quotation and source link directly."
+            )
+        elif disputed:
+            uncertainty = "The quoted rules give different directions on this topic."
+        elif score < 0.8:
+            uncertainty = next((q["uncertainty"] for q in quotes if q["uncertainty"]), "No direct rule was found.")
+        topics[topic] = {
+            "stance": stance,
+            "experimental": experimental,
+            "quotes": quotes,
+            "confidence": "high" if score >= 0.8 else "medium" if score >= 0.6 else "low",
+            "confidence_score": score,
+            "uncertainty": uncertainty,
+            "conflicting_evidence": [_policy_quote(r, organisation) for r in disputed],
+        }
     return {
         "repository": repo,
         "organisation": behind and {"id": behind.card.id, "name": behind.card.name, "why": behind.why},
         "topics": topics,
         "text_aimed_at_ai_agents": [
-            {"quote": r["quote"], "url": r["url"], "hidden": r["hidden"], "evidence": r["evidence"]}
+            {**_policy_quote(r, organisation), "hidden": r["hidden"]}
             for r in rows
             if r["topic"] == "agent_trap"
         ],
-        "pages_read": readings[-1].value["urls"] if readings else [],
-        "without_an_answer": readings[-1].value.get("silent", []) if readings else [],
+        "pages_read": reading.get("urls", []),
+        "without_an_answer": reading.get("silent", []),
+        "freshness": reading.get("freshness"),
+        "changed_urls": reading.get("changed_urls", []),
+        "unchanged_urls": reading.get("unchanged_urls", []),
+        "added_urls": reading.get("added_urls", []),
+        "removed_urls": reading.get("removed_urls", []),
+        "stale_urls": reading.get("stale_urls", []),
+        "explicit_policy_changes": reading.get("explicit_policy_changes", []),
         "programme_wide": programme_rules(trackr),
-        "note": "'Not stated' means these pages say nothing. It does not mean allowed. Labels are a reading aid: an"
-        " earlier version of this reader had 29 of 40 on AI use right. What counts is the quoted sentence on its page.",
+        "note": "'Not stated' means the reader found no rule on that topic in the documents it could read.",
     }
 
 
@@ -354,10 +398,11 @@ def _rules_before_reasons(rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]
     return [r for r in rows if (r["topic"], r["url"]) not in settled or not _REASONS.search(r["heading"])]
 
 
-def _window(trackr: Trackr, quote: str) -> dict[str, str | None] | None:
+def _window(trackr: Trackr, quote: str, programme_year: int | None = None) -> dict[str, str | None] | None:
     """The first and the last day on which the organisation may be written to, if the sentence gives them."""
-    official = {m["at"][:10] for m in milestones(trackr.view, NEXT_YEAR)}
-    found = contact_window(quote, NEXT_YEAR, official)
+    year = programme_year or NEXT_YEAR
+    official = {m["at"][:10] for m in milestones(trackr.view, year)}
+    found = contact_window(quote, year, official, known_year=programme_year is not None)
     return found and {
         "from": found.start and found.start.isoformat(),
         "to": found.end and found.end.isoformat(),
@@ -374,12 +419,17 @@ def _heading(text: str) -> str:
     return re.sub(r"\[([^\]]*)\]\([^)]*\)|[\uf0c1¶*`]", r"\1", text).strip(" :#_")
 
 
-def _unlabelled(found: dict[str, Any], topic: str) -> dict[str, Any]:
-    """The sentences without a label, for a topic whose labels are too often wrong."""
-    if topic not in QUOTED_ONLY or not found["quotes"]:
-        return found
-    quotes = [{k: v for k, v in q.items() if k != "stance"} for q in found["quotes"]]
-    return {"stance": NOT_JUDGED, "quotes": quotes}
+def _policy_quote(row: Mapping[str, Any], organisation: str | None = None) -> dict[str, Any]:
+    keys = (
+        "stance", "quote", "url", "permalink", "retrieved_at", "repository", "programme_year",
+        "confidence", "uncertainty", "conflicts", "dated_by", "evidence",
+    )
+    return {
+        **{key: row[key] for key in keys},
+        "organisation": organisation or row["organisation"],
+        "under": _heading(row.get("heading", "")),
+        "since": row["since"][:10],
+    }
 
 
 def _varied(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -402,13 +452,7 @@ def programme_rules(trackr: Trackr) -> list[dict[str, Any]]:
     for r in rows:
         newest[r.value["url"]] = max(r.observed_at, newest.get(r.value["url"], ""))
     return [
-        {
-            "topic": r.value["topic"],
-            "stance": NOT_JUDGED if r.value["topic"] in QUOTED_ONLY else r.value["stance"],
-            "quote": r.quote,
-            "url": r.value["url"],
-            "evidence": r.id,
-        }
+        {"topic": r.value["topic"], **_policy_quote(policy_evidence(r))}
         for r in rows
         if r.observed_at == newest[r.value["url"]]
     ]

@@ -24,7 +24,7 @@ _DATES = tuple(
 )
 _REFUSED = re.compile(
     r"\b(?:avoid|refrain|do(?:es)? not|don['’]t|(?:must|should|may|will) not|can(?: |)not|can['’]t|no contact"
-    r"|not (?:allowed|permitted|appropriate|possible))\b",
+    r"|not (?:allowed|permitted|appropriate|possible))\b(?!\s+(?:hesitate|be afraid|be shy))",
     re.I,
 )
 _WAITS = re.compile(r"\b(?:wait|hold off|only|not)\b", re.I)
@@ -53,22 +53,27 @@ def _dates(sentence: str, year: int) -> Iterator[tuple[int, int, date, bool]]:
             yield m.start(), m.end(), day, bool(parts["year"])
 
 
-def contact_window(sentence: str, year: int, official: Collection[str]) -> Window | None:
+def contact_window(
+    sentence: str, year: int, official: Collection[str], *, known_year: bool = False
+) -> Window | None:
     """When the organisation may be written to, if the sentence gives dates for ``year``.
 
-    A date without a year may come from an old page. It counts if one date of the sentence is an official date of
-    ``year``, because Google moves its dates every year. The days given are part of the window.
+    A date without a year counts if the document names its programme year or one date matches the official schedule.
+    The days given are part of the window.
     """
     found = sorted(_dates(sentence, year))
     if not found or any(day.year != year for *_, day, _ in found):
         return None
-    if not all(written for *_, written in found) and not any(d.isoformat() in official for *_, d, _ in found):
+    if not known_year and not all(written for *_, written in found) and not any(
+        d.isoformat() in official for *_, d, _ in found
+    ):
         return None
     refused, start, end, last = bool(_REFUSED.search(sentence)), None, None, 0
     for begins, ends, day, _ in found:
         words = sentence[last:begins]
         last = ends
-        before, after = _BEFORE.search(words), _AFTER.search(words)
+        before = next(iter(reversed(list(_BEFORE.finditer(words)))), None)
+        after = next(iter(reversed(list(_AFTER.finditer(words)))), None)
         if before and after:  # the word next to the date decides
             before, after = (None, after) if after.start() > before.start() else (before, None)
         if before and (refused or _WAITS.search(words)):

@@ -1,0 +1,1744 @@
+{
+ "kind": "speed",
+ "at": "2026-12-29T21:03:43Z",
+ "commit": "7280b47f87850d39c3eba19b6337b99f8ba61812",
+ "uncommitted": [],
+ "protocol_sha256": "4a94fb488614e183a481d184407509f6fc49397e94641572ebd1ffa0261d2d2e",
+ "seconds": 162548.3,
+ "note": "Radar is the copy that the agent tasks use, commit 97ad668. The two operations that read GitHub need a token and are left out",
+ "result": {
+  "summary": {
+   "start-up": {
+    "cold": {
+     "A1": {
+      "median": 0.3205195260000018,
+      "low": 0.3033939380000028,
+      "high": 0.48730413599999967,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "Radar faster"
+     },
+     "A2": {
+      "median": 0.040488596999999515,
+      "low": 0.039709466999998,
+      "high": 0.04321800900000028,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "no clear difference"
+     },
+     "A3": {
+      "median": 0.037984105999999684,
+      "low": 0.03716277200000029,
+      "high": 0.06141122100000018,
+      "runs": 7,
+      "failed": 0
+     }
+    },
+    "warm": {
+     "A1": {
+      "median": 0.31408305500000466,
+      "low": 0.30587618200000044,
+      "high": 0.3508686680000004,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "Radar faster"
+     },
+     "A2": {
+      "median": 0.039826084999997846,
+      "low": 0.03903332000000059,
+      "high": 0.04809773499999892,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "no clear difference"
+     },
+     "A3": {
+      "median": 0.038472177000002716,
+      "low": 0.03780309400000448,
+      "high": 0.046957801000004906,
+      "runs": 7,
+      "failed": 0
+     }
+    }
+   },
+   "organisation lookup": {
+    "cold": {
+     "A1": {
+      "median": 2.8237837530000007,
+      "low": 1.822502176999997,
+      "high": 4.416435349000004,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "no clear difference"
+     },
+     "A3": {
+      "median": 1.7963990039999942,
+      "low": 1.7598669620000003,
+      "high": 1.8992960280000002,
+      "runs": 7,
+      "failed": 0
+     }
+    },
+    "warm": {
+     "A1": {
+      "median": 0.47583286200000074,
+      "low": 0.4407066509999993,
+      "high": 0.5385880599999986,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "Radar faster"
+     },
+     "A3": {
+      "median": 0.20694695799999963,
+      "low": 0.19843240699999853,
+      "high": 0.2191173449999999,
+      "runs": 7,
+      "failed": 0
+     }
+    }
+   },
+   "participation history": {
+    "cold": {
+     "A1": {
+      "median": 2.723771335000002,
+      "low": 1.8028950380000026,
+      "high": 4.418861645,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "no clear difference"
+     },
+     "A2": {
+      "median": 2.6903257050000002,
+      "low": 2.5136127270000017,
+      "high": 2.868551428,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "Radar faster"
+     },
+     "A3": {
+      "median": 1.9047331859999979,
+      "low": 1.776510536,
+      "high": 1.9576897090000003,
+      "runs": 7,
+      "failed": 0
+     }
+    },
+    "warm": {
+     "A1": {
+      "median": 0.5046729389999953,
+      "low": 0.4628251230000018,
+      "high": 0.5550975509999994,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "Radar faster"
+     },
+     "A2": {
+      "median": 2.5864083610000037,
+      "low": 2.500495430000001,
+      "high": 2.8590081130000016,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "Radar faster"
+     },
+     "A3": {
+      "median": 0.22262440100000447,
+      "low": 0.1966187779999995,
+      "high": 0.22973938299999475,
+      "runs": 7,
+      "failed": 0
+     }
+    }
+   },
+   "2027 estimate, all organisations": {
+    "cold": {
+     "A1": {
+      "median": 7.431685916999999,
+      "low": 7.070058212000001,
+      "high": 7.729631340000001,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "Radar faster"
+     },
+     "A3": {
+      "median": 1.9374189180000005,
+      "low": 1.8371202859999993,
+      "high": 2.1534037,
+      "runs": 7,
+      "failed": 0
+     }
+    },
+    "warm": {
+     "A1": {
+      "median": 0.8354964120000012,
+      "low": 0.7589373070000001,
+      "high": 0.8911284959999968,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "Radar faster"
+     },
+     "A3": {
+      "median": 0.22660169099999994,
+      "low": 0.20076499800000036,
+      "high": 0.261098531,
+      "runs": 7,
+      "failed": 0
+     }
+    }
+   },
+   "MCP start and tool list": {
+    "cold": {
+     "A1": {
+      "median": 1.1953737880000013,
+      "low": 1.1200363560000035,
+      "high": 1.3907696850000022,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "Radar faster"
+     },
+     "A3": {
+      "median": 0.09341163300000055,
+      "low": 0.08192743200000052,
+      "high": 0.11180967299999622,
+      "runs": 7,
+      "failed": 0
+     }
+    },
+    "warm": {
+     "A1": {
+      "median": 0.8127925349999998,
+      "low": 0.773255786,
+      "high": 1.1094085049999975,
+      "runs": 7,
+      "failed": 0,
+      "verdict": "Radar faster"
+     },
+     "A3": {
+      "median": 0.0870074970000001,
+      "low": 0.07484019099999983,
+      "high": 0.10168900299999706,
+      "runs": 7,
+      "failed": 0
+     }
+    }
+   },
+   "failures": []
+  },
+  "not_run": [
+   "issue search in one repository",
+   "newcomer pull requests, one repository"
+  ],
+  "rows": [
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 0,
+    "seconds": 0.48730413599999967,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 0,
+    "seconds": 0.31100547600000006,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 0,
+    "seconds": 0.03996812200000033,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 0,
+    "seconds": 0.03903332000000059,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 0,
+    "seconds": 0.03716277200000029,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 0,
+    "seconds": 0.03826739800000034,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 1,
+    "seconds": 0.30678678800000014,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 1,
+    "seconds": 0.30587618200000044,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 1,
+    "seconds": 0.040488596999999515,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 1,
+    "seconds": 0.03980923299999972,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 1,
+    "seconds": 0.03793590299999927,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 1,
+    "seconds": 0.03877719199999774,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 2,
+    "seconds": 0.3033939380000028,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 2,
+    "seconds": 0.3094766319999991,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 2,
+    "seconds": 0.039709466999998,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 2,
+    "seconds": 0.039826084999997846,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 2,
+    "seconds": 0.037984105999999684,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 2,
+    "seconds": 0.038472177000002716,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 3,
+    "seconds": 0.3897664350000021,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 3,
+    "seconds": 0.3508686680000004,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 3,
+    "seconds": 0.04309180500000309,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 3,
+    "seconds": 0.04809773499999892,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 3,
+    "seconds": 0.038866575000000125,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 3,
+    "seconds": 0.03822180699999933,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 4,
+    "seconds": 0.3205195260000018,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 4,
+    "seconds": 0.3146829220000029,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 4,
+    "seconds": 0.041092521999999576,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 4,
+    "seconds": 0.03906298900000138,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 4,
+    "seconds": 0.038989155000002995,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 4,
+    "seconds": 0.046957801000004906,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 5,
+    "seconds": 0.3503713019999992,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 5,
+    "seconds": 0.33582281599999675,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 5,
+    "seconds": 0.04321800900000028,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 5,
+    "seconds": 0.04203055800000044,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 5,
+    "seconds": 0.06141122100000018,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 5,
+    "seconds": 0.04191084299999659,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 6,
+    "seconds": 0.30707888100000247,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 6,
+    "seconds": 0.31408305500000466,
+    "exit": 0,
+    "bytes": 8956
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 6,
+    "seconds": 0.040473857000002056,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 6,
+    "seconds": 0.04117688999999558,
+    "exit": 0,
+    "bytes": 828
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 6,
+    "seconds": 0.03781354499999878,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "start-up",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 6,
+    "seconds": 0.03780309400000448,
+    "exit": 0,
+    "bytes": 2994
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 0,
+    "seconds": 4.416435349000004,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 0,
+    "seconds": 0.48044547499999624,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 0,
+    "seconds": 1.7963990039999942,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 0,
+    "seconds": 0.203332575999994,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 1,
+    "seconds": 1.822502176999997,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 1,
+    "seconds": 0.46767597400000227,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 1,
+    "seconds": 1.898220684,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 1,
+    "seconds": 0.2050871919999997,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 2,
+    "seconds": 4.111801461999999,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 2,
+    "seconds": 0.47583286200000074,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 2,
+    "seconds": 1.774499560999999,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 2,
+    "seconds": 0.20694695799999963,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 3,
+    "seconds": 2.742831633999998,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 3,
+    "seconds": 0.4536046210000002,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 3,
+    "seconds": 1.8338589029999994,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 3,
+    "seconds": 0.213568175999999,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 4,
+    "seconds": 2.3860492099999995,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 4,
+    "seconds": 0.48840654800000394,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 4,
+    "seconds": 1.8992960280000002,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 4,
+    "seconds": 0.2191173449999999,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 5,
+    "seconds": 4.1764257229999995,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 5,
+    "seconds": 0.5385880599999986,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 5,
+    "seconds": 1.7812032779999996,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 5,
+    "seconds": 0.19843240699999853,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 6,
+    "seconds": 2.8237837530000007,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 6,
+    "seconds": 0.4407066509999993,
+    "exit": 0,
+    "bytes": 3958
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 6,
+    "seconds": 1.7598669620000003,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "organisation lookup",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 6,
+    "seconds": 0.2134014139999998,
+    "exit": 0,
+    "bytes": 1471
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 0,
+    "seconds": 2.561859612000003,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 0,
+    "seconds": 0.4628251230000018,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 0,
+    "seconds": 2.6903257050000002,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 0,
+    "seconds": 2.628937723,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 0,
+    "seconds": 1.776510536,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 0,
+    "seconds": 0.1966187779999995,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 1,
+    "seconds": 4.418861645,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 1,
+    "seconds": 0.4973052000000031,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 1,
+    "seconds": 2.653893460999999,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 1,
+    "seconds": 2.500495430000001,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 1,
+    "seconds": 1.9576897090000003,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 1,
+    "seconds": 0.22036928800000055,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 2,
+    "seconds": 2.723771335000002,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 2,
+    "seconds": 0.48844520099999755,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 2,
+    "seconds": 2.7242272840000012,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 2,
+    "seconds": 2.5038753609999986,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 2,
+    "seconds": 1.8818542909999962,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 2,
+    "seconds": 0.22413800999999722,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 3,
+    "seconds": 1.8028950380000026,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 3,
+    "seconds": 0.5046729389999953,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 3,
+    "seconds": 2.868551428,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 3,
+    "seconds": 2.562045078999999,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 3,
+    "seconds": 1.9230173379999993,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 3,
+    "seconds": 0.22283871399999988,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 4,
+    "seconds": 3.574242028999997,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 4,
+    "seconds": 0.5550975509999994,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 4,
+    "seconds": 2.730030549000002,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 4,
+    "seconds": 2.8590081130000016,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 4,
+    "seconds": 1.9047331859999979,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 4,
+    "seconds": 0.22973938299999475,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 5,
+    "seconds": 3.161926349000005,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 5,
+    "seconds": 0.5309113809999957,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 5,
+    "seconds": 2.5136127270000017,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 5,
+    "seconds": 2.5864083610000037,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 5,
+    "seconds": 1.9264352160000016,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 5,
+    "seconds": 0.22262440100000447,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 6,
+    "seconds": 2.238238428999999,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 6,
+    "seconds": 0.533907296999999,
+    "exit": 0,
+    "bytes": 7411
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "cold",
+    "run": 6,
+    "seconds": 2.6032948969999996,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A2",
+    "cache": "warm",
+    "run": 6,
+    "seconds": 2.778395142999999,
+    "exit": 0,
+    "bytes": 413
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 6,
+    "seconds": 1.802570609,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "participation history",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 6,
+    "seconds": 0.20085909700000038,
+    "exit": 0,
+    "bytes": 3973
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 0,
+    "seconds": 7.431685916999999,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 0,
+    "seconds": 0.7589373070000001,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 0,
+    "seconds": 1.9669119580000007,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 0,
+    "seconds": 0.22660169099999994,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 1,
+    "seconds": 7.070058212000001,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 1,
+    "seconds": 0.8170266210000001,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 1,
+    "seconds": 1.8371202859999993,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 1,
+    "seconds": 0.22479282499999975,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 2,
+    "seconds": 7.7112223239999995,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 2,
+    "seconds": 0.8743225629999998,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 2,
+    "seconds": 1.8454278189999993,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 2,
+    "seconds": 0.20076499800000036,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 3,
+    "seconds": 7.729631340000001,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 3,
+    "seconds": 0.8354964120000012,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 3,
+    "seconds": 1.8526300680000007,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 3,
+    "seconds": 0.2058996620000002,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 4,
+    "seconds": 7.408782900999999,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 4,
+    "seconds": 0.8204101210000019,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 4,
+    "seconds": 1.9374189180000005,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 4,
+    "seconds": 0.22710498,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 5,
+    "seconds": 7.214609239,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 5,
+    "seconds": 0.8588492829999979,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 5,
+    "seconds": 2.0020422350000002,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 5,
+    "seconds": 0.23962282699999982,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 6,
+    "seconds": 7.574476000000001,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 6,
+    "seconds": 0.8911284959999968,
+    "exit": 0,
+    "bytes": 421758
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 6,
+    "seconds": 2.1534037,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "2027 estimate, all organisations",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 6,
+    "seconds": 0.261098531,
+    "exit": 0,
+    "bytes": 192332
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 0,
+    "seconds": 1.155301497,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 0,
+    "seconds": 0.7882978519999995,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 0,
+    "seconds": 0.09341163300000055,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 0,
+    "seconds": 0.0870074970000001,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 1,
+    "seconds": 1.1953737880000013,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 1,
+    "seconds": 0.8044510410000001,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 1,
+    "seconds": 0.08915695499999998,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 1,
+    "seconds": 0.08163273299999929,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 2,
+    "seconds": 1.1200363560000035,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 2,
+    "seconds": 0.8127925349999998,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 2,
+    "seconds": 0.08192743200000052,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 2,
+    "seconds": 0.08068862100000018,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 3,
+    "seconds": 1.1298724520000007,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 3,
+    "seconds": 0.773255786,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 3,
+    "seconds": 0.08648762300000357,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 3,
+    "seconds": 0.07484019099999983,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 4,
+    "seconds": 1.3556325189999967,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 4,
+    "seconds": 0.9310528960000042,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 4,
+    "seconds": 0.11180967299999622,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 4,
+    "seconds": 0.09324636899999916,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 5,
+    "seconds": 1.3798173400000024,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 5,
+    "seconds": 1.1094085049999975,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 5,
+    "seconds": 0.10195462299999747,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 5,
+    "seconds": 0.10168900299999706,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "cold",
+    "run": 6,
+    "seconds": 1.3907696850000022,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A1",
+    "cache": "warm",
+    "run": 6,
+    "seconds": 0.8735264009999995,
+    "exit": 0,
+    "bytes": 25019
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "cold",
+    "run": 6,
+    "seconds": 0.1004506379999981,
+    "exit": 0,
+    "bytes": 12996
+   },
+   {
+    "operation": "MCP start and tool list",
+    "arm": "A3",
+    "cache": "warm",
+    "run": 6,
+    "seconds": 0.09448996500000106,
+    "exit": 0,
+    "bytes": 12996
+   }
+  ]
+ }
+}

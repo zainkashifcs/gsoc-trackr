@@ -26,6 +26,9 @@ _SAFE = (
 )  # fmt: skip
 
 
+DEFAULT_TIMEOUT = 120.0
+
+
 class CheckoutError(RuntimeError):
     pass
 
@@ -45,7 +48,7 @@ def _environment() -> dict[str, str]:
     }
 
 
-def _git(*arguments: str, cwd: Path | None = None, timeout: float = 900) -> str:
+def _git(*arguments: str, cwd: Path | None = None, timeout: float = DEFAULT_TIMEOUT) -> str:
     try:
         done = subprocess.run(  # noqa: S603
             ["git", *_SAFE, *arguments],  # noqa: S607
@@ -54,13 +57,15 @@ def _git(*arguments: str, cwd: Path | None = None, timeout: float = 900) -> str:
     except FileNotFoundError:
         raise CheckoutError("git is not installed, or not on the PATH.") from None
     except subprocess.TimeoutExpired:
-        raise CheckoutError(f"git took longer than {timeout / 60:.0f} minutes.") from None
+        raise CheckoutError(
+            f"git timed out after {int(timeout)}s. Pass --timeout SECONDS to raise the limit."
+        ) from None
     if done.returncode != 0:
         raise CheckoutError(done.stderr.decode("utf-8", "replace").strip()[-600:])
     return done.stdout.decode("utf-8", "replace")
 
 
-def checkout(repo: str, folder: Path, *, months: int = 12) -> Path:
+def checkout(repo: str, folder: Path, *, months: int = 12, timeout: float = DEFAULT_TIMEOUT) -> Path:
     """Clone the default branch with a year of history. File contents come only for the newest commit."""
     url = f"{repo_url(repo)}.git"
     target = folder / repo_key(repo).replace("/", "__")
@@ -73,12 +78,12 @@ def checkout(repo: str, folder: Path, *, months: int = 12) -> Path:
     remove(partial)
     options = ["--filter=blob:none", "--single-branch", "--no-tags", "--quiet"]
     try:
-        _git("clone", *options, f"--shallow-since={months} months ago", url, str(partial))
+        _git("clone", *options, f"--shallow-since={months} months ago", url, str(partial), timeout=timeout)
     except CheckoutError:
         # A repository without a commit in that time refuses the shallow date.
         remove(partial)
         try:
-            _git("clone", *options, "--depth=1", url, str(partial))
+            _git("clone", *options, "--depth=1", url, str(partial), timeout=timeout)
         except CheckoutError:
             remove(partial)
             raise

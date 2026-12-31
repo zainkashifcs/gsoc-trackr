@@ -116,3 +116,34 @@ def test_replay_cannot_see_later_events():
     pulls = simulate(4, change_at=250)
     early = [p for p in pulls if p.created_at <= stamp(260)]
     assert compare(pulls, stamp(260)) == compare(early, stamp(260))
+
+
+def test_rapid_closure_watch_escalates_without_counting_immature_pulls():
+    def pull(i, day, closes=False):
+        closed = stamp(day + 0.1) if closes else None
+        return PullRequest(i, str(i), False, stamp(day), None, closed, False, "NONE", None, (), True)
+
+    past = [pull(i, 170) for i in range(20)]
+    recent = [pull(i, 190, i < 23) for i in range(20, 26)]
+    pulls = [*past, *recent, pull(26, 207.5, True)]
+    assert not compare(pulls, stamp(208))
+    (watch,) = compare(pulls, stamp(208), include_watch=True)
+    assert (watch.kind, watch.severity) == ("inferred_behavioural", "watch")
+    assert (watch.recent, watch.baseline, watch.baseline_events) == (6, 20, 0)
+    assert (watch.measure, watch.direction) == ("closed_unmerged_24h", "rose")
+    assert watch.chance == pytest.approx(20 / 2600)
+    assert 26 not in watch.pulls
+    warnings = replay(pulls, stamp(208), stamp(217), step_days=1, include_watch=True)
+    assert [s.severity for s in warnings] == ["watch", "alert"]
+    assert replay(pulls, stamp(208), stamp(217), step_days=1) == warnings[1:]
+
+
+def test_replay_requires_forward_progress():
+    with pytest.raises(ValueError, match="step_days"):
+        replay([], stamp(0), stamp(2), step_days=0)
+
+
+def test_watch_stream_preserves_default_alerts():
+    pulls = simulate(7, per_week=6, change_at=250)
+    stream = replay(pulls, stamp(210), stamp(320), include_watch=True)
+    assert [s for s in stream if s.severity == "alert"] == replay(pulls, stamp(210), stamp(320))

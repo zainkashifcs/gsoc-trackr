@@ -58,7 +58,17 @@ _ORG = Argument("name", str, "organisation id or any name it has used", required
 
 COMMANDS: tuple[Command, ...] = (
     Command(
-        "update", "Fetch the official archive, dates, stipends and rules", "organisations:update", "plain"
+        "update",
+        "Fetch the official archive, dates, stipends and rules",
+        "organisations:update",
+        "plain",
+        (
+            Argument(
+                "full_history",
+                bool,
+                "also fetch 2009-2015 Melange archive via Wayback Machine (optional; default is 2016-2026 official API)",
+            ),
+        ),
     ),
     Command(
         "forecast",
@@ -157,18 +167,40 @@ COMMANDS: tuple[Command, ...] = (
     ),
     Command(
         "match",
-        "Organisations ranked for your profile, with every part of the score",
+        "Organisations ranked for your profile or inline interests, with every part of the score",
         "matching:match_organisations",
         "render_strategy:match",
-        (_PROFILE, _LIMIT, _OFFSET),
+        (
+            _PROFILE,
+            Argument("interests", str, "topics or domains you care about, e.g. 'C++, HPC, systems'"),
+            Argument("languages", str, "comma-separated languages, e.g. 'python, c++' or 'rust:3, python:2'"),
+            Argument("experience", str, "open-source experience level", choices=LEVELS),
+            Argument("hours", float, "available hours per week in summer"),
+            Argument("hours_now", float, "available hours per week now"),
+            Argument("size", str, "preferred project size", choices=("any", "small", "medium", "large")),
+            Argument("country", str, "country for stipend lookup"),
+            Argument("uses_ai", str, "how you use AI tools", choices=("none", "helper", "writes_code")),
+            _LIMIT,
+            _OFFSET,
+        ),
     ),
     Command(
         "recommend",
-        "Measure your best matches and recommend up to three, with repository, rules and free issues",
+        "Recommend suitable GSoC organisations with evidence, policy rules, prerequisites and actionable next steps",
         "matching:recommend",
         "render_strategy:recommend",
         (
             _PROFILE,
+            Argument("interests", str, "topics or domains you care about, e.g. 'C++, HPC, systems'"),
+            Argument("languages", str, "comma-separated languages, e.g. 'python, c++' or 'rust:3, python:2'"),
+            Argument("experience", str, "open-source experience level", choices=LEVELS),
+            Argument("hours", float, "available hours per week in summer"),
+            Argument("hours_now", float, "available hours per week now"),
+            Argument("size", str, "preferred project size", choices=("any", "small", "medium", "large")),
+            Argument("country", str, "country for stipend lookup"),
+            Argument("uses_ai", str, "how you use AI tools", choices=("none", "helper", "writes_code")),
+            Argument("fast", bool, "fast mode (<15s): skip deep GraphQL newcomer cohorts and use lightweight public checks"),
+            Argument("deep", bool, "deep mode: full GitHub GraphQL newcomer cohort and thread verification (needs read-only token)"),
             _LIMIT,
             Argument("look_at", int, "how many matches to measure; default 5"),
             Argument("seconds", float, "answer after this long with what is measured by then; default 100"),
@@ -240,17 +272,27 @@ COMMANDS: tuple[Command, ...] = (
     ),
     Command(
         "structure",
-        "Parts, dependencies, tests and prerequisites of the code. Nothing is run",
+        "Parts, dependencies, tests and prerequisites of the code (opt-in --clone, bounded --timeout). Nothing is run",
         "engineering:structure",
         "render_strategy:structure",
-        (_REPO, Argument("refresh", bool, "read the newest commit again")),
+        (
+            _REPO,
+            Argument("allow_clone", bool, "opt in to shallow git cloning when not already cached"),
+            Argument("timeout", float, "clone timeout in seconds (default 120)"),
+            Argument("refresh", bool, "read the newest commit again"),
+        ),
     ),
     Command(
         "gaps",
-        "Work without a beginner label: disabled tests, untested busy parts, notes in active code",
+        "Work without a beginner label: disabled tests, untested busy parts, notes in active code (opt-in --clone)",
         "engineering:gaps",
         "render_strategy:gaps",
-        (_REPO, _LIMIT),
+        (
+            _REPO,
+            _LIMIT,
+            Argument("allow_clone", bool, "opt in to shallow git cloning when not already cached"),
+            Argument("timeout", float, "clone timeout in seconds (default 120)"),
+        ),
     ),
     Command(
         "feasibility",

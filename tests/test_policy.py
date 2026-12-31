@@ -153,7 +153,7 @@ def test_limits_on_degree_are_restrictions_not_bans(text):
         # Disclosure
         ("If you used AI, say so in the pull request.", {"disclosure": "required", "code": "mentioned"}),
         ("Any pull request with AI-generated code must be clearly marked.", {"disclosure": "required"}),
-        ("Disclosure of AI use is appreciated, while not required.", {"disclosure": "mentioned"}),
+        ("Disclosure of AI use is appreciated, while not required.", {"disclosure": "optional"}),
         ("[ ] I did not use AI for this pull request.", {"disclosure": "required", "code": "mentioned"}),
         ("Never write `None` when AI was used.", {"disclosure": "required", "code": "mentioned"}),
         ("Do not hide that AI wrote your code.", {"disclosure": "required", "code": "mentioned"}),

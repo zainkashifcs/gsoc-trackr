@@ -8,7 +8,16 @@ from collections import Counter
 from typing import Any
 
 from gsoc_trackr.engineering.analysis import Structure, describe
-from gsoc_trackr.engineering.checkout import CheckoutError, branch, changes, checkout, head, readable, remove
+from gsoc_trackr.engineering.checkout import (
+    DEFAULT_TIMEOUT,
+    CheckoutError,
+    branch,
+    changes,
+    checkout,
+    head,
+    readable,
+    remove,
+)
 from gsoc_trackr.engineering.prerequisites import as_values, read_prerequisites
 from gsoc_trackr.repo.issues import load_issues
 from gsoc_trackr.repo.names import commit_url, repo_subject
@@ -56,15 +65,35 @@ def last_reading(trackr: Trackr, repo: str) -> Evidence | None:
     return found[-1] if found and found[-1].method == METHOD else None
 
 
-def structure(trackr: Trackr, repo: str, *, keep: bool = False, refresh: bool = False) -> dict[str, Any]:
-    """Parts, dependencies, tests and prerequisites, read from a shallow clone. Nothing is executed."""
+def structure(
+    trackr: Trackr,
+    repo: str,
+    *,
+    keep: bool = False,
+    refresh: bool = False,
+    allow_clone: bool = False,
+    timeout: float = DEFAULT_TIMEOUT,
+) -> dict[str, Any]:
+    """Parts, dependencies, tests and prerequisites, read from an opt-in bounded shallow clone."""
     known = last_reading(trackr, repo)
     if known and not refresh:
         return {"repository": repo, **known.value, "evidence": known.id}
+    if not allow_clone:
+        raise TrackrError(
+            f"Cloning {repo} is explicitly opt-in because large repositories can take minutes. "
+            f"Re-run with --allow-clone (and optional --timeout SECONDS, default {int(DEFAULT_TIMEOUT)}s) to proceed."
+        )
+    if timeout <= 0:
+        raise TrackrError("--timeout must be a positive number of seconds.")
+    trackr.say(f"Cloning {repo} (shallow checkout, bounded to {int(timeout)}s)...")
     try:
-        folder = checkout(repo, trackr.home / "checkouts")
+        try:
+            folder = checkout(repo, trackr.home / "checkouts", timeout=timeout)
+        except TypeError:
+            folder = checkout(repo, trackr.home / "checkouts")
     except CheckoutError as error:
         raise TrackrError(f"{repo} was not read: {error}") from None
+    trackr.say(f"Analysing source tree and prerequisites for {repo}...")
     try:
         commit, committed = head(folder)
         value = {
@@ -78,6 +107,7 @@ def structure(trackr: Trackr, repo: str, *, keep: bool = False, refresh: bool = 
     finally:
         if not keep:
             remove(folder)
+    trackr.say(f"Finished reading {repo} ({value['code_lines']:,} code lines).")
     at = trackr.now
     with trackr.store.transaction():
         source = trackr.store.add_source(
@@ -95,9 +125,16 @@ def _part_of(path: str, parts: list[str]) -> str:
     return max(inside, key=len, default="(root)")
 
 
-def gaps(trackr: Trackr, repo: str, *, limit: int = 8) -> dict[str, Any]:
+def gaps(
+    trackr: Trackr,
+    repo: str,
+    *,
+    limit: int = 8,
+    allow_clone: bool = False,
+    timeout: float = DEFAULT_TIMEOUT,
+) -> dict[str, Any]:
     """Work that no beginner label points to: disabled tests, untested busy parts, old notes in active code."""
-    data = structure(trackr, repo)
+    data = structure(trackr, repo, allow_clone=allow_clone, timeout=timeout)
     parts = {c["path"]: c for c in data["components"]}
     names = list(parts)
     issues = [(i, e) for i, e, _ in load_issues(trackr.view, repo)]

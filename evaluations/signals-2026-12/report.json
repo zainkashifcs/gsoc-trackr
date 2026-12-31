@@ -1,0 +1,1349 @@
+{
+  "runs": 200,
+  "synthetic": [
+    {
+      "rate": 1.5,
+      "scenario": "steady",
+      "tier": "original",
+      "false_positive_rate": 0.025,
+      "episodes_per_half_year": 0.025
+    },
+    {
+      "rate": 1.5,
+      "scenario": "steady",
+      "tier": "alert",
+      "false_positive_rate": 0.025,
+      "episodes_per_half_year": 0.025
+    },
+    {
+      "rate": 1.5,
+      "scenario": "steady",
+      "tier": "watch_or_alert",
+      "false_positive_rate": 0.1,
+      "episodes_per_half_year": 0.115
+    },
+    {
+      "rate": 1.5,
+      "scenario": "steady_fast_closes",
+      "tier": "original",
+      "false_positive_rate": 0.04,
+      "episodes_per_half_year": 0.04
+    },
+    {
+      "rate": 1.5,
+      "scenario": "steady_fast_closes",
+      "tier": "alert",
+      "false_positive_rate": 0.07,
+      "episodes_per_half_year": 0.07
+    },
+    {
+      "rate": 1.5,
+      "scenario": "steady_fast_closes",
+      "tier": "watch_or_alert",
+      "false_positive_rate": 0.17,
+      "episodes_per_half_year": 0.23
+    },
+    {
+      "rate": 1.5,
+      "scenario": "answer_stop",
+      "tier": "original",
+      "within_30": 0.61,
+      "within_60": 0.88,
+      "median_days_if_detected": 27.0
+    },
+    {
+      "rate": 1.5,
+      "scenario": "answer_stop",
+      "tier": "alert",
+      "within_30": 0.61,
+      "within_60": 0.88,
+      "median_days_if_detected": 27.0
+    },
+    {
+      "rate": 1.5,
+      "scenario": "answer_stop",
+      "tier": "watch_or_alert",
+      "within_30": 0.76,
+      "within_60": 0.97,
+      "median_days_if_detected": 25.5
+    },
+    {
+      "rate": 1.5,
+      "scenario": "merge_stop",
+      "tier": "original",
+      "within_30": 0.0,
+      "within_60": 0.015,
+      "median_days_if_detected": 45
+    },
+    {
+      "rate": 1.5,
+      "scenario": "merge_stop",
+      "tier": "alert",
+      "within_30": 0.0,
+      "within_60": 0.015,
+      "median_days_if_detected": 45
+    },
+    {
+      "rate": 1.5,
+      "scenario": "merge_stop",
+      "tier": "watch_or_alert",
+      "within_30": 0.02,
+      "within_60": 0.08,
+      "median_days_if_detected": 35.5
+    },
+    {
+      "rate": 1.5,
+      "scenario": "rejection_spike",
+      "tier": "original",
+      "within_30": 0.0,
+      "within_60": 0.015,
+      "median_days_if_detected": 45
+    },
+    {
+      "rate": 1.5,
+      "scenario": "rejection_spike",
+      "tier": "alert",
+      "within_30": 0.795,
+      "within_60": 0.95,
+      "median_days_if_detected": 23.5
+    },
+    {
+      "rate": 1.5,
+      "scenario": "rejection_spike",
+      "tier": "watch_or_alert",
+      "within_30": 0.855,
+      "within_60": 0.97,
+      "median_days_if_detected": 21.0
+    },
+    {
+      "rate": 3,
+      "scenario": "steady",
+      "tier": "original",
+      "false_positive_rate": 0.11,
+      "episodes_per_half_year": 0.11
+    },
+    {
+      "rate": 3,
+      "scenario": "steady",
+      "tier": "alert",
+      "false_positive_rate": 0.115,
+      "episodes_per_half_year": 0.115
+    },
+    {
+      "rate": 3,
+      "scenario": "steady",
+      "tier": "watch_or_alert",
+      "false_positive_rate": 0.325,
+      "episodes_per_half_year": 0.48
+    },
+    {
+      "rate": 3,
+      "scenario": "steady_fast_closes",
+      "tier": "original",
+      "false_positive_rate": 0.13,
+      "episodes_per_half_year": 0.135
+    },
+    {
+      "rate": 3,
+      "scenario": "steady_fast_closes",
+      "tier": "alert",
+      "false_positive_rate": 0.145,
+      "episodes_per_half_year": 0.155
+    },
+    {
+      "rate": 3,
+      "scenario": "steady_fast_closes",
+      "tier": "watch_or_alert",
+      "false_positive_rate": 0.4,
+      "episodes_per_half_year": 0.55
+    },
+    {
+      "rate": 3,
+      "scenario": "answer_stop",
+      "tier": "original",
+      "within_30": 0.91,
+      "within_60": 1.0,
+      "median_days_if_detected": 22.5
+    },
+    {
+      "rate": 3,
+      "scenario": "answer_stop",
+      "tier": "alert",
+      "within_30": 0.91,
+      "within_60": 1.0,
+      "median_days_if_detected": 22.5
+    },
+    {
+      "rate": 3,
+      "scenario": "answer_stop",
+      "tier": "watch_or_alert",
+      "within_30": 0.96,
+      "within_60": 1.0,
+      "median_days_if_detected": 20.0
+    },
+    {
+      "rate": 3,
+      "scenario": "merge_stop",
+      "tier": "original",
+      "within_30": 0.125,
+      "within_60": 0.29,
+      "median_days_if_detected": 32.0
+    },
+    {
+      "rate": 3,
+      "scenario": "merge_stop",
+      "tier": "alert",
+      "within_30": 0.125,
+      "within_60": 0.29,
+      "median_days_if_detected": 32.0
+    },
+    {
+      "rate": 3,
+      "scenario": "merge_stop",
+      "tier": "watch_or_alert",
+      "within_30": 0.28,
+      "within_60": 0.65,
+      "median_days_if_detected": 31.5
+    },
+    {
+      "rate": 3,
+      "scenario": "rejection_spike",
+      "tier": "original",
+      "within_30": 0.075,
+      "within_60": 0.175,
+      "median_days_if_detected": 36
+    },
+    {
+      "rate": 3,
+      "scenario": "rejection_spike",
+      "tier": "alert",
+      "within_30": 0.985,
+      "within_60": 1.0,
+      "median_days_if_detected": 16.0
+    },
+    {
+      "rate": 3,
+      "scenario": "rejection_spike",
+      "tier": "watch_or_alert",
+      "within_30": 0.985,
+      "within_60": 1.0,
+      "median_days_if_detected": 15.0
+    },
+    {
+      "rate": 6,
+      "scenario": "steady",
+      "tier": "original",
+      "false_positive_rate": 0.155,
+      "episodes_per_half_year": 0.17
+    },
+    {
+      "rate": 6,
+      "scenario": "steady",
+      "tier": "alert",
+      "false_positive_rate": 0.17,
+      "episodes_per_half_year": 0.185
+    },
+    {
+      "rate": 6,
+      "scenario": "steady",
+      "tier": "watch_or_alert",
+      "false_positive_rate": 0.445,
+      "episodes_per_half_year": 0.615
+    },
+    {
+      "rate": 6,
+      "scenario": "steady_fast_closes",
+      "tier": "original",
+      "false_positive_rate": 0.165,
+      "episodes_per_half_year": 0.18
+    },
+    {
+      "rate": 6,
+      "scenario": "steady_fast_closes",
+      "tier": "alert",
+      "false_positive_rate": 0.19,
+      "episodes_per_half_year": 0.21
+    },
+    {
+      "rate": 6,
+      "scenario": "steady_fast_closes",
+      "tier": "watch_or_alert",
+      "false_positive_rate": 0.45,
+      "episodes_per_half_year": 0.69
+    },
+    {
+      "rate": 6,
+      "scenario": "answer_stop",
+      "tier": "original",
+      "within_30": 1.0,
+      "within_60": 1.0,
+      "median_days_if_detected": 18.0
+    },
+    {
+      "rate": 6,
+      "scenario": "answer_stop",
+      "tier": "alert",
+      "within_30": 1.0,
+      "within_60": 1.0,
+      "median_days_if_detected": 18.0
+    },
+    {
+      "rate": 6,
+      "scenario": "answer_stop",
+      "tier": "watch_or_alert",
+      "within_30": 1.0,
+      "within_60": 1.0,
+      "median_days_if_detected": 16.0
+    },
+    {
+      "rate": 6,
+      "scenario": "merge_stop",
+      "tier": "original",
+      "within_30": 0.77,
+      "within_60": 0.995,
+      "median_days_if_detected": 27
+    },
+    {
+      "rate": 6,
+      "scenario": "merge_stop",
+      "tier": "alert",
+      "within_30": 0.77,
+      "within_60": 0.995,
+      "median_days_if_detected": 27
+    },
+    {
+      "rate": 6,
+      "scenario": "merge_stop",
+      "tier": "watch_or_alert",
+      "within_30": 0.905,
+      "within_60": 1.0,
+      "median_days_if_detected": 25.0
+    },
+    {
+      "rate": 6,
+      "scenario": "rejection_spike",
+      "tier": "original",
+      "within_30": 0.385,
+      "within_60": 0.79,
+      "median_days_if_detected": 31.0
+    },
+    {
+      "rate": 6,
+      "scenario": "rejection_spike",
+      "tier": "alert",
+      "within_30": 1.0,
+      "within_60": 1.0,
+      "median_days_if_detected": 11.0
+    },
+    {
+      "rate": 6,
+      "scenario": "rejection_spike",
+      "tier": "watch_or_alert",
+      "within_30": 1.0,
+      "within_60": 1.0,
+      "median_days_if_detected": 10.0
+    }
+  ],
+  "real": {
+    "aidasoft/podio": {
+      "pulls": 227,
+      "newcomers": 15,
+      "episodes": {
+        "original": 0,
+        "alert": 0,
+        "watch_or_alert": 0
+      },
+      "signals": []
+    },
+    "cgal/cgal": {
+      "pulls": 737,
+      "newcomers": 92,
+      "episodes": {
+        "original": 0,
+        "alert": 0,
+        "watch_or_alert": 1
+      },
+      "signals": [
+        {
+          "measure": "answered",
+          "direction": "rose",
+          "seen_at": "2026-10-31T00:00:00Z",
+          "recent_from": "2026-10-03T00:00:00Z",
+          "observed": 11,
+          "expected": 3.448821195144724,
+          "chance": 0.0038481898364386424,
+          "recent": 15,
+          "baseline": 18,
+          "baseline_events": 12,
+          "pulls": [
+            9698,
+            9700,
+            9722,
+            9724,
+            9757,
+            9760,
+            9762,
+            9766,
+            9767,
+            9776,
+            9784,
+            9791,
+            9799,
+            9800,
+            9809
+          ],
+          "severity": "watch",
+          "kind": "inferred_behavioural"
+        }
+      ]
+    },
+    "checkpoint-restore/criu": {
+      "pulls": 598,
+      "newcomers": 122,
+      "episodes": {
+        "original": 0,
+        "alert": 0,
+        "watch_or_alert": 2
+      },
+      "signals": [
+        {
+          "measure": "answered",
+          "direction": "fell",
+          "seen_at": "2026-11-14T00:00:00Z",
+          "recent_from": "2026-10-17T00:00:00Z",
+          "observed": 12,
+          "expected": 28.903480968866415,
+          "chance": 0.005454553857376749,
+          "recent": 22,
+          "baseline": 32,
+          "baseline_events": 30,
+          "pulls": [
+            3241,
+            3248,
+            3249,
+            3257,
+            3269,
+            3270,
+            3274,
+            3275,
+            3280,
+            3282,
+            3287,
+            3296,
+            3302,
+            3305,
+            3311,
+            3317,
+            3318,
+            3326,
+            3342,
+            3345,
+            3350,
+            3351
+          ],
+          "severity": "watch",
+          "kind": "inferred_behavioural"
+        },
+        {
+          "measure": "answered",
+          "direction": "fell",
+          "seen_at": "2026-11-28T00:00:00Z",
+          "recent_from": "2026-10-31T00:00:00Z",
+          "observed": 12,
+          "expected": 27.28224893023853,
+          "chance": 0.007405357928733852,
+          "recent": 20,
+          "baseline": 41,
+          "baseline_events": 35,
+          "pulls": [
+            3287,
+            3296,
+            3302,
+            3305,
+            3311,
+            3317,
+            3318,
+            3326,
+            3342,
+            3345,
+            3350,
+            3351,
+            3359,
+            3363,
+            3364,
+            3367,
+            3369,
+            3373,
+            3380,
+            3394
+          ],
+          "severity": "watch",
+          "kind": "inferred_behavioural"
+        }
+      ]
+    },
+    "code.videolan.org/videolan/vlc": {
+      "pulls": 3188,
+      "newcomers": 172,
+      "episodes": {
+        "original": 0,
+        "alert": 0,
+        "watch_or_alert": 0
+      },
+      "signals": []
+    },
+    "gitlab.com/nsnam/ns-3-dev": {
+      "pulls": 563,
+      "newcomers": 86,
+      "episodes": {
+        "original": 0,
+        "alert": 0,
+        "watch_or_alert": 0
+      },
+      "signals": []
+    },
+    "lfortran/lfortran": {
+      "pulls": 5832,
+      "newcomers": 76,
+      "episodes": {
+        "original": 0,
+        "alert": 0,
+        "watch_or_alert": 1
+      },
+      "signals": [
+        {
+          "measure": "answered",
+          "direction": "fell",
+          "seen_at": "2026-12-05T00:00:00Z",
+          "recent_from": "2026-11-07T00:00:00Z",
+          "observed": 0,
+          "expected": 7.0877390067792545,
+          "chance": 0.003998707679332037,
+          "recent": 10,
+          "baseline": 21,
+          "baseline_events": 11,
+          "pulls": [
+            17438,
+            17500,
+            17662,
+            17823,
+            18601,
+            18632,
+            18721,
+            18726,
+            18881,
+            19470
+          ],
+          "severity": "watch",
+          "kind": "inferred_behavioural"
+        }
+      ]
+    },
+    "llvm/llvm-project": {
+      "pulls": 2545,
+      "newcomers": 125,
+      "episodes": {
+        "original": 0,
+        "alert": 0,
+        "watch_or_alert": 0
+      },
+      "signals": []
+    },
+    "mariadb/server": {
+      "pulls": 2195,
+      "newcomers": 196,
+      "episodes": {
+        "original": 0,
+        "alert": 0,
+        "watch_or_alert": 0
+      },
+      "signals": []
+    },
+    "opencv/opencv": {
+      "pulls": 3144,
+      "newcomers": 550,
+      "episodes": {
+        "original": 4,
+        "alert": 5,
+        "watch_or_alert": 8
+      },
+      "signals": [
+        {
+          "measure": "answered",
+          "direction": "rose",
+          "seen_at": "2026-08-01T00:00:00Z",
+          "recent_from": "2026-07-04T00:00:00Z",
+          "observed": 24,
+          "expected": 12.128373269939434,
+          "chance": 0.0027664368990650834,
+          "recent": 32,
+          "baseline": 179,
+          "baseline_events": 124,
+          "pulls": [
+            29446,
+            29447,
+            29457,
+            29468,
+            29476,
+            29481,
+            29482,
+            29487,
+            29500,
+            29501,
+            29505,
+            29519,
+            29520,
+            29527,
+            29529,
+            29545,
+            29550,
+            29561,
+            29563,
+            29575,
+            29582,
+            29584,
+            29597,
+            29602,
+            29606,
+            29607,
+            29623,
+            29627,
+            29633,
+            29635,
+            29640,
+            29641
+          ],
+          "severity": "alert",
+          "kind": "inferred_behavioural"
+        },
+        {
+          "measure": "closed_unmerged_24h",
+          "direction": "rose",
+          "seen_at": "2026-08-08T00:00:00Z",
+          "recent_from": "2026-07-11T00:00:00Z",
+          "observed": 15,
+          "expected": 6.229508196721311,
+          "chance": 0.0011642065134692342,
+          "recent": 30,
+          "baseline": 183,
+          "baseline_events": 38,
+          "pulls": [
+            29501,
+            29505,
+            29519,
+            29520,
+            29527,
+            29529,
+            29545,
+            29550,
+            29561,
+            29563,
+            29575,
+            29582,
+            29584,
+            29597,
+            29602,
+            29606,
+            29607,
+            29623,
+            29627,
+            29633,
+            29635,
+            29640,
+            29641,
+            29646,
+            29659,
+            29660,
+            29663,
+            29668,
+            29670,
+            29671
+          ],
+          "severity": "alert",
+          "kind": "inferred_behavioural"
+        },
+        {
+          "measure": "merged",
+          "direction": "rose",
+          "seen_at": "2026-09-05T00:00:00Z",
+          "recent_from": "2026-08-08T00:00:00Z",
+          "observed": 13,
+          "expected": 5.832698666169467,
+          "chance": 0.009854384541099326,
+          "recent": 22,
+          "baseline": 180,
+          "baseline_events": 65,
+          "pulls": [
+            29676,
+            29683,
+            29686,
+            29688,
+            29690,
+            29691,
+            29695,
+            29697,
+            29723,
+            29725,
+            29738,
+            29748,
+            29751,
+            29755,
+            29757,
+            29765,
+            29777,
+            29779,
+            29804,
+            29812,
+            29823,
+            29846
+          ],
+          "severity": "watch",
+          "kind": "inferred_behavioural"
+        },
+        {
+          "measure": "merged",
+          "direction": "rose",
+          "seen_at": "2026-09-12T00:00:00Z",
+          "recent_from": "2026-08-15T00:00:00Z",
+          "observed": 16,
+          "expected": 6.394282953121532,
+          "chance": 0.0017138845721198503,
+          "recent": 29,
+          "baseline": 184,
+          "baseline_events": 69,
+          "pulls": [
+            29723,
+            29725,
+            29738,
+            29748,
+            29751,
+            29755,
+            29757,
+            29765,
+            29777,
+            29779,
+            29804,
+            29812,
+            29823,
+            29846,
+            29871,
+            29874,
+            29877,
+            29878,
+            29884,
+            29890,
+            29891,
+            29892,
+            29894,
+            29895,
+            29896,
+            29904,
+            29905,
+            29906,
+            29928
+          ],
+          "severity": "alert",
+          "kind": "inferred_behavioural"
+        },
+        {
+          "measure": "merged",
+          "direction": "rose",
+          "seen_at": "2026-10-10T00:00:00Z",
+          "recent_from": "2026-09-12T00:00:00Z",
+          "observed": 12,
+          "expected": 5.155073953887974,
+          "chance": 0.008838002042169557,
+          "recent": 23,
+          "baseline": 194,
+          "baseline_events": 78,
+          "pulls": [
+            29973,
+            29978,
+            29979,
+            29998,
+            30001,
+            30025,
+            30031,
+            30072,
+            30086,
+            30092,
+            30093,
+            30097,
+            30121,
+            30122,
+            30130,
+            30139,
+            30144,
+            30156,
+            30177,
+            30180,
+            30196,
+            30209,
+            30212
+          ],
+          "severity": "watch",
+          "kind": "inferred_behavioural"
+        },
+        {
+          "measure": "answered",
+          "direction": "rose",
+          "seen_at": "2026-10-17T00:00:00Z",
+          "recent_from": "2026-09-19T00:00:00Z",
+          "observed": 30,
+          "expected": 17.203478404367246,
+          "chance": 0.005359234501204124,
+          "recent": 36,
+          "baseline": 189,
+          "baseline_events": 140,
+          "pulls": [
+            29998,
+            30001,
+            30025,
+            30031,
+            30072,
+            30086,
+            30092,
+            30093,
+            30097,
+            30121,
+            30122,
+            30130,
+            30139,
+            30144,
+            30156,
+            30177,
+            30180,
+            30196,
+            30209,
+            30212,
+            30223,
+            30235,
+            30236,
+            30237,
+            30244,
+            30254,
+            30261,
+            30279,
+            30295,
+            30300,
+            30316,
+            30318,
+            30331,
+            30339,
+            30349,
+            30353
+          ],
+          "severity": "watch",
+          "kind": "inferred_behavioural"
+        },
+        {
+          "measure": "answered",
+          "direction": "rose",
+          "seen_at": "2026-10-24T00:00:00Z",
+          "recent_from": "2026-09-26T00:00:00Z",
+          "observed": 44,
+          "expected": 23.96365073208694,
+          "chance": 0.0004986128722052063,
+          "recent": 51,
+          "baseline": 189,
+          "baseline_events": 141,
+          "pulls": [
+            30072,
+            30086,
+            30092,
+            30093,
+            30097,
+            30121,
+            30122,
+            30130,
+            30139,
+            30144,
+            30156,
+            30177,
+            30180,
+            30196,
+            30209,
+            30212,
+            30223,
+            30235,
+            30236,
+            30237,
+            30244,
+            30254,
+            30261,
+            30279,
+            30295,
+            30300,
+            30316,
+            30318,
+            30331,
+            30339,
+            30349,
+            30353,
+            30363,
+            30371,
+            30388,
+            30403,
+            30419,
+            30420,
+            30422,
+            30425,
+            30427,
+            30429,
+            30435,
+            30436,
+            30444,
+            30445,
+            30450,
+            30465,
+            30469,
+            30478,
+            30481
+          ],
+          "severity": "alert",
+          "kind": "inferred_behavioural"
+        },
+        {
+          "measure": "merged",
+          "direction": "rose",
+          "seen_at": "2026-10-24T00:00:00Z",
+          "recent_from": "2026-09-26T00:00:00Z",
+          "observed": 27,
+          "expected": 13.132867806819556,
+          "chance": 0.0014117565163508372,
+          "recent": 51,
+          "baseline": 189,
+          "baseline_events": 78,
+          "pulls": [
+            30072,
+            30086,
+            30092,
+            30093,
+            30097,
+            30121,
+            30122,
+            30130,
+            30139,
+            30144,
+            30156,
+            30177,
+            30180,
+            30196,
+            30209,
+            30212,
+            30223,
+            30235,
+            30236,
+            30237,
+            30244,
+            30254,
+            30261,
+            30279,
+            30295,
+            30300,
+            30316,
+            30318,
+            30331,
+            30339,
+            30349,
+            30353,
+            30363,
+            30371,
+            30388,
+            30403,
+            30419,
+            30420,
+            30422,
+            30425,
+            30427,
+            30429,
+            30435,
+            30436,
+            30444,
+            30445,
+            30450,
+            30465,
+            30469,
+            30478,
+            30481
+          ],
+          "severity": "alert",
+          "kind": "inferred_behavioural"
+        }
+      ]
+    },
+    "openvinotoolkit/openvino": {
+      "pulls": 943,
+      "newcomers": 80,
+      "episodes": {
+        "original": 0,
+        "alert": 0,
+        "watch_or_alert": 0
+      },
+      "signals": []
+    },
+    "p4lang/behavioral-model": {
+      "pulls": 162,
+      "newcomers": 27,
+      "episodes": {
+        "original": 0,
+        "alert": 0,
+        "watch_or_alert": 0
+      },
+      "signals": []
+    },
+    "root-project/root": {
+      "pulls": 4015,
+      "newcomers": 131,
+      "episodes": {
+        "original": 0,
+        "alert": 0,
+        "watch_or_alert": 1
+      },
+      "signals": [
+        {
+          "measure": "merged",
+          "direction": "rose",
+          "seen_at": "2026-12-19T00:00:00Z",
+          "recent_from": "2026-11-21T00:00:00Z",
+          "observed": 11,
+          "expected": 4.084180627760278,
+          "chance": 0.006641540875682694,
+          "recent": 18,
+          "baseline": 61,
+          "baseline_events": 25,
+          "pulls": [
+            24297,
+            24306,
+            24323,
+            24387,
+            24409,
+            24447,
+            24507,
+            24513,
+            24536,
+            24571,
+            24572,
+            24588,
+            24589,
+            24590,
+            24612,
+            24624,
+            24681,
+            24726
+          ],
+          "severity": "watch",
+          "kind": "inferred_behavioural"
+        }
+      ]
+    },
+    "thehpxproject/hpx": {
+      "pulls": 1819,
+      "newcomers": 88,
+      "episodes": {
+        "original": 0,
+        "alert": 0,
+        "watch_or_alert": 0
+      },
+      "signals": []
+    },
+    "vgvassilev/clad": {
+      "pulls": 861,
+      "newcomers": 69,
+      "episodes": {
+        "original": 1,
+        "alert": 1,
+        "watch_or_alert": 1
+      },
+      "signals": [
+        {
+          "measure": "answered",
+          "direction": "fell",
+          "seen_at": "2026-11-28T00:00:00Z",
+          "recent_from": "2026-10-31T00:00:00Z",
+          "observed": 0,
+          "expected": 8.64108416952844,
+          "chance": 0.0011383409359433559,
+          "recent": 11,
+          "baseline": 20,
+          "baseline_events": 14,
+          "pulls": [
+            2476,
+            2529,
+            2531,
+            2532,
+            2533,
+            2546,
+            2547,
+            2551,
+            2554,
+            2555,
+            2563
+          ],
+          "severity": "alert",
+          "kind": "inferred_behavioural"
+        }
+      ]
+    }
+  },
+  "lfortran": {
+    "registered_hits": [],
+    "windows": [
+      {
+        "date": "2026-10-17",
+        "days": 28,
+        "baseline": 16,
+        "recent": 7,
+        "closed_unmerged": 2,
+        "answered": {
+          "observed": 4,
+          "expected": 3.510564435564435,
+          "events": 9,
+          "eligible": true,
+          "lower_tail": 0.711718841449873
+        },
+        "merged": {
+          "observed": 3,
+          "expected": 2.9320221445221444,
+          "events": 8,
+          "eligible": true,
+          "lower_tail": 0.6620361166076594
+        }
+      },
+      {
+        "date": "2026-10-17",
+        "days": 21,
+        "baseline": 15,
+        "recent": 7,
+        "closed_unmerged": 2,
+        "answered": {
+          "observed": 4,
+          "expected": 3.426437451437451,
+          "events": 8,
+          "eligible": true,
+          "lower_tail": 0.7245854421362753
+        },
+        "merged": {
+          "observed": 3,
+          "expected": 2.843006993006993,
+          "events": 7,
+          "eligible": true,
+          "lower_tail": 0.6791744864874305
+        }
+      },
+      {
+        "date": "2026-10-17",
+        "days": 14,
+        "baseline": 17,
+        "recent": 5,
+        "closed_unmerged": 2,
+        "answered": {
+          "observed": 2,
+          "expected": 1.7877247752247751,
+          "events": 8,
+          "eligible": false,
+          "lower_tail": 0.7296421804053492
+        },
+        "merged": {
+          "observed": 1,
+          "expected": 1.611196401637578,
+          "events": 7,
+          "eligible": false,
+          "lower_tail": 0.5405120695073315
+        }
+      },
+      {
+        "date": "2026-10-24",
+        "days": 28,
+        "baseline": 15,
+        "recent": 9,
+        "closed_unmerged": 2,
+        "answered": {
+          "observed": 4,
+          "expected": 4.507736707736707,
+          "events": 8,
+          "eligible": true,
+          "lower_tail": 0.5518648612714482
+        },
+        "merged": {
+          "observed": 3,
+          "expected": 3.9215284715284713,
+          "events": 7,
+          "eligible": true,
+          "lower_tail": 0.48710877343393044
+        }
+      },
+      {
+        "date": "2026-10-24",
+        "days": 21,
+        "baseline": 17,
+        "recent": 7,
+        "closed_unmerged": 2,
+        "answered": {
+          "observed": 2,
+          "expected": 2.7003371628371626,
+          "events": 8,
+          "eligible": true,
+          "lower_tail": 0.5172268999368568
+        },
+        "merged": {
+          "observed": 1,
+          "expected": 2.533880090497737,
+          "events": 7,
+          "eligible": true,
+          "lower_tail": 0.32616712214970767
+        }
+      },
+      {
+        "date": "2026-10-24",
+        "days": 14,
+        "baseline": 17,
+        "recent": 6,
+        "closed_unmerged": 2,
+        "answered": {
+          "observed": 1,
+          "expected": 2.454564879564879,
+          "events": 9,
+          "eligible": true,
+          "lower_tail": 0.3324383987087528
+        },
+        "merged": {
+          "observed": 0,
+          "expected": 2.6630976866270983,
+          "events": 8,
+          "eligible": true,
+          "lower_tail": 0.09860313072183449
+        }
+      },
+      {
+        "date": "2026-10-31",
+        "days": 28,
+        "baseline": 17,
+        "recent": 8,
+        "closed_unmerged": 3,
+        "answered": {
+          "observed": 3,
+          "expected": 3.8287212787212788,
+          "events": 8,
+          "eligible": true,
+          "lower_tail": 0.4987541621306875
+        },
+        "merged": {
+          "observed": 2,
+          "expected": 3.641589456295338,
+          "events": 7,
+          "eligible": true,
+          "lower_tail": 0.3523376357096464
+        }
+      },
+      {
+        "date": "2026-10-31",
+        "days": 21,
+        "baseline": 17,
+        "recent": 7,
+        "closed_unmerged": 3,
+        "answered": {
+          "observed": 2,
+          "expected": 3.9837426462426455,
+          "events": 9,
+          "eligible": true,
+          "lower_tail": 0.29300958849102454
+        },
+        "merged": {
+          "observed": 1,
+          "expected": 4.090125234242881,
+          "events": 8,
+          "eligible": true,
+          "lower_tail": 0.13339886816141178
+        }
+      },
+      {
+        "date": "2026-10-31",
+        "days": 14,
+        "baseline": 21,
+        "recent": 3,
+        "closed_unmerged": 1,
+        "answered": {
+          "observed": 0,
+          "expected": 2.0706416949064006,
+          "events": 11,
+          "eligible": true,
+          "lower_tail": 0.1489775226852968
+        },
+        "merged": {
+          "observed": 0,
+          "expected": 1.4175059589533272,
+          "events": 9,
+          "eligible": false,
+          "lower_tail": 0.2668096865789045
+        }
+      },
+      {
+        "date": "2026-11-07",
+        "days": 28,
+        "baseline": 17,
+        "recent": 8,
+        "closed_unmerged": 3,
+        "answered": {
+          "observed": 2,
+          "expected": 4.6521339771339765,
+          "events": 9,
+          "eligible": true,
+          "lower_tail": 0.21570082008488836
+        },
+        "merged": {
+          "observed": 1,
+          "expected": 4.700175314881196,
+          "events": 8,
+          "eligible": true,
+          "lower_tail": 0.09551478524273806
+        }
+      },
+      {
+        "date": "2026-11-07",
+        "days": 21,
+        "baseline": 21,
+        "recent": 4,
+        "closed_unmerged": 1,
+        "answered": {
+          "observed": 0,
+          "expected": 2.7431557005086415,
+          "events": 11,
+          "eligible": true,
+          "lower_tail": 0.08541882887863883
+        },
+        "merged": {
+          "observed": 0,
+          "expected": 2.0364434542066117,
+          "events": 9,
+          "eligible": true,
+          "lower_tail": 0.15801226697114867
+        }
+      },
+      {
+        "date": "2026-11-07",
+        "days": 14,
+        "baseline": 22,
+        "recent": 2,
+        "closed_unmerged": 0,
+        "answered": {
+          "observed": 0,
+          "expected": 0.8489500265816055,
+          "events": 10,
+          "eligible": false,
+          "lower_tail": 0.44203123806703476
+        },
+        "merged": {
+          "observed": 0,
+          "expected": 0.5475611376927165,
+          "events": 8,
+          "eligible": false,
+          "lower_tail": 0.5882242078052894
+        }
+      }
+    ],
+    "original": null,
+    "alert": null,
+    "watch_or_alert": 52
+  }
+}

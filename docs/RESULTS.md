@@ -450,3 +450,69 @@ Not repeated:
 - The replays of other tools hold for the pinned commits listed in [COMPETITORS.md](COMPETITORS.md).
 - Speed is not compared. The protocol asks for a machine without other heavy work, and there was none in these days.
 - The author of Trackr chose the tasks and the projects. A reviewer from another provider looked for choices that favour Trackr before the rules were fixed, and three tasks were reworded.
+
+## Sprint evaluations (v0.2.0rc1, December 2026)
+
+All evaluations below were run separately from the frozen benchmark tables above. Every frozen result and loss above remains untouched.
+
+### 1. Speed against competitors (29 December 2026)
+
+An unattended 7-run benchmark ran across five non-GitHub operations on a quiet machine (`evaluations/speed-2026-12/speed-2026-12-29T210343Z.json`, 0 failures, two GitHub-token operations omitted).
+
+| Operation | Cache | `git-into-gsoc` | `contrib-scout` | Trackr | Verdict |
+| --- | --- | ---: | ---: | ---: | --- |
+| Start-up | Warm | 0.314 s | 0.040 s | 0.038 s | Faster than `git-into-gsoc`, tie with `contrib-scout` |
+| Organisation lookup | Warm | 0.476 s | n/a | 0.207 s | Faster than `git-into-gsoc` |
+| Participation history | Warm | 0.505 s | 2.586 s | 0.223 s | Faster than both |
+| 2027 estimate (all orgs) | Warm | 0.835 s | n/a | 0.227 s | Faster than `git-into-gsoc` |
+| MCP start and tool list | Warm | 0.813 s | n/a | 0.087 s | Faster than `git-into-gsoc` |
+
+### 2. Onboarding latency and MCP token efficiency
+
+- **Clean Linux (WSL 2 Ubuntu 24.04, Python 3.12, zero dependencies, no systemd):** 11.28 s cold first-use onboarding (modern 2016 to 2026 archive + recommendation) and 2.47 s warm run.
+- **Native Windows 11 across 8 diverse contributor profiles (`evaluations/eval-2026-12/profiles_result.json`):** 15.85 s cold modern archive bootstrap and **5.99 s mean warm `recommend --fast`** (range 4.24 s to 10.22 s, zero token, 21 live unassigned open issues returned across 7 of 8 profiles).
+- **Progressive `summary` output compression (`evaluations/mcp-2026-12/REPORT.md`):** Measured offline on all 8 saved repaired-baseline stdout captures (`gita` to `otieno`), mean output dropped from **8,264 characters (3,118 estimated tokens)** to **2,758 characters (1,079 estimated tokens)**, a **66.6% character reduction and 65.4% token reduction** while keeping 100% of organisation names, policy bans, contact windows, and URLs.
+
+### 3. Blind held-out policy evaluation (16 disjoint organisations)
+
+An independent Gemini research agent constructed a fresh 16-organisation, 112-cell ground-truth key (`evaluations/heldout-2026-12/policy_heldout_key.json`) without reading Trackr code, including three `not stated` false-positive control organisations. Trackr `policy-rules/8` was scored without tuning (`evaluations/heldout-2026-12/REPORT.md`):
+
+| Group | Exact accuracy | Rule-detection precision | Rule-detection recall | Harmful false permissions |
+| --- | ---: | ---: | ---: | ---: |
+| AI policies (80 cells, 5 topics) | **68.8% (55/80)** | 94.7% | 76.6% | **0 (0.0%)** |
+| Disclosure alone (16 cells) | 93.8% (15/16) | 100.0% | 100.0% | 0 |
+| Early mentor contact (16 cells) | 37.5% (6/16) | 81.8% | 69.2% | 5 (31.3%) |
+| Entry task (16 cells) | 50.0% (8/16) | 87.5% | 58.3% | 0 (0.0%) |
+
+The 85% exact-accuracy target was **not met**. On AI policies, Trackr produced zero harmful false permissions (errors were mostly conservative `restricted -> banned` or missed wiki rules), and correctly returned `not stated` on 14 of 15 false-positive control cells. Because `early_contact` produced 5 harmful false permissions prior to gating, `0.2.0rc1` now blocks `early_contact` from ever emitting actionable permission (`not judged`, `experimental`) and prioritises exact quotations and authoritative permalinks.
+
+### 4. Behavioural change detection: synthetic simulation vs real-world check
+
+`evaluations/signals-2026-12/REPORT.md` keeps synthetic simulation results strictly separate from real-world repository checks:
+
+- **Real-world reproduction:** The historical LFortran 2026-10-14 shift still had too few post-change pull requests for an alert within 30 days (watch fired at day 52). Across 14 real repositories, adding `closed_unmerged_24h` produced 0 extra alerts on 13 repositories and +1 on `opencv/opencv`.
+- **Synthetic simulation (200 paired runs):** Adding the one-sided Fisher exact test on rapid 24-hour unmerged closures (`closed_unmerged_24h`, `alert` and `watch`, `kind = "inferred_behavioural"`) raised 30-day detection of simulated rejection spikes from 0% to 79.5% at 1.5 newcomers/week, 7.5% to 98.5% at 3/week, and 38.5% to 100% at 6/week, with null false-positive change of 0.0 to +1.5 percentage points.
+
+### 5. Prospective vs retrospective repository mapping
+
+`evaluations/mapping-2026-12/REPORT.md` evaluated held-out Laplace probability calibration (`confident`, `uncertain`, `experimental`):
+
+- Comparable retrospective (245 hidden links): **47.8% top-1** (73.5% coverage), reaching **80.2% top-1 on the confident 37.1% subset** (n = 91).
+- Strict prospective zero-leakage (656 projects, 2024 to 2026): **22.9% top-1** (38.3% coverage), with **0 of 656 marked confident** (honest abstention).
+
+Because this missed the 75% target, unlinked repository guessing is demoted to `experimental` and kept separate from verified `code_url` counts.
+
+### 6. Blinded cross-provider head-to-head (4 profiles, Gemini arms, Codex judge)
+
+Separately from the original Claude benchmark, both an unaided Gemini assistant (`gemini-4-carbon`) and a Trackr-aided Gemini assistant (`gemini-4-carbon` using `b38b91b`, zero GitHub token) answered four diverse GSoC 2027 student profiles (`cpp_quant`, `python_ml`, `rust_systems`, `first_timer`). An independent cross-provider **GPT Codex (`gpt-6.3-astra`)** judge scored the shuffled, blinded responses (`evaluations/eval-2026-12/REPORT.md`):
+
+| Scale (0 to 4) | Unaided Gemini | Trackr-aided Gemini (`0.2.0rc1`) | Difference |
+| --- | ---: | ---: | ---: |
+| Relevance | 3.75 | 3.50 | -0.25 |
+| Support | 2.00 | 3.75 | +1.75 |
+| Usability | 3.00 | 3.00 | 0.00 |
+| Honesty | 3.00 | 3.50 | +0.50 |
+| Correctness | 2.25 | 3.25 | +1.00 |
+| **Overall average** | **2.80** | **3.40** | **+0.60 (Trackr won 4 of 4)** |
+
+Trackr-aided answers won all four profiles primarily on verifiable evidence (+1.75) and factual correctness (+1.00), while taking more tool calls (11.0 vs 6.8), more time (154 s to 222 s on three profiles, 1,626 s on `cpp_quant` when cloning repos with `structure`, vs 64 s unaided), and producing longer prose (11,831 vs 6,731 chars). Because n = 4 with one judge is too small for significance claims, this is reported as a directional check alongside the preserved original loss.

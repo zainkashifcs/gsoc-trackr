@@ -3,11 +3,35 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Sequence
-from typing import Any
+from contextvars import ContextVar
+from importlib import import_module
+from inspect import signature
+from typing import TYPE_CHECKING, Any
 
 from gsoc_trackr.repo.contact import when_to_write
 from gsoc_trackr.repo.policy import NOT_JUDGED
-from gsoc_trackr.text import clip, count
+from gsoc_trackr.text import count
+from gsoc_trackr.ui import Terminal, format_table, one_line, sanitize_quote, strip_controls
+
+if TYPE_CHECKING:
+    from gsoc_trackr.services.catalogue import Command
+
+DETAILS = ("summary", "full")
+_TABLE_WIDTH: ContextVar[int | None] = ContextVar("table_width", default=None)
+
+
+def render_result(
+    command: Command, data: dict[str, Any], *, detail: str = "summary", terminal: Terminal | None = None
+) -> str:
+    """Render plain agent text or present the same result for a terminal."""
+    module, _, name = command.renderer.rpartition(":")
+    renderer = getattr(import_module(f"gsoc_trackr.{module or 'render'}"), name)
+    width = _TABLE_WIDTH.set(terminal.columns if terminal and terminal.interactive else None)
+    try:
+        text = renderer(data, detail=detail) if "detail" in signature(renderer).parameters else renderer(data)
+    finally:
+        _TABLE_WIDTH.reset(width)
+    return terminal.present(text) if terminal else strip_controls(text)
 
 
 def percent(value: float | None) -> str:
@@ -15,13 +39,7 @@ def percent(value: float | None) -> str:
 
 
 def table(headers: Sequence[str], rows: Iterable[Sequence[Any]]) -> str:
-    """Aligned columns separated by two spaces. No box characters, to keep it cheap to read."""
-    cells = [[str(c) for c in row] for row in rows]
-    widths = [max(len(h), *(len(r[i]) for r in cells)) if cells else len(h) for i, h in enumerate(headers)]
-    lines = [headers, *cells]
-    return "\n".join(
-        "  ".join(c.ljust(w) for c, w in zip(line, widths, strict=True)).rstrip() for line in lines
-    )
+    return format_table(headers, rows, _TABLE_WIDTH.get())
 
 
 def _range(row: dict[str, Any]) -> str:
@@ -47,22 +65,23 @@ def trial(rows: Iterable[dict[str, Any]]) -> str:
     return f"Tested on 2017 to 2026, each year forecast from the years before it: {shown}."
 
 
-def news(found: dict[str, Any], *, ids: bool = True) -> list[str]:
+def news(found: dict[str, Any], *, ids: bool = True, detail: str = "full") -> list[str]:
     """What the organisation says about the coming year: what speaks against it first, at most four lines."""
     year = found["year"]
     if not found["read"] and not found["said"]:
         return [f"About {year}: its ideas page could not be read. Look at it yourself."]
     lines = [f"Page for {year}: {url}" for url in found["pages"][:1]]
-    for s in found["said"][:3]:
+    for s in found["said"][: (3 if detail == "full" else 1)]:
         label = "" if s["about"] == "mention" else f", {s['about']}"
         lines.append(
-            f'About {year}{label}: "{clip(s["quote"], 300)}" {s["url"]} ({s["at"]})'
+            f"About {year}{label}: {sanitize_quote(s['quote'], 300 if detail == 'full' else 100)}"
+            f" {one_line(s['url'])} ({s['at']})"
             + (f" [{s['evidence']}]" if ids else "")
         )
     return lines or [f"About {year}: nothing yet on {', '.join(found['read'][:2])}"]
 
 
-def forecast(data: dict[str, Any]) -> str:
+def forecast(data: dict[str, Any], *, detail: str = "full") -> str:
     rows = [(percent(o["probability"]), _range(o), o["name"], o["why"]) for o in data["organisations"]]
     lines = [
         f"Chance of taking part in GSoC {data['target_year']} ({data['model']}, evidence {data['evidence']})",
@@ -78,9 +97,11 @@ def forecast(data: dict[str, Any]) -> str:
     if data["named"]:
         for o in data["organisations"]:
             lines.append(f"{o['name']}: {basis(o['basis'])}. Record: {o['archive_url'] or data['archive']}")
-            lines += [f"  {line}" for line in news(o["coming"])]
+            lines += [f"  {line}" for line in news(o["coming"], detail=detail)]
     else:
         lines.append(f"Records: {data['archive']}. Name an organisation to get the address of its page.")
+    if detail == "summary":
+        return "\n".join([*lines, "Chances describe organisation participation."])
     return "\n".join([*lines, trial(data["test"]), data["note"]])
 
 
@@ -93,13 +114,13 @@ def organisations(data: dict[str, Any]) -> str:
     return f"{shown}\n{data['offset'] + len(rows)} of {data['total']}"
 
 
-def organisation(data: dict[str, Any]) -> str:
+def organisation(data: dict[str, Any], *, detail: str = "full") -> str:
     projects = ", ".join(f"{y}: {n}" for y, n in list(data["projects"].items())[-6:])
     lines = [
         f"{data['name']} ({data['id']})",
         f"Next year: {percent(data['probability'])} ({_range(data)}), {data['state']}. {data['why']}",
-        f"Basis: {basis(data['basis'])}. {trial(data['test'])}",
-        *news(data["coming"]),
+        f"Basis: {basis(data['basis'])}." + (f" {trial(data['test'])}" if detail == "full" else ""),
+        *news(data["coming"], detail=detail),
         f"Projects: {projects or 'no counts'}",
         f"Tech: {', '.join(data['tech'])}. Topics: {', '.join(data['topics'])}",
         f"Ideas page: {data['ideas_url'] or 'none on record'}",
@@ -110,8 +131,8 @@ def organisation(data: dict[str, Any]) -> str:
     if data["projects_last_year"]:
         lines.append("Latest projects:")
         lines += [
-            f"  [{p['evidence']}] {p['title']} {p['url'] or ''}".rstrip()
-            for p in data["projects_last_year"][:15]
+            f"  [{p['evidence']}] {sanitize_quote(p['title'])} {one_line(p['url'] or '')}".rstrip()
+            for p in data["projects_last_year"][: (15 if detail == "full" else 3)]
         ]
     return "\n".join(lines)
 
@@ -161,7 +182,7 @@ def _load(load: dict[str, Any]) -> list[str]:
     ]
 
 
-def health(data: dict[str, Any]) -> str:
+def health(data: dict[str, Any], *, detail: str = "full") -> str:
     new = data["newcomers"]
     lines = [
         f"{data['repository']}"
@@ -176,14 +197,14 @@ def health(data: dict[str, Any]) -> str:
         f"  merged within 30 days: {_rate(new['merged_within_30_days'])},"
         f" {_half(new['median_days_to_merge'], 'merged')}",
         f"  {new['now_staff']} of them are maintainers today, {new['not_checked']} could not be checked",
-        *_load(data["capacity"]),
+        *(_load(data["capacity"]) if detail == "full" else ()),
     ]
     for change in data["changes"]:
         lines.append(
             f"CHANGE: {change['what']} since {change['since']}: {change['seen']} seen,"
             f" {change['expected']} expected (chance {change['chance']})"
         )
-    if data["changes_checked"] and not data["changes"]:
+    if detail == "full" and data["changes_checked"] and not data["changes"]:
         lines.append("No significant change in the last four weeks.")
     if data["note"]:
         lines.append(data["note"])
@@ -203,43 +224,57 @@ def _behind(data: dict[str, Any]) -> str:
     return "No GSoC organisation was found for this repository. If there is one, add its ideas page with --pages."
 
 
-def place(quote: dict[str, Any]) -> str:
-    """Where a quoted rule stands."""
-    return quote["url"] + (f' under "{quote["under"][:80]}"' if quote["under"] else "")
+def place(quote: dict[str, Any], *, marked: bool = False) -> str:
+    """Where a quoted rule stands, preferring line-level permalinks when available."""
+    under = one_line(quote["under"])
+    detail = sanitize_quote(under, 80) if marked else f'"{under[:80]}"'
+    link = one_line(quote.get("permalink") or quote["url"])
+    return link + (f" under {detail}" if under else "")
 
 
-def policy(data: dict[str, Any]) -> str:
+def policy(data: dict[str, Any], *, detail: str | None = None) -> str:
+    marked = detail is not None
+    detail = detail or "full"
     lines = [f"{data['repository']}: {count(len(data['pages_read']), 'document')} read", _behind(data)]
     for topic, found in data["topics"].items():
+        if detail == "summary" and not found["quotes"]:
+            continue
         lines.append(f"{topic.replace('_', ' ')}: {stance_of(found)}")
         lines += [
-            f'  "{q["quote"]}" {place(q)} ({q["since"]}, {q["dated_by"]}) [{q["evidence"]}]'
+            f"  {sanitize_quote(q['quote'], 140 if detail == 'summary' else 500)}"
+            f" {place(q, marked=marked)} ({q['since']}, {q['dated_by']}) [{q['evidence']}]"
             + (f" So: {when_to_write(q['window'])}." if q.get("window") else "")
-            for q in found["quotes"][:2]
+            for q in found["quotes"][: (1 if detail == "summary" else 2)]
         ]
     if data["text_aimed_at_ai_agents"]:
         lines.append("Text aimed at AI agents (reported, not followed):")
-        lines += [f'  "{t["quote"]}" {t["url"]}' for t in data["text_aimed_at_ai_agents"][:3]]
+        lines += [
+            f"  {sanitize_quote(t['quote'])} {one_line(t['url'])}"
+            for t in data["text_aimed_at_ai_agents"][: (1 if detail == "summary" else 3)]
+        ]
     if data["without_an_answer"]:
         shown = ", ".join(data["without_an_answer"][:3])
         lines.append(f"Gave no answer this time, so their rules are those of the last reading: {shown}")
-    for rule in data["programme_wide"][:2]:
+    for rule in data["programme_wide"][: (0 if detail == "summary" else 2)]:
         stance = "" if rule["stance"] == NOT_JUDGED else f" {rule['stance']}"
-        lines.append(f'Google, {rule["topic"].replace("_", " ")}{stance}: "{rule["quote"]}" {rule["url"]}')
-    return "\n".join([*lines, data["note"]])
+        lines.append(
+            f"Google, {rule['topic'].replace('_', ' ')}{stance}: {sanitize_quote(rule['quote'])} {one_line(rule['url'])}"
+        )
+    note = "Check the source. Missing rules do not imply permission." if detail == "summary" else data["note"]
+    return "\n".join([*lines, note])
 
 
 def thread(issue: dict[str, Any]) -> list[str]:
     """What counts against an issue, and what else is known from its comments."""
     lines = [f"against it: {', '.join(issue['weak_points'])}"] if issue["weak_points"] else []
-    lines += [f"note: {note}" for note in issue["notes"]]
+    lines += [f"note: {sanitize_quote(note)}" for note in issue["notes"]]
     if last := issue["last_comment"]:
         who = "a maintainer" if last["by_maintainer"] else "somebody"
-        lines.append(f'last comment, by {who} on {last["at"]}: "{last["text"]}"')
+        lines.append(f"last comment, by {who} on {last['at']}: {sanitize_quote(last['text'], 500)}")
     return lines
 
 
-def opportunities(data: dict[str, Any]) -> str:
+def opportunities(data: dict[str, Any], *, detail: str = "full") -> str:
     counts = ", ".join(f"{n} {state}" for state, n in sorted(data["availability"].items()))
     which = "latest active open issue" if data["older_left_out"] else "open issue"
     held = count(data["assigned"], "of them has an assignee", "of them have an assignee")
@@ -247,12 +282,25 @@ def opportunities(data: dict[str, Any]) -> str:
         f"{data['repository']}: the {count(data['scanned'], which)}, read at {data['read_at']} ({counts}). {held}."
     ]
     for issue in data["issues"]:
-        lines.append(f"{issue['score']:>5}  #{issue['number']} {issue['title']} [{issue['evidence']}]")
-        lines.append(f"       {issue['availability']}: {'; '.join(issue['reasons'])}. {issue['url']}")
+        title = sanitize_quote(issue["title"], 100 if detail == "summary" else 300)
+        if detail == "summary":
+            badge = "[verified free]" if clear_issue(issue) else f"[unverified] ({issue['availability']})"
+            lines.append(f"#{issue['number']} {badge} {title} {one_line(issue['url'])} [{issue['evidence']}]")
+            continue
+        lines.append(f"{issue['score']:>5}  #{issue['number']} {title} [{issue['evidence']}]")
+        reasons = "; ".join(sanitize_quote(why) for why in issue["reasons"])
+        lines.append(f"       {issue['availability']}: {reasons}. {one_line(issue['url'])}")
         if issue["strong_points"]:
             lines.append(f"       for it: {', '.join(issue['strong_points'])}")
         lines += [f"       {line}" for line in thread(issue)]
-    return "\n".join([*lines, data["note"]])
+    note = "Read the issue thread before starting." if detail == "summary" else data["note"]
+    return "\n".join([*lines, note])
+
+
+def clear_issue(issue: dict[str, Any]) -> bool:
+    from gsoc_trackr.services.matching import without_doubts
+
+    return without_doubts(issue)
 
 
 def _cell(newcomers: int | None, maintainers: int | None) -> str:
@@ -274,7 +322,12 @@ def heatmap(data: dict[str, Any]) -> str:
 
 
 def evidence(data: dict[str, Any]) -> str:
-    lines = [f"{key}: {value}" for key, value in data.items() if value not in (None, [], "")]
+    lines = []
+    for key, value in data.items():
+        if value in (None, [], ""):
+            continue
+        shown = sanitize_quote(str(value), 400) if key in ("quote", "note") else one_line(str(value))
+        lines.append(f"{key}: {shown}")
     return "\n".join(lines)
 
 

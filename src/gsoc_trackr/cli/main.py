@@ -18,11 +18,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"gsoc-trackr {__version__}")
     parser.add_argument("--home", type=Path, help="data folder (or set GSOC_TRACKR_HOME)")
+    _display_flags(parser)
     commands = parser.add_subparsers(dest="command", metavar="command", required=True)
     for command in COMMANDS:
         sub = commands.add_parser(command.name, help=command.help, description=command.help)
         for argument in command.arguments:
             _add(sub, argument, command.name)
+        _display_flags(sub, default=argparse.SUPPRESS)
         sub.add_argument("--json", action="store_true", help="print the full result as JSON")
     commands.add_parser("mcp", help="run the MCP server on standard input and output")
     for name, about in (
@@ -37,7 +39,13 @@ def build_parser() -> argparse.ArgumentParser:
             "--mcp", action="store_true", help="also the MCP server, through each agent's own command"
         )
         sub.add_argument("--dry-run", action="store_true", help="only show what would happen")
+        _display_flags(sub, default=argparse.SUPPRESS)
     return parser
+
+
+def _display_flags(parser: argparse.ArgumentParser, *, default: bool | str = False) -> None:
+    parser.add_argument("-v", "--verbose", action="store_true", default=default, help="show the full report")
+    parser.add_argument("--no-color", action="store_true", default=default, help="disable colors and terminal links")
 
 
 # Optional arguments that read better without a dash, except where another word already has the place.
@@ -72,33 +80,52 @@ def _add(parser: argparse.ArgumentParser, argument: Argument, command: str) -> N
 def _run(command: Command, options: argparse.Namespace) -> int:
     # Imported here so that --help and --version start at once.
     from gsoc_trackr.net import FetchError
-    from gsoc_trackr.services.context import Trackr, TrackrError
+    from gsoc_trackr.render import render_result
+    from gsoc_trackr.services.context import NeedsTokenError, Trackr, TrackrError
+    from gsoc_trackr.ui import Terminal
 
     values = {k: tuple(v) if isinstance(v, list) else v for k, v in vars(options).items()}
     trackr = Trackr(options.home)
+    errors = Terminal.detect(sys.stderr, no_color=options.no_color or options.json)
     if not options.json:  # agents often read both streams as one, and JSON must stay readable
-        trackr.say = lambda text: print(text, file=sys.stderr, flush=True)
+        trackr.say = lambda text: errors.progress(text, sys.stderr)
     try:
         data = command.run(trackr, values)
     except (TrackrError, ValueError, FetchError) as error:
-        print(f"gsoc-trackr: {error}", file=sys.stderr)
+        message = str(error)
+        next_step = f"Run `gsoc-trackr {command.name} --help` to check the command arguments."
+        if isinstance(error, NeedsTokenError):
+            next_step = 'Run `gsoc-trackr recommend --interests "..." --fast` without a token, or set a read-only GSOC_TRACKR_GITHUB_TOKEN.'
+        elif "gsoc-trackr update" in message or command.name == "update":
+            next_step = "Run `gsoc-trackr update` to load the programme archive."
+        elif "organisation called" in message or "organisations:" in message:
+            next_step = "Run `gsoc-trackr orgs SEARCH`, then use the organisation id."
+        elif isinstance(error, FetchError):
+            next_step = f"Check your connection and retry `gsoc-trackr {command.name}` with the same arguments."
+        print(errors.error(message, next_step), file=sys.stderr)
         return 1
     finally:
         trackr.close()
-    print(json.dumps(data, ensure_ascii=False, indent=2) if options.json else command.render(data))
+    if options.json:
+        print(json.dumps(data, indent=2))
+    else:
+        terminal = Terminal.detect(no_color=options.no_color)
+        print(render_result(command, data, detail="full" if options.verbose else "summary", terminal=terminal))
     return 0
 
 
 def _install(options: argparse.Namespace) -> int:
     from gsoc_trackr import installer
+    from gsoc_trackr.ui import Terminal, strip_controls
 
     try:
         action = getattr(installer, options.command)
         report = action(options.agents, mcp=options.mcp, dry_run=options.dry_run)
     except installer.InstallError as error:
-        print(f"gsoc-trackr: {error}", file=sys.stderr)
+        terminal = Terminal.detect(sys.stderr, no_color=options.no_color)
+        print(terminal.error(str(error), f"Run `gsoc-trackr {options.command} --help`."), file=sys.stderr)
         return 1
-    print("\n".join(report))
+    print(strip_controls("\n".join(report)))
     return int(any(line.startswith("FAILED") for line in report))
 
 
