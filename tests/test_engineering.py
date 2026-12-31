@@ -224,7 +224,7 @@ def test_paths_longer_than_windows_usually_allows_are_read_and_removed(tmp_path,
     ("trouble", "said"),
     [
         (FileNotFoundError("git"), "git is not installed"),
-        (subprocess.TimeoutExpired("git", 900), "longer than 15 minutes"),
+        (subprocess.TimeoutExpired("git", 120), "timed out after 120s"),
     ],
 )
 def test_a_clone_that_fails_says_why_and_leaves_nothing(tmp_path, monkeypatch, trouble, said):
