@@ -1,12 +1,15 @@
-
-
 # GSoC Trackr
 
-Find a suitable Google Summer of Code organisation, verify its AI and mentor contact rules, and pick an open issue worth working on without spending a weekend scraping tabs.
+**Find where to contribute, what to work on and how to get started.**
 
-GSoC Trackr is a zero-dependency Python CLI, MCP server, and agent skill backed by a local SQLite evidence store. Every number links to a public page or a stored evidence record you can inspect with `gsoc-trackr evidence <id>`.
+Discover personalised GSoC opportunities using historical participation data, live repository activity and verified contribution guidelines.
 
-![GSoC Trackr terminal demo](assets/demo.gif)
+- **Zero runtime dependencies:** pure Python standard library (`>= 3.11`) backed by a local SQLite evidence store.
+- **Cross-platform support:** runs on Linux, macOS, and Windows as a CLI, MCP server, and AI agent skill.
+- **No API key required for basic recommendations:** match organisations, check contribution policies, and inspect open issues with no token, account, or config file.
+
+In a blinded six-profile evaluation, AI agents using Trackr scored **3.87/4** compared with **3.28/4** without it, a **17.8%** improvement in average advice quality.
+See the [full five-arm evaluation methodology](evaluations/v03-repair/head_to_head/HEAD_TO_HEAD_5ARM.md) and [historical results and limitations](docs/RESULTS.md). Every number links to a public page or a stored evidence record you can inspect with `gsoc-trackr evidence <id>`.
 
 ## 30-second quickstart
 
