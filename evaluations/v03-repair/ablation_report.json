@@ -1,0 +1,619 @@
+{
+  "evaluated_at": "2027-01-01T15:02:00Z",
+  "design_2023_2024": {
+    "summary": {
+      "v02_tfidf": {
+        "n": 1829,
+        "top1": 0.322,
+        "top5": 0.5385,
+        "mrr": 0.4172,
+        "seconds": 9.07
+      },
+      "bm25_only": {
+        "n": 1829,
+        "top1": 0.3144,
+        "top5": 0.5517,
+        "mrr": 0.416,
+        "seconds": 7.76
+      },
+      "bm25_bigrams": {
+        "n": 1829,
+        "top1": 0.3248,
+        "top5": 0.5457,
+        "mrr": 0.4226,
+        "seconds": 8.04
+      },
+      "bm25_bigrams_ont": {
+        "n": 1829,
+        "top1": 0.3259,
+        "top5": 0.5451,
+        "mrr": 0.4241,
+        "seconds": 9.54
+      },
+      "hybrid_no_rrf": {
+        "n": 1829,
+        "top1": 0.3341,
+        "top5": 0.5719,
+        "mrr": 0.4352,
+        "seconds": 21.46
+      },
+      "hybrid_no_ontology": {
+        "n": 1829,
+        "top1": 0.3335,
+        "top5": 0.5697,
+        "mrr": 0.4335,
+        "seconds": 24.45
+      },
+      "hybrid_no_fuzzy": {
+        "n": 1829,
+        "top1": 0.3291,
+        "top5": 0.5703,
+        "mrr": 0.4327,
+        "seconds": 24.47
+      },
+      "hybrid_no_bigrams": {
+        "n": 1829,
+        "top1": 0.3204,
+        "top5": 0.5692,
+        "mrr": 0.4289,
+        "seconds": 29.37
+      },
+      "hybrid_rrf_full": {
+        "n": 1829,
+        "top1": 0.3297,
+        "top5": 0.5708,
+        "mrr": 0.4332,
+        "seconds": 39.07
+      }
+    },
+    "diff_vs_v02": {
+      "bm25_only": [
+        0.0131,
+        -0.0005,
+        0.0279
+      ],
+      "bm25_bigrams": [
+        0.0071,
+        -0.0077,
+        0.0235
+      ],
+      "bm25_bigrams_ont": [
+        0.0066,
+        -0.0082,
+        0.0241
+      ],
+      "hybrid_no_rrf": [
+        0.0334,
+        0.0164,
+        0.0503
+      ],
+      "hybrid_no_ontology": [
+        0.0312,
+        0.0148,
+        0.0487
+      ],
+      "hybrid_no_fuzzy": [
+        0.0317,
+        0.0159,
+        0.0481
+      ],
+      "hybrid_no_bigrams": [
+        0.0306,
+        0.0142,
+        0.0476
+      ],
+      "hybrid_rrf_full": [
+        0.0323,
+        0.0159,
+        0.0487
+      ]
+    }
+  },
+  "heldout_2025_2026": {
+    "summary": {
+      "v02_tfidf": {
+        "n": 2152,
+        "top1": 0.3476,
+        "top5": 0.5855,
+        "mrr": 0.451,
+        "seconds": 18.15
+      },
+      "bm25_only": {
+        "n": 2152,
+        "top1": 0.3462,
+        "top5": 0.5781,
+        "mrr": 0.4484,
+        "seconds": 19.41
+      },
+      "bm25_bigrams": {
+        "n": 2152,
+        "top1": 0.3555,
+        "top5": 0.5781,
+        "mrr": 0.4554,
+        "seconds": 16.42
+      },
+      "bm25_bigrams_ont": {
+        "n": 2152,
+        "top1": 0.3573,
+        "top5": 0.579,
+        "mrr": 0.4556,
+        "seconds": 20.55
+      },
+      "hybrid_no_rrf": {
+        "n": 2152,
+        "top1": 0.3457,
+        "top5": 0.5878,
+        "mrr": 0.45,
+        "seconds": 55.6
+      },
+      "hybrid_no_ontology": {
+        "n": 2152,
+        "top1": 0.3536,
+        "top5": 0.5901,
+        "mrr": 0.4547,
+        "seconds": 57.02
+      },
+      "hybrid_no_fuzzy": {
+        "n": 2152,
+        "top1": 0.3522,
+        "top5": 0.5939,
+        "mrr": 0.4548,
+        "seconds": 77.36
+      },
+      "hybrid_no_bigrams": {
+        "n": 2152,
+        "top1": 0.3546,
+        "top5": 0.599,
+        "mrr": 0.4599,
+        "seconds": 58.82
+      },
+      "hybrid_rrf_full": {
+        "n": 2152,
+        "top1": 0.3527,
+        "top5": 0.5943,
+        "mrr": 0.4552,
+        "seconds": 61.06
+      }
+    },
+    "diff_vs_v02": {
+      "bm25_only": [
+        -0.0074,
+        -0.02,
+        0.0051
+      ],
+      "bm25_bigrams": [
+        -0.0074,
+        -0.0218,
+        0.0074
+      ],
+      "bm25_bigrams_ont": [
+        -0.0065,
+        -0.0218,
+        0.0088
+      ],
+      "hybrid_no_rrf": [
+        0.0023,
+        -0.013,
+        0.0186
+      ],
+      "hybrid_no_ontology": [
+        0.0046,
+        -0.0098,
+        0.0195
+      ],
+      "hybrid_no_fuzzy": [
+        0.0084,
+        -0.0074,
+        0.0237
+      ],
+      "hybrid_no_bigrams": [
+        0.0135,
+        -0.0019,
+        0.0288
+      ],
+      "hybrid_rrf_full": [
+        0.0088,
+        -0.0065,
+        0.0246
+      ]
+    }
+  },
+  "profiles_24_ranking": {
+    "v02_full": {
+      "seconds": 169.01,
+      "unique_orgs_top3": 38,
+      "umbrella_share_top3": 0.2029,
+      "lang_overlap_top3": 0.9855,
+      "neg_abstained": 1,
+      "sample": {
+        "p01_cpp_quant": [
+          "GeomScale",
+          "Machine Learning for Science (ML4SCI)",
+          "Ste||ar group"
+        ],
+        "p03_python_ml": [
+          "DeepChem",
+          "NumFOCUS",
+          "Machine Learning for Science (ML4SCI)"
+        ],
+        "p07_rust_systems": [
+          "The Rust Foundation",
+          "The Linux Foundation",
+          "QEMU"
+        ],
+        "p08_go_cloud_infra": [
+          "Kubeflow",
+          "openSUSE Project",
+          "CNCF"
+        ],
+        "p10_typescript_frontend": [
+          "rocket.chat",
+          "Zulip",
+          "The Mifos Initiative"
+        ],
+        "p15_first_time_contributor": [
+          "Zulip",
+          "Sugar Labs",
+          "INCF"
+        ],
+        "p18_restricted_hardware": [
+          "Zulip",
+          "Python Software Foundation",
+          "INCF"
+        ]
+      }
+    },
+    "v02_plus_damping": {
+      "seconds": 152.17,
+      "unique_orgs_top3": 38,
+      "umbrella_share_top3": 0.2174,
+      "lang_overlap_top3": 0.9855,
+      "neg_abstained": 1,
+      "sample": {
+        "p01_cpp_quant": [
+          "GeomScale",
+          "Machine Learning for Science (ML4SCI)",
+          "Ste||ar group"
+        ],
+        "p03_python_ml": [
+          "DeepChem",
+          "NumFOCUS",
+          "Machine Learning for Science (ML4SCI)"
+        ],
+        "p07_rust_systems": [
+          "The Rust Foundation",
+          "The Linux Foundation",
+          "QEMU"
+        ],
+        "p08_go_cloud_infra": [
+          "Kubeflow",
+          "openSUSE Project",
+          "CNCF"
+        ],
+        "p10_typescript_frontend": [
+          "rocket.chat",
+          "Zulip",
+          "The Mifos Initiative"
+        ],
+        "p15_first_time_contributor": [
+          "Zulip",
+          "Sugar Labs",
+          "Processing Foundation"
+        ],
+        "p18_restricted_hardware": [
+          "Zulip",
+          "Python Software Foundation",
+          "INCF"
+        ]
+      }
+    },
+    "v03_full": {
+      "seconds": 155.73,
+      "unique_orgs_top3": 39,
+      "umbrella_share_top3": 0.2464,
+      "lang_overlap_top3": 0.971,
+      "neg_abstained": 1,
+      "sample": {
+        "p01_cpp_quant": [
+          "Ste||ar group",
+          "Open Technologies Alliance - GFOSS",
+          "GeomScale"
+        ],
+        "p03_python_ml": [
+          "Machine Learning for Science (ML4SCI)",
+          "DeepChem",
+          "NumFOCUS"
+        ],
+        "p07_rust_systems": [
+          "The Rust Foundation",
+          "QEMU",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "p08_go_cloud_infra": [
+          "CNCF",
+          "Kubeflow",
+          "CRIU"
+        ],
+        "p10_typescript_frontend": [
+          "rocket.chat",
+          "JSON Schema",
+          "cBioPortal for Cancer Genomics"
+        ],
+        "p15_first_time_contributor": [
+          "Drupal Association",
+          "Sugar Labs",
+          "JSON Schema"
+        ],
+        "p18_restricted_hardware": [
+          "Python Software Foundation",
+          "Zulip",
+          "JSON Schema"
+        ]
+      }
+    },
+    "v03_no_mmr": {
+      "seconds": 154.8,
+      "unique_orgs_top3": 39,
+      "umbrella_share_top3": 0.2319,
+      "lang_overlap_top3": 0.9855,
+      "neg_abstained": 1,
+      "sample": {
+        "p01_cpp_quant": [
+          "Ste||ar group",
+          "Open Technologies Alliance - GFOSS",
+          "GeomScale"
+        ],
+        "p03_python_ml": [
+          "Machine Learning for Science (ML4SCI)",
+          "DeepChem",
+          "NumFOCUS"
+        ],
+        "p07_rust_systems": [
+          "The Rust Foundation",
+          "QEMU",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "p08_go_cloud_infra": [
+          "CNCF",
+          "Kubeflow",
+          "CRIU"
+        ],
+        "p10_typescript_frontend": [
+          "rocket.chat",
+          "JSON Schema",
+          "cBioPortal for Cancer Genomics"
+        ],
+        "p15_first_time_contributor": [
+          "Drupal Association",
+          "Sugar Labs",
+          "JSON Schema"
+        ],
+        "p18_restricted_hardware": [
+          "Python Software Foundation",
+          "Zulip",
+          "JSON Schema"
+        ]
+      }
+    },
+    "v03_no_damping": {
+      "seconds": 158.58,
+      "unique_orgs_top3": 39,
+      "umbrella_share_top3": 0.2464,
+      "lang_overlap_top3": 0.971,
+      "neg_abstained": 1,
+      "sample": {
+        "p01_cpp_quant": [
+          "Open Technologies Alliance - GFOSS",
+          "Ste||ar group",
+          "GeomScale"
+        ],
+        "p03_python_ml": [
+          "Machine Learning for Science (ML4SCI)",
+          "DeepChem",
+          "NumFOCUS"
+        ],
+        "p07_rust_systems": [
+          "The Rust Foundation",
+          "QEMU",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "p08_go_cloud_infra": [
+          "CNCF",
+          "Kubeflow",
+          "openSUSE Project"
+        ],
+        "p10_typescript_frontend": [
+          "rocket.chat",
+          "JSON Schema",
+          "cBioPortal for Cancer Genomics"
+        ],
+        "p15_first_time_contributor": [
+          "Sugar Labs",
+          "Drupal Association",
+          "JSON Schema"
+        ],
+        "p18_restricted_hardware": [
+          "Python Software Foundation",
+          "Zulip",
+          "JSON Schema"
+        ]
+      }
+    },
+    "v03_no_rrf": {
+      "seconds": 156.35,
+      "unique_orgs_top3": 40,
+      "umbrella_share_top3": 0.2174,
+      "lang_overlap_top3": 0.9855,
+      "neg_abstained": 1,
+      "sample": {
+        "p01_cpp_quant": [
+          "Ste||ar group",
+          "Open Technologies Alliance - GFOSS",
+          "GeomScale"
+        ],
+        "p03_python_ml": [
+          "Machine Learning for Science (ML4SCI)",
+          "NumFOCUS",
+          "DeepChem"
+        ],
+        "p07_rust_systems": [
+          "The Rust Foundation",
+          "QEMU",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "p08_go_cloud_infra": [
+          "CNCF",
+          "Kubeflow",
+          "Meshery"
+        ],
+        "p10_typescript_frontend": [
+          "rocket.chat",
+          "cBioPortal for Cancer Genomics",
+          "JSON Schema"
+        ],
+        "p15_first_time_contributor": [
+          "Drupal Association",
+          "Sugar Labs",
+          "JSON Schema"
+        ],
+        "p18_restricted_hardware": [
+          "Python Software Foundation",
+          "National Resource for Network Biology (NRNB)",
+          "Zulip"
+        ]
+      }
+    },
+    "v03_no_ontology": {
+      "seconds": 155.11,
+      "unique_orgs_top3": 39,
+      "umbrella_share_top3": 0.2464,
+      "lang_overlap_top3": 0.971,
+      "neg_abstained": 1,
+      "sample": {
+        "p01_cpp_quant": [
+          "Open Technologies Alliance - GFOSS",
+          "Ste||ar group",
+          "GeomScale"
+        ],
+        "p03_python_ml": [
+          "Machine Learning for Science (ML4SCI)",
+          "DeepChem",
+          "NumFOCUS"
+        ],
+        "p07_rust_systems": [
+          "The Rust Foundation",
+          "QEMU",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "p08_go_cloud_infra": [
+          "CNCF",
+          "Kubeflow",
+          "Meshery"
+        ],
+        "p10_typescript_frontend": [
+          "rocket.chat",
+          "cBioPortal for Cancer Genomics",
+          "JSON Schema"
+        ],
+        "p15_first_time_contributor": [
+          "Drupal Association",
+          "Sugar Labs",
+          "JSON Schema"
+        ],
+        "p18_restricted_hardware": [
+          "Python Software Foundation",
+          "Zulip",
+          "Drupal Association"
+        ]
+      }
+    },
+    "v03_no_fuzzy": {
+      "seconds": 155.81,
+      "unique_orgs_top3": 39,
+      "umbrella_share_top3": 0.2464,
+      "lang_overlap_top3": 0.971,
+      "neg_abstained": 1,
+      "sample": {
+        "p01_cpp_quant": [
+          "Ste||ar group",
+          "Open Technologies Alliance - GFOSS",
+          "GeomScale"
+        ],
+        "p03_python_ml": [
+          "Machine Learning for Science (ML4SCI)",
+          "DeepChem",
+          "NumFOCUS"
+        ],
+        "p07_rust_systems": [
+          "The Rust Foundation",
+          "QEMU",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "p08_go_cloud_infra": [
+          "CNCF",
+          "Kubeflow",
+          "CRIU"
+        ],
+        "p10_typescript_frontend": [
+          "rocket.chat",
+          "JSON Schema",
+          "cBioPortal for Cancer Genomics"
+        ],
+        "p15_first_time_contributor": [
+          "Drupal Association",
+          "Sugar Labs",
+          "JSON Schema"
+        ],
+        "p18_restricted_hardware": [
+          "Python Software Foundation",
+          "Zulip",
+          "JSON Schema"
+        ]
+      }
+    },
+    "v03_no_bigrams": {
+      "seconds": 154.2,
+      "unique_orgs_top3": 44,
+      "umbrella_share_top3": 0.2174,
+      "lang_overlap_top3": 0.9855,
+      "neg_abstained": 1,
+      "sample": {
+        "p01_cpp_quant": [
+          "Ste||ar group",
+          "GeomScale",
+          "NumFOCUS"
+        ],
+        "p03_python_ml": [
+          "Machine Learning for Science (ML4SCI)",
+          "DeepChem",
+          "NumFOCUS"
+        ],
+        "p07_rust_systems": [
+          "The Rust Foundation",
+          "MetaCall",
+          "QEMU"
+        ],
+        "p08_go_cloud_infra": [
+          "CNCF",
+          "Kubeflow",
+          "CRIU"
+        ],
+        "p10_typescript_frontend": [
+          "rocket.chat",
+          "webpack",
+          "JSON Schema"
+        ],
+        "p15_first_time_contributor": [
+          "Processing Foundation",
+          "Sugar Labs",
+          "Drupal Association"
+        ],
+        "p18_restricted_hardware": [
+          "Python Software Foundation",
+          "stdlib",
+          "JSON Schema"
+        ]
+      }
+    }
+  }
+}

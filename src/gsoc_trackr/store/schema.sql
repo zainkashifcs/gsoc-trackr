@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS evidence (
 );
 CREATE INDEX IF NOT EXISTS evidence_lookup ON evidence (predicate, subject, valid_at);
 CREATE INDEX IF NOT EXISTS evidence_subject ON evidence (subject, predicate);
+CREATE INDEX IF NOT EXISTS evidence_asof ON evidence (predicate, valid_at, observed_at, id);
 
 CREATE TABLE IF NOT EXISTS derivation (
     evidence_id INTEGER NOT NULL REFERENCES evidence (id),
@@ -49,6 +50,7 @@ CREATE TABLE IF NOT EXISTS retraction (
     retracted_at TEXT NOT NULL,
     reason       TEXT NOT NULL CHECK (length(reason) > 0)
 );
+CREATE INDEX IF NOT EXISTS retraction_evidence ON retraction (evidence_id);
 
 CREATE TABLE IF NOT EXISTS score (
     id          INTEGER PRIMARY KEY,

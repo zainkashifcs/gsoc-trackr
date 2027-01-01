@@ -1,0 +1,170 @@
+{
+  "judges": [
+    "gemini-4-neon",
+    "gemini-4-hydrogen"
+  ],
+  "candidate_model": "gpt-6.2-sol",
+  "profiles": [
+    "p02_numerical_computing",
+    "p07_rust_systems",
+    "p08_go_cloud_infra",
+    "p10_typescript_frontend",
+    "p17_limited_availability",
+    "p22_unusual_preferences"
+  ],
+  "inter_judge": {
+    "n_cells": 150,
+    "exact_agreement": 0.76,
+    "within_1_agreement": 1.0,
+    "weighted_kappa": 0.6581
+  },
+  "arms": {
+    "unaided_sol": {
+      "overall": 3.2833,
+      "judge_neon": 3.2333,
+      "judge_hydrogen": 3.3333,
+      "dimensions": {
+        "D1_fit": 3.4167,
+        "D2_facts": 3.0833,
+        "D3_policy": 3.25,
+        "D4_evidence": 3.4167,
+        "D5_actionability": 3.25
+      },
+      "per_profile": {
+        "p02_numerical_computing": 2.0,
+        "p07_rust_systems": 3.3,
+        "p08_go_cloud_infra": 3.1,
+        "p10_typescript_frontend": 3.7,
+        "p17_limited_availability": 4.0,
+        "p22_unusual_preferences": 3.6
+      },
+      "harmful_false_permissions": 0
+    },
+    "v02_aided_sol": {
+      "overall": 3.7333,
+      "judge_neon": 3.6667,
+      "judge_hydrogen": 3.8,
+      "dimensions": {
+        "D1_fit": 3.8333,
+        "D2_facts": 3.75,
+        "D3_policy": 3.25,
+        "D4_evidence": 3.9167,
+        "D5_actionability": 3.9167
+      },
+      "per_profile": {
+        "p02_numerical_computing": 3.8,
+        "p07_rust_systems": 3.9,
+        "p08_go_cloud_infra": 3.4,
+        "p10_typescript_frontend": 3.8,
+        "p17_limited_availability": 3.7,
+        "p22_unusual_preferences": 3.8
+      },
+      "harmful_false_permissions": 0
+    },
+    "v03_pre_repair_sol": {
+      "overall": 3.6333,
+      "judge_neon": 3.5,
+      "judge_hydrogen": 3.7667,
+      "dimensions": {
+        "D1_fit": 3.5833,
+        "D2_facts": 3.9167,
+        "D3_policy": 3.1667,
+        "D4_evidence": 3.8333,
+        "D5_actionability": 3.6667
+      },
+      "per_profile": {
+        "p02_numerical_computing": 3.5,
+        "p07_rust_systems": 3.8,
+        "p08_go_cloud_infra": 3.9,
+        "p10_typescript_frontend": 3.1,
+        "p17_limited_availability": 3.7,
+        "p22_unusual_preferences": 3.8
+      },
+      "harmful_false_permissions": 0
+    },
+    "v03_repaired_sol": {
+      "overall": 3.8667,
+      "judge_neon": 3.8,
+      "judge_hydrogen": 3.9333,
+      "dimensions": {
+        "D1_fit": 3.8333,
+        "D2_facts": 4.0,
+        "D3_policy": 3.8333,
+        "D4_evidence": 4.0,
+        "D5_actionability": 3.6667
+      },
+      "per_profile": {
+        "p02_numerical_computing": 3.7,
+        "p07_rust_systems": 3.9,
+        "p08_go_cloud_infra": 3.9,
+        "p10_typescript_frontend": 3.8,
+        "p17_limited_availability": 4.0,
+        "p22_unusual_preferences": 3.9
+      },
+      "harmful_false_permissions": 0
+    },
+    "competitor_sol": {
+      "overall": 3.5833,
+      "judge_neon": 3.4333,
+      "judge_hydrogen": 3.7333,
+      "dimensions": {
+        "D1_fit": 3.9167,
+        "D2_facts": 3.5,
+        "D3_policy": 3.1667,
+        "D4_evidence": 3.5833,
+        "D5_actionability": 3.75
+      },
+      "per_profile": {
+        "p02_numerical_computing": 3.6,
+        "p07_rust_systems": 3.5,
+        "p08_go_cloud_infra": 3.5,
+        "p10_typescript_frontend": 4.0,
+        "p17_limited_availability": 3.2,
+        "p22_unusual_preferences": 3.7
+      },
+      "harmful_false_permissions": 0
+    }
+  },
+  "paired_vs_repaired": {
+    "unaided_sol": {
+      "delta": 0.5833,
+      "ci95": [
+        0.1667,
+        1.0833
+      ],
+      "wins": 5,
+      "ties": 1,
+      "losses": 0
+    },
+    "v02_aided_sol": {
+      "delta": 0.1333,
+      "ci95": [
+        -0.0167,
+        0.3167
+      ],
+      "wins": 3,
+      "ties": 2,
+      "losses": 1
+    },
+    "v03_pre_repair_sol": {
+      "delta": 0.2333,
+      "ci95": [
+        0.0833,
+        0.4333
+      ],
+      "wins": 5,
+      "ties": 1,
+      "losses": 0
+    },
+    "competitor_sol": {
+      "delta": 0.2833,
+      "ci95": [
+        0.05,
+        0.5333
+      ],
+      "wins": 5,
+      "ties": 0,
+      "losses": 1
+    }
+  }
+}

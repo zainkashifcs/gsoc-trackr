@@ -1,0 +1,41 @@
+{
+  "seed": 20261231,
+  "profiles": {
+    "p01_cpp_quant": {
+      "Option A": "competitor_git_into_gsoc",
+      "Option B": "unaided_sol",
+      "Option C": "v02_aided_sol",
+      "Option D": "v03_aided_sol"
+    },
+    "p03_python_ml": {
+      "Option A": "v03_aided_sol",
+      "Option B": "unaided_sol",
+      "Option C": "v02_aided_sol",
+      "Option D": "competitor_git_into_gsoc"
+    },
+    "p15_first_time_contributor": {
+      "Option A": "v02_aided_sol",
+      "Option B": "competitor_git_into_gsoc",
+      "Option C": "unaided_sol",
+      "Option D": "v03_aided_sol"
+    },
+    "p18_restricted_hardware": {
+      "Option A": "v03_aided_sol",
+      "Option B": "v02_aided_sol",
+      "Option C": "competitor_git_into_gsoc",
+      "Option D": "unaided_sol"
+    },
+    "p21_explicit_exclusions": {
+      "Option A": "v02_aided_sol",
+      "Option B": "unaided_sol",
+      "Option C": "competitor_git_into_gsoc",
+      "Option D": "v03_aided_sol"
+    },
+    "p24_negative_cobol_abap": {
+      "Option A": "v02_aided_sol",
+      "Option B": "unaided_sol",
+      "Option C": "competitor_git_into_gsoc",
+      "Option D": "v03_aided_sol"
+    }
+  }
+}

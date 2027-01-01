@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-31 for `0.2.0rc1`. One row per requirement.
+Updated 2027-01-01 for `0.3.0rc1`. One row per requirement.
 
 - **validated**: works, is tested, and a benchmark or a real run in this repository backs it
 - **partial**: works and is tested on invented data or in some live checks, or a measurement showed a weakness
@@ -23,6 +23,7 @@ What was measured is in [RESULTS.md](RESULTS.md). Trackr is not better than ever
 | Sprint Phase F (repository mapping) | partial | Held-out calibration added; strict prospective mapping reached 22.9% top-1 and is demoted to `experimental` |
 | Sprint Phases G–I (recommendations, MCP, UI) | done | Zero-dependency accessible terminal UI, `⟦data: ...⟧` boundary isolation, 66.6% char / 65.4% token reduction |
 | Sprint Phases J–M (eval, reliability, packaging, docs) | done | 8-profile evaluation (5.99s warm mean), 16/16 blind held-out policy evaluation, 4-profile blinded Gemini vs Trackr head-to-head judged by Codex `gpt-6.3-astra` (3.40/4 vs 2.80/4, 4-0), independent Gemini review fixes (`b38b91b`), CI workflow, wheel/sdist, live demo GIF, and redesigned README |
+| v0.3 Engineering Programme + Repair Sprint | done | Hybrid IR (`retrieval.py` + `ontology.json`, ablation-tuned bigram `0.08` and MMR `0.93/0.07`), hard exclusions, negative abstention, `whatif`, SQLite covering indexes + read-only `match/5/` cache (`0.188 s` warm instant in-process), 3 adaptive depths, automatic tokenless multi-source policy and open-PR checks in `standard` mode, `policy-rules/10` (`0` harmful false permissions, strict quote-only experimental `early_contact`), `links/2` subproject hierarchy, fresh 6-profile 5-arm blinded held-out benchmark at `4ba8c95` judged by `gemini-4-neon` and `gemini-4-hydrogen` (`3.867/4` vs `3.283` unaided, `3.733` v0.2, `3.633` pre-repair v0.3, `3.583` `gsocorganizations.dev` / `git-into-gsoc`), WSL 2 Ubuntu 24.04 live verification, focused `4ba8c95` vs `ff4b728` regression check (`0/12` rank/repo diffs), and independent Codex (`gpt-6.3-astra`) **GO** sign-off on `ff4b728` |
 
 ## Predictive intelligence
 
@@ -46,7 +47,7 @@ What was measured is in [RESULTS.md](RESULTS.md). Trackr is not better than ever
 | Work beyond beginner labels | partial | `gaps` and `issues` commands |
 | Competition heatmap and review capacity | partial | `repo/capacity.py`, `heatmap` command |
 | Repositories behind an umbrella organisation (verified links) | validated | `services/subprojects.py` counts verified `code_url` links separately from guesses |
-| Unlinked project-to-repository mapping | experimental | `repo/mapping.py`. Comparable retrospective: 47.8% top-1 (80.2% on confident 37.1%). Strict prospective zero-leakage: 22.9% top-1 (0/656 marked confident). Demoted to `experimental` (`evaluations/mapping-2026-12/REPORT.md`) |
+| Unlinked project-to-repository mapping | experimental | `repo/mapping.py` (`links/2`). Comparable retrospective: 48.2% top-1 (66.1% top-5). Strict prospective zero-leakage: 23.6% top-1 (35.1% top-5, 0/656 confident). Kept `experimental` (`evaluations/mapping-v03/REPORT.md`) |
 
 ## Newcomers and rules
 
@@ -55,14 +56,14 @@ What was measured is in [RESULTS.md](RESULTS.md). Trackr is not better than ever
 | Newcomer groups from first pull requests | validated | `repo/newcomers.py`. Exact agreement with independent program in 6 of 6 repositories |
 | Busy repositories in minutes | validated | `repo/window.py`. Exact agreement in 11 of 12 repositories (1/298 difference in twelfth, repaired in note 7) |
 | Explicit document freshness and change detection | validated | `net/client.py`, `net/cache.py`, `repo/policy_sources.py`. ETag, Last-Modified, SHA-256 conditional revalidation and incremental re-parsing (`tests/test_policy_v2.py`) |
-| Rules on AI use | partial | `repo/policy.py` (`policy-rules/8`). Adds `ai_learning`, `optional` disclosure, `uncertain` abstention, `#L` commit-pinned permalinks, conflicts. Blind held-out evaluation across 16 disjoint orgs (`evaluations/heldout-2026-12/REPORT.md`): 68.8% exact accuracy (55/80), 94.7% rule-detection precision, 76.6% recall, 0/80 harmful false permissions (below 85% target; read the quoted sentence) |
-| Rules on early contact | experimental | Never emits actionable permission (`not judged` when evidence is permissive or uncertain); prioritises exact quotations and authoritative `#L` permalinks. Pre-guard blind held-out evaluation across 16 disjoint orgs showed 37.5% exact accuracy (6/16) with 5 false permissions |
+| Rules on AI use | partial | `repo/policy.py` (`policy-rules/10`). Fresh 12-org disjoint blind key (`policy-rules/9`, `evaluations/v03/POLICY_V2_REPORT.md`): 75.0% exact accuracy (45/60), 83.8% detection precision, 86.1% recall (100% on code and PR text), 0 harmful false permissions. `policy-rules/10` fixes structural newcomer phrasing, non-AI tool false positives, conditional restrictions, and anonymous 403/429 raw fallback (read the quoted sentence) |
+| Rules on early contact | experimental | Strictly quote-only across summary, full, `policy`, `planning`, and JSON `next_step` outputs whenever `experimental=True` regardless of stance. Fresh 12-org blind key: 16.7% exact (6/12 safe abstentions), 0 harmful false permissions |
 
 ## Strategy
 
 | Requirement | State | Proof |
 |---|---|---|
-| Personal recommendation (fast tokenless + deep) | partial | `services/matching.py`. Works zero-token via `--interests` with automatic modern archive bootstrap; tested across 8 diverse contributor profiles (`evaluations/eval-2026-12/profiles_result.json`). Compact `summary` rendering cuts output by 66.6% chars / 65.4% tokens (`evaluations/mcp-2026-12/REPORT.md`). Original agent benchmark loss (2.60/4 vs 3.22/4) remains on record |
+| Personal recommendation (instant, standard, deep) | validated | `services/matching.py`. Hybrid IR (ablation-tuned), hard exclusions, negative abstention, 9-point explanations, `whatif`, automatic tokenless multi-source policy and open-PR checks in `standard` mode, and `<= 1,200`-token default summaries. Fresh 6-profile 5-arm blinded held-out benchmark at `4ba8c95` judged by `gemini-4-neon` and `gemini-4-hydrogen` (`evaluations/v03-repair/head_to_head/HEAD_TO_HEAD_5ARM.md`): **`3.867 / 4`** vs `3.283` unaided (`+0.583`, 95% CI `[+0.167, +1.083]`), `3.733` v0.2, `3.633` pre-repair v0.3, `3.583` `gsocorganizations.dev` / `git-into-gsoc` (`0` false permissions); `ff4b728` regression-checked (`0/12` rank/repo diffs). Earlier Claude benchmark loss (`2.60/4`) and pre-repair `v0.3` result (`3.13/4`) remain preserved on record |
 | Time allocation over targets | partial | `strategy/allocation.py`, checked against brute force. Assumed curve labelled clearly |
 | Pathways and learning roadmap | partial | `strategy/pathway.py`. Quotes AI rules, contact windows, entry tasks, and proposal templates |
 | Switching advice | partial | `strategy/switching.py`. Separates explicit policy changes from inferred behavioural signals |
@@ -86,10 +87,10 @@ What was measured is in [RESULTS.md](RESULTS.md). Trackr is not better than ever
 
 | Requirement | State | Proof |
 |---|---|---|
-| CLI and packaging | validated | 31 commands, zero runtime dependencies, `uv build` wheel + sdist verified (`0.2.0rc1`), GitHub Actions CI matrix (Linux/macOS/Windows, Python 3.11–3.14) |
-| Native Windows 11 | validated | Full pytest suite + live onboarding + wheel build + isolated installer dry-run |
-| Linux (WSL 2 Ubuntu 24.04, no systemd) | validated | Clean zero-dependency end-to-end onboarding: 11.28s cold, 2.47s warm |
-| macOS (physical hardware) | partial | TLS Keychain lookup and read-only paths verified via mocked unit tests and GitHub Actions `macos-latest` CI config; **not yet executed on physical macOS hardware** |
+| CLI and packaging | validated | 32 commands (including `whatif`), zero runtime dependencies, `uv build` wheel + sdist verified (`0.3.0rc1`), GitHub Actions CI matrix (Linux/macOS/Windows, Python 3.11–3.14; 6/6 green on `v0.2.0rc1`) |
+| Native Windows 11 | validated | Full pytest suite, live 24-profile benchmark, wheel build, and isolated installer dry-run |
+| Linux (WSL 2 Ubuntu 24.04, no systemd) | validated | Clean zero-dependency end-to-end onboarding for `0.3.0rc1`: 23.48 s cold standard, 4.24 s warm instant over 9p, clean negative-case abstention |
+| macOS (native runner + local unit tests) | validated (CI) | Native `macos-latest` CI green on `v0.2.0rc1` (Python 3.11 and 3.13, run `53022212252`); `0.3.0rc1` awaits GitHub Actions matrix run on push approval |
 | MCP server and skill | validated | `mcp/server.py`, `data/skill/SKILL.md`. Compact `summary` default (`format="text"` or `"json"`), verified 65.4% token reduction (`evaluations/mcp-2026-12/REPORT.md`) |
 | Installer | validated | `installer.py`, `tests/test_installer.py`. Isolated dry-run verified without touching user configs |
 | Gemini CLI | partial | Skill folder follows Gemini CLI conventions; not natively invoked on this machine |

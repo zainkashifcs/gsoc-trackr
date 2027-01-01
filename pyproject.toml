@@ -1,6 +1,6 @@
 [project]
 name = "gsoc-trackr"
-version = "0.2.0rc1"
+version = "0.3.0rc1"
 description = "Evidence-backed intelligence for Google Summer of Code: participation forecasts, repository measurements and contribution planning."
 readme = "README.md"
 requires-python = ">=3.11"

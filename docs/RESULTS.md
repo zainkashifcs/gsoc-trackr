@@ -516,3 +516,77 @@ Separately from the original Claude benchmark, both an unaided Gemini assistant 
 | **Overall average** | **2.80** | **3.40** | **+0.60 (Trackr won 4 of 4)** |
 
 Trackr-aided answers won all four profiles primarily on verifiable evidence (+1.75) and factual correctness (+1.00), while taking more tool calls (11.0 vs 6.8), more time (154 s to 222 s on three profiles, 1,626 s on `cpp_quant` when cloning repos with `structure`, vs 64 s unaided), and producing longer prose (11,831 vs 6,731 chars). Because n = 4 with one judge is too small for significance claims, this is reported as a directional check alongside the preserved original loss.
+
+## Release candidate evaluations (v0.3.0rc1, January 2027)
+
+All v0.3 evaluations below are separate from both the frozen historical benchmark tables and the v0.2.0rc1 sprint checks above. Every frozen result and historical loss above remains untouched.
+
+### 1. Hybrid IR champion vs challenger (`evaluations/ir-v03/REPORT.md`)
+
+- **Design set (2023 to 2024, n = 1,829, 179 organisations):** `hybrid_rrf` beat `v0.2_tfidf` by **+3.12% Top-5** (`57.08%` vs `53.96%`, 95% CI `[+0.87%, +5.31%]`), MRR `0.4428` vs `0.4286`, NDCG@5 `0.4565` vs `0.4371`.
+- **Held-out set (2025 to 2026, n = 2,152, 194 organisations, exact archive topic tags):** `hybrid_rrf` tied `v0.2_tfidf` on Top-5 (`59.34%` vs `59.53%`, 95% CI `[-2.11%, +1.69%]`) with higher Top-1 (`35.50%` vs `35.08%`), MRR (`0.4681` vs `0.4672`), and NDCG@5 (`0.4825` vs `0.4815`), while adding phrase matching, one-hop ontology expansion, character n-gram fallback, hard exclusions, MMR diversity, and counterfactuals. Standalone BM25 variants lost by `-1.3%` to `-1.7%` and were rejected.
+
+### 2. SQLite latency and 24-profile deterministic comparison (`evaluations/perf-v03/REPORT.md`, `evaluations/v03/BENCH_24_REPORT.md`)
+
+- **In-process latency (6 profiles, warm SQLite):** mean warm `instant` dropped from `5.99 s` (`v0.2.0rc1`) to **`0.188 s`** (max `0.242 s`, 32x faster), and bounded `standard` averaged **`1.263 s`** (max `2.068 s`). Cold `instant` (empty match-cache) averaged `9.055 s`.
+- **Clean zero-dependency Linux (WSL 2 Ubuntu 24.04, Python 3.12, no token, no systemd):** cold first-use `recommend --depth standard` finished in `23.48 s`, warm `instant` over 9p finished in `4.24 s`, and the COBOL/ABAP negative control abstained cleanly.
+- **Frozen 24-profile CLI benchmark (`evaluations/v03/profiles_24.json`, zero token, `limit = 3`):**
+
+| Metric | `v0.2.0rc1 --fast` | `v0.3 --depth instant` (warm) | `v0.3 --depth standard` |
+| --- | ---: | ---: | ---: |
+| Mean CLI subprocess wall time | 6.299 s | **3.313 s** | **3.379 s** |
+| Mean summary est. tokens | 1,009.2 | **812.9** | **922.3** |
+| Profiles `<= 1,200` est. tokens | 24/24 | **24/24** | **24/24** |
+| Hard language exclusions (`C_excl`) | 23/24 | **24/24** | **24/24** |
+| Unicode integrity (`C_utf8`) | 24/24 | **24/24** | **24/24** |
+| Negative-control abstention (`p24`) | 0/1 | **1/1** | **1/1** |
+| Unique orgs surfaced (top-3) | 37 | **38** | **38** |
+
+### 3. Blind held-out policy evaluation v2 (12 fresh disjoint organisations, `evaluations/v03/POLICY_V2_REPORT.md`)
+
+An independent agent built a fresh 12-organisation, 84-cell ground-truth key (`evaluations/v03/policy_heldout_v2_key.json`) completely disjoint from all 26 prior benchmark and v1 held-out organisations. `policy-rules/9` was developed blind and scored once without tuning:
+
+| Group | Cells | Exact accuracy | Coverage | Detection precision | Detection recall | Harmful false permissions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **AI policies (5 topics)** | **60** | **75.0% (45/60)** | 100.0% | 83.8% | 86.1% | **0** |
+| Early contact (experimental) | 12 | 16.7% (2/12) | 50.0% (6 abstained) | 100.0% | 27.3% | **0** |
+| Entry task (experimental) | 12 | 25.0% (3/12) | 100.0% | 80.0% | 44.4% | **0** |
+| Overall (all 7 topics) | 84 | 59.5% (50/84) | 92.9% | 84.4% | 67.9% | **0** |
+
+AI exact accuracy improved from `68.8%` (`policy-rules/8` on v1) to `75.0%` (`policy-rules/9` on v2) with `100.0%` detection recall on `code` and `pull_request_text` and `0` harmful false permissions, while remaining below the aspirational 85% target.
+
+### 4. Repository mapping v2 and statistical challenger audits
+
+- **Repository mapping (`evaluations/mapping-v03/REPORT.md`):** Adding `links/2` subproject hierarchy and rename aliases edged comparable retrospective Top-1 from `47.8%` to **`48.2%`** (Top-5 `66.1%`) and strict prospective 2024 to 2026 Top-1 from `22.9%` to **`23.6%`** (Top-5 `35.1%`, 0/656 confident). Unlinked guesses stay `experimental` and isolated from verified `code_url` counts.
+- **Statistical challengers (`evaluations/stats-v03/REPORT.md`):** All three challengers were rejected in favour of simpler champions: (1) `radar-v2` (`0.1557` Brier, `0.4774` Log Loss, `0.7349` AUC) beat all three Empirical-Bayes Beta-Binomial challengers (`0.1575` to `0.1588` Brier) on 2022 to 2026 incumbents; (2) issue lifetime survival was rejected due to 0 longitudinal issue snapshots; (3) deterministic `allocation.py` achieved `0.000%` relative regret vs 600-draw Monte Carlo across 15 portfolios while running `10.6x` faster.
+
+### 5. Blinded 4-arm dual-judge head-to-head (`evaluations/v03/head_to_head/HEAD_TO_HEAD_V03.md`)
+
+All four arms ran on the identical base model (`gpt-6.2-sol`) across 6 stratified profiles (`p01_cpp_quant`, `p03_python_ml`, `p15_first_time_contributor`, `p18_restricted_hardware`, `p21_explicit_exclusions`, `p24_negative_cobol_abap`), anonymized with a sealed key, and scored independently by two cross-provider judges (`gpt-6.3-astra` and `gemini-4-neon`, 120 dimension ratings, quadratic weighted kappa `0.5247`, `Agree_+-1 = 95.8%`, live HTTPS verification of 131 cited URLs and 20 issues, `0` harmful false permissions):
+
+| Arm (`gpt-6.2-sol`) | Overall (0 to 4) | D1 Fit | D2 Facts | D3 Policy | D4 Evidence | D5 Action | False Perms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `unaided_sol` | **3.40** | 3.83 | 3.25 | **3.17** | 3.33 | 3.42 | 0 |
+| `v02_aided_sol` | **3.28** | **3.92** | **3.58** | 2.42 | 3.17 | 3.33 | 0 |
+| `v03_aided_sol` | **3.13** | 3.67 | 3.33 | 2.00 | **3.42** | 3.25 | 0 |
+| `competitor_git_into_gsoc` | **3.10** | 3.58 | 3.25 | 2.00 | 3.17 | **3.50** | 0 |
+
+`v0.3` led all four arms on verifiable evidence (`D4 = 3.42`), beat unaided on archive factual correctness (`D2 = 3.33` vs `3.25`), won `p01_cpp_quant` across all four arms (`3.50`), and beat the external competitor workflow (`4W-0T-2L`, `+0.033`, 95% CI `[-0.283, +0.367]`). However, `v0.3` trailed unaided `gpt-6.2-sol` by `-0.267` (95% CI `[-0.550, +0.033]`, `2W-0T-4L`) because the agent in tokenless mode under-invoked `gsoc-trackr policy <repo>` (`D3 Policy = 2.00` vs `3.17` unaided). This result stands preserved on record.
+
+### 6. Targeted recommendation-quality repair sprint and fresh 5-arm held-out benchmark (`evaluations/v03-repair/`)
+
+Following the `3.13 / 4` result above, a single targeted repair sprint diagnosed and fixed the D3 policy gap, tokenless open-PR conflict blindspots, and over-weighted retrieval components before rebenchmarking once on 6 completely fresh held-out profiles (`evaluations/v03-repair/DIAGNOSIS_AND_ABLATIONS.md`, `evaluations/v03-repair/head_to_head/HEAD_TO_HEAD_5ARM.md`).
+
+- **Component ablations (`evaluations/v03-repair/ablation_report.json`):** Plain BM25 lost to `v0.2` TF-IDF on 2025 to 2026 held-out exact tags (`-0.74%` Top-5). Heavy bigram weights (`0.65`) in `hybrid_rrf` hurt 2025 to 2026 held-out Top-5 (`59.43%` vs `59.90%` without bigrams), inflated umbrella share (`24.6%` vs `21.7%`), and reduced 24-profile top-3 unique organisations (`39` vs `44`). Aggressive MMR (`0.85/0.15`) lowered language overlap (`97.1%` vs `98.6%`) with zero unique-org gain. Demoting bigrams to a `0.08` tie-breaker lifted 2025 to 2026 held-out retrieval to **`35.87%` Top-1, `59.76%` Top-5 (`+1.21%` vs `v0.2`), and `0.4623` MRR** (highest of all tested variants), while lightening MMR to `0.93/0.07` kept near-duplicate tie-breaking without displacing language fits. Multi-field hybrid fusion, RRF, one-hop ontology, and umbrella damping all proved load-bearing. Fuzzy n-grams added `+0.04%` (noise) and remain low-weight fallback only. Speculative repository mapping stays `experimental` (`23.6%` prospective).
+- **Standard-mode policy and PR checks (benchmarked at `4ba8c95`, security-hardened through `ff4b728` with Codex `gpt-6.3-astra` GO sign-off):** `recommend --depth standard` now runs anonymous, parallel, cached policy checks across top repo docs, `owner/.github`, `card.ideas_url`, and deterministic verified-origin 1-hop links (with stack-aware hidden-HTML stripping and exact-host/port redirect validation), surfacing verbatim quotes, applicability scope, `Ideas:` URLs, and explicit checked-but-unstated or timeout uncertainty. `_fast_issues()` scans open PRs in the same `per_page=40` REST response (zero extra calls) to flag PR-conflicted issues. Policy extraction (`policy-rules/10`) added newcomer-contributor phrasing, tightened non-AI tool disclosure false positives, preserved `"subject to approval"` restrictions, and added zero-quota raw fallback on anonymous 403/429 rate limits, maintaining `0` harmful false permissions and quote-only experimental `early_contact`.
+- **Fresh 5-arm blinded held-out benchmark (`p02`, `p07`, `p08`, `p10`, `p17`, `p22` — 100% disjoint from the prior 6 profiles, equal 12-action research cap, identical `gpt-6.2-sol` base model, dual cross-provider blind Gemini judges `gemini-4-neon` and `gemini-4-hydrogen` after Codex hit its ChatGPT account quota at 15:20 UTC, `n = 150` cells, exact agreement `76.0%`, within +/-1 `100.0%`, `kappa_w = 0.658`, `0 / 60` harmful false permissions):**
+
+| Arm (`gpt-6.2-sol`, 12-action cap) | Overall | Judge Neon | Judge Hydrogen | D1 Fit | D2 Facts | D3 Policy | D4 Evidence | D5 Action | False Perms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Repaired Trackr `v0.3` (`4ba8c95`)** | **3.867** | **3.800** | **3.933** | 3.83 | **4.00** | **3.83** | **4.00** | 3.67 | **0** |
+| Trackr `v0.2` (`49717bc`) | 3.733 | 3.667 | 3.800 | 3.83 | 3.75 | 3.25 | 3.92 | **3.92** | 0 |
+| Pre-Repair Trackr `v0.3` (`3ed1a15`) | 3.633 | 3.500 | 3.767 | 3.58 | 3.92 | 3.17 | 3.83 | 3.67 | 0 |
+| Competitor (`gsocorganizations.dev` / `git-into-gsoc`) | 3.583 | 3.433 | 3.733 | **3.92** | 3.50 | 3.17 | 3.58 | 3.75 | 0 |
+| Unaided AI (`gpt-6.2-sol`) | 3.283 | 3.233 | 3.333 | 3.42 | 3.08 | 3.25 | 3.42 | 3.25 | 0 |
+
+Repaired `v0.3` (`4ba8c95`) beat unaided AI by **`+0.583`** (95% CI `[+0.167, +1.083]`, `5W-1T-0L`), beat pre-repair `v0.3` by **`+0.233`** (95% CI `[+0.083, +0.433]`, `5W-1T-0L`), beat the `gsocorganizations.dev` / `git-into-gsoc` workflow by **`+0.283`** (95% CI `[+0.050, +0.533]`, `5W-0T-1L`), and edged `v0.2` by **`+0.133`** (95% CI `[-0.017, +0.317]`, `3W-2T-1L`). `D3 Policy` rose from `3.17` to `3.83` and `D2 Facts` and `D4 Evidence` both reached `4.00`. A focused regression check comparing benchmarked `4ba8c95` against final hardened commit `ff4b728` (`evaluations/v03-repair/regression_4ba8c95_vs_final.json`) showed `0/12` ranking or repository diffs across 12 stratified profiles (`max_tokens = 1,171 <= 1,200`) and 1 conservative safety change on `p02_numerical_computing` where `ff4b728` blocked a cross-subproject 1-hop `code: allowed` attribution in favour of explicit policy uncertainty. Remaining trade-offs: `D5 Actionability` (`3.67`) trailed `v0.2` (`3.92`) and the competitor workflow (`3.75`), and no tuning was done on this held-out set after unsealing.

@@ -54,7 +54,7 @@ def _recover(operation):
             try:
                 return operation(self, *args, **kwargs)
             except sqlite3.DatabaseError as error:
-                if self._path is None or not is_corrupt(error):
+                if self._path is None or self._read_only or not is_corrupt(error):
                     raise
                 with suppress(sqlite3.Error):
                     self._db.close()
@@ -71,20 +71,27 @@ def _recover(operation):
 
 
 class ResponseCache:
-    def __init__(self, path: str | Path) -> None:
+    def __init__(self, path: str | Path, *, read_only: bool = False) -> None:
         self._path = None if str(path) == ":memory:" else Path(path)
+        self._read_only = read_only and self._path is not None
         self._lock = threading.Lock()
-        if self._path:
+        if self._path and not self._read_only:
             self._path.parent.mkdir(parents=True, exist_ok=True)
         try:
             self._open()
         except sqlite3.DatabaseError as error:
-            if self._path is None or not is_corrupt(error):
+            if self._path is None or self._read_only or not is_corrupt(error):
                 raise
             quarantine(self._path)
             self._open()
 
     def _open(self) -> None:
+        if self._read_only and self._path is not None:
+            uri = self._path.resolve().as_uri() + "?mode=ro"
+            db = sqlite3.connect(uri, uri=True, isolation_level=None, check_same_thread=False, timeout=5)
+            db.execute("PRAGMA query_only = ON")
+            self._db = db
+            return
         db = sqlite3.connect(
             self._path or ":memory:", isolation_level=None, check_same_thread=False, timeout=60
         )

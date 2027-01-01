@@ -1,0 +1,129 @@
+{
+  "mean_cold_instant_s": 9.055,
+  "mean_warm_instant_s": 0.188,
+  "mean_standard_s": 1.263,
+  "max_warm_instant_s": 0.242,
+  "max_standard_s": 2.068,
+  "profiles": [
+    {
+      "id": "cpp_quant",
+      "cold_instant_s": 11.239,
+      "warm_instant_s": 0.238,
+      "standard_s": 2.068,
+      "top_orgs": [
+        "Ste||ar group",
+        "NumFOCUS",
+        "CERN-HSF"
+      ],
+      "top_repos": [
+        "stellar-group/hpx",
+        "taskflow/taskflow",
+        "cvmfs/cvmfs"
+      ],
+      "freshness": {
+        "archive_observed_at": "2026-12-26T00:04:33Z",
+        "cached_only": true
+      }
+    },
+    {
+      "id": "python_ml",
+      "cold_instant_s": 8.423,
+      "warm_instant_s": 0.242,
+      "standard_s": 1.368,
+      "top_orgs": [
+        "Machine Learning for Science (ML4SCI)",
+        "NumFOCUS",
+        "CERN-HSF"
+      ],
+      "top_repos": [
+        "ml4sci/cms",
+        "weecology/forest-damage-segmentation",
+        "ganga-devs/ganga-ai"
+      ],
+      "freshness": {
+        "archive_observed_at": "2026-12-26T00:04:33Z",
+        "cached_only": true
+      }
+    },
+    {
+      "id": "rust_systems",
+      "cold_instant_s": 8.943,
+      "warm_instant_s": 0.142,
+      "standard_s": 0.169,
+      "top_orgs": [
+        "The Rust Foundation",
+        "GNU Compiler Collection (GCC)",
+        "QEMU"
+      ],
+      "top_repos": [
+        null,
+        null,
+        null
+      ],
+      "freshness": {
+        "archive_observed_at": "2026-12-26T00:04:33Z",
+        "cached_only": true
+      }
+    },
+    {
+      "id": "java_backend",
+      "cold_instant_s": 8.397,
+      "warm_instant_s": 0.151,
+      "standard_s": 1.39,
+      "top_orgs": [
+        "checkstyle",
+        "JBoss Community",
+        "The JPF team"
+      ],
+      "top_repos": [
+        "checkstyle/checkstyle",
+        "debezium/debezium-design-documents",
+        "javapathfinder/jpf-core"
+      ],
+      "freshness": {
+        "archive_observed_at": "2026-12-26T00:04:33Z",
+        "cached_only": true
+      }
+    },
+    {
+      "id": "ts_fullstack",
+      "cold_instant_s": 8.327,
+      "warm_instant_s": 0.171,
+      "standard_s": 1.243,
+      "top_orgs": [
+        "Sugar Labs",
+        "rocket.chat",
+        "cBioPortal for Cancer Genomics"
+      ],
+      "top_repos": [
+        "llaske/sugarizer",
+        "rocketchat/rocket.chat",
+        "cbioportal/cbioportal-frontend"
+      ],
+      "freshness": {
+        "archive_observed_at": "2026-12-26T00:04:33Z",
+        "cached_only": true
+      }
+    },
+    {
+      "id": "first_timer",
+      "cold_instant_s": 9.002,
+      "warm_instant_s": 0.181,
+      "standard_s": 1.341,
+      "top_orgs": [
+        "Python Software Foundation",
+        "JSON Schema",
+        "Drupal Association"
+      ],
+      "top_repos": [
+        "pyar/pyzombis",
+        "json-schema-org/upgrade-downgrade-rules",
+        null
+      ],
+      "freshness": {
+        "archive_observed_at": "2026-12-26T00:04:33Z",
+        "cached_only": true
+      }
+    }
+  ]
+}

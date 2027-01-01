@@ -447,6 +447,8 @@ class Client:
         self._quota: dict[str, tuple[int, float]] = {}
         self._sent = [0]
         self._stop: float | None = None
+        self._anon_cache = False
+        self._redirect_check: Callable[[str], bool] | None = None
 
     def __repr__(self) -> str:
         return f"Client(authenticated={self.authenticated})"
@@ -482,6 +484,20 @@ class Client:
         bounded._stop = moment if self._stop is None else min(self._stop, moment)
         return bounded
 
+    def anonymous(self, *, redirect_check: Callable[[str], bool] | None = None) -> Client:
+        """An unauthenticated view that never sends credentials and uses an isolated public cache namespace."""
+        public = copy.copy(self)
+        public.__token = None
+        public._anon_cache = True
+        public._redirect_check = redirect_check
+        return public
+
+    def with_retries(self, retries: int) -> Client:
+        """A view of this client with a custom retry ceiling (e.g. 0 for instant rate-limit fallbacks)."""
+        clone = copy.copy(self)
+        clone._retries = max(0, int(retries))
+        return clone
+
     # Reading
 
     @_redact_errors
@@ -494,7 +510,8 @@ class Client:
         ok: Iterable[int] = (200,),
     ) -> Response:
         """GET a URL. Within ``max_age`` seconds the cache answers; after that it is revalidated."""
-        key = f"GET {accept or ''} {url}"
+        prefix = "ANON " if self._anon_cache else ""
+        key = f"{prefix}GET {accept or ''} {url}"
         if self.__token and self.__token in key:
             raise FetchError("the request URL or Accept header contains the token")
         cached = self._read_cache(key)
@@ -570,6 +587,8 @@ class Client:
             if method != "GET":
                 raise WriteRefusedError(f"redirect of a {method} request refused: {url}")
             hop = _next_hop(hop, raw.headers["location"])
+            if self._redirect_check is not None and not self._redirect_check(hop):
+                raise FetchError(f"redirect from {url} to untrusted origin refused: {hop}")
         raise FetchError(f"too many redirects from {url}")
 
     def _send_with_retries(

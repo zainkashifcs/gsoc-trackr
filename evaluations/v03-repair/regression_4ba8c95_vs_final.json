@@ -1,0 +1,84 @@
+{
+  "benchmarked_commit": "4ba8c95",
+  "final_commit": "ff4b728",
+  "instant_12_profiles": {
+    "profiles": [
+      "p02_numerical_computing",
+      "p07_rust_systems",
+      "p08_go_cloud_infra",
+      "p10_typescript_frontend",
+      "p17_limited_availability",
+      "p22_unusual_preferences",
+      "p01_cpp_quant",
+      "p03_python_ml",
+      "p15_first_time_contributor",
+      "p18_restricted_hardware",
+      "p21_explicit_exclusions",
+      "p24_negative_cobol_abap"
+    ],
+    "rank_diffs": [],
+    "repo_diffs": [],
+    "max_tokens_4ba8c95": 1171,
+    "max_tokens_ff4b728": 1171
+  },
+  "standard_6_heldout_profiles": {
+    "profiles": [
+      "p02_numerical_computing",
+      "p07_rust_systems",
+      "p08_go_cloud_infra",
+      "p10_typescript_frontend",
+      "p17_limited_availability",
+      "p22_unusual_preferences"
+    ],
+    "diffs": [
+      {
+        "profile": "p02_numerical_computing",
+        "diffs": {
+          "policies": {
+            "4ba8c95": [
+              {
+                "code": "allowed",
+                "disclosure": "required"
+              },
+              {},
+              {}
+            ],
+            "ff4b728": [
+              {},
+              {},
+              {}
+            ]
+          },
+          "policy_uncertainties": {
+            "4ba8c95": [
+              false,
+              true,
+              true
+            ],
+            "ff4b728": [
+              true,
+              true,
+              true
+            ]
+          }
+        }
+      }
+    ],
+    "tokens_4ba8c95": {
+      "p02_numerical_computing": 1153,
+      "p07_rust_systems": 1083,
+      "p08_go_cloud_infra": 1175,
+      "p10_typescript_frontend": 1176,
+      "p17_limited_availability": 1167,
+      "p22_unusual_preferences": 1137
+    },
+    "tokens_ff4b728": {
+      "p02_numerical_computing": 1153,
+      "p07_rust_systems": 1083,
+      "p08_go_cloud_infra": 1168,
+      "p10_typescript_frontend": 1176,
+      "p17_limited_availability": 1167,
+      "p22_unusual_preferences": 1137
+    }
+  }
+}

@@ -23,6 +23,8 @@ LEVELS = {
 }  # fmt: skip
 _HOURS = {90: "small", 175: "medium", 350: "large"}
 MATCH_WEIGHTS = {"languages": 2.0, "interests": 3.0, "room": 1.0, "newcomers": 2.0, "review": 1.0}
+_LISTS = ("required_languages", "exclude_languages", "exclude_orgs", "domains")
+_PREFERENCES = ("os_name", "hardware", "career_goal", "difficulty")
 
 TEMPLATE = """\
 # Your contributor profile. This file stays on your computer.
@@ -34,6 +36,14 @@ python = 2
 
 [about]
 interests = "compilers, numerical methods, parallel runtimes"
+# required_languages = ["c++"]  # all must be present
+# exclude_languages = ["java"]
+# exclude_orgs = ["org:example"]
+# domains = ["scientific computing"]
+# os_name = "linux"
+# hardware = "cpu"
+# career_goal = "quant dev"
+# difficulty = "intermediate"
 experience = "intermediate" # beginner, intermediate or advanced, in open-source work
 country = "Germany"
 hours_per_week_now = 10
@@ -71,6 +81,15 @@ class Profile:
     from_date: str = ""
     weights: Mapping[str, float] = field(default_factory=lambda: dict(MATCH_WEIGHTS))
     not_used: tuple[str, ...] = ()
+    unknown_languages: tuple[str, ...] = ()
+    required_languages: tuple[str, ...] = ()
+    exclude_languages: tuple[str, ...] = ()
+    exclude_orgs: tuple[str, ...] = ()
+    domains: tuple[str, ...] = ()
+    os_name: str = ""
+    hardware: str = ""
+    career_goal: str = ""
+    difficulty: str = ""
 
     @property
     def read_back(self) -> str:
@@ -84,6 +103,9 @@ class Profile:
             f"project size {self.project_size}",
             f"AI: {self.uses_ai.replace('_', ' ')}",
         ]
+        for key in (*_LISTS, *_PREFERENCES):
+            if value := getattr(self, key):
+                parts.append(f"{key.replace('_', ' ')}: {', '.join(value) if key in _LISTS else value}")
         unused = f". Not used: {', '.join(self.not_used)}" if self.not_used else ""
         return "; ".join(parts) + unused
 
@@ -107,12 +129,40 @@ def languages_of(tags: Iterable[str]) -> set[str]:
 
 
 _SHORT_AMBIGUOUS_LANGS = frozenset({"c", "r", "go"})
+_NEGATED = re.compile(r"\b(?:no|without|avoid|exclude)\s+([.\w+#-]+)", re.I)
+
+
+def _names(value: Any, key: str) -> tuple[str, ...]:
+    if isinstance(value, str):
+        value = value.split(",")
+    if not isinstance(value, (tuple, list)) or not all(isinstance(v, str) for v in value):
+        raise ProfileError(f"{key} must be a name or list of names.")
+    return tuple(dict.fromkeys(v.strip().casefold() for v in value if v.strip()))
+
+
+def language_names(names: Iterable[str]) -> set[str]:
+    """Keep unknown requirements literal. A typo must never silently relax a filter."""
+    return {lang for name in names for lang in languages_of([name]) or {name.strip().casefold()}}
+
+
+def _positive(interests: str) -> tuple[str, tuple[str, ...]]:
+    excluded = []
+
+    def remove(found: re.Match[str]) -> str:
+        name = found[1].rstrip(".").casefold()
+        if known := languages_of([name]):
+            excluded.extend(sorted(known))
+            return ""
+        return found[0]
+
+    return _NEGATED.sub(remove, interests).strip(" ,;/"), tuple(excluded)
 
 
 def infer_languages_from_interests(interests: str) -> dict[str, int]:
     """Detect programming languages explicitly named in a free-text interests string."""
     known = _tag_languages()
     found: dict[str, int] = {}
+    interests, excluded = _positive(interests)
     for chunk in re.split(r"[,;/]+", interests):
         cleaned = chunk.strip().lower()
         if not cleaned:
@@ -127,7 +177,7 @@ def infer_languages_from_interests(interests: str) -> dict[str, int]:
                 continue
             for lang in known.get(token, ()):
                 found.setdefault(lang, 2)
-    return found
+    return {lang: level for lang, level in found.items() if lang not in excluded}
 
 
 def profile_from_inline(
@@ -140,6 +190,14 @@ def profile_from_inline(
     size: str | None = None,
     country: str | None = None,
     uses_ai: str | None = None,
+    required_languages: str | tuple[str, ...] | None = None,
+    exclude_languages: str | tuple[str, ...] | None = None,
+    exclude_orgs: str | tuple[str, ...] | None = None,
+    domains: str | tuple[str, ...] | None = None,
+    os_name: str | None = None,
+    hardware: str | None = None,
+    career_goal: str | None = None,
+    difficulty: str | None = None,
     base: Profile | None = None,
 ) -> Profile:
     """Build or override a Profile from inline CLI/MCP arguments without needing a file."""
@@ -157,10 +215,22 @@ def profile_from_inline(
                 "uses_ai": base.uses_ai,
                 "github": base.github,
                 "from_date": base.from_date,
+                **{key: getattr(base, key) for key in (*_LISTS, *_PREFERENCES)},
             },
             "weights": dict(base.weights),
         }
     about = dict(data.get("about") or {})
+    options = {
+        "required_languages": required_languages,
+        "exclude_languages": exclude_languages,
+        "exclude_orgs": exclude_orgs,
+        "domains": domains,
+        "os_name": os_name,
+        "hardware": hardware,
+        "career_goal": career_goal,
+        "difficulty": difficulty,
+    }
+    about.update({key: value for key, value in options.items() if value is not None})
     if interests is not None:
         about["interests"] = interests
     if experience is not None:
@@ -189,7 +259,8 @@ def profile_from_inline(
                 parsed_langs[item] = 2
         data["languages"] = parsed_langs
     elif not data.get("languages") and interests:
-        inferred = infer_languages_from_interests(interests)
+        excluded = language_names(_names(about.get("exclude_languages", ()), "exclude_languages"))
+        inferred = {k: v for k, v in infer_languages_from_interests(interests).items() if k not in excluded}
         if inferred:
             data["languages"] = inferred
     return parse_profile(data)
@@ -266,16 +337,28 @@ def parse_profile(data: Mapping[str, Any]) -> Profile:
         {**{k: v for k, v in data.items() if k not in tables}, **_table(data, "about")}
     )
     weights = _table(data, "weights")
-    fields = set(Profile.__dataclass_fields__) - {"languages", "weights", "not_used"}
+    fields = set(Profile.__dataclass_fields__) - {"languages", "weights", "not_used", "unknown_languages"}
     not_used += [*(set(about) - fields), *(set(weights) - set(MATCH_WEIGHTS))]
     said = LEVELS.get(str(about.get("experience", "")).strip().lower())
     if said is None and about.get("experience"):
         raise ProfileError(f"experience must be one of {', '.join(EXPERIENCE)}, not {about['experience']!r}.")
     languages, unknown = _languages(data.get("languages") or {}, said or 2)
     interests = about.get("interests", "")
+    positive, hints = _positive(
+        ", ".join(map(str, interests)) if isinstance(interests, list) else str(interests)
+    )
+    lists = {key: _names(about.get(key, ()), key) for key in _LISTS}
+    for key in ("required_languages", "exclude_languages"):
+        names = lists[key] + (hints if key == "exclude_languages" else ())
+        lists[key] = tuple(sorted(language_names(names)))
+    for key in _PREFERENCES:
+        if key in about and not isinstance(about[key], str):
+            raise ProfileError(f"{key} must be text.")
     return Profile(
         languages=languages,
-        interests=", ".join(map(str, interests)) if isinstance(interests, list) else str(interests),
+        interests=positive,
+        **lists,
+        **{key: about.get(key, "").strip() for key in _PREFERENCES},
         experience=EXPERIENCE[(said or max(languages.values(), default=1)) - 1],
         country=str(about.get("country", "")),
         hours_per_week_now=_number(about, "hours_per_week_now", 0, 80, 10),
@@ -286,6 +369,7 @@ def parse_profile(data: Mapping[str, Any]) -> Profile:
         from_date=str(about.get("from_date", "")),
         weights={n: _number(weights, n, 0, 100, d) for n, d in MATCH_WEIGHTS.items()},
         not_used=tuple(sorted([*not_used, *unknown])),
+        unknown_languages=tuple(sorted({u.strip().casefold() for u in unknown if u.strip()})),
     )
 
 

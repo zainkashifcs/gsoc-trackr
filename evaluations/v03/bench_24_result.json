@@ -1,0 +1,2756 @@
+{
+  "evaluated_at": "2027-01-01T05:20:40Z",
+  "profiles": 24,
+  "summary": {
+    "v0.2_fast": {
+      "profiles": 24,
+      "errors": 0,
+      "mean_seconds": 6.299,
+      "max_seconds": 8.807,
+      "mean_tokens": 1009.2,
+      "max_tokens": 1153,
+      "within_1200_tokens": 24,
+      "c_excl_pass": 23,
+      "c_utf8_pass": 24,
+      "c_neg_pass": 0,
+      "c_neg_total": 1,
+      "unique_orgs_top3": 37,
+      "unique_orgs_top5": 37
+    },
+    "v0.3_instant_warm": {
+      "profiles": 24,
+      "errors": 0,
+      "mean_seconds": 3.313,
+      "max_seconds": 11.272,
+      "mean_tokens": 812.9,
+      "max_tokens": 1169,
+      "within_1200_tokens": 24,
+      "c_excl_pass": 24,
+      "c_utf8_pass": 24,
+      "c_neg_pass": 1,
+      "c_neg_total": 1,
+      "unique_orgs_top3": 38,
+      "unique_orgs_top5": 38
+    },
+    "v0.3_standard": {
+      "profiles": 24,
+      "errors": 0,
+      "mean_seconds": 3.379,
+      "max_seconds": 14.958,
+      "mean_tokens": 922.3,
+      "max_tokens": 1160,
+      "within_1200_tokens": 24,
+      "c_excl_pass": 24,
+      "c_utf8_pass": 24,
+      "c_neg_pass": 1,
+      "c_neg_total": 1,
+      "unique_orgs_top3": 38,
+      "unique_orgs_top5": 38
+    }
+  },
+  "arms": {
+    "v0.2_fast": [
+      {
+        "id": "p01_cpp_quant",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.652,
+        "seconds_text": 6.715,
+        "summary_chars": 2804,
+        "summary_est_tokens": 1047,
+        "top_orgs": [
+          "Machine Learning for Science (ML4SCI)",
+          "NumFOCUS",
+          "GeomScale"
+        ],
+        "top_repos": [
+          "ml4sci/deeplense",
+          "pvlib/pvlib-python",
+          "geomscale/dingo"
+        ],
+        "shared_languages": [
+          [
+            "c++",
+            "python"
+          ],
+          [
+            "c++",
+            "python"
+          ],
+          [
+            "c++",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p02_numerical_computing",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.407,
+        "seconds_text": 8.807,
+        "summary_chars": 2840,
+        "summary_est_tokens": 1056,
+        "top_orgs": [
+          "NumFOCUS",
+          "Machine Learning for Science (ML4SCI)",
+          "National Resource for Network Biology (NRNB)"
+        ],
+        "top_repos": [
+          "pvlib/pvlib-python",
+          "ml4sci/deeplense",
+          "cytoscape/appstore"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "c++"
+          ],
+          [
+            "python",
+            "c++"
+          ],
+          [
+            "python",
+            "c++"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p03_python_ml",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 10.582,
+        "seconds_text": 7.132,
+        "summary_chars": 2694,
+        "summary_est_tokens": 1006,
+        "top_orgs": [
+          "NumFOCUS",
+          "Machine Learning for Science (ML4SCI)",
+          "DeepChem"
+        ],
+        "top_repos": [
+          "pvlib/pvlib-python",
+          "ml4sci/deeplense",
+          "deepchem/deepchem"
+        ],
+        "shared_languages": [
+          [
+            "python"
+          ],
+          [
+            "python"
+          ],
+          [
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p04_data_science",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.51,
+        "seconds_text": 7.938,
+        "summary_chars": 2731,
+        "summary_est_tokens": 1029,
+        "top_orgs": [
+          "R project for statistical computing",
+          "NumFOCUS",
+          "Python Software Foundation"
+        ],
+        "top_repos": [
+          "bd-r/bdchecks",
+          "pvlib/pvlib-python",
+          "open-mss/mss"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "r",
+            "sql"
+          ],
+          [
+            "python",
+            "r",
+            "sql"
+          ],
+          [
+            "python",
+            "sql"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p05_distributed_systems",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 8.987,
+        "seconds_text": 6.36,
+        "summary_chars": 2666,
+        "summary_est_tokens": 997,
+        "top_orgs": [
+          "CNCF",
+          "Apache Software Foundation",
+          "Kubeflow"
+        ],
+        "top_repos": [
+          "meshery/meshery",
+          "apache/gora",
+          "kubeflow/katib"
+        ],
+        "shared_languages": [
+          [
+            "go",
+            "c++",
+            "rust"
+          ],
+          [
+            "go",
+            "c++",
+            "rust"
+          ],
+          [
+            "go"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p06_database_engineering",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.685,
+        "seconds_text": 6.339,
+        "summary_chars": 2964,
+        "summary_est_tokens": 1124,
+        "top_orgs": [
+          "MariaDB",
+          "Apache Software Foundation",
+          "PostgreSQL"
+        ],
+        "top_repos": [
+          "mariadb/server",
+          "apache/gora",
+          "pgmoneta/pgmoneta"
+        ],
+        "shared_languages": [
+          [
+            "c",
+            "sql",
+            "c++"
+          ],
+          [
+            "c",
+            "sql",
+            "c++",
+            "rust"
+          ],
+          [
+            "c",
+            "sql",
+            "rust"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p07_rust_systems",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 5.481,
+        "seconds_text": 5.785,
+        "summary_chars": 2272,
+        "summary_est_tokens": 849,
+        "top_orgs": [
+          "The Linux Foundation",
+          "The Rust Foundation",
+          "QEMU"
+        ],
+        "top_repos": [
+          "openprinting/fuzzing"
+        ],
+        "shared_languages": [
+          [
+            "rust",
+            "c"
+          ],
+          [
+            "rust",
+            "c"
+          ],
+          [
+            "rust",
+            "c"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p08_go_cloud_infra",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.741,
+        "seconds_text": 6.441,
+        "summary_chars": 2827,
+        "summary_est_tokens": 1070,
+        "top_orgs": [
+          "openSUSE Project",
+          "OWASP Foundation",
+          "Kubeflow"
+        ],
+        "top_repos": [
+          "opensuse/customize-ibus",
+          "owasp/nest",
+          "kubeflow/katib"
+        ],
+        "shared_languages": [
+          [
+            "go",
+            "python"
+          ],
+          [
+            "go",
+            "python"
+          ],
+          [
+            "go",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p09_java_backend",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.18,
+        "seconds_text": 5.846,
+        "summary_chars": 2768,
+        "summary_est_tokens": 1037,
+        "top_orgs": [
+          "checkstyle",
+          "Jenkins",
+          "OpenMRS"
+        ],
+        "top_repos": [
+          "checkstyle/checkstyle",
+          "jenkins-infra/plugin-health-scoring",
+          "openmrs/openmrs-contrib-android-client"
+        ],
+        "shared_languages": [
+          [
+            "java"
+          ],
+          [
+            "java",
+            "sql"
+          ],
+          [
+            "java",
+            "sql"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p10_typescript_frontend",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.031,
+        "seconds_text": 6.049,
+        "summary_chars": 2664,
+        "summary_est_tokens": 988,
+        "top_orgs": [
+          "The Mifos Initiative",
+          "rocket.chat",
+          "Zulip"
+        ],
+        "top_repos": [
+          "openmf/android-client",
+          "rocketchat/rocket.chat"
+        ],
+        "shared_languages": [
+          [
+            "javascript",
+            "typescript"
+          ],
+          [
+            "javascript",
+            "typescript"
+          ],
+          [
+            "javascript",
+            "typescript"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p11_fullstack_dev",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.393,
+        "seconds_text": 6.402,
+        "summary_chars": 3051,
+        "summary_est_tokens": 1147,
+        "top_orgs": [
+          "PostgreSQL",
+          "OWASP Foundation",
+          "Zulip"
+        ],
+        "top_repos": [
+          "pgmoneta/pgmoneta",
+          "owasp/nest"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "sql"
+          ],
+          [
+            "javascript",
+            "typescript",
+            "python",
+            "sql"
+          ],
+          [
+            "javascript",
+            "typescript",
+            "python",
+            "sql"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p12_graphics_rendering",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.046,
+        "seconds_text": 6.594,
+        "summary_chars": 2860,
+        "summary_est_tokens": 1098,
+        "top_orgs": [
+          "CGAL Project",
+          "BRL-CAD",
+          "Blender Foundation"
+        ],
+        "top_repos": [
+          "cgal/cgal",
+          "openscad/openscad"
+        ],
+        "shared_languages": [
+          [
+            "c++",
+            "python"
+          ],
+          [
+            "c++",
+            "c",
+            "python"
+          ],
+          [
+            "c++",
+            "c",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p13_embedded_systems",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 5.645,
+        "seconds_text": 5.676,
+        "summary_chars": 2368,
+        "summary_est_tokens": 883,
+        "top_orgs": [
+          "The Linux Foundation",
+          "RTEMS Project",
+          "The FreeBSD Project"
+        ],
+        "top_repos": [
+          "openprinting/fuzzing"
+        ],
+        "shared_languages": [
+          [
+            "c",
+            "c++",
+            "python"
+          ],
+          [
+            "c",
+            "c++",
+            "python"
+          ],
+          [
+            "c",
+            "c++"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p14_compiler_engineering",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 5.825,
+        "seconds_text": 5.884,
+        "summary_chars": 2772,
+        "summary_est_tokens": 1046,
+        "top_orgs": [
+          "LLVM Compiler Infrastructure",
+          "CERN-HSF",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "top_repos": [
+          "llvm/clangir",
+          "root-project/root"
+        ],
+        "shared_languages": [
+          [
+            "c++",
+            "c",
+            "rust"
+          ],
+          [
+            "c++",
+            "c",
+            "rust"
+          ],
+          [
+            "c++",
+            "c",
+            "rust"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p15_first_time_contributor",
+        "category": "contributor_experience",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.101,
+        "seconds_text": 6.086,
+        "summary_chars": 2833,
+        "summary_est_tokens": 1058,
+        "top_orgs": [
+          "Sugar Labs",
+          "INCF",
+          "Zulip"
+        ],
+        "top_repos": [
+          "sugarlabs/musicblocks",
+          "devolearn/devograph"
+        ],
+        "shared_languages": [
+          [
+            "javascript",
+            "python"
+          ],
+          [
+            "javascript",
+            "python"
+          ],
+          [
+            "javascript",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p16_experienced_contributor",
+        "category": "contributor_experience",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 5.837,
+        "seconds_text": 5.765,
+        "summary_chars": 2412,
+        "summary_est_tokens": 901,
+        "top_orgs": [
+          "Python Software Foundation",
+          "The Rust Foundation",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "top_repos": [
+          "open-mss/mss"
+        ],
+        "shared_languages": [
+          [
+            "c",
+            "python",
+            "rust"
+          ],
+          [
+            "c",
+            "python",
+            "rust"
+          ],
+          [
+            "c",
+            "python",
+            "rust"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p17_limited_availability",
+        "category": "resource_constraint",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.032,
+        "seconds_text": 6.217,
+        "summary_chars": 2602,
+        "summary_est_tokens": 971,
+        "top_orgs": [
+          "The Mifos Initiative",
+          "rocket.chat",
+          "Zulip"
+        ],
+        "top_repos": [
+          "openmf/android-client",
+          "rocketchat/rocket.chat"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "typescript"
+          ],
+          [
+            "python",
+            "typescript"
+          ],
+          [
+            "python",
+            "typescript"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p18_restricted_hardware",
+        "category": "resource_constraint",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 5.678,
+        "seconds_text": 5.753,
+        "summary_chars": 2496,
+        "summary_est_tokens": 933,
+        "top_orgs": [
+          "INCF",
+          "Python Software Foundation",
+          "Zulip"
+        ],
+        "top_repos": [
+          "devolearn/devograph",
+          "open-mss/mss"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "javascript"
+          ],
+          [
+            "python",
+            "c",
+            "javascript"
+          ],
+          [
+            "python",
+            "javascript"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p19_ambiguous_interests",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.238,
+        "seconds_text": 5.945,
+        "summary_chars": 3035,
+        "summary_est_tokens": 1153,
+        "top_orgs": [
+          "Processing Foundation",
+          "rocket.chat",
+          "Python Software Foundation"
+        ],
+        "top_repos": [
+          "processing/p5.js",
+          "rocketchat/rocket.chat",
+          "open-mss/mss"
+        ],
+        "shared_languages": [
+          [
+            "javascript"
+          ],
+          [
+            "javascript",
+            "python"
+          ],
+          [
+            "javascript",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p20_competing_interests",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 5.908,
+        "seconds_text": 6.127,
+        "summary_chars": 2618,
+        "summary_est_tokens": 972,
+        "top_orgs": [
+          "Machine Learning for Science (ML4SCI)",
+          "The Linux Foundation",
+          "The FreeBSD Project"
+        ],
+        "top_repos": [
+          "ml4sci/deeplense",
+          "openprinting/fuzzing"
+        ],
+        "shared_languages": [
+          [
+            "python"
+          ],
+          [
+            "c",
+            "python",
+            "typescript"
+          ],
+          [
+            "c"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p21_explicit_exclusions",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 5.871,
+        "seconds_text": 5.769,
+        "summary_chars": 2579,
+        "summary_est_tokens": 961,
+        "top_orgs": [
+          "CNCF",
+          "openSUSE Project",
+          "Meshery"
+        ],
+        "top_repos": [
+          "meshery/meshery",
+          "opensuse/customize-ibus",
+          "meshery/meshery"
+        ],
+        "shared_languages": [
+          [
+            "go",
+            "rust"
+          ],
+          [
+            "go",
+            "rust"
+          ],
+          [
+            "go"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p22_unusual_preferences",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 6.1,
+        "seconds_text": 5.724,
+        "summary_chars": 2437,
+        "summary_est_tokens": 903,
+        "top_orgs": [
+          "Fortran-lang",
+          "GNU Compiler Collection (GCC)",
+          "The Rust Foundation"
+        ],
+        "top_repos": [
+          "fortran-lang/fpm"
+        ],
+        "shared_languages": [
+          [
+            "fortran"
+          ],
+          [
+            "fortran"
+          ],
+          []
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p23_unicode_multilingual",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 5.965,
+        "seconds_text": 5.74,
+        "summary_chars": 2808,
+        "summary_est_tokens": 1057,
+        "top_orgs": [
+          "OSGeo (Open Source Geospatial Foundation)",
+          "NumFOCUS",
+          "Machine Learning for Science (ML4SCI)"
+        ],
+        "top_repos": [
+          "pgrouting/pgrouting",
+          "pvlib/pvlib-python",
+          "ml4sci/deeplense"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "c++"
+          ],
+          [
+            "python",
+            "c++"
+          ],
+          [
+            "python",
+            "c++"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p24_negative_cobol_abap",
+        "category": "negative_control",
+        "is_negative_case": true,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 5.919,
+        "seconds_text": 6.086,
+        "summary_chars": 2528,
+        "summary_est_tokens": 935,
+        "top_orgs": [
+          "The Mifos Initiative",
+          "Apache Software Foundation",
+          "GNU Project"
+        ],
+        "top_repos": [
+          "openmf/android-client",
+          "apache/gora"
+        ],
+        "shared_languages": [
+          [],
+          [],
+          []
+        ],
+        "no_strong_match": false,
+        "c_excl": false,
+        "c_utf8": true,
+        "c_neg": false
+      }
+    ],
+    "v0.3_instant_warm": [
+      {
+        "id": "p01_cpp_quant",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 3.609,
+        "seconds_text": 3.602,
+        "summary_chars": 2634,
+        "summary_est_tokens": 1003,
+        "top_orgs": [
+          "Ste||ar group",
+          "Open Technologies Alliance - GFOSS",
+          "GeomScale"
+        ],
+        "top_repos": [
+          "stellar-group/hpx",
+          "nixeimar/apothesis",
+          "geomscale/dingo"
+        ],
+        "shared_languages": [
+          [
+            "c++",
+            "python"
+          ],
+          [
+            "c++",
+            "python"
+          ],
+          [
+            "c++",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p02_numerical_computing",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 7.32,
+        "seconds_text": 5.9,
+        "summary_chars": 2183,
+        "summary_est_tokens": 819,
+        "top_orgs": [
+          "NumFOCUS",
+          "Machine Learning for Science (ML4SCI)",
+          "Python Software Foundation"
+        ],
+        "top_repos": [
+          "cvxpy/org",
+          "sijil-jose/genie",
+          "pocketpy/pocketpy"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "c++"
+          ],
+          [
+            "python",
+            "c++"
+          ],
+          [
+            "python",
+            "c++"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p03_python_ml",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 5.197,
+        "seconds_text": 11.272,
+        "summary_chars": 2144,
+        "summary_est_tokens": 797,
+        "top_orgs": [
+          "Machine Learning for Science (ML4SCI)",
+          "DeepChem",
+          "NumFOCUS"
+        ],
+        "top_repos": [
+          "ml4sci/cms",
+          "deepchem/deepchem",
+          "weecology/forest-damage-segmentation"
+        ],
+        "shared_languages": [
+          [
+            "python"
+          ],
+          [
+            "python"
+          ],
+          [
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p04_data_science",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 3.275,
+        "seconds_text": 3.209,
+        "summary_chars": 2372,
+        "summary_est_tokens": 898,
+        "top_orgs": [
+          "R project for statistical computing",
+          "NumFOCUS",
+          "INCF"
+        ],
+        "top_repos": [
+          "rsqliteadmin/rsqliteadmin",
+          "jupyterlab/frontends-team-compass",
+          "devolearn/devograph"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "r",
+            "sql"
+          ],
+          [
+            "python",
+            "r",
+            "sql"
+          ],
+          [
+            "python",
+            "sql"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p05_distributed_systems",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 2.402,
+        "seconds_text": 2.661,
+        "summary_chars": 2159,
+        "summary_est_tokens": 809,
+        "top_orgs": [
+          "CNCF",
+          "Kubeflow",
+          "Apache Software Foundation"
+        ],
+        "top_repos": [
+          "kubestellar/kubestellar",
+          "kubeflow/trainer",
+          "apache/dubbo-go"
+        ],
+        "shared_languages": [
+          [
+            "go",
+            "c++",
+            "rust"
+          ],
+          [
+            "go"
+          ],
+          [
+            "go",
+            "c++",
+            "rust"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p06_database_engineering",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 2.488,
+        "seconds_text": 2.676,
+        "summary_chars": 2129,
+        "summary_est_tokens": 813,
+        "top_orgs": [
+          "MariaDB",
+          "Apache Software Foundation",
+          "PostgreSQL"
+        ],
+        "top_repos": [
+          "mariadb/server",
+          "apache/nuttx",
+          "pgmoneta/pgmoneta"
+        ],
+        "shared_languages": [
+          [
+            "c",
+            "sql",
+            "c++"
+          ],
+          [
+            "c",
+            "sql",
+            "c++",
+            "rust"
+          ],
+          [
+            "c",
+            "sql",
+            "rust"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p07_rust_systems",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 1.93,
+        "seconds_text": 2.025,
+        "summary_chars": 1882,
+        "summary_est_tokens": 708,
+        "top_orgs": [
+          "The Rust Foundation",
+          "QEMU",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "top_repos": [],
+        "shared_languages": [
+          [
+            "rust",
+            "c"
+          ],
+          [
+            "rust",
+            "c"
+          ],
+          [
+            "rust",
+            "c"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p08_go_cloud_infra",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 4.028,
+        "seconds_text": 2.466,
+        "summary_chars": 2053,
+        "summary_est_tokens": 763,
+        "top_orgs": [
+          "CNCF",
+          "Kubeflow",
+          "Meshery"
+        ],
+        "top_repos": [
+          "eileen-yu/eileen-yu",
+          "kubeflow/trainer",
+          "meshery/meshery"
+        ],
+        "shared_languages": [
+          [
+            "go",
+            "python"
+          ],
+          [
+            "go",
+            "python"
+          ],
+          [
+            "go"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p09_java_backend",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 2.261,
+        "seconds_text": 2.086,
+        "summary_chars": 2436,
+        "summary_est_tokens": 923,
+        "top_orgs": [
+          "checkstyle",
+          "Jenkins",
+          "Apache Software Foundation"
+        ],
+        "top_repos": [
+          "checkstyle/checkstyle",
+          "jenkins-infra/plugin-modernizer-stats",
+          "apache/gora"
+        ],
+        "shared_languages": [
+          [
+            "java"
+          ],
+          [
+            "java",
+            "sql"
+          ],
+          [
+            "java",
+            "sql"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p10_typescript_frontend",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 1.699,
+        "seconds_text": 2.107,
+        "summary_chars": 2420,
+        "summary_est_tokens": 907,
+        "top_orgs": [
+          "rocket.chat",
+          "JSON Schema",
+          "cBioPortal for Cancer Genomics"
+        ],
+        "top_repos": [
+          "rocketchat/rocket.chat",
+          "json-schema-org/upgrade-downgrade-rules",
+          "cbioportal/cbioportal-frontend"
+        ],
+        "shared_languages": [
+          [
+            "javascript",
+            "typescript"
+          ],
+          [
+            "javascript",
+            "typescript"
+          ],
+          [
+            "javascript",
+            "typescript"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p11_fullstack_dev",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 3.995,
+        "seconds_text": 4.247,
+        "summary_chars": 2147,
+        "summary_est_tokens": 801,
+        "top_orgs": [
+          "PostgreSQL",
+          "rocket.chat",
+          "Zulip"
+        ],
+        "top_repos": [
+          "pgmoneta/pgmoneta",
+          "rocketchat/rocket.chat"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "sql"
+          ],
+          [
+            "javascript",
+            "typescript",
+            "python"
+          ],
+          [
+            "javascript",
+            "typescript",
+            "python",
+            "sql"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p12_graphics_rendering",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 2.89,
+        "seconds_text": 3.711,
+        "summary_chars": 2301,
+        "summary_est_tokens": 883,
+        "top_orgs": [
+          "CGAL Project",
+          "Synfig",
+          "Blender Foundation"
+        ],
+        "top_repos": [
+          "cgal/cgal",
+          "synfig/synfig"
+        ],
+        "shared_languages": [
+          [
+            "c++",
+            "python"
+          ],
+          [
+            "c++",
+            "c",
+            "python"
+          ],
+          [
+            "c++",
+            "c",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p13_embedded_systems",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 2.447,
+        "seconds_text": 2.958,
+        "summary_chars": 2039,
+        "summary_est_tokens": 768,
+        "top_orgs": [
+          "The Linux Foundation",
+          "RTEMS Project",
+          "The FreeBSD Project"
+        ],
+        "top_repos": [
+          "openprinting/fuzzing"
+        ],
+        "shared_languages": [
+          [
+            "c",
+            "c++",
+            "python"
+          ],
+          [
+            "c",
+            "c++",
+            "python"
+          ],
+          [
+            "c",
+            "c++"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p14_compiler_engineering",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 4.465,
+        "seconds_text": 3.649,
+        "summary_chars": 2041,
+        "summary_est_tokens": 773,
+        "top_orgs": [
+          "LLVM Compiler Infrastructure",
+          "Fortran-lang",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "top_repos": [
+          "llvm/clangir",
+          "fortran-lang/fpm"
+        ],
+        "shared_languages": [
+          [
+            "c++",
+            "c",
+            "rust"
+          ],
+          [
+            "c++",
+            "c"
+          ],
+          [
+            "c++",
+            "c",
+            "rust"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p15_first_time_contributor",
+        "category": "contributor_experience",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 2.737,
+        "seconds_text": 5.836,
+        "summary_chars": 2777,
+        "summary_est_tokens": 1058,
+        "top_orgs": [
+          "Sugar Labs",
+          "JSON Schema",
+          "Drupal Association"
+        ],
+        "top_repos": [
+          "sugarlabs/musicblocks",
+          "json-schema-org/upgrade-downgrade-rules"
+        ],
+        "shared_languages": [
+          [
+            "javascript",
+            "python"
+          ],
+          [
+            "javascript",
+            "python"
+          ],
+          [
+            "javascript",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p16_experienced_contributor",
+        "category": "contributor_experience",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 4.32,
+        "seconds_text": 3.425,
+        "summary_chars": 1986,
+        "summary_est_tokens": 755,
+        "top_orgs": [
+          "Python Software Foundation",
+          "The Rust Foundation",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "top_repos": [
+          "open-mss/mss"
+        ],
+        "shared_languages": [
+          [
+            "c",
+            "python",
+            "rust"
+          ],
+          [
+            "c",
+            "python",
+            "rust"
+          ],
+          [
+            "c",
+            "python",
+            "rust"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p17_limited_availability",
+        "category": "resource_constraint",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 3.324,
+        "seconds_text": 3.084,
+        "summary_chars": 2257,
+        "summary_est_tokens": 846,
+        "top_orgs": [
+          "JSON Schema",
+          "cBioPortal for Cancer Genomics",
+          "Zulip"
+        ],
+        "top_repos": [
+          "json-schema-org/upgrade-downgrade-rules",
+          "cbioportal/cbioportal-frontend"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "typescript"
+          ],
+          [
+            "python",
+            "typescript"
+          ],
+          [
+            "python",
+            "typescript"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p18_restricted_hardware",
+        "category": "resource_constraint",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 3.28,
+        "seconds_text": 3.366,
+        "summary_chars": 2070,
+        "summary_est_tokens": 777,
+        "top_orgs": [
+          "Python Software Foundation",
+          "JSON Schema",
+          "Zulip"
+        ],
+        "top_repos": [
+          "pyar/pyzombis",
+          "json-schema-org/upgrade-downgrade-rules"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "c",
+            "javascript"
+          ],
+          [
+            "python",
+            "javascript"
+          ],
+          [
+            "python",
+            "javascript"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p19_ambiguous_interests",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 1.728,
+        "seconds_text": 1.65,
+        "summary_chars": 2908,
+        "summary_est_tokens": 1169,
+        "top_orgs": [
+          "MIT App Inventor",
+          "Processing Foundation",
+          "rocket.chat"
+        ],
+        "top_repos": [
+          "mit-cml/appinventor-sources",
+          "processing/p5.js",
+          "rocketchat/apps.emoji.embellisher"
+        ],
+        "shared_languages": [
+          [
+            "javascript"
+          ],
+          [
+            "javascript"
+          ],
+          [
+            "javascript",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p20_competing_interests",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 2.065,
+        "seconds_text": 1.72,
+        "summary_chars": 2134,
+        "summary_est_tokens": 797,
+        "top_orgs": [
+          "The Linux Foundation",
+          "Machine Learning for Science (ML4SCI)",
+          "The FreeBSD Project"
+        ],
+        "top_repos": [
+          "kworkflow/kworkflow",
+          "ml4sci/qmlhep"
+        ],
+        "shared_languages": [
+          [
+            "c",
+            "python",
+            "typescript"
+          ],
+          [
+            "python"
+          ],
+          [
+            "c"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p21_explicit_exclusions",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 1.843,
+        "seconds_text": 1.779,
+        "summary_chars": 2104,
+        "summary_est_tokens": 777,
+        "top_orgs": [
+          "CNCF",
+          "Meshery",
+          "Apache Software Foundation"
+        ],
+        "top_repos": [
+          "kubestellar/kubestellar",
+          "meshery/meshery",
+          "apache/eventmesh-site"
+        ],
+        "shared_languages": [
+          [
+            "go",
+            "rust"
+          ],
+          [
+            "go"
+          ],
+          [
+            "go",
+            "rust"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p22_unusual_preferences",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 2.11,
+        "seconds_text": 2.06,
+        "summary_chars": 1982,
+        "summary_est_tokens": 738,
+        "top_orgs": [
+          "Fortran-lang",
+          "The Rust Foundation",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "top_repos": [
+          "fortran-lang/stdlib"
+        ],
+        "shared_languages": [
+          [
+            "fortran"
+          ],
+          [],
+          [
+            "fortran"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p23_unicode_multilingual",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 2.235,
+        "seconds_text": 2.417,
+        "summary_chars": 2190,
+        "summary_est_tokens": 822,
+        "top_orgs": [
+          "NumFOCUS",
+          "OSGeo (Open Source Geospatial Foundation)",
+          "Alaska"
+        ],
+        "top_repos": [
+          "weecology/forest-damage-segmentation",
+          "pgrouting/pgrouting",
+          "kathiravelulab/diomede"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "c++"
+          ],
+          [
+            "python",
+            "c++"
+          ],
+          [
+            "python",
+            "c++"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p24_negative_cobol_abap",
+        "category": "negative_control",
+        "is_negative_case": true,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 1.922,
+        "seconds_text": 1.61,
+        "summary_chars": 325,
+        "summary_est_tokens": 106,
+        "top_orgs": [],
+        "top_repos": [],
+        "shared_languages": [],
+        "no_strong_match": true,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": true
+      }
+    ],
+    "v0.3_standard": [
+      {
+        "id": "p01_cpp_quant",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 10.648,
+        "seconds_text": 2.0,
+        "summary_chars": 2654,
+        "summary_est_tokens": 1000,
+        "top_orgs": [
+          "Ste||ar group",
+          "Open Technologies Alliance - GFOSS",
+          "GeomScale"
+        ],
+        "top_repos": [
+          "stellar-group/hpx",
+          "nixeimar/apothesis",
+          "geomscale/dingo"
+        ],
+        "shared_languages": [
+          [
+            "c++",
+            "python"
+          ],
+          [
+            "c++",
+            "python"
+          ],
+          [
+            "c++",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p02_numerical_computing",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 10.373,
+        "seconds_text": 2.021,
+        "summary_chars": 2615,
+        "summary_est_tokens": 979,
+        "top_orgs": [
+          "NumFOCUS",
+          "Machine Learning for Science (ML4SCI)",
+          "Python Software Foundation"
+        ],
+        "top_repos": [
+          "cvxpy/org",
+          "sijil-jose/genie",
+          "pocketpy/pocketpy"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "c++"
+          ],
+          [
+            "python",
+            "c++"
+          ],
+          [
+            "python",
+            "c++"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p03_python_ml",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 10.582,
+        "seconds_text": 2.115,
+        "summary_chars": 2576,
+        "summary_est_tokens": 957,
+        "top_orgs": [
+          "Machine Learning for Science (ML4SCI)",
+          "DeepChem",
+          "NumFOCUS"
+        ],
+        "top_repos": [
+          "ml4sci/cms",
+          "deepchem/deepchem",
+          "weecology/forest-damage-segmentation"
+        ],
+        "shared_languages": [
+          [
+            "python"
+          ],
+          [
+            "python"
+          ],
+          [
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p04_data_science",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 10.449,
+        "seconds_text": 2.068,
+        "summary_chars": 2677,
+        "summary_est_tokens": 1008,
+        "top_orgs": [
+          "R project for statistical computing",
+          "NumFOCUS",
+          "INCF"
+        ],
+        "top_repos": [
+          "rsqliteadmin/rsqliteadmin",
+          "jupyterlab/frontends-team-compass",
+          "devolearn/devograph"
+        ],
+        "shared_languages": [
+          [
+            "python",
+            "r",
+            "sql"
+          ],
+          [
+            "python",
+            "r",
+            "sql"
+          ],
+          [
+            "python",
+            "sql"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p05_distributed_systems",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 11.076,
+        "seconds_text": 4.253,
+        "summary_chars": 2591,
+        "summary_est_tokens": 969,
+        "top_orgs": [
+          "CNCF",
+          "Kubeflow",
+          "Apache Software Foundation"
+        ],
+        "top_repos": [
+          "kubestellar/kubestellar",
+          "kubeflow/trainer",
+          "apache/dubbo-go"
+        ],
+        "shared_languages": [
+          [
+            "go",
+            "c++",
+            "rust"
+          ],
+          [
+            "go"
+          ],
+          [
+            "go",
+            "c++",
+            "rust"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p06_database_engineering",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 15.811,
+        "seconds_text": 4.353,
+        "summary_chars": 3028,
+        "summary_est_tokens": 1160,
+        "top_orgs": [
+          "MariaDB",
+          "Apache Software Foundation",
+          "PostgreSQL"
+        ],
+        "top_repos": [],
+        "shared_languages": [
+          [
+            "c",
+            "sql",
+            "c++"
+          ],
+          [
+            "c",
+            "sql",
+            "c++",
+            "rust"
+          ],
+          [
+            "c",
+            "sql",
+            "rust"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p07_rust_systems",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 9.984,
+        "seconds_text": 1.649,
+        "summary_chars": 1966,
+        "summary_est_tokens": 730,
+        "top_orgs": [
+          "The Rust Foundation",
+          "QEMU",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "top_repos": [],
+        "shared_languages": [
+          [
+            "rust",
+            "c"
+          ],
+          [
+            "rust",
+            "c"
+          ],
+          [
+            "rust",
+            "c"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p08_go_cloud_infra",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 10.025,
+        "seconds_text": 2.079,
+        "summary_chars": 2485,
+        "summary_est_tokens": 923,
+        "top_orgs": [
+          "CNCF",
+          "Kubeflow",
+          "Meshery"
+        ],
+        "top_repos": [
+          "eileen-yu/eileen-yu",
+          "kubeflow/trainer",
+          "meshery/meshery"
+        ],
+        "shared_languages": [
+          [
+            "go",
+            "python"
+          ],
+          [
+            "go",
+            "python"
+          ],
+          [
+            "go"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p09_java_backend",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 11.402,
+        "seconds_text": 2.254,
+        "summary_chars": 2561,
+        "summary_est_tokens": 959,
+        "top_orgs": [
+          "checkstyle",
+          "Jenkins",
+          "Apache Software Foundation"
+        ],
+        "top_repos": [
+          "checkstyle/checkstyle",
+          "jenkins-infra/plugin-modernizer-stats",
+          "apache/gora"
+        ],
+        "shared_languages": [
+          [
+            "java"
+          ],
+          [
+            "java",
+            "sql"
+          ],
+          [
+            "java",
+            "sql"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p10_typescript_frontend",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 13.961,
+        "seconds_text": 4.295,
+        "summary_chars": 2852,
+        "summary_est_tokens": 1067,
+        "top_orgs": [
+          "rocket.chat",
+          "JSON Schema",
+          "cBioPortal for Cancer Genomics"
+        ],
+        "top_repos": [],
+        "shared_languages": [
+          [
+            "javascript",
+            "typescript"
+          ],
+          [
+            "javascript",
+            "typescript"
+          ],
+          [
+            "javascript",
+            "typescript"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p11_fullstack_dev",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 14.87,
+        "seconds_text": 2.034,
+        "summary_chars": 2739,
+        "summary_est_tokens": 1024,
+        "top_orgs": [
+          "Zulip",
+          "PostgreSQL",
+          "rocket.chat"
+        ],
+        "top_repos": [],
+        "shared_languages": [
+          [
+            "javascript",
+            "typescript",
+            "python",
+            "sql"
+          ],
+          [
+            "python",
+            "sql"
+          ],
+          [
+            "javascript",
+            "typescript",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p12_graphics_rendering",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 11.284,
+        "seconds_text": 14.958,
+        "summary_chars": 2730,
+        "summary_est_tokens": 1043,
+        "top_orgs": [
+          "CGAL Project",
+          "Synfig",
+          "Blender Foundation"
+        ],
+        "top_repos": [
+          "cgal/cgal",
+          "synfig/synfig"
+        ],
+        "shared_languages": [
+          [
+            "c++",
+            "python"
+          ],
+          [
+            "c++",
+            "c",
+            "python"
+          ],
+          [
+            "c++",
+            "c",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p13_embedded_systems",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 15.432,
+        "seconds_text": 3.878,
+        "summary_chars": 2239,
+        "summary_est_tokens": 836,
+        "top_orgs": [
+          "RTEMS Project",
+          "The Linux Foundation",
+          "The FreeBSD Project"
+        ],
+        "top_repos": [],
+        "shared_languages": [
+          [
+            "c",
+            "c++",
+            "python"
+          ],
+          [
+            "c",
+            "c++",
+            "python"
+          ],
+          [
+            "c",
+            "c++"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p14_compiler_engineering",
+        "category": "domain_core",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 15.539,
+        "seconds_text": 2.441,
+        "summary_chars": 2461,
+        "summary_est_tokens": 930,
+        "top_orgs": [
+          "LLVM Compiler Infrastructure",
+          "GNU Compiler Collection (GCC)",
+          "Fortran-lang"
+        ],
+        "top_repos": [],
+        "shared_languages": [
+          [
+            "c++",
+            "c",
+            "rust"
+          ],
+          [
+            "c++",
+            "c",
+            "rust"
+          ],
+          [
+            "c++",
+            "c"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p15_first_time_contributor",
+        "category": "contributor_experience",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 11.548,
+        "seconds_text": 2.631,
+        "summary_chars": 2778,
+        "summary_est_tokens": 1038,
+        "top_orgs": [
+          "Sugar Labs",
+          "JSON Schema",
+          "Drupal Association"
+        ],
+        "top_repos": [
+          "sugarlabs/musicblocks",
+          "json-schema-org/upgrade-downgrade-rules"
+        ],
+        "shared_languages": [
+          [
+            "javascript",
+            "python"
+          ],
+          [
+            "javascript",
+            "python"
+          ],
+          [
+            "javascript",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p16_experienced_contributor",
+        "category": "contributor_experience",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 12.431,
+        "seconds_text": 4.168,
+        "summary_chars": 2186,
+        "summary_est_tokens": 823,
+        "top_orgs": [
+          "Python Software Foundation",
+          "The Rust Foundation",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "top_repos": [
+          "open-mss/mss"
+        ],
+        "shared_languages": [
+          [
+            "c",
+            "python",
+            "rust"
+          ],
+          [
+            "c",
+            "python",
+            "rust"
+          ],
+          [
+            "c",
+            "python",
+            "rust"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p17_limited_availability",
+        "category": "resource_constraint",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 19.147,
+        "seconds_text": 2.979,
+        "summary_chars": 2573,
+        "summary_est_tokens": 960,
+        "top_orgs": [
+          "JSON Schema",
+          "cBioPortal for Cancer Genomics",
+          "Zulip"
+        ],
+        "top_repos": [],
+        "shared_languages": [
+          [
+            "python",
+            "typescript"
+          ],
+          [
+            "python",
+            "typescript"
+          ],
+          [
+            "python",
+            "typescript"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p18_restricted_hardware",
+        "category": "resource_constraint",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 19.26,
+        "seconds_text": 4.668,
+        "summary_chars": 2387,
+        "summary_est_tokens": 892,
+        "top_orgs": [
+          "Python Software Foundation",
+          "Zulip",
+          "JSON Schema"
+        ],
+        "top_repos": [],
+        "shared_languages": [
+          [
+            "python",
+            "c",
+            "javascript"
+          ],
+          [
+            "python",
+            "javascript"
+          ],
+          [
+            "python",
+            "javascript"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p19_ambiguous_interests",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 13.876,
+        "seconds_text": 1.979,
+        "summary_chars": 2729,
+        "summary_est_tokens": 1050,
+        "top_orgs": [
+          "MIT App Inventor",
+          "Processing Foundation",
+          "rocket.chat"
+        ],
+        "top_repos": [
+          "mit-cml/appinventor-sources",
+          "processing/p5.js",
+          "rocketchat/apps.emoji.embellisher"
+        ],
+        "shared_languages": [
+          [
+            "javascript"
+          ],
+          [
+            "javascript"
+          ],
+          [
+            "javascript",
+            "python"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p20_competing_interests",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 13.736,
+        "seconds_text": 2.797,
+        "summary_chars": 2450,
+        "summary_est_tokens": 911,
+        "top_orgs": [
+          "The Linux Foundation",
+          "Machine Learning for Science (ML4SCI)",
+          "The FreeBSD Project"
+        ],
+        "top_repos": [],
+        "shared_languages": [
+          [
+            "c",
+            "python",
+            "typescript"
+          ],
+          [
+            "python"
+          ],
+          [
+            "c"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p21_explicit_exclusions",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 12.077,
+        "seconds_text": 3.312,
+        "summary_chars": 2536,
+        "summary_est_tokens": 937,
+        "top_orgs": [
+          "CNCF",
+          "Meshery",
+          "Apache Software Foundation"
+        ],
+        "top_repos": [
+          "kubestellar/kubestellar",
+          "meshery/meshery",
+          "apache/eventmesh-site"
+        ],
+        "shared_languages": [
+          [
+            "go",
+            "rust"
+          ],
+          [
+            "go"
+          ],
+          [
+            "go",
+            "rust"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p22_unusual_preferences",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 20.053,
+        "seconds_text": 2.695,
+        "summary_chars": 2288,
+        "summary_est_tokens": 849,
+        "top_orgs": [
+          "Fortran-lang",
+          "The Rust Foundation",
+          "GNU Compiler Collection (GCC)"
+        ],
+        "top_repos": [],
+        "shared_languages": [
+          [
+            "fortran"
+          ],
+          [],
+          [
+            "fortran"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p23_unicode_multilingual",
+        "category": "stress_and_edge_case",
+        "is_negative_case": false,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 16.498,
+        "seconds_text": 3.631,
+        "summary_chars": 2624,
+        "summary_est_tokens": 984,
+        "top_orgs": [
+          "NumFOCUS",
+          "OSGeo (Open Source Geospatial Foundation)",
+          "Alaska"
+        ],
+        "top_repos": [],
+        "shared_languages": [
+          [
+            "python",
+            "c++"
+          ],
+          [
+            "python",
+            "c++"
+          ],
+          [
+            "python",
+            "c++"
+          ]
+        ],
+        "no_strong_match": false,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": null
+      },
+      {
+        "id": "p24_negative_cobol_abap",
+        "category": "negative_control",
+        "is_negative_case": true,
+        "returncode": 0,
+        "parse_error": null,
+        "seconds_json": 9.08,
+        "seconds_text": 1.847,
+        "summary_chars": 325,
+        "summary_est_tokens": 106,
+        "top_orgs": [],
+        "top_repos": [],
+        "shared_languages": [],
+        "no_strong_match": true,
+        "c_excl": true,
+        "c_utf8": true,
+        "c_neg": true
+      }
+    ]
+  }
+}

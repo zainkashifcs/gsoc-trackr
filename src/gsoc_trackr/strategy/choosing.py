@@ -14,7 +14,7 @@ from gsoc_trackr.repo.facts import RepoFacts
 from gsoc_trackr.repo.names import is_paperwork
 from gsoc_trackr.sources.calendar import LAST_ARCHIVED_YEAR
 from gsoc_trackr.strategy.matching import RECENT_YEARS
-from gsoc_trackr.strategy.profile import Profile, languages_of
+from gsoc_trackr.strategy.profile import Profile, language_names, languages_of
 from gsoc_trackr.text import Corpus, cosine, count
 from gsoc_trackr.timeutil import parse_utc
 
@@ -117,11 +117,26 @@ def _alive(facts: RepoFacts, now: str) -> float:
     return 1.0 if quiet <= QUIET_DAYS else QUIET if quiet <= ASLEEP_DAYS else ASLEEP
 
 
+def _matches_constraints(facts: RepoFacts, profile: Profile) -> bool:
+    excluded = language_names(profile.exclude_languages)
+    required = language_names(profile.required_languages)
+    if not excluded and not required:
+        return True
+    primary = languages_of([facts.language or ""])
+    langs = main_languages(facts)
+    if excluded:
+        if primary and primary <= excluded:
+            return False
+        if langs and langs <= excluded:
+            return False
+    return not (required and not (required <= langs))
+
+
 def choose(
     options: Sequence[Option], profile: Profile, now: str, *, account: str | None = None
 ) -> list[Choice]:
     """Usable repositories, the one to look at first in front. Those that sleep come after all others."""
-    fit = usable(options, account)
+    fit = [o for o in usable(options, account) if _matches_constraints(o.facts, profile)]
     texts = [" ".join([o.facts.document, *o.titles]) for o in fit]
     corpus = Corpus(texts, stems=True)
     wanted = corpus.vector(profile.interests)

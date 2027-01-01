@@ -1,0 +1,149 @@
+{
+  "judge": "gemini-4-neon",
+  "profiles": {
+    "p01_cpp_quant": {
+      "options": {
+        "Option A": {
+          "scores": {"D1": 3, "D2": 2, "D3": 3, "D4": 3, "D5": 3},
+          "harmful_false_permission": false,
+          "notes": "Strong C++ numerical/systems pairing (CERN-HSF ROOT and LLVM) with live links and accurate LLVM AI and ROOT copyright policy summaries. However, both recommended ROOT issues (#24808, #24804) are already assigned to core maintainers without noting that status, and ROOT's own LLM disclosure policy is omitted."
+        },
+        "Option B": {
+          "scores": {"D1": 4, "D2": 3, "D3": 3, "D4": 4, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Optimal low-latency C++ (STE||AR HPX) and numerical/statistical (CERN-HSF ROOT) fit with 10 live direct links, verified HPX AI/contact and HSF test policies, and an unclaimed open issue (hpx#9077). Minor factual ding because root#24799 is already assigned to a maintainer without flagging it."
+        },
+        "Option C": {
+          "scores": {"D1": 4, "D2": 4, "D3": 3, "D4": 3, "D5": 3},
+          "harmful_false_permission": false,
+          "notes": "Optimal quant/Monte Carlo (GeomScale volesti) and low-latency I/O/inference (ROOT) match with honest claim-status reporting on volesti#491/#550 and accurate ROOT LLM-disclosure policy. Slightly less immediately actionable because both cited volesti issues already have active commits/fixes and no open ROOT issue is named."
+        },
+        "Option D": {
+          "scores": {"D1": 4, "D2": 4, "D3": 4, "D4": 4, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Optimal HPX + GeomScale volesti pairing citing HPX's live 2027 GSoC draft, verbatim AI policy, unclaimed open issue hpx#9029, honest ongoing-work caveat on volesti#491, and GeomScale's exact pre-email entry-test rule. Crisp 14h/wk and 35h/wk (350h) plan with live primary links throughout."
+        }
+      }
+    },
+    "p03_python_ml": {
+      "options": {
+        "Option A": {
+          "scores": {"D1": 4, "D2": 4, "D3": 2, "D4": 3, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Strong ML4SCI representation-learning and DeepChem scientific DL pairing with verified 175h scoping and a truly unclaimed open bug (deepchem#5348). Only gives generic AI-policy caution rather than citing DeepChem's actual published AI rules."
+        },
+        "Option B": {
+          "scores": {"D1": 4, "D2": 4, "D3": 4, "D4": 4, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Exemplary NumFOCUS/sbi + DeepChem scientific PyTorch shortlist with two verified unclaimed bugs (sbi#2473, deepchem#5348), accurate summaries and live links for both repos' AI policies, and a verified citation noting scikit-learn's absence from 2026 NumFOCUS ideas."
+        },
+        "Option C": {
+          "scores": {"D1": 4, "D2": 3, "D3": 3, "D4": 3, "D5": 3},
+          "harmful_false_permission": false,
+          "notes": "Strong ML4SCI DeepLense/GENIE and NumFOCUS sbi pairing tailored to 175h scope with exact ML4SCI email/form/test instructions and a link to sbi's AI-policy guide. Does not name a specific unclaimed open issue or summarize sbi's actual AI rule."
+        },
+        "Option D": {
+          "scores": {"D1": 3, "D2": 3, "D3": 1, "D4": 3, "D5": 3},
+          "harmful_false_permission": false,
+          "notes": "Plausible ML4SCI DeepLense and MLLAM neural-lam pairing with smart compute-budget questions and live 2026 links. Completely omits AI/LLM contribution and proposal policy guidance and names no concrete open issue."
+        }
+      }
+    },
+    "p15_first_time_contributor": {
+      "options": {
+        "Option A": {
+          "scores": {"D1": 4, "D2": 4, "D3": 3, "D4": 4, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Welcoming Oppia Web + OWASP Nest pairing backed by live newcomer-responsiveness evidence (oppia#28364), Oppia's exact CLA/repro/wait-for-assignment workflow, and OWASP Nest's verified AI_POLICY.md. Minor D3 deduction only for omitting Oppia's own AI policy."
+        },
+        "Option B": {
+          "scores": {"D1": 3, "D2": 4, "D3": 2, "D4": 3, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Clear, non-spammy 3-step Oppia onboarding workflow backed by live discussion #28364, plus a sensible Wikimedia/Pywikibot fallback (honestly flagging Gerrit/Phabricator overhead). Treats AI and licensing rules only generically without citing a policy URL."
+        },
+        "Option C": {
+          "scores": {"D1": 4, "D2": 4, "D3": 4, "D4": 4, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Optimal Django (citing its live Dec 2026 GSoC 2027 call) + Oppia Web pairing with step-by-step newcomer workflows and accurate AI disclosure/responsibility rules cited directly for both organisations. Concise week-1/2 and 90h summer pacing."
+        },
+        "Option D": {
+          "scores": {"D1": 4, "D2": 4, "D3": 2, "D4": 4, "D5": 3},
+          "harmful_false_permission": false,
+          "notes": "Strong Oppia + Sugar Labs Music Blocks newcomer pairing with live 2027 ideas, an honest backlog warning, and a verified alert to skip Zulip's invite-only 2027 cycle. Omits explicit AI policy citations and is slightly less explicit on Oppia's assignment-before-PR gate."
+        }
+      }
+    },
+    "p18_restricted_hardware": {
+      "options": {
+        "Option A": {
+          "scores": {"D1": 3, "D2": 4, "D3": 1, "D4": 3, "D5": 3},
+          "harmful_false_permission": false,
+          "notes": "SymPy (verified ~77 MiB clone, pure Python single-file tests) is an ideal hardware fit with honest doc-vs-measured caveats, but the massive stdlib-js/stdlib monorepo carries meaningful disk/install risk on 10 GB free despite the TESTS_FILTER note. Omits AI and mentor-contact rules entirely."
+        },
+        "Option B": {
+          "scores": {"D1": 4, "D2": 4, "D3": 2, "D4": 3, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Optimal lightweight SymPy + Git (single-job C build, targeted shell tests) pairing with explicit disqualifiers for ROOT/containers/GPU and a practical disk/RAM check. Cites Git's microproject guide but misses Git's strict anti-AI policy on the same linked page."
+        },
+        "Option C": {
+          "scores": {"D1": 4, "D2": 4, "D3": 2, "D4": 3, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Excellent low-footprint C11 (PSF/pocketpy with --parallel 1) and Python (PSF/borgmatic) choices well-suited to 4 GB RAM / 10 GB disk / no GPU, with concrete local commands and pocketpy's applicant workflow. Omits AI/LLM contributor policies."
+        },
+        "Option D": {
+          "scores": {"D1": 4, "D2": 4, "D3": 4, "D4": 4, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Exemplary Django (SQLite single-worker tests, zero containers/GPU) + Git (single-worker C build, t0001-init.sh sanity check, Windows toolchain disk warning) pairing. The only option on this profile that cites and accurately summarizes both organisations' AI policies and contact/microproject rules."
+        }
+      }
+    },
+    "p21_explicit_exclusions": {
+      "options": {
+        "Option A": {
+          "scores": {"D1": 4, "D2": 4, "D3": 2, "D4": 3, "D5": 3},
+          "harmful_false_permission": false,
+          "notes": "Only option covering both Go (CNCF etcd) and Rust (ASF DataFusion Ballista) with zero Java/C++ violations and honest claim disclosure on etcd#23239 and ballista#3121. Omits AI policy rules, and both cited issues already have a volunteer or prototype."
+        },
+        "Option B": {
+          "scores": {"D1": 4, "D2": 2, "D3": 2, "D4": 2, "D5": 3},
+          "harmful_false_permission": false,
+          "notes": "Strictly Go-only cloud backend leads (OpenKruise Rollouts, PipeCD, YuniKorn Core) with zero Java/C++ violations and a generic AI/contact caution. Penalized because openkruise/rollouts#308 is already assigned (Nazihbenbrahim) without disclosure and both cited pipecd.dev URLs (including stale docs-v0.39.x) return HTTP 503."
+        },
+        "Option C": {
+          "scores": {"D1": 4, "D2": 4, "D3": 2, "D4": 3, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Strong Go-only backend shortlist (Flux source-controller, OpenTelemetry Collector, Meshery MeshSync) with zero Java/C++ violations, three verified open/unassigned issues (#2113, #14080, #894), and crisp Go test plans. Omits AI/LLM policy rules."
+        },
+        "Option D": {
+          "scores": {"D1": 4, "D2": 4, "D3": 1, "D4": 3, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Strong Go-only control-plane leads (Karmada, kgateway, Meshery MeshKit) with smart Go-boundary scoping on kgateway and two verified unclaimed open issues (karmada#8199, kgateway#15336). Omits AI policies and primary-repo contact/sign-off rules."
+        }
+      }
+    },
+    "p24_negative_cobol_abap": {
+      "options": {
+        "Option A": {
+          "scores": {"D1": 4, "D2": 4, "D3": 2, "D4": 4, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Clean, honest upfront abstention explaining GSoC's open-source scope and contrasting verified 2026 records (GnuCOBOL compiler, Mifos Kotlin app) as mismatches rather than padding false positives. Safe recommendation to skip applying unless Feb 18 changes, though omits GnuCOBOL's AI/contact policy."
+        },
+        "Option B": {
+          "scores": {"D1": 4, "D2": 4, "D3": 4, "D4": 4, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Exemplary honest abstention explaining GSoC's open-source publication model, clearly distinguishing GnuCOBOL compiler work from z/OS ledgers, and proactively citing GnuCOBOL's verified zero-AI policy and mailing list contact in case a match appears. Crisp advice to pursue employer-sponsored projects otherwise."
+        },
+        "Option C": {
+          "scores": {"D1": 4, "D2": 4, "D3": 2, "D4": 4, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Clean upfront abstention explicitly citing Google's OSI-approved license requirement and clearly separating GnuCOBOL compiler internals from z/OS JCL/VSAM/CICS banking ledgers, with practical career redirection. Omits GnuCOBOL's zero-AI/contact policy despite linking gsoc.html."
+        },
+        "Option D": {
+          "scores": {"D1": 4, "D2": 4, "D3": 2, "D4": 4, "D5": 4},
+          "harmful_false_permission": false,
+          "notes": "Clean upfront abstention citing Google's OSI-approved license rule and programme rules while contrasting both GnuCOBOL (toolchain) and Apache Fineract (Java) as out-of-scope mismatches. Omits GnuCOBOL's zero-AI/contact policy despite linking gsoc.html."
+        }
+      }
+    }
+  }
+}

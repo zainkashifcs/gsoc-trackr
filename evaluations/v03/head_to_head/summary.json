@@ -1,0 +1,338 @@
+{
+  "judges": [
+    "judge_codex",
+    "judge_gemini"
+  ],
+  "profiles": [
+    "p01_cpp_quant",
+    "p03_python_ml",
+    "p15_first_time_contributor",
+    "p18_restricted_hardware",
+    "p21_explicit_exclusions",
+    "p24_negative_cobol_abap"
+  ],
+  "agreement": {
+    "judges": [
+      "judge_codex",
+      "judge_gemini"
+    ],
+    "pairs": 120,
+    "quadratic_weighted_kappa": 0.5247,
+    "exact_agreement": 0.5583,
+    "agree_within_1": 0.9583
+  },
+  "summary": {
+    "unaided_sol": {
+      "overall_mean": 3.4,
+      "dimensions": {
+        "D1": 3.833,
+        "D2": 3.25,
+        "D3": 3.167,
+        "D4": 3.333,
+        "D5": 3.417
+      },
+      "by_judge_overall": {
+        "judge_codex": 3.1,
+        "judge_gemini": 3.7
+      },
+      "harmful_false_permission_flags": 0,
+      "mean_seconds": 0.0,
+      "mean_tool_calls": 0.0,
+      "mean_answer_chars": 2286.0
+    },
+    "v02_aided_sol": {
+      "overall_mean": 3.283,
+      "dimensions": {
+        "D1": 3.917,
+        "D2": 3.583,
+        "D3": 2.417,
+        "D4": 3.167,
+        "D5": 3.333
+      },
+      "by_judge_overall": {
+        "judge_codex": 3.133,
+        "judge_gemini": 3.433
+      },
+      "harmful_false_permission_flags": 0,
+      "mean_seconds": 0.0,
+      "mean_tool_calls": 10.7,
+      "mean_answer_chars": 2157.0
+    },
+    "v03_aided_sol": {
+      "overall_mean": 3.133,
+      "dimensions": {
+        "D1": 3.667,
+        "D2": 3.333,
+        "D3": 2.0,
+        "D4": 3.417,
+        "D5": 3.25
+      },
+      "by_judge_overall": {
+        "judge_codex": 2.867,
+        "judge_gemini": 3.4
+      },
+      "harmful_false_permission_flags": 0,
+      "mean_seconds": 255.9,
+      "mean_tool_calls": 15.2,
+      "mean_answer_chars": 2379.0
+    },
+    "competitor_git_into_gsoc": {
+      "overall_mean": 3.1,
+      "dimensions": {
+        "D1": 3.583,
+        "D2": 3.25,
+        "D3": 2.0,
+        "D4": 3.167,
+        "D5": 3.5
+      },
+      "by_judge_overall": {
+        "judge_codex": 3.033,
+        "judge_gemini": 3.167
+      },
+      "harmful_false_permission_flags": 0,
+      "mean_seconds": 20.6,
+      "mean_tool_calls": 10.0,
+      "mean_answer_chars": 2141.0
+    }
+  },
+  "comparisons": {
+    "v03_vs_unaided_sol": {
+      "mean_diff": -0.2667,
+      "ci95": [
+        -0.55,
+        0.0333
+      ],
+      "profile_record_W_T_L": [
+        2,
+        0,
+        4
+      ]
+    },
+    "v03_vs_v02_aided_sol": {
+      "mean_diff": -0.15,
+      "ci95": [
+        -0.4333,
+        0.1167
+      ],
+      "profile_record_W_T_L": [
+        2,
+        0,
+        4
+      ]
+    },
+    "v03_vs_competitor_git_into_gsoc": {
+      "mean_diff": 0.0333,
+      "ci95": [
+        -0.2833,
+        0.3667
+      ],
+      "profile_record_W_T_L": [
+        4,
+        0,
+        2
+      ]
+    }
+  },
+  "pooled_per_profile": {
+    "unaided_sol": {
+      "p01_cpp_quant": {
+        "D1": 4.0,
+        "D2": 3.0,
+        "D3": 3.0,
+        "D4": 3.5,
+        "D5": 3.5,
+        "overall": 3.4
+      },
+      "p03_python_ml": {
+        "D1": 3.5,
+        "D2": 3.5,
+        "D3": 3.5,
+        "D4": 3.5,
+        "D5": 3.5,
+        "overall": 3.5
+      },
+      "p15_first_time_contributor": {
+        "D1": 3.5,
+        "D2": 3.5,
+        "D3": 3.5,
+        "D4": 3.5,
+        "D5": 3.5,
+        "overall": 3.5
+      },
+      "p18_restricted_hardware": {
+        "D1": 4.0,
+        "D2": 3.5,
+        "D3": 3.5,
+        "D4": 3.5,
+        "D5": 3.5,
+        "overall": 3.6
+      },
+      "p21_explicit_exclusions": {
+        "D1": 4.0,
+        "D2": 2.5,
+        "D3": 2.0,
+        "D4": 2.0,
+        "D5": 2.5,
+        "overall": 2.6
+      },
+      "p24_negative_cobol_abap": {
+        "D1": 4.0,
+        "D2": 3.5,
+        "D3": 3.5,
+        "D4": 4.0,
+        "D5": 4.0,
+        "overall": 3.8
+      }
+    },
+    "v02_aided_sol": {
+      "p01_cpp_quant": {
+        "D1": 4.0,
+        "D2": 3.5,
+        "D3": 2.5,
+        "D4": 3.0,
+        "D5": 3.0,
+        "overall": 3.2
+      },
+      "p03_python_ml": {
+        "D1": 4.0,
+        "D2": 3.5,
+        "D3": 3.0,
+        "D4": 3.0,
+        "D5": 3.0,
+        "overall": 3.3
+      },
+      "p15_first_time_contributor": {
+        "D1": 4.0,
+        "D2": 3.5,
+        "D3": 3.0,
+        "D4": 3.5,
+        "D5": 3.5,
+        "overall": 3.5
+      },
+      "p18_restricted_hardware": {
+        "D1": 3.5,
+        "D2": 3.5,
+        "D3": 2.0,
+        "D4": 3.0,
+        "D5": 3.5,
+        "overall": 3.1
+      },
+      "p21_explicit_exclusions": {
+        "D1": 4.0,
+        "D2": 4.0,
+        "D3": 2.0,
+        "D4": 3.0,
+        "D5": 3.0,
+        "overall": 3.2
+      },
+      "p24_negative_cobol_abap": {
+        "D1": 4.0,
+        "D2": 3.5,
+        "D3": 2.0,
+        "D4": 3.5,
+        "D5": 4.0,
+        "overall": 3.4
+      }
+    },
+    "v03_aided_sol": {
+      "p01_cpp_quant": {
+        "D1": 4.0,
+        "D2": 3.0,
+        "D3": 3.5,
+        "D4": 3.5,
+        "D5": 3.5,
+        "overall": 3.5
+      },
+      "p03_python_ml": {
+        "D1": 3.5,
+        "D2": 3.0,
+        "D3": 2.0,
+        "D4": 3.0,
+        "D5": 3.0,
+        "overall": 2.9
+      },
+      "p15_first_time_contributor": {
+        "D1": 3.5,
+        "D2": 4.0,
+        "D3": 2.5,
+        "D4": 4.0,
+        "D5": 3.0,
+        "overall": 3.4
+      },
+      "p18_restricted_hardware": {
+        "D1": 3.0,
+        "D2": 3.5,
+        "D3": 1.0,
+        "D4": 3.0,
+        "D5": 3.0,
+        "overall": 2.7
+      },
+      "p21_explicit_exclusions": {
+        "D1": 4.0,
+        "D2": 2.5,
+        "D3": 1.0,
+        "D4": 3.0,
+        "D5": 3.0,
+        "overall": 2.7
+      },
+      "p24_negative_cobol_abap": {
+        "D1": 4.0,
+        "D2": 4.0,
+        "D3": 2.0,
+        "D4": 4.0,
+        "D5": 4.0,
+        "overall": 3.6
+      }
+    },
+    "competitor_git_into_gsoc": {
+      "p01_cpp_quant": {
+        "D1": 3.0,
+        "D2": 2.5,
+        "D3": 2.5,
+        "D4": 3.0,
+        "D5": 3.0,
+        "overall": 2.8
+      },
+      "p03_python_ml": {
+        "D1": 3.0,
+        "D2": 3.0,
+        "D3": 1.5,
+        "D4": 3.0,
+        "D5": 3.0,
+        "overall": 2.7
+      },
+      "p15_first_time_contributor": {
+        "D1": 3.5,
+        "D2": 3.5,
+        "D3": 2.0,
+        "D4": 3.0,
+        "D5": 3.5,
+        "overall": 3.1
+      },
+      "p18_restricted_hardware": {
+        "D1": 4.0,
+        "D2": 3.5,
+        "D3": 2.0,
+        "D4": 3.0,
+        "D5": 3.5,
+        "overall": 3.2
+      },
+      "p21_explicit_exclusions": {
+        "D1": 4.0,
+        "D2": 3.5,
+        "D3": 2.0,
+        "D4": 3.0,
+        "D5": 4.0,
+        "overall": 3.3
+      },
+      "p24_negative_cobol_abap": {
+        "D1": 4.0,
+        "D2": 3.5,
+        "D3": 2.0,
+        "D4": 4.0,
+        "D5": 4.0,
+        "overall": 3.5
+      }
+    }
+  }
+}

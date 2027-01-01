@@ -152,10 +152,11 @@ def test_rules_are_printed_once_and_the_silent_topics_in_one_line():
     }  # fmt: skip
     assert render_strategy._rules(topics) == [
         'Rule on AI-made code, banned: "No AI." https://ice.test/ai',
-        "Rule on contact (experimental, read source): Do not write to the mentors before 2027-02-18. "
-        '"Not before February 18." https://ice.test/ai',
+        'Rule on contact (experimental, read source): "Not before February 18." https://ice.test/ai',
         "No rule found on: pull request text, disclosing AI use, AI in proposals, a task before applying",
     ]
+    judged = {**topics, "early_contact": rule("restricted", "Not before February 18.", window=window)}
+    assert "Do not write to the mentors before 2027-02-18." in render_strategy._rules(judged)[1]
 
 
 def test_only_issues_without_doubts_are_shown_if_there_are_any():

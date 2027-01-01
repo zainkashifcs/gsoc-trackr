@@ -87,6 +87,7 @@ def _evidence_from_row(row: Sequence[Any]) -> Evidence:
 class EvidenceStore:
     def __init__(self, connection: sqlite3.Connection) -> None:
         self.connection = connection
+        self._archive_reads: dict[tuple, list[Evidence]] | None = None
 
     @classmethod
     def open(cls, path: str | Path) -> EvidenceStore:
@@ -97,6 +98,11 @@ class EvidenceStore:
         connection.execute("PRAGMA foreign_keys = ON")
         connection.execute("PRAGMA journal_mode = WAL")
         connection.execute("PRAGMA synchronous = NORMAL")
+        # Connection-local read settings. SQLite caps mmap at its platform limit.
+        connection.execute("PRAGMA cache_size = -32768")
+        connection.execute("PRAGMA temp_store = MEMORY")
+        if str(path) != ":memory:":
+            connection.execute("PRAGMA mmap_size = 67108864")
         connection.executescript(resources.files(__package__).joinpath("schema.sql").read_text("utf-8"))
         connection.execute("INSERT OR IGNORE INTO meta VALUES ('schema_version', ?)", (SCHEMA_VERSION,))
         [found] = connection.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
@@ -274,12 +280,40 @@ class EvidenceStore:
     def as_of(self, moment: str) -> AsOfView:
         return AsOfView(to_utc(moment), self._select_evidence)
 
+    @contextmanager
+    def reuse_archive_reads(self):
+        """Share decoded rows only while building read-only cards and histories for one command."""
+        if self._archive_reads is not None:
+            yield
+            return
+        previous = self._archive_reads
+        self._archive_reads = {}
+        try:
+            yield
+        finally:
+            self._archive_reads = previous
+
     def _select_evidence(self, where: str, params: dict) -> list[Evidence]:
+        cache = self._archive_reads
+        key = None
+        if (
+            cache is not None
+            and params.get("predicate") in ("participated", "project_count")
+            and not self.connection.in_transaction
+        ):
+            # Detect external commits as well as local changes. Never retain uncommitted rows.
+            version = self.connection.execute("PRAGMA data_version").fetchone()[0]
+            key = (where, tuple(params.items()), version, self.connection.total_changes)
+            if key in cache:
+                return cache[key].copy()
         cursor = self.connection.execute(
             f"SELECT {_EVIDENCE_COLUMNS} FROM evidence e WHERE {where} ORDER BY e.subject, e.valid_at, e.id",
             params,
         )
-        return [_evidence_from_row(row) for row in cursor]
+        rows = [_evidence_from_row(row) for row in cursor]
+        if key is not None and cache is not None:
+            cache[key] = rows.copy()
+        return rows
 
     def evidence(self, evidence_id: int) -> Evidence:
         rows = self._select_evidence("e.id = :id", {"id": evidence_id})

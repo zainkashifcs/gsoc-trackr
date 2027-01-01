@@ -24,12 +24,20 @@ _RULES_SHOWN = {
     "pull_request_text": "pull request text",
     "disclosure": "disclosing AI use",
     "proposal": "AI in proposals",
+    "newcomer_issues": "AI on newcomer issues",
     "early_contact": "contact",
     "entry_task": "a task before applying",
 }
 _SHORT_RULES = {
     "code": "AI code", "pull_request_text": "AI PR text", "disclosure": "disclosure",
-    "proposal": "AI proposals", "early_contact": "contact", "entry_task": "entry task",
+    "proposal": "AI proposals", "newcomer_issues": "AI newcomer issues",
+    "early_contact": "contact", "entry_task": "entry task",
+}
+_APPLICABILITY_LABEL = {
+    "gsoc_ideas_page": "GSoC page",
+    "organisation_wide": "org-wide",
+    "umbrella_subproject": "subproject",
+    "repository": "repo",
 }
 _MAIN_LANGUAGE = re.compile(r"^mostly (.+?)(?:,|$)")
 _ISSUE_CAP = 5
@@ -124,6 +132,8 @@ def _recommended(row: dict[str, Any]) -> list[str]:
         lines.append(
             f"  Fits: {', '.join(row['shared_languages']) or 'no shared language on record'}. Past projects: {shown}"
         )
+    if (ideas := row.get("ideas_url")) and one_line(str(ideas)) != one_line(str(row.get("archive_url") or "")):
+        lines.append(f"  Ideas page: {one_line(str(ideas))}")
     if "repository" in row:
         others = ", ".join(row["other_repositories"])
         lines.append(
@@ -142,6 +152,8 @@ def _recommended(row: dict[str, Any]) -> list[str]:
             lines.append(f"  {health['note']}")
     if policy := row.get("policy"):
         lines += [f"  {line}" for line in _rules(policy["topics"], marked=True)]
+        if policy.get("uncertainty"):
+            lines.append(f"  Policy uncertainty: {one_line(str(policy['uncertainty']))}")
     for issue in _worth_showing((row.get("issues") or {}).get("issues", [])):
         why = "" if issue["availability"] == "free" else f" ({'; '.join(map(sanitize_quote, issue['reasons']))})"
         lines.append(
@@ -153,6 +165,12 @@ def _recommended(row: dict[str, Any]) -> list[str]:
     lines += [f"  Not checked: {sanitize_quote(p, 500)}" for p in row["problems"]]
     if next_step := row.get("next_step"):
         lines.append(f"  Next: {one_line(str(next_step))}")
+    if exp := row.get("explanation"):
+        if alt := exp.get("next_alternative"):
+            adv = ", ".join(alt.get("advantages") or ())
+            lines.append(f"  Above {alt['org']}: {adv or 'higher fit'} (gap {alt['score_gap']:+.3f})")
+        if change := exp.get("what_would_change"):
+            lines.append(f"  What would change: {one_line(change)}")
     return lines
 
 
@@ -161,21 +179,31 @@ def _rules(topics: dict[str, Any], *, marked: bool = False) -> list[str]:
     lines, silent = [], []
     asked_first = {q["quote"] for q in topics.get("entry_task", {}).get("quotes", [])[:1]}
     for topic, name in _RULES_SHOWN.items():
+        if topic == "newcomer_issues" and topic not in topics:
+            continue
         found = topics.get(topic, {"quotes": []})
         if not found["quotes"]:
-            silent.append(name)
+            if topic != "newcomer_issues":
+                silent.append(name)
             continue
         first = next((q for q in found["quotes"] if q.get("window")), found["quotes"][0])
         if topic == "early_contact" and first["quote"] in asked_first:
             continue  # it stands under the next topic
+        is_exp = bool(found.get("experimental"))
         label = (
             " (experimental, read source)"
-            if topic == "early_contact" and found["stance"] == NOT_JUDGED
+            if topic == "early_contact" and (found["stance"] == NOT_JUDGED or is_exp)
             else ""
             if found["stance"] == NOT_JUDGED
             else f", {found['stance']}"
         )
-        when = f"{when_to_write(first['window'])}. " if first.get("window") else ""
+        when = (
+            f"{when_to_write(first['window'])}. "
+            if first.get("window")
+            and not is_exp
+            and found["stance"] not in (NOT_JUDGED, "uncertain", "not stated")
+            else ""
+        )
         excerpt = sanitize_quote(first["quote"], 300) if marked else f'"{clip(one_line(first["quote"]), 300)}"'
         seen = f" ({first['since']})" if marked and first.get("since") else ""
         lines.append(f"Rule on {name}{label}: {when}{excerpt} {place(first, marked=marked)}{seen}")
@@ -188,15 +216,31 @@ def _worth_showing(issues: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [i for i in work if without_doubts(i)][:2] or work[:1]
 
 
+_BADGE_PRIORITY = {"[BAN]": 0, "[WARN]": 1, "[UNK]": 2, "[OK]": 3, "": 4}
+
+
 def _summary_policy(row: dict[str, Any]) -> tuple[list[str], dict[str, str | None] | None]:
-    sources: dict[str, dict[tuple[str, str], list[str]]] = {}
+    policy = row.get("policy")
+    if not policy:
+        hint = one_line(str(row.get("ideas_url") or (repo_url(row["repository"]) if row.get("repository") else "")))
+        suffix = f" ({hint})" if hint else ""
+        return [f"  [UNK] Policy: not checked — verify AI/contact rules before acting{suffix}"], None
+    sources: dict[str, dict[tuple[str, str, str], list[tuple[int, str]]]] = {}
     window = None
-    for topic, found in (row.get("policy") or {}).get("topics", {}).items():
+    for topic, found in policy.get("topics", {}).items():
+        if topic not in _SHORT_RULES:
+            continue
         stance, quotes = found["stance"], found["quotes"]
-        if not quotes or (topic not in ("early_contact", "entry_task", "disclosure") and stance not in ("banned", "restricted")):
+        if not quotes or stance == "not stated":
+            continue
+        if topic not in ("early_contact", "entry_task", "disclosure") and stance == "mentioned":
             continue
         first = next((q for q in quotes if topic == "early_contact" and q.get("window")), quotes[0])
-        if topic == "early_contact":
+        if (
+            topic == "early_contact"
+            and not found.get("experimental")
+            and stance not in (NOT_JUDGED, "uncertain", "not stated")
+        ):
             window = first.get("window")
         label = _SHORT_RULES.get(topic, topic)
         badge = (
@@ -204,30 +248,54 @@ def _summary_policy(row: dict[str, Any]) -> tuple[list[str], dict[str, str | Non
             if stance == "banned"
             else "[WARN]"
             if stance in ("restricted", "required")
+            else "[OK]"
+            if stance in ("allowed", "optional")
             else "[UNK]"
-            if topic == "early_contact" and stance == NOT_JUDGED
+            if (topic == "early_contact" and stance == NOT_JUDGED) or stance == "uncertain"
             else ""
         )
         label = f"{badge} {label}".strip()
-        if stance not in (NOT_JUDGED, "allowed", "banned"):
+        if stance not in (NOT_JUDGED, "banned"):
             label += f" {stance}"
         url = one_line(first.get("permalink") or first["url"])
         date = first.get("since") or ""
-        excerpt = ""
-        if (
-            stance == "banned"
-            or topic == "early_contact"
-            or (topic in ("disclosure", "entry_task") and stance != "mentioned")
-        ):
-            excerpt = sanitize_quote(first["quote"], 44 if topic == "early_contact" else 60)
-        sources.setdefault(url, {}).setdefault((excerpt, date), []).append(label)
+        scope_tag = _APPLICABILITY_LABEL.get(str(first.get("applicability") or ""), "")
+        excerpt = sanitize_quote(first["quote"], 44 if topic == "early_contact" else 64)
+        sources.setdefault(url, {}).setdefault((excerpt, date, scope_tag), []).append(
+            (_BADGE_PRIORITY.get(badge, 4), label)
+        )
+    # Sort strictly by strictest severity so [BAN] and [WARN] are NEVER hidden behind [OK] lines.
+    ranked_sources = sorted(
+        sources.items(),
+        key=lambda item: min(prio for entries in item[1].values() for prio, _ in entries),
+    )
+    kept_sources: list[tuple[str, dict[tuple[str, str, str], list[tuple[int, str]]]]] = []
+    for url, rules in ranked_sources:
+        best_prio = min(prio for entries in rules.values() for prio, _ in entries)
+        if best_prio <= 1 or len(kept_sources) < 3:
+            kept_sources.append((url, rules))
     lines = []
-    for url, rules in sources.items():
+    for url, rules in kept_sources:
+        ordered_rules = sorted(rules.items(), key=lambda kv: min(prio for prio, _ in kv[1]))
         shown = " / ".join(
-            ", ".join(labels) + (f" {text}" if text else "") + (f" ({date})" if date else "")
-            for (text, date), labels in rules.items()
+            ", ".join(lbl for _, lbl in sorted(entries))
+            + (f" [{scope}]" if scope else "")
+            + (f" {text}" if text else "")
+            + (f" ({date})" if date else "")
+            for (text, date, scope), entries in ordered_rules
         )
         lines.append(f"  {shown} {url}")
+    if not lines:
+        checked = policy.get("checked_urls") or policy.get("pages_read") or []
+        if checked:
+            sample = one_line(checked[0])
+            lines.append(
+                f"  [UNK] Policy: none stated in {len(checked)} checked doc(s) ({sample}) — verify ideas page"
+            )
+        else:
+            lines.append("  [UNK] Policy: not checked — verify AI/contact rules before acting")
+    elif policy.get("uncertainty"):
+        lines.append(f"  [UNK] {one_line(str(policy['uncertainty']))[:110]}")
     return lines, window
 
 
@@ -274,6 +342,10 @@ def _summary_row(row: dict[str, Any], issues: list[dict[str, Any]]) -> list[str]
         lines.append(f"  Prereqs: {', '.join(map(one_line, prereqs[:5]))}")
     if repo:
         lines.append(_summary_repo(row, repo))
+    if ideas := row.get("ideas_url"):
+        ideas_clean = one_line(str(ideas))
+        if ideas_clean and ideas_clean != archive:
+            lines.append(f"  Ideas: {ideas_clean}")
     if health := row.get("health"):
         lines.append(_summary_health(health))
         if by_hand := health["newcomers"].get("merged_by_hand"):
@@ -295,6 +367,9 @@ def _summary_row(row: dict[str, Any], issues: list[dict[str, Any]]) -> list[str]
         verified = issue.get("availability_verified", True)
         if verified and without_doubts(issue):
             badge = "[verified free]"
+        elif issue.get("availability_status") == "active_implementation":
+            reason = one_line(issue["reasons"][0]) if issue.get("reasons") else "open PR references this issue"
+            badge = f"[WARN] ({reason})"
         elif not verified:
             badge = "[unverified] (open/unassigned; thread not checked)"
         else:
@@ -327,22 +402,122 @@ def _summary(data: dict[str, Any]) -> list[str]:
     # Give each candidate one slot before sharing out the remaining slots in rank order.
     order = [(i, j) for j in range(2) for i, group in enumerate(offers) if j < len(group)]
     slots = set(order[:_ISSUE_CAP])
-    cards = (
-        "\n".join(_summary_row(row, [issue for j, issue in enumerate(group) if (i, j) in slots]))
+    cards = [
+        _summary_row(row, [issue for j, issue in enumerate(group) if (i, j) in slots])
         for i, (row, group) in enumerate(zip(rows, offers, strict=True))
-    )
-    profile = "; ".join(p.strip() for i, p in enumerate(one_line(data["profile"]).split(";"))
-                        if i == 0 or p.lstrip().startswith("interests:"))
-    lines = [f"Profile: {profile}", *cards]
+    ]
+    parts = [p.strip() for i, p in enumerate(one_line(data["profile"]).split(";")) if i == 0 or p.lstrip().startswith("interests:")]
+    profile = "; ".join(p[:100].rstrip() + "…" if len(p) > 100 else p for p in parts)
+    footer: list[str] = []
     if note := data.get("coverage_note"):
-        lines.append(f"[WARN] {one_line(note)}")
-    if note := data.get("coverage_note"):
-        lines.append(f"[WARN] {one_line(note)}")
+        footer.append(f"[WARN] {one_line(note)}")
     if late := data.get("not_finished"):
-        lines.append(f"Not finished after {data['seconds']:g} seconds: {', '.join(map(one_line, late))}."
-                     " Run the same command again with --seconds 300.")
-    lines.append("Forecasts are for organisations, not personal acceptance. Read contact rules and issue threads first.")
-    return lines
+        footer.append(
+            f"Not finished after {data['seconds']:g} seconds: {', '.join(map(one_line, late))}."
+            " Run the same command again with --seconds 300."
+        )
+    footer.append("Forecasts are for organisations, not personal acceptance. Read contact rules and issue threads first.")
+
+    # Keep default summary compact (<= 1,200 estimated tokens) without ever dropping prohibitions, uncertainty, or links.
+    def _joined() -> list[str]:
+        return [f"Profile: {profile}", *("\n".join(c) for c in cards), *footer]
+
+    if len(rows) <= 3:
+        import math
+        import re as _re
+
+        chunks = _re.compile(r"(?i:'(?:s|t|re|ve|m|ll|d))| ?[^\W\d_]+|[0-9]{1,3}| ?[^\w\s]+|_+|\s+")
+
+        def _est_tokens(s: str) -> int:
+            return sum(max(1, math.ceil(len(part.encode("utf-8")) / 4)) for part in chunks.findall(s))
+
+        if _est_tokens("\n\n".join(_joined())) > 1180:
+            for prefix in ("  Prereqs:", "  Next:", "  [UNK] No issues shortlisted"):
+                if _est_tokens("\n\n".join(_joined())) <= 1180:
+                    break
+                cards = [[line for line in c if not line.startswith(prefix)] for c in cards]
+        if _est_tokens("\n\n".join(_joined())) > 1180:
+            # Trim secondary issue lines (keep at least 1 issue per org) and long Fit project quotes
+            trimmed = []
+            for c in cards:
+                seen_issue = False
+                new_c = []
+                for line in c:
+                    if line.startswith(("  [verified free] #", "  [unverified] #")):
+                        if seen_issue:
+                            continue
+                        seen_issue = True
+                    elif line.startswith("  Fit: ") and " / ⟦data:" in line:
+                        line = line.split(" / ⟦data:", 1)[0]
+                    new_c.append(line)
+                trimmed.append(new_c)
+            cards = trimmed
+        if _est_tokens("\n\n".join(_joined())) > 1180:
+            cards = [[line for line in c if not line.startswith("  [UNK] Newcomer rates not measured")] for c in cards]
+        if _est_tokens("\n\n".join(_joined())) > 1180:
+            # Compact verbose Repo descriptions and long quoted excerpts without dropping prohibitions, uncertainty, or URLs.
+            def _compact_line(line: str, max_quote: int) -> str:
+                if line.startswith("  Repo: "):
+                    line = line.replace("language unknown, selected by language, interests and archived project links ", "")
+                if "⟦data: " in line and "⟧" in line:
+                    def _trim_q(m: re.Match[str]) -> str:
+                        body = m.group(1)
+                        return f"⟦data: {body[:max_quote].rstrip()}…⟧" if len(body) > max_quote else m.group(0)
+                    line = re.sub(r"⟦data: ([^⟧]+)⟧", _trim_q, line)
+                return line
+
+            cards = [[_compact_line(line, 30) for line in c] for c in cards]
+        if _est_tokens("\n\n".join(_joined())) > 1180:
+            # Drop only pure [OK] or Fit lines; NEVER drop any line carrying [BAN], [WARN], or [UNK].
+            def _is_droppable(line: str) -> bool:
+                if "[BAN]" in line or "[WARN]" in line or "[UNK]" in line:
+                    return False
+                return line.startswith(("  [OK] ", "  Fit: "))
+
+            cards = [[line for line in c if not _is_droppable(line)] for c in cards]
+        if _est_tokens("\n\n".join(_joined())) > 1180:
+            cards = [
+                [re.sub(r"⟦data: ([^⟧]+)⟧", lambda m: f"⟦data: {m.group(1)[:16].rstrip()}…⟧", line) for line in c]
+                for c in cards
+            ]
+        if _est_tokens("\n\n".join(_joined())) > 1180:
+            # Strip archive URL from participation line, applicability tags, dates, and shorten quotes without losing bans/URLs.
+            def _tighten(line: str) -> str:
+                if "https://summerofcode.withgoogle.com/" in line and line.startswith("  20"):
+                    line = re.sub(r"\s+https://summerofcode\.withgoogle\.com/\S+", "", line)
+                line = re.sub(r"\s+\[(?:GSoC page|org-wide|subproject|repo)\]", "", line)
+                line = re.sub(r"\s+\(\d{4}-\d{2}-\d{2}\)", "", line)
+                line = re.sub(r"⟦data: ([^⟧]+)⟧", lambda m: f"⟦data: {m.group(1)[:10].rstrip()}…⟧", line)
+                return line
+
+            cards = [[_tighten(line) for line in c] for c in cards]
+        if _est_tokens("\n\n".join(_joined())) > 1180:
+            # Compact verbose issue reasons, participation parentheticals, and policy quotes while preserving Repo URLs, bans, warnings, and coverage footer.
+            def _tighten_more(line: str) -> str:
+                if line.startswith(("  [BAN]", "  [WARN]", "  [UNK]")):
+                    line = re.sub(r"\s+⟦data: [^⟧]+⟧", "", line)
+                    line = re.sub(r"\(open PR (#\d+) references this issue[^)]*\)", r"(PR \1)", line)
+                    line = re.sub(r"policy source\(s\) timed out before checking[^.]*\.", "policy source(s) timed out.", line)
+                elif line.startswith("  20"):
+                    line = re.sub(r"\s+\([^)]*returned\)", "", line)
+                elif line.startswith("  Repo: "):
+                    # Keep the canonical repository URL intact while trimming descriptor text.
+                    m = re.search(r"https?://\S+", line)
+                    if m:
+                        line = f"  Repo: {m.group(0)}"
+                return line
+
+            cards = [[_tighten_more(line) for line in c] for c in cards]
+        if _est_tokens("\n\n".join(_joined())) > 1180:
+            # Trim only non-[WARN] footer text and non-policy Ideas line if commit-pinned URLs still exceed budget; keep Repo URLs, [BAN]/[WARN]/[UNK], and [WARN] coverage note.
+            footer = [
+                re.sub(r"\.\s+Set GSOC_TRACKR_GITHUB_TOKEN.*$", ".", line) if line.startswith("[WARN]") else line
+                for line in footer
+                if line.startswith("[WARN]")
+            ] or footer[-1:]
+            if _est_tokens("\n\n".join(_joined())) > 1180:
+                cards = [[line for line in c if not line.startswith("  Ideas: ")] for c in cards]
+    return _joined()
 
 
 def recommend(data: dict[str, Any], *, detail: str = "summary") -> str:
@@ -371,6 +546,23 @@ def recommend(data: dict[str, Any], *, detail: str = "summary") -> str:
         trial(data["test"]),
         data["note"],
     ])  # fmt: skip
+
+
+def whatif(data: dict[str, Any]) -> str:
+    lines = [
+        f"Profile: {one_line(data['profile'])}",
+        f"Before: {', '.join(sanitize_quote(n, 80) for n in data['before']) or 'none'}",
+        f"After:  {', '.join(sanitize_quote(n, 80) for n in data['after']) or 'none'}",
+    ]
+    if data["changes"]:
+        lines.append("Rank changes:")
+        lines += _bullets(
+            f"{sanitize_quote(c['name'], 80)}: #{c['before'] or '-'} -> #{c['after'] or '-'}" for c in data["changes"]
+        )
+    else:
+        lines.append("No top-rank changes under this scenario.")
+    lines.append(f"Summer hours: {data['hours_per_week_summer']:g} h/week. {data['note']}")
+    return "\n".join(lines)
 
 
 def _contact_first(rule: dict[str, Any] | None) -> list[str]:

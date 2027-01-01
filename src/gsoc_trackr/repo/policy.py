@@ -64,6 +64,7 @@ _BAN = _any(
     r"\b(?:will|may|might|(?:reserve|have) the right to) (?:\w+ ){0,2}(?:reject|close|decline|remove|disqualify)\b",
     r"\b(?:is|are|get|gets) (?:automatically |immediately )?(?:rejected|closed|declined|disqualified)\b",
     r"\brefrain from\b|\bavoid (?:\w+ ){0,2}(?:using|use|submitting|AI|LLMs?)\b|\breserved for\b|\bnot to be\b",
+    rf"\b(?:must|should|shall|need(?:s|ed)? to|ha(?:ve|s) to|expected to|required to)\b[^.]{{0,45}}\bwithout (?:any |the )?(?:use of |help of )?(?:{AI.pattern})\b",
     r"\bdiscourage",
     _BY_PEOPLE,
 )
@@ -74,19 +75,28 @@ _LIFTED = _any(
 _LIMIT = _any(
     r"\bunless\b|\bwithout\b(?! (?:any |the )?(?:use of |help of )?(?:AI|LLMs?)\b)|\bexcept|\bonly\b|\bas long as\b|\bprovided (?:that|you)\b|\brestrict|\bconditional",
     r"\blimit(?:s|ed)?\b|\bdiscourage",
-    rf"\b(?:have|has|had|do|does|did|can|could|would)\s?{_NOT}\b[^.]{{0,40}}\b(?:understand|understood|review|test|explain|check|verif|able)\w*",
+    rf"\b(?:have|has|had|do|does|did|can|could|would|is|are|was|were)\s?{_NOT}\b[^.]{{0,50}}"
+    r"\b(?:understand|understood|review|test|explain|check|verif|validat|edit|audit|inspect|vet|able)\w*",
     r"\b(?:sole(?:ly)?|heavily|purely|primarily|exclusively|mostly|largely|fully|entire(?:ly)?|completely|wholly|substantial(?:ly)?)\b",
-    r"\b(?:blindly|wholesale|raw|unreviewed|unverified|untested|unchecked|undisclosed|low[- ](?:quality|effort|value)|slop|spam|one-shot)\b",
+    r"\b(?:blindly|wholesale|raw|unreviewed|unverified|untested|unchecked|undisclosed|unedited|unattended|unsupervised"
+    r"|unexamined|unattributed|unexplained|low[- ](?:quality|effort|value)|zero[- ]effort|no[- ]effort|drive[- ]by"
+    r"|slop|spam(?:my)?|one[- ]shot|copy[-/ ]?past\w*|verbatim|mindless|indiscriminate|high[- ]volume|auto[- ]generated)\b",
+    r"\b(?:straight|directly) from (?:an? )?(?:AI|LLMs?|ChatGPT|Copilot|Claude|Gemini|language model)\b",
     r"\b(?:autonomous|automated|automatic|agentic)(?:ly)?\b|\bagents?\b|\bon (?:the |your |their |a )?[\w'’]+['’]?s? behalf\b|\bvibe\b",
-    r"\b(?:large|extensive|bulk|mass|excessive|trivial|critical|certain)\b|\bdoes(?: not|n['’]t) meet\b",
+    r"\b(?:large(?!\s+language\s+models?\b)|extensive|bulk|mass|excessive|trivial|critical|certain)\b|\bdoes(?: not|n['’]t) meet\b",
     # "will be closed if they do not follow the policy" sets conditions, "do not rely on it" sets a degree
     r"\bnot (?:follow|abid|comply|adher)\w*|\bviolat\w*|\bas[- ]is\b|\brely\b",
-    r"\bif\b[^.]{0,90}\b(?:review|understand|test|verif|check|explain|validate)\w*",
+    r"\b(?:if|when)\b[^.]{0,90}\b(?:review|understand|understood|test|verif|check|explain|validate|edit|disclos"
+    r"|supervis|overse|responsib|stand behind|accountab|vet)\w*",
+    r"\bwith (?:prior |explicit )?(?:maintainer |mentor )?(?:approval|permission|consent|disclosure)\b"
+    r"|\b(?:(?:prior|explicit|written|maintainer|mentor)\s+)?(?:approval|authori[sz]ation|sign[- ]?off)\b"
+    r"|\b(?:prior|explicit|written|maintainer|mentor)\s+(?:permission|consent)\b"
+    r"|\bsubject to\b",
 )
 _CONDITION = _any(
     r"\b(?:must|need(?:s|ed)? to|ha(?:ve|s) to|should|expect(?:ed|s)?|requir(?:ed|es?)|make sure|ensure|be sure|be able|always"
     r"|responsib\w+ to|ask that|it is \*{0,2}your\*{0,2} (?:job|responsibility))\b"
-    r"[^.]{0,120}\b(?:review|understand|explain|verif|validat|test|double-check|check|proofread|defend|read through|accura|valid)\w*",
+    r"[^.]{0,120}\b(?:review|understand|explain|verif|validat|test|double-check|check|proofread|defend|read through|accura|valid|audit|vet|edit|stand behind)\w*",
     r"^\W*(?:\w+ and )?(?:\*\*)?(?:review|understand|verify|test|double-check|check)\b(?! of\b)",
 )
 _ALLOW = _any(
@@ -118,10 +128,11 @@ _LANGUAGE_HELP = _any(
     r"\btranslat\w*|\bgrammar|\bspell\w*|\bproof-?read\w*|\bcopy.?edit\w*|\blanguage (?:help|barrier)|\bwording\b|\bnative speaker"
 )
 _LEARNING = _any(
-    r"\b(?:for|with|to|only|help (?:you|contributors?)) (?:your |personal |better )?"
-    r"(?:learn\w*|understand\w*|research\w*|study\w*|explain\w*|explor\w*)\b",
-    r"\bas (?:an? )?(?:learning|research|study) (?:aid|tool|assistant)\b",
-    r"^\W*(?:learning|understanding|researching|studying)\b",
+    r"\b(?:for|with|to|only|help(?:ing)?(?: (?:you|contributors?|students?|applicants?|newcomers?))?(?: to)?) "
+    r"(?:your |personal |better |self[- ]?)?"
+    r"(?:learn\w*|understand\w*|research\w*|study\w*|explain\w*|explor\w*|comprehen\w*|brainstorm\w*|ideation|self[- ]study|asking questions)\b",
+    r"\bas (?:an? )?(?:learning|research|study|educational) (?:aid|tool|assistant|resource)\b",
+    r"^\W*(?:learning|understanding|researching|studying|exploring|brainstorming)\b",
 )
 _OUTPUT = _any(
     r"\b(?:submit|contribut|generat|writ|draft|produc|implement|compos|author|include|accept|merge)\w*\b"
@@ -130,6 +141,7 @@ _OUTPUT = _any(
 # Keep conditions with the action they modify. A new permission or prohibition can have its own scope.
 _CLAUSE = _any(
     r"\s*;\s*|\s*,?\s+\b(?:but|whereas|while|however|except that)\b\s*[:,]?\s*",
+    r"\s*,\s+(?=not (?:for|to)\b)",
     r"\s*,?\s+\band\s+(?=(?:(?:you|we|it|they|its use|AI(?: tools?)?)\s+)?"
     r"(?:must not|may not|do not|never|cannot|not (?:for|to)|(?:is |are )?(?:prohibited|banned|forbidden|disallowed|allowed))\b)",
 )
@@ -161,12 +173,18 @@ _ASKED_TO_DISCLOSE = _any(
 _TELL = _any(
     r"\b(?:stat(?:e|ed|ing)(?! of)|say|mention(?:ed)?|describe|indicat(?:e|ed)|specif(?:y|ied)|list|(?<!please )note(?! that| on)"
     r"|name|cite|provide|(?<!able to )(?<!understand and )explain|tell us|details of|mark(?:ed)?|label(?:l?ed)?|flag(?:ged)?)\b[^.]{0,80}"
-    r"(?:\b(?:us(?:e|ed|age|ing)|assist\w*|help\w*|involv\w*|role|generated)\b[^.]{0,40}\b(?:AI|LLMs?|language models?|tools?)\b"
-    r"|\b(?:AI|LLMs?|language models?|tools?)\b[^.]{0,40}\b(?:us(?:e|ed|age)|assist\w*|help\w*|involv\w*|contribut\w*|generated)\b"
+    r"(?:\b(?:us(?:e|ed|age|ing)|assist\w*|help\w*|involv\w*|role|generated)\b[^.]{0,40}\b(?:AI|LLMs?|language models?|(?:AI|LLM|generative|such|these) tools?)\b"
+    r"|\b(?:AI|LLMs?|language models?|(?:AI|LLM|generative|such|these) tools?)\b[^.]{0,40}\b(?:us(?:e|ed|age)|assist\w*|help\w*|involv\w*|contribut\w*|generated)\b"
     r"|\b(?:it|this|them) (?:as|was|were)\b|\bco-?author)",
     r"\bmust be (?:clearly )?(?:marked|labell?ed|flagged)\b",
     r"\bcite\b[^.]{0,30}\b(?:AI|LLMs?)\b",
     r"\bif (?:you|AI|an? (?:AI|LLM))[^.]{0,60}\b(?:say|state|mention|describe|explain|note|indicate|tell|list|specify|mark|label)\b",
+)
+_TELL_GENERIC_TOOLS = _any(
+    r"\b(?:stat(?:e|ed|ing)(?! of)|say|mention(?:ed)?|describe|indicat(?:e|ed)|specif(?:y|ied)|list|(?<!please )note(?! that| on)"
+    r"|name|cite|provide|(?<!able to )(?<!understand and )explain|tell us|details of|mark(?:ed)?|label(?:l?ed)?|flag(?:ged)?)\b[^.]{0,80}"
+    r"(?:\b(?:us(?:e|ed|age|ing)|assist\w*|help\w*|involv\w*|role|generated)\b[^.]{0,40}\btools?\b"
+    r"|\btools?\b[^.]{0,40}\b(?:us(?:e|ed|age)|assist\w*|help\w*|involv\w*|contribut\w*|generated)\b)"
 )
 _OPTIONAL = _any(
     r"\bnot (?:be )?(?:required|necessary|needed|mandatory)|\boptional|\bappreciat|\bvoluntar|\bdoes(?: not|n['’]t) need\b",
@@ -176,6 +194,7 @@ _DUTY = _any(
     r"\b(?:must|requires?|required|shall|ha(?:ve|s) to|needs? to|mandatory|should|please|ask(?:ed)? (?:that )?you|expect(?:ed|s)?)\b",
     r"(?:^|[,:;>\]]\s*|\bthen |\band )\W*(?:and )?(?:always )?(?:disclose|describe|state|say|mention|indicate|specify|list|note|name|cite|provide|add|include"
     r"|tell us|be transparent|clearly state|mark|label|fill)\b",
+    r"\b(?:unless|without|only if|as long as)\b[^.]{0,35}\b(?:disclos|declar|acknowledg|mention|stat|cit|mark|label|indicat)\w*",
     r"\[[ x]?\]|\b(?:checkbox|(?:check|tick) (?:the|this) box)\b|\bprovided (?:that )?you\b",
     _HIDING,
 )
@@ -264,14 +283,23 @@ _FOR_AI = _any(
     r"(?:AI|LLM)[- ]?(?:agents?|models?|applications?|systems?|clients?|workloads?|assistants?)\b",
 )
 _PROPOSAL = _any(
-    r"\bproposals?\b|\bapplications?\b(?= (?:form|process|period|to|for|essay|text|written|generated|created))"
-    r"|\b(?:your|the|their|GSoC|AI[- ](?:written|generated)) applications?\b",
-    r"\bqualification tasks?\b|\btest tasks?\b|\bessays?\b|\bapplicants?\b",
+    r"\bproposals?\b|\bapplications?\b(?= (?:form|process|period|to|for|essay|text|written|generated|created|drafted"
+    r"|materials?|documents?|answers?|questions?|submissions?|letters?|using|with|by|from|that|containing))"
+    r"|\b(?:your|the|their|GSoC|student|contributor|candidate|applicant|project|AI[- ](?:written|generated|assisted)) applications?\b",
+    r"\bqualification tasks?\b|\btest tasks?\b|\bessays?\b|\bapplicants?\b|\bwhen applying\b",
 )
 _NEWCOMER = _any(
-    r"\b(?:good[ _-]first|beginner(?:[ _-]friendly)?|easy|starter|first[ _-]time|newcomer)[ _-]"
-    r"(?:issues?|bugs?|tasks?|PRs?|pull requests?)\b|\bE-easy\b",
-    r"\b(?:issues?|bugs?) (?:labell?ed|tagged|marked)(?: as| with)?\W+(?:good|easy|beginner|first|starter)",
+    r"\b(?:good[ _-]first|beginner(?:[ _-]friendly)?|easy|starter|first[ _-]time(?:r)?s?(?:[ _-]only)?|newcomer"
+    r"|entry[ _-]level|introductory|onboarding|bite[ _-]?sized?|junior|low[ _-]hanging[ _-]fruit)[ _-]"
+    r"(?:issues?|bugs?|tasks?|PRs?|pull requests?|contributions?|jobs?)\b|\bE-easy\b",
+    r"\b(?:issues?|bugs?|tasks?) (?:for|intended for|aimed at|reserved for) (?:newcomers?|beginners?|first[ _-]time\w*|new contributors?)\b",
+    r"\b(?:issues?|bugs?|tasks?) (?:labell?ed|tagged|marked)(?: as| with)?\W+"
+    r"(?:good|easy|beginner|first|starter|newcomer|bite|low|intro|onboarding)",
+    r"\b(?:your )?(?:first|initial) (?:few )?(?:pull requests?|PRs?|contributions?|patches?)\b",
+)
+_NEWCOMER_PEOPLE = _any(
+    r"\b(?:first[ _-]time(?:r)?s?|new|novice|beginner) contributors?\b",
+    r"\bnewcomers?\b",
 )
 _UNSURE = _any(r"\bunsure\b|\bnot sure\b|\bin doubt\b|\bwhether\b")
 _REFERS_BACK = _any(r"\b(?:them|it|these|those|this|such)\b")
@@ -544,6 +572,9 @@ def _scopes(text: str) -> tuple[str, ...]:
     if _NEWCOMER.search(text):
         return ("newcomer_issues",)
     found = []
+    newcomer_people = bool(_NEWCOMER_PEOPLE.search(text) and not re.search(r"\ball contributors?\b", text, re.I))
+    if newcomer_people:
+        found.append("newcomer_issues")
     if _PROPOSAL.search(text):
         found.append("proposal")
     if _TEXT_WORDS.search(text):
@@ -552,7 +583,11 @@ def _scopes(text: str) -> tuple[str, ...]:
         found.append("code")
     if not found and _REPORTS.search(text):
         found.append("pull_request_text")
-    if (not found and _WORK_WORDS.search(text)) or (found == ["proposal"] and _PULLS.search(text)):
+    if (
+        (not found and _WORK_WORDS.search(text))
+        or (found == ["proposal"] and _PULLS.search(text))
+        or (found == ["newcomer_issues"] and newcomer_people)
+    ):
         found.append("code")
     return tuple(found)
 
@@ -609,7 +644,7 @@ def _read_ai_rule(passage: Passage, before: _Before) -> list[tuple[str, str]]:
     text = passage.text
     asked = before.asked and passage.heading == before.heading
     named, under = mentions_ai(text), mentions_ai(passage.heading) or asked
-    scopes = _scopes(text)
+    scopes = _scopes_with_heading(text, passage.heading)
     # A pronoun can carry the subject on from a sentence about AI, or into one.
     carried = before.scopes if (before.about_ai or named) and _leans_on(passage, before) else ()
     # A lead such as "AI tools may be used for:" is about AI, so the list below it is too.
@@ -637,8 +672,30 @@ def _read_ai_rule(passage: Passage, before: _Before) -> list[tuple[str, str]]:
         return []
     clauses = _scoped_clauses(text) if named else []
     if clauses:
-        return list(dict.fromkeys(rule for clause in clauses for rule in _rules(clause, _scopes(clause), named=True)))
+        found_rules: list[tuple[str, str]] = []
+        last_scopes: tuple[str, ...] = ()
+        for clause in clauses:
+            clause_scopes = _scopes_with_heading(clause, passage.heading)
+            effective_scopes = clause_scopes or last_scopes
+            if clause_scopes:
+                last_scopes = clause_scopes
+            found_rules.extend(_rules(clause, effective_scopes, named=True))
+        return list(dict.fromkeys(found_rules))
     return _rules(text, scopes or carried, named=named)
+
+
+def _scopes_with_heading(text: str, heading: str) -> tuple[str, ...]:
+    """Use explicit text scopes first, falling back to section headings for newcomer/proposal rules."""
+    scopes = _scopes(text)
+    if not heading or heading == text:
+        return scopes
+    if _NEWCOMER.search(heading) and (
+        not scopes or (scopes == ("code",) and not _PROPOSAL.search(text) and not _TEXT_WORDS.search(text))
+    ):
+        return ("newcomer_issues",)
+    if _PROPOSAL.search(heading) and (not scopes or (scopes == ("code",) and not _CODE_WORDS.search(text))):
+        return ("proposal",)
+    return scopes
 
 
 def _scoped_clauses(text: str) -> list[str]:
@@ -659,7 +716,9 @@ def _discloses(text: str, *, heading: bool = False) -> bool:
         return True
     if heading or _BAN.search(text) or _ANY_ORIGIN.search(text):
         return False
-    return bool(_TELL.search(text))
+    if _TELL.search(text):
+        return True
+    return bool(mentions_ai(text) and _TELL_GENERIC_TOOLS.search(text))
 
 
 def _read_disclosure(text: str, scopes: tuple[str, ...]) -> list[tuple[str, str]]:
@@ -675,11 +734,32 @@ def _read_disclosure(text: str, scopes: tuple[str, ...]) -> list[tuple[str, str]
         if mentions_ai(part) or re.search(_BY_PEOPLE, part, re.I) or (_BAN.search(part) and _scopes(part))
         for rule in _rules(part, _scopes(part), named=True)
     ]
-    if not other and not _ASKED_TO_DISCLOSE.search(text):
-        # A relative clause about disclosure is not itself a grant to submit output.
-        grant = re.search(r"\b(?:allowed|permitted|accepted)\b(?=\s*,?\s+provided\b)", use, re.I)
-        if grant:
-            other = _rules(use[:grant.end()], scopes, named=True)
+    if other and (
+        _CONDITION.search(text)
+        or re.search(
+            r"\b(?:approv(?:al|ed)|authori[sz]\w*|sign[- ]?off|permission|consent|prior\b|maintainer|mentor"
+            r"|review|understand|understood|test|verif|validat|explain|edit)\w*",
+            text,
+            re.I,
+        )
+        or re.search(r"\b(?:disclos\w*|declar\w*|acknowledg\w*)\s+and\s+\w+", text, re.I)
+    ):
+        other = [(scope, "restricted" if stance == "allowed" else stance) for scope, stance in other]
+    if not other and not _ASKED_TO_DISCLOSE.search(text) and not re.search(_HIDING, text, re.I):
+        if _BAN.search(text) and _LIMIT.search(text):
+            other = _rules(text, scopes, named=True)
+        elif (
+            _ALLOW.search(use)
+            and not re.search(r"^\W*(?:the\s+)?(?:disclos\w*|declar\w*|acknowledg\w*|mention\w*)\s+of\b", text, re.I)
+            and not re.search(r"\b(?:if|whether)\b[^.;]{0,60}\b(?:allowed|permitted|acceptable|ok|okay)\b", text, re.I)
+        ):
+            grant = re.search(r"\b(?:allowed|permitted|accepted)\b(?=\s*,?\s+provided\b)", use, re.I)
+            if grant and not _CONDITION.search(use) and not _LIMIT.search(use[grant.end():]) and not re.search(
+                r"\b(?:review|understand|understood|test|verif|validat|explain|edit|approv|permission)\w*", use[grant.end():], re.I
+            ):
+                other = _rules(use[:grant.end()], scopes, named=True)
+            else:
+                other = _rules(use, scopes, named=True)
     return [("disclosure", duty), *dict.fromkeys(other)]
 
 
@@ -734,16 +814,81 @@ def _sets_a_rule(text: str) -> bool:
     return bool(about_people) and not _FOR_AI.search(text)
 
 
+_ON_BEHALF = re.compile(r"\bon (?:the |your |their |a )?[\w'’]+['’]?s? behalf\b", re.I)
+_ASSISTED_CODING = _any(
+    r"\bAI[- ]assist\w*|\bcoding assistants?\b|\bassist(?:ance|ing)? (?:in|with|for) (?:coding|programming|development)\b",
+    r"\bCopilot\b|\bautocomplete\b|\bcode completion\b",
+)
+_GENERATED_CODE = _any(
+    r"\b(?:AI|LLM|machine|auto)[- ]?(?:generated|written|authored)\b",
+    r"\b(?:generated|written|authored|produced) (?:by|with|using) (?:an? )?(?:AI|LLMs?|ChatGPT|language models?)\b",
+)
+_CONDITIONAL_PERMIT = _any(
+    r"\b(?:may|can|allow(?:ed|s)?|permit(?:ted|s)?|acceptable|welcome|fine|okay|ok)\b",
+    r"\b(?:unless|provided (?:that|you)|as long as|if you)\b",
+)
+_CONDITIONAL_USE = _any(r"\b(?:when|if)\s+using\b")
+_OFFICIAL_AI_DOC = re.compile(
+    r"(?:^|/)[^/]*(?:(?<![a-z])ai|llm|generative|genai)(?![a-z])[^/]*"
+    r"(?:polic|guidelines|guidance|usage|use\b|using|tools\b|contribut|rules|disclos|assist|generat|slop|content|ethic|statement|disclaimer)[^/]*$"
+    r"|(?:^|/)(?:gen(?:erative)?[ _-]?ai|llm)[^/]*$|(?:^|/)ai(?:\.\w+)?$",
+    re.I,
+)
+_OFFICIAL_GSOC_DOC = re.compile(r"gsoc|summer[-_ ]?of[-_ ]?code", re.I)
+_OFFICIAL_CONTRIB_DOC = re.compile(
+    r"(?:^|/)(?:contribut(?:e|ing|ion)s?|submitting[-_ ]?patches|pull_request_template|merge_request_template"
+    r"|code[-_ ]of[-_ ]conduct|developer[-_ ]?(?:polic|guid)|hacking|developing)",
+    re.I,
+)
+
+
+def source_authority(url: str) -> tuple[str, float]:
+    """Classify a document URL into an evidence-hierarchy tier and baseline confidence weight."""
+    if _FOR_AGENTS.search(url):
+        return ("agent_instructions", 0.82)
+    if _OFFICIAL_AI_DOC.search(url):
+        return ("official_ai_policy", 0.96)
+    if _OFFICIAL_GSOC_DOC.search(url):
+        return ("official_gsoc_guide", 0.94)
+    if _OFFICIAL_CONTRIB_DOC.search(url):
+        return ("official_contributing", 0.92)
+    if re.search(r"/wiki/|/t/\d+|/discussions/\d+", url, re.I):
+        return ("community_guidance", 0.88)
+    return ("generic_mention", 0.84)
+
+
+def classify_ai_mode(topic: str, stance: str, quote: str) -> str | None:
+    """Distinguish ai_generated_code, ai_assisted_coding, ai_learning, and human_written_requirement."""
+    if topic == "ai_learning":
+        return "ai_learning"
+    if topic not in {"code", "pull_request_text", "proposal", "newcomer_issues"}:
+        return None
+    if re.search(_BY_PEOPLE, quote, re.I) and stance in {"banned", "restricted"}:
+        return "human_written_requirement"
+    if _ASSISTED_CODING.search(quote) and not _GENERATED_CODE.search(quote):
+        return "ai_assisted_coding"
+    if _GENERATED_CODE.search(quote):
+        return "ai_generated_code"
+    if stance in {"restricted", "allowed"}:
+        return "ai_assisted_coding"
+    return "ai_generated_code"
+
+
 def _by_scope(scope: str, stance: str, text: str) -> str:
-    """Text that people must write themselves stays banned if only help with language is excepted."""
+    """Text that people must write themselves stays banned if only language help or proxy submission is named."""
     if scope != "code" and stance == "restricted" and _BAN.search(text):
-        rest = _LANGUAGE_HELP.sub(" ", text)
-        hard = _any(
-            r"\bunless\b|\bwithout\b|\b(?:sole|pure|heavi|most|large|ful|entire|whol|complete)ly\b|\bslop\b|\brely\b"
-        )
-        if not hard.search(rest) and not re.search(
-            r"\bmay be\b|\bmay close\b|\bdiscourage|\bencourage|\blow-", rest, re.I
-        ):
+        if _LANGUAGE_HELP.search(text):
+            rest = _LANGUAGE_HELP.sub(" ", text)
+            hard = _any(
+                r"\bunless\b|\bwithout\b|\bprovided (?:that|you)\b|\bas long as\b"
+                r"|\b(?:sole|pure|heavi|most|large|ful|entire|whol|complete)ly\b"
+                r"|\b(?:unreviewed|unverified|untested|unchecked|unedited|raw|slop|spam|rely)\b"
+            )
+            if not hard.search(rest) and not re.search(
+                r"\bmay be\b|\bmay close\b|\bdiscourage|\bencourage|\blow-", rest, re.I
+            ):
+                return "banned"
+        elif _ON_BEHALF.search(text) and not _LIMIT.search(_ON_BEHALF.sub(" ", text)):
             return "banned"
     return stance
 
@@ -751,8 +896,9 @@ def _by_scope(scope: str, stance: str, text: str) -> str:
 def settle(rows: Iterable[Mapping[str, Any]]) -> dict[str, str]:
     """One label per topic from rows with a topic, a stance, a quote and a url.
 
-    Within a page, a ban next to a permission or a condition means "restricted", except for a ban on
-    everything. Between pages the strictest one counts, because a contributor has to satisfy them all.
+    Within a page, a ban next to a permission or conditional acceptance means "restricted", except for a ban
+    on everything. Between pages the strictest one counts, because a contributor has to satisfy them all,
+    while official policy documents prevent generic uncertain mentions from downgrading a clear stance.
     Files written for coding agents shorten the rules, so they count only where nothing else speaks.
     """
     rows = list(rows)
@@ -761,10 +907,22 @@ def settle(rows: Iterable[Mapping[str, Any]]) -> dict[str, str]:
         pages: dict[str, list[Mapping[str, Any]]] = {}
         for row in _topic_rows(rows, topic):
             pages.setdefault(row["url"], []).append(row)
-        found = [_settle_page(topic, page) for page in pages.values()]
+        settled_pages = [(url, _settle_page(topic, page)) for url, page in pages.items()]
+        found = [stance for _, stance in settled_pages]
         labels[topic] = min(found, key=_ORDER.index) if found else "not stated"
         if labels[topic] in {"allowed", "recommended", "optional"} and "uncertain" in found:
-            labels[topic] = "uncertain"
+            official_clear = any(
+                source_authority(url)[0] in {"official_ai_policy", "official_gsoc_guide", "official_contributing"}
+                and stance in {"allowed", "recommended", "optional"}
+                for url, stance in settled_pages
+            )
+            official_uncertain = any(
+                source_authority(url)[0] in {"official_ai_policy", "official_gsoc_guide", "official_contributing"}
+                and stance == "uncertain"
+                for url, stance in settled_pages
+            )
+            if not official_clear or official_uncertain:
+                labels[topic] = "uncertain"
     if labels["code"] == "not stated" and labels["disclosure"] != "not stated":
         labels["code"] = "mentioned"
     return labels
@@ -796,6 +954,17 @@ def _settle_page(topic: str, rows: Sequence[Mapping[str, Any]]) -> str:
     total = any(r["stance"] == "banned" and _EVERYTHING.search(r["quote"]) for r in rows)
     if topic == "code" and "banned" in stances and stances & {"allowed", "restricted"} and not total:
         return "restricted"
+    if topic in {"pull_request_text", "proposal", "newcomer_issues"} and "banned" in stances and not total:
+        has_conditional_accept = "allowed" in stances or any(
+            r["stance"] == "restricted"
+            and (
+                _CONDITIONAL_PERMIT.search(r["quote"])
+                or (_CONDITIONAL_USE.search(r["quote"]) and not _BAN.search(r["quote"]))
+            )
+            for r in rows
+        )
+        if has_conditional_accept:
+            return "restricted"
     if "uncertain" in stances and not stances & {"banned", "restricted", "required"}:
         return "uncertain"
     return min(stances, key=_ORDER.index)

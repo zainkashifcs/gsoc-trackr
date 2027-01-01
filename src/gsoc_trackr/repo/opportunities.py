@@ -9,12 +9,18 @@ from __future__ import annotations
 import math
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from typing import Any
 
-from gsoc_trackr.repo.issues import Availability, Issue, availability
-from gsoc_trackr.repo.thread import waits_for
+from gsoc_trackr.net import Client
+from gsoc_trackr.repo.github import is_bot
+from gsoc_trackr.repo.issues import Availability, Comment, Issue, Known, _store, availability, last_comment
+from gsoc_trackr.repo.model import MAINTAINER_ASSOCIATIONS
+from gsoc_trackr.repo.names import split_name
+from gsoc_trackr.repo.thread import opportunity_kind, thread_status, waits_for
+from gsoc_trackr.store import EvidenceStore
 from gsoc_trackr.text import Corpus, cosine
-from gsoc_trackr.timeutil import parse_utc
+from gsoc_trackr.timeutil import parse_utc, to_utc
 
 DEFAULT_WEIGHTS = {
     "maintainer_interest": 2.0,
@@ -95,6 +101,63 @@ class Opportunity:
     kind: str  # beginner or engineering
     evidence_id: int
     read_at: str
+    availability_status: str
+    opportunity_kind: str
+
+
+def classify(issue: Issue, now: str, legacy: str) -> tuple[str, str]:
+    staff = [c.text for c in issue.comments if c.maintainer]
+    if issue.by_maintainer:
+        staff.extend((issue.title, issue.body))
+    return thread_status(issue, now, legacy), opportunity_kind(issue.title, issue.labels, maintainer_texts=staff)
+
+
+_COMMENTS = """
+query($owner: String!, $name: String!, $number: Int!, $cursor: String) {
+  repository(owner: $owner, name: $name) {
+    issue(number: $number) {
+      state updatedAt
+      comments(first: 100, after: $cursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes { createdAt authorAssociation author { __typename login } body }
+      }
+    }
+  }
+}
+"""
+
+
+def complete_thread(client: Client, store: EvidenceStore, issue: Issue) -> tuple[Issue | None, int | None]:
+    """Page only shortlisted long threads using the caller's deadline. Never mix revisions."""
+    owner, name = split_name(issue.repo)
+    variables = {"owner": owner, "name": name, "number": issue.number, "cursor": None}
+    comments = []
+    count = 0
+    while True:
+        reply = client.graphql(_COMMENTS, variables, max_age=1800, missing_ok=True)
+        node = (reply.json()["data"]["repository"] or {}).get("issue")
+        if not node or node["state"] != "OPEN":
+            return None, None
+        if to_utc(node["updatedAt"]) != issue.updated_at:
+            raise ValueError("issue changed during the scan")
+        page = node["comments"]
+        count += len(page["nodes"])
+        comments.extend(
+            Comment(to_utc(c["createdAt"]), (c["author"] or {}).get("login", "ghost"),
+                    c["authorAssociation"] in MAINTAINER_ASSOCIATIONS, c["body"])
+            for c in page["nodes"] if not is_bot(c["author"])
+        )
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        if not page["nodes"] or count >= issue.comment_count:
+            raise ValueError("inconsistent comment pagination")
+        variables["cursor"] = page["pageInfo"]["endCursor"]
+    if count != issue.comment_count:
+        raise ValueError("incomplete comment scan")
+    complete = replace(issue, comments=tuple(comments), comments_from=None)
+    with store.transaction():
+        _, [(_, evidence, _)] = _store(store, issue.repo, [complete], reply.fetched_at)
+    return complete, evidence
 
 
 def parts_of(issue: Issue, now: str, interest: float = 0.0) -> dict[str, float]:
@@ -168,13 +231,38 @@ def rank(
         score = sum(weights.get(name, 0.0) * value for name, value in parts.items())
         score -= _LESS.get(state.state, 0.0)
         kind = "beginner" if parts["beginner_crowd"] else "engineering"
-        ranked.append(Opportunity(issue, score, parts, state, kind, evidence_id, read_at))
+        ranked.append(Opportunity(issue, score, parts, state, kind, evidence_id, read_at, *classify(issue, now, state.state)))
     return sorted(
         ranked,
-        key=lambda o: (o.availability.state != "free", _has_doubts(o, weights), -o.score, o.issue.number),
+        key=lambda o: (o.availability_status != "evidence_suggests_available",
+                       o.availability.state != "free", _has_doubts(o, weights), -o.score, o.issue.number),
     )
 
 
 def _has_doubts(found: Opportunity, weights: Mapping[str, float]) -> bool:
     """Whether something should be cleared up before anybody starts on it."""
     return bool(found.availability.notes or points(found.parts, weights)[1])
+
+
+def issue_report(current: list[Known], now: str, interests: str, experience: str) -> dict[str, Any]:
+    """Shortlist the last complete local reading without implying that issues remain open."""
+    weights = BEGINNER_WEIGHTS if experience == "beginner" else DEFAULT_WEIGHTS
+    chosen = rank(current, now, interests=interests, weights=weights)
+    return {
+        "scanned": len(current),
+        "assigned": sum(bool(issue.assignees) for issue, _, _ in current),
+        "availability_verified": False,
+        "issues": [
+            {
+                "number": o.issue.number, "title": o.issue.title, "url": o.issue.url,
+                "availability": o.availability.state, "availability_verified": False,
+                "availability_status": o.availability_status, "opportunity_kind": o.opportunity_kind,
+                "reasons": list(o.availability.reasons), "notes": list(o.availability.notes),
+                "last_comment": last_comment(o.issue), "labels": list(o.issue.labels[:6]),
+                "weak_points": points(o.parts, weights)[1], "evidence": o.evidence_id,
+                "read_at": o.read_at,
+            }
+            for o in chosen[:3]
+            if o.availability_status not in {"unavailable", "active_implementation"}
+        ],
+    }

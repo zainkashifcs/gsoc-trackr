@@ -313,9 +313,13 @@ def _limits(topics: Mapping[str, Any], names: Iterable[str]) -> list[str]:
 def _before_contact(trackr: Trackr, topics: Mapping[str, Any], archive: str | None) -> list[str]:
     """When the project may be written to, what it asks for first, and Google's rule on talking before code."""
     steps = []
+    early = topics.get("early_contact") or {"quotes": []}
     said = {name: (topics.get(name) or {"quotes": []})["quotes"] for name in ("early_contact", "entry_task")}
     for q in [q for q in said["early_contact"] if q.get("window")][:1]:
-        steps.append(f'{when_to_write(q["window"])}. It says: "{clip(q["quote"], 400)}" {q["url"]}')
+        if early.get("experimental"):
+            steps.append(f'Read the contact rule before writing to mentors: "{clip(q["quote"], 400)}" {q["url"]}')
+        else:
+            steps.append(f'{when_to_write(q["window"])}. It says: "{clip(q["quote"], 400)}" {q["url"]}')
     for q in said["entry_task"][:2]:
         steps.append(f'It may ask for something first, so read this: "{clip(q["quote"], 400)}" {q["url"]}')
     if google := contact_first(trackr.view):

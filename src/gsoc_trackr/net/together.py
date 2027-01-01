@@ -47,7 +47,7 @@ def as_they_finish(
     try:
         while left:
             try:
-                wait = None if until is None else max(until - time.monotonic(), 0)
+                wait = None if until is None else min(max(until - time.monotonic(), 0), 86400.0)
                 place, result, error = done.get(timeout=wait)
             except queue.Empty:
                 return

@@ -31,7 +31,12 @@ def _rules(trackr: Trackr, repo: str | None) -> tuple[str | None, str | None, bo
     disclosure, stance = labels["disclosure"] == "required", labels["proposal"]
     if stance not in ("banned", "restricted"):
         return None, None, disclosure
-    quote = next(r["quote"] for r in rows if (r["topic"], r["stance"]) == ("proposal", stance))
+    proposal_rows = [r for r in rows if r["topic"] == "proposal"]
+    exact = next((r["quote"] for r in proposal_rows if r["stance"] == stance), None)
+    if exact is not None:
+        return stance, exact, disclosure
+    supporting = [r["quote"] for r in proposal_rows if r["stance"] in ("banned", "restricted", "allowed")]
+    quote = " / ".join(dict.fromkeys(supporting[:2])) if supporting else (proposal_rows[0]["quote"] if proposal_rows else None)
     return stance, quote, disclosure
 
 

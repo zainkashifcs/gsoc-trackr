@@ -370,10 +370,18 @@ def collect_issue(
 
 
 def load_issues(view: AsOfView, repo: str) -> list[Known]:
-    """The open issues of the last reading."""
+    """The open issues of the last reading, upgraded with any newer thread-completion snapshot."""
     readings = view.select("issues_read", repo_subject(repo))
     if not readings:
         return []
     last = set(max(readings, key=lambda r: (r.observed_at, r.id)).value["issues"])
     rows = view.select("issue", prefix=f"issue:github.com/{repo.lower()}#")
-    return [(Issue.from_value(r.value), r.id, r.observed_at) for r in rows if r.id in last]
+    in_snapshot = {r.subject: r for r in rows if r.id in last}
+    if not in_snapshot:
+        return []
+    latest_by_subject = dict(in_snapshot)
+    for r in rows:
+        prev = latest_by_subject.get(r.subject)
+        if prev is not None and (r.observed_at, r.id) > (prev.observed_at, prev.id):
+            latest_by_subject[r.subject] = r
+    return [(Issue.from_value(r.value), r.id, r.observed_at) for r in latest_by_subject.values()]

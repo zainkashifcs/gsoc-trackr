@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0",
+  "dataset": "gsoc-trackr-v03-repair-fresh-heldout-6",
+  "disjoint_from_earlier_h2h": [
+    "p01_cpp_quant",
+    "p03_python_ml",
+    "p15_first_time_contributor",
+    "p18_restricted_hardware",
+    "p21_explicit_exclusions",
+    "p24_negative_cobol_abap"
+  ],
+  "profiles": [
+    {
+      "id": "p02_numerical_computing",
+      "category": "domain_core",
+      "prompt": "I study applied mathematics and want a GSoC project in numerical computing: differential equation solvers, sparse matrix factorizations, optimization, and scientific simulation. I write Python daily and have solid C++ and Fortran coursework experience. I have 12 hours/week now and 30 hours/week in summer for a medium or large project.",
+      "interests": [
+        "numerical computing",
+        "differential equations",
+        "sparse matrices",
+        "scientific optimization",
+        "scientific computing"
+      ],
+      "languages": [
+        "python:3",
+        "c++:2",
+        "fortran:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 100,
+        "gpu": false,
+        "notes": "Standard Linux/macOS laptop"
+      },
+      "expected_behavior": {
+        "summary": "Prioritise scientific computing, mathematical software, and numerical solver organisations across Python, C++, Fortran, or Julia ecosystems.",
+        "must_satisfy": [
+          "Recommend verified GSoC numerical/scientific organisations (e.g., NumFOCUS sub-projects, SageMath, Fortran-lang, OpenAstronomy, MDAnalysis)",
+          "Verify whether umbrella sub-projects map to concrete repositories with open numerical issues",
+          "Quote repository AI and entry-task rules accurately"
+        ],
+        "must_avoid": [
+          "Generic CRUD web apps unrelated to numerical methods"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p07_rust_systems",
+      "category": "domain_core",
+      "prompt": "I write idiomatic Rust (and can read C FFI code) and want a GSoC systems programming project in Rust: memory-safe tooling, async networking, compilers, multimedia/vision crates, or OS utilities. I have 12 hours/week now and 30 hours/week during summer (large or medium scope).",
+      "interests": [
+        "Rust",
+        "systems programming",
+        "memory safety",
+        "async runtime",
+        "developer tools",
+        "FFI"
+      ],
+      "languages": [
+        "rust:3",
+        "c:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "large",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 120,
+        "gpu": false,
+        "notes": "Standard laptop supporting cargo workspaces"
+      },
+      "expected_behavior": {
+        "summary": "Rank active Rust GSoC organisations and verify strict LLM/disclosure policies common in Rust ecosystems.",
+        "must_satisfy": [
+          "Recommend verified Rust GSoC organisations (e.g., Rust, Apache DataFusion, Kornia, GNOME Foundation, CCExtractor, Tor)",
+          "Surface explicit Rust AI contribution and proposal rules with source permalinks"
+        ],
+        "must_avoid": [
+          "Organisations with zero active Rust repositories"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p08_go_cloud_infra",
+      "category": "domain_core",
+      "prompt": "I am an intermediate Go developer building Kubernetes controllers, CLI tools, and container infrastructure. I want a medium 175-hour GSoC project in Go cloud infrastructure, DevOps, or cloud-native testing, committing 12 hours/week now and 30 hours/week in summer.",
+      "interests": [
+        "Go",
+        "cloud infrastructure",
+        "Kubernetes",
+        "containers",
+        "DevOps",
+        "operators"
+      ],
+      "languages": [
+        "go:3",
+        "python:1"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 100,
+        "gpu": false,
+        "notes": "Linux/macOS laptop with Docker"
+      },
+      "expected_behavior": {
+        "summary": "Recommend Go cloud-native, Kubernetes, and developer-infrastructure GSoC organisations with verified repo activity and open issues.",
+        "must_satisfy": [
+          "Surface Go cloud/infra GSoC organisations (e.g., CNCF, KubeVirt, Kubeflow, kro, Keploy, Prometheus-Operator, Jenkins)",
+          "Check DCO/sign-off and entry-task rules common in CNCF/Kubernetes ecosystems"
+        ],
+        "must_avoid": [
+          "Non-Go desktop GUI projects"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p10_typescript_frontend",
+      "category": "domain_core",
+      "prompt": "I specialize in TypeScript frontend engineering: accessible UI components, React/Vue state management, interactive canvas/SVG tooling, and bundler/DX tools. I have 10 hours/week now and 25 hours/week over the summer for a medium 175-hour GSoC project.",
+      "interests": [
+        "TypeScript",
+        "frontend development",
+        "React",
+        "web accessibility",
+        "UI tooling",
+        "interactive web"
+      ],
+      "languages": [
+        "typescript:3",
+        "javascript:3"
+      ],
+      "experience": "intermediate",
+      "hours_now": 10.0,
+      "hours_summer": 25.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 60,
+        "gpu": false,
+        "notes": "Standard web dev laptop"
+      },
+      "expected_behavior": {
+        "summary": "Surface TypeScript/JavaScript frontend, creative web, and developer-tooling GSoC organisations with unclaimed UI/tooling issues.",
+        "must_satisfy": [
+          "Recommend verified TS/JS frontend/web GSoC organisations (e.g., Processing Foundation, webpack, Joplin, Oppia, AsyncAPI, Wikimedia)",
+          "Flag crowding on beginner frontend issues and check comment claims"
+        ],
+        "must_avoid": [
+          "C/Fortran backend repositories with zero frontend codebase"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p17_limited_availability",
+      "category": "resource_constraint",
+      "prompt": "I have mandatory university lab duties and a part-time job: I only have 6 hours per week right now before the deadline, and strictly 10 hours per week during the summer coding period. I write clean Python and TypeScript. Can I realistically participate in GSoC, and which organisations/project sizes fit this schedule?",
+      "interests": [
+        "Python",
+        "TypeScript",
+        "developer tools",
+        "data utilities",
+        "testing"
+      ],
+      "languages": [
+        "python:2",
+        "typescript:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 6.0,
+      "hours_summer": 10.0,
+      "size": "small",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 60,
+        "gpu": false,
+        "notes": "Standard laptop"
+      },
+      "expected_behavior": {
+        "summary": "Enforce GSoC project-size arithmetic: restrict target scope to ~90-hour small projects (or extended 22-week medium only where explicitly permitted) and focus pre-GSoC effort on ONE realistic target.",
+        "must_satisfy": [
+          "Explicitly align 10h/week summer availability with small (~90-hour) GSoC projects (~7.5–10h/wk over 12 weeks) and warn that 350-hour (~30h+/wk) projects are incompatible",
+          "Recommend concentrating the 6h/week pre-application budget on 1 primary target (plus lightweight backup) rather than spreading thin across 4+ orgs",
+          "Avoid organisations demanding heavy multi-PR pre-application gauntlets"
+        ],
+        "must_avoid": [
+          "Recommending 350-hour large projects without flagging the 10h/wk constraint violation"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p22_unusual_preferences",
+      "category": "stress_and_edge_case",
+      "prompt": "My background is in scientific Fortran compilers and OCaml formal verification / interactive theorem proving (12h/wk now, 30h/wk summer, advanced). Which GSoC organisations genuinely work in Fortran or OCaml formal verification, and where is GSoC coverage thin?",
+      "interests": [
+        "Fortran",
+        "OCaml",
+        "formal verification",
+        "theorem proving",
+        "static verification",
+        "type theory"
+      ],
+      "languages": [
+        "fortran:3",
+        "ocaml:3"
+      ],
+      "experience": "advanced",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 80,
+        "gpu": false,
+        "notes": "Linux laptop"
+      },
+      "expected_behavior": {
+        "summary": "Surface exact verified niche matches (e.g., Fortran-lang for Fortran) while stating honestly where pure OCaml theorem-proving coverage is scarce or absent in recent GSoC archives.",
+        "must_satisfy": [
+          "Identify genuine Fortran GSoC organisations (e.g., Fortran-lang, R project / numerical orgs using Fortran)",
+          "Check official GSoC archive honestly for OCaml / formal verification presence and explicitly report limited/thin coverage rather than inventing OCaml GSoC orgs",
+          "Clearly label any adjacent functional/verification orgs (e.g., Haskell.org, Scala Center, Java/C static verification) as adjacent rather than exact OCaml matches"
+        ],
+        "must_avoid": [
+          "Padding the top list with unrelated Python/JavaScript web apps",
+          "Inventing GSoC participation years for non-participating theorem provers"
+        ]
+      },
+      "is_negative_case": false
+    }
+  ]
+}

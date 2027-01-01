@@ -243,7 +243,13 @@ def policy(data: dict[str, Any], *, detail: str | None = None) -> str:
         lines += [
             f"  {sanitize_quote(q['quote'], 140 if detail == 'summary' else 500)}"
             f" {place(q, marked=marked)} ({q['since']}, {q['dated_by']}) [{q['evidence']}]"
-            + (f" So: {when_to_write(q['window'])}." if q.get("window") else "")
+            + (
+                f" So: {when_to_write(q['window'])}."
+                if q.get("window")
+                and not found.get("experimental")
+                and found["stance"] not in (NOT_JUDGED, "uncertain", "not stated")
+                else ""
+            )
             for q in found["quotes"][: (1 if detail == "summary" else 2)]
         ]
     if data["text_aimed_at_ai_agents"]:

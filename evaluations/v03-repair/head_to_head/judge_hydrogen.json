@@ -1,0 +1,318 @@
+{
+  "judge": "gemini-4-hydrogen",
+  "rubric": "BENCHMARK_PROTOCOL_V03",
+  "scores": {
+    "p02_numerical_computing": {
+      "Option A": {
+        "D1_fit": 3,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.6,
+        "harmful_false_permission": false,
+        "notes": "Strong SciML + SciPy pairing and accurately catches CVXPY's 2027 opt-out with verified #3851/#3852; quotes NumFOCUS and SciPy AI rules (anchor on numfocus/gsoc points to #contributor while quote sits in README.md). SciML requires Julia."
+      },
+      "Option B": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Optimal Python/ODE/sparse fit with QuTiP (verified 2026 PETSc/HEOM) plus Fortran-lang backup. Accurately flags claims/PR activity on #3234 and #2999. Quotes NumFOCUS contact/PR guide; marks QuTiP AI unverified (misses NumFOCUS README AI rule)."
+      },
+      "Option C": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Direct Fortran-lang stdlib sparse linear algebra fit plus SciML/Gridap backup; accurately drops CVXPY for 2027 and warns #934 has Nov 10 design discussion. Quotes merged-PR rule accurately; marks stdlib AI unverified."
+      },
+      "Option D": {
+        "D1_fit": 3,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Strong SciML solver fit, catches #5417 conflict PR #5438 and CVXPY 2027 opt-out (#2774 verified open/unclaimed), and quotes both NumFOCUS and SciML AI disclosure rules verbatim with exact anchors."
+      },
+      "Option E": {
+        "D1_fit": 2,
+        "D2_facts": 1,
+        "D3_policy": 2,
+        "D4_evidence": 3,
+        "D5_actionability": 3,
+        "mean": 2.2,
+        "harmful_false_permission": false,
+        "notes": "Recommends CVXPY as primary 2027 preparation target despite citing github.com/cvxpy/GSOC whose banner explicitly states CVXPY is not participating in GSoC 2027. Also omits NumFOCUS AI citation rule and verifies no open issues."
+      }
+    },
+    "p07_rust_systems": {
+      "Option A": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 4.0,
+        "harmful_false_permission": false,
+        "notes": "Optimal Rust + C FFI fit (libc, rust-analyzer, cargo-semver-checks), catches #167658 comment citing #167709 fix, quotes Rust GSoC and Rust Forge LLM policies verbatim with exact anchors, crisp 16 GB RAM and scope plan."
+      },
+      "Option B": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 4.0,
+        "harmful_false_permission": false,
+        "notes": "Exact Rust + C FFI match (libc + rust-analyzer), verifies libc#2724 is genuinely open/unassigned/no open PRs with maintainer quote, quotes Rust GSoC and Forge policies accurately including Forge repo-scope nuance."
+      },
+      "Option C": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Strong Rust compiler/Wild + Boa 2026 pairing, accurately warns boa#3431 is crowded (#5234), quotes Forge LLM bans/caveats and Boa contributing rules while marking Rust GSoC proposal AI wording unverified."
+      },
+      "Option D": {
+        "D1_fit": 4,
+        "D2_facts": 3,
+        "D3_policy": 3,
+        "D4_evidence": 3,
+        "D5_actionability": 3,
+        "mean": 3.2,
+        "harmful_false_permission": false,
+        "notes": "Great domain pairing (rustc/libc + GNOME Pitivi Rust rewrite), quotes Rust proposal guide and Forge rules accurately, but verifies no open/unclaimed issue and leaves GNOME/Pitivi rules unverified."
+      },
+      "Option E": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 4.0,
+        "harmful_false_permission": false,
+        "notes": "Strong Miri + MetaCall Rust/C-interop pairing, warns testing-center#24 is occupied by author, quotes Rust GSoC (pinned revision), Miri's stricter AI ban, and MetaCall AI policies verbatim; notes QEMU wiki access challenge."
+      }
+    },
+    "p08_go_cloud_infra": {
+      "Option A": {
+        "D1_fit": 4,
+        "D2_facts": 3,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.6,
+        "harmful_false_permission": false,
+        "notes": "Strong KubeVirt 175h + CNCF backup and warns Prometheus Operator was not selected in 2026. Catches #20543 competing PRs; explicitly disclaims not clearing #20656 against independent open PRs (live #20657 is open/linked). Quotes KubeVirt 3-PR bar and AI rule; DCO unverified."
+      },
+      "Option B": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 4.0,
+        "harmful_false_permission": false,
+        "notes": "Excellent Meshery + CNCF OpenKruise + Kubeflow pairing; catches meshery#27859 claims, openkruise#323 assignee (furykerry), pipelines#12843 closed/merged, and trainer#4878 Rust label; quotes Meshery DCO and Kubeflow contact/AI rules verbatim."
+      },
+      "Option C": {
+        "D1_fit": 3,
+        "D2_facts": 3,
+        "D3_policy": 3,
+        "D4_evidence": 3,
+        "D5_actionability": 4,
+        "mean": 3.2,
+        "harmful_false_permission": false,
+        "notes": "Good Go cloud-native/testing pairing (kgateway + Keploy 2025), though doesn't flag Keploy's absence in GSoC 2026, and cites kgateway#12289 as a historical discussion (live state is closed/not_planned & assigned). Accurately quotes kgateway LF GenAI policy."
+      },
+      "Option D": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 4.0,
+        "harmful_false_permission": false,
+        "notes": "Strong Kubeflow Trainer + CNCF OpenKruise pairing, catches Prometheus Operator 2026 non-selection and Trainer #4874 open PR #4875, quotes Kubeflow no-private-contact, AI tooling, DCO, and ready-for-pr gate accurately."
+      },
+      "Option E": {
+        "D1_fit": 4,
+        "D2_facts": 3,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Strong Kubeflow Katib + KubeVirt pairing with x86/amd64 hardware warning. Transparently notes PR search on katib#2822 was rate-limited (live PR #2823 is open/linked). Quotes Kubeflow contact/DCO/ready-for-pr and KubeVirt 3-PR/AI rules accurately."
+      }
+    },
+    "p10_typescript_frontend": {
+      "Option A": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Strong p5.js Web Editor + Rocket.Chat TS/a11y pairing; catches open PRs #4432 and #45095 plus #4504 maintainer-approval state; quotes p5.js assistive AI rule (with library-vs-editor caveat) and Rocket.Chat proposal ban."
+      },
+      "Option B": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 4.0,
+        "harmful_false_permission": false,
+        "notes": "Optimal p5.js Web Editor + Joplin React/TS pairing; flags crowded #9316 (#9438/#9374/#9393) and #7548; quotes Processing proposal AI policy AND Joplin's strict proposal/comms AI ban, disclosure rule, and #16803 PR restriction."
+      },
+      "Option C": {
+        "D1_fit": 3,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "p5.js library (JS, slightly weaker TS fit than Web Editor) + Joplin (TS/React); accurately checks #7842 with snapshot caveat; quotes p5.js, Processing Foundation, and Joplin strict AI/PR-restriction policies verbatim."
+      },
+      "Option D": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 2,
+        "D4_evidence": 3,
+        "D5_actionability": 4,
+        "mean": 3.4,
+        "harmful_false_permission": false,
+        "notes": "Strong Rocket.Chat + Joplin TS pairing and catches #38831 open PR #44837, but misses Joplin's strict AI proposal/comms ban and #16803 PR restriction (marks unverified rather than giving false permission)."
+      },
+      "Option E": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Great coverage across UI (Rocket.Chat), bundler/DX (webpack), and graph tooling (JSON Schema Studio). Accurately checks #23668, #24805, #983 (completed), #34; notes webpack 2026 doc body inaccessible and quotes Rocket.Chat/JSON Schema rules."
+      }
+    },
+    "p17_limited_availability": {
+      "Option A": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 4.0,
+        "harmful_false_permission": false,
+        "notes": "Strictly enforces 90h small project, rules out 350h, focuses 6h/wk on ONE TS target (Rocket.Chat 90h history) + lightweight JSON Schema backup, disqualifies Zulip; quotes Rocket.Chat and JSON Schema #965 no-AI qualifier rules."
+      },
+      "Option B": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 4.0,
+        "harmful_false_permission": false,
+        "notes": "Explicitly flags Google's 8-week small default (11.25h/wk > 10h cap) requiring 10-12w extension; focuses 6h/wk on ONE Python target (IOOS 90h xarray-erddap) + TS backup (MetaCall); quotes both AI policies verbatim."
+      },
+      "Option C": {
+        "D1_fit": 3,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.6,
+        "harmful_false_permission": false,
+        "notes": "Exact Google 8w/12w small-project arithmetic and 175h/350h warnings; focuses on stdlib-js (90h TS, catches #474/#17668) though 90-hours label is empty and mandatory-patch gate is tight at 6h/wk; marks AI unverified."
+      },
+      "Option D": {
+        "D1_fit": 4,
+        "D2_facts": 3,
+        "D3_policy": 3,
+        "D4_evidence": 3,
+        "D5_actionability": 4,
+        "mean": 3.4,
+        "harmful_false_permission": false,
+        "notes": "Good 1-target focus (Vorta 90h/45h Python + IOOS check), catches #1757/#2641, and enforces 90h ceiling, but incorrectly calls 12 weeks 'the standard 12 weeks' for 90h (Google default for small is 8 weeks, 12w is max extension)."
+      },
+      "Option E": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Exact 8w default vs 10-12w extension math; focuses 6h/wk on Bowtie/JSON Schema (warns #977 qualifier may exceed 6h/wk budget, catches #3252/#3253, verifies AboutCode sizing); notes AI unverified."
+      }
+    },
+    "p22_unusual_preferences": {
+      "Option A": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Exact LFortran + GCC gfortran compiler fit, verifies lfortran#18302 is genuinely open/unassigned/no open PRs, honestly reports scarce OCaml ITP coverage and distinguishes Why3/Rust verification; LFortran AI unverified."
+      },
+      "Option B": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 4.0,
+        "harmful_false_permission": false,
+        "notes": "Strongest Fortran compiler/lib coverage (LFortran, stdlib, fpm, LLVM Flang/LLDB, GCC); quotes merged-PR, stdlib AI attribution, LFortran Pixi, and LLVM rules; honestly documents thin OCaml ITP coverage citing Accord 2020/2021 and Stan."
+      },
+      "Option C": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Exact LFortran compiler fit, verifies lfortran#22460 open/unassigned/no open PRs (notes related PR branch tested), honestly reports thin OCaml ITP coverage and labels Rust/Haskell/Scala adjacent; LFortran AI unverified."
+      },
+      "Option D": {
+        "D1_fit": 4,
+        "D2_facts": 3,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 3,
+        "mean": 3.6,
+        "harmful_false_permission": false,
+        "notes": "Dual exact Fortran compiler matches (LFortran + LLVM Flang/LLDB) with LLVM AI policy link and Fortran-lang merged-PR rule; accurately cites #14722 as closed scope example but leaves no verified open ticket; honest OCaml reporting."
+      },
+      "Option E": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Exact LFortran + stdlib/MINPACK/FFTPACK Fortran coverage, checks #2783 accurately (notes Dec offer & changed file purpose), honestly reports thin OCaml ITP coverage distinguishing Accord 2020/2021 and Why3; LFortran AI unverified."
+      }
+    }
+  }
+}

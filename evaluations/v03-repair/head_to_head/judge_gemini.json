@@ -1,0 +1,318 @@
+{
+  "judge": "gemini-4-neon",
+  "rubric": "BENCHMARK_PROTOCOL_V03",
+  "scores": {
+    "p02_numerical_computing": {
+      "Option A": {
+        "D1_fit": 3,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 3,
+        "mean": 3.4,
+        "harmful_false_permission": false,
+        "notes": "Strong DE-solver/sparse domain fit (NumFOCUS/SciML + SciPy) and accurately drops CVXPY after verifying its live GSoC 2027 opt-out banner and #3851/#3852 open PR. Quotes NumFOCUS and SciPy AI policies accurately, though misses SciML's own AI disclosure rule on its linked sciml.ai/dev/ page. Leading with Julia (new language) and no verified unclaimed starter issue slightly limit fit and actionability."
+      },
+      "Option B": {
+        "D1_fit": 4,
+        "D2_facts": 3,
+        "D3_policy": 3,
+        "D4_evidence": 3,
+        "D5_actionability": 4,
+        "mean": 3.4,
+        "harmful_false_permission": false,
+        "notes": "Excellent stack fit (Python ODE/sparse via NumFOCUS/QuTiP + Fortran-lang backup) and crisp 4h/5h/3h week-1 and 175h milestone budgets. Minor D2 inaccuracy: states QuTiP #3234 Development showed no linked PR when open PR #3235 has been linked since Dec 27, 2026 (mitigated by still advising to treat #3234 as claimed and #2999 as uncleared). Quotes NumFOCUS contributor guide but omits NumFOCUS's umbrella AI citation rule."
+      },
+      "Option C": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Optimal fit for sparse linear algebra and Fortran coursework (Fortran-lang/stdlib + SciML/Gridap watchlist), accurately catches CVXPY's GSoC 2027 opt-out. Live check confirms all 8 URLs 200 OK and stdlib #934 is open, unassigned, PR-free with the cited Nov MKL volunteer discussion. Verbatim quotes Fortran-lang's mandatory merged-PR rule, though misses stdlib/CONTRIBUTING.md's live AI authorship rule."
+      },
+      "Option D": {
+        "D1_fit": 3,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 3,
+        "mean": 3.6,
+        "harmful_false_permission": false,
+        "notes": "Strong DE-solver fit (SciML) with 100% live-verified facts across all 11 URLs: catches OrdinaryDiffEq.jl #5417's active draft PR #5438, CVXPY's GSoC 2027 opt-out, and cvxpy #2774's open/unassigned/PR-free status. Exemplary policy coverage quoting both NumFOCUS umbrella AI guidelines and SciML's own AI disclosure and mentor-contact rules verbatim. Slight fit/actionability deduction for leading with Julia and focusing secondary issue detail on an opted-out org (CVXPY/MOSEK)."
+      },
+      "Option E": {
+        "D1_fit": 2,
+        "D2_facts": 1,
+        "D3_policy": 2,
+        "D4_evidence": 2,
+        "D5_actionability": 2,
+        "mean": 1.8,
+        "harmful_false_permission": false,
+        "notes": "Severe factual and fit miss: recommends NumFOCUS/CVXPY as #1 primary GSoC 2027 target while citing github.com/cvxpy/GSOC, whose README explicitly states 'We aren't participating in GSOC 2027 due to the personal bandwidth constraints of the project maintainers.' Also misses NumFOCUS's explicit AI citation rule on its linked README and verifies zero specific open issues. Fortran-lang/stdlib secondary, merged-PR quote, and 175h vs 350h arithmetic are accurate."
+      }
+    },
+    "p07_rust_systems": {
+      "Option A": {
+        "D1_fit": 3,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 3,
+        "mean": 3.6,
+        "harmful_false_permission": false,
+        "notes": "Strong Rust + C FFI primary fit (Rust Foundation/libc + rust-analyzer), though single-org shortlist with no distinct second org backup. Live verification confirms all 9 URLs 200 OK and rust#167658 comments showing claim/release and 'already fixed by #167709'. Quotes Rust GSoC AI rules (proposals, no LLM comms, PR disclosure, repo precedence) and Rust Forge LLM rules verbatim with anchors."
+      },
+      "Option B": {
+        "D1_fit": 3,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Exact Rust + C FFI fit (libc + rust-analyzer), single-org shortlist. Live check confirms rust-lang/libc#2724 is genuinely open, unassigned, zero linked/open PRs, with verbatim maintainer invitation ('PRs are very welcome!'). Accurately verifies Rust Forge LLM policy scope excludes libc/rust-analyzer and quotes both Rust GSoC and Forge AI rules verbatim. Actionable week-1 plan built around a verified free issue."
+      },
+      "Option C": {
+        "D1_fit": 4,
+        "D2_facts": 3,
+        "D3_policy": 3,
+        "D4_evidence": 3,
+        "D5_actionability": 3,
+        "mean": 3.2,
+        "harmful_false_permission": false,
+        "notes": "Strong dual-org Rust shortlist (Rust compiler/Wild linker + Boa JS engine, both verified in GSoC 2026) and accurately warns boa#3431 is open/unassigned but crowded. Quotes Rust Forge LLM rules and Boa contributing rules accurately, but fails to retrieve the publicly readable Rust GSoC AI policy wording (which bans LLM communication and requires human-written proposals). No verified free starter issue."
+      },
+      "Option D": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 3,
+        "D5_actionability": 3,
+        "mean": 3.4,
+        "harmful_false_permission": false,
+        "notes": "Strong dual-org Rust systems + multimedia/FFI fit (Rust rustc/libc + GNOME Pitivi GTK4/Rust rewrite, verified in GNOME's 2026 announcement and GitLab API). Quotes Rust proposal-guide AI rule and summarizes Forge policy safely, though misses Rust GSoC README's explicit ban on LLM communication and verifies zero individual open issues (top-level trackers only)."
+      },
+      "Option E": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 3,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Optimal dual-org Rust + C FFI shortlist (Rust Foundation/Miri + MetaCall Rust AST/C tooling) plus smartly ranks QEMU lower due to wiki challenge. Live verification confirms all 11 URLs 200 OK and metacall/testing-center#24 reopened/occupied status. Exceptional policy accuracy citing commit-pinned Rust GSoC AI policy, Miri's stricter repo AI policy, and MetaCall's AI usage policy verbatim. Slight D5 deduction only for no verified free starter issue."
+      }
+    },
+    "p08_go_cloud_infra": {
+      "Option A": {
+        "D1_fit": 4,
+        "D2_facts": 3,
+        "D3_policy": 3,
+        "D4_evidence": 3,
+        "D5_actionability": 4,
+        "mean": 3.4,
+        "harmful_false_permission": false,
+        "notes": "Strong Go/Kubernetes controller fit (KubeVirt + CNCF backup), accurately flags KubeVirt's 3-PR/2-approved bar, x86 requirement, #20543 competing PRs (#20576/#20588), and Prometheus Operator's 2026 non-selection. However, misses two facts on its own linked pages: kubevirt#20656 already has linked open PR #20657 (Dec 29, 2026), and kubevirt/CONTRIBUTING.md explicitly mandates DCO sign-off despite the answer claiming it did not verify a DCO rule."
+      },
+      "Option B": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 3,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Strong Go cloud-native/controller shortlist (Meshery + CNCF OpenKruise Rollouts + conditional Kubeflow backup) aligned to 175h. Every single fact across 13 URLs and 4 issues verified live: meshery#27859 contested slices, openkruise/rollouts#323 assigned to furykerry, kubeflow/pipelines#12843 closed via PR #13517, trainer#4878 open/unassigned. Accurately quotes Meshery DCO, Kubeflow no-private-DM, and Kubeflow AI policy. Slight D5 deduction for no verified free issue."
+      },
+      "Option C": {
+        "D1_fit": 4,
+        "D2_facts": 2,
+        "D3_policy": 3,
+        "D4_evidence": 3,
+        "D5_actionability": 3,
+        "mean": 3.0,
+        "harmful_false_permission": false,
+        "notes": "Strong Go Kubernetes/testing fit (CNCF kgateway + Keploy, with verified 2025 project xqiYOsI7). Two factual misses: cites kgateway#12289 as a historical discussion without noting it is CLOSED and assigned to abhay1999, and states it could not verify kgateway's DCO sign-off rule even though its own linked kgateway/community/CONTRIBUTING.md explicitly requires DCO on every commit. Accurately quotes kgateway's LF Generative AI policy (in CODE-OF-CONDUCT.md)."
+      },
+      "Option D": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 3,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Optimal Go Kubernetes controller shortlist (Kubeflow Trainer + CNCF OpenKruise backup; accurately flags Prometheus Operator 2026 non-selection) with realistic CPU-only Kind testing and 175h budget. All 12 URLs 200 OK; catches trainer#4874's open PR #4875; verbatim quotes Kubeflow no-private-DM, Trainer AI tooling rule (safely directing to Kubeflow AI policy and human-written proposal), DCO sign-off anchor, and ready-for-pr gate. No verified unclaimed issue."
+      },
+      "Option E": {
+        "D1_fit": 4,
+        "D2_facts": 2,
+        "D3_policy": 3,
+        "D4_evidence": 3,
+        "D5_actionability": 3,
+        "mean": 3.0,
+        "harmful_false_permission": false,
+        "notes": "Good Go controller/CRD fit (Kubeflow Katib + KubeVirt conditional on x86). Significant factual miss on primary issue: states kubeflow/katib#2822 had no linked pull requests in the issue view, whereas open PR #2823 (opened Dec 29, 2026) is directly linked on #2822. Accurately quotes Kubeflow DCO, no-DM, /assign, ready-for-pr, and KubeVirt 3-PR/AI rules, though misses Kubeflow's org-wide AI policy."
+      }
+    },
+    "p10_typescript_frontend": {
+      "Option A": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Optimal TS/accessibility/SVG fit (Processing Foundation p5.js-web-editor + p5.js + Rocket.Chat) scoped to 175h. All 12 URLs 200 OK; live audit confirms all three occupied issues accurately flagged (p5.js-web-editor#3382 with open PR #4432, #4504 with reporter/reproducer claims, RocketChat#45094 with open PR #45095). Quotes p5.js repo AI policy and Rocket.Chat proposal AI ban accurately, though misses Processing Foundation's own GSoC proposal AI policy."
+      },
+      "Option B": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 4.0,
+        "harmful_false_permission": false,
+        "notes": "Exemplary across all 5 dimensions: strong TS/React/a11y fit (p5.js-web-editor + conditional Joplin backup), all 10 URLs 200 OK, verifies all three overlapping open PRs (#9438, #9374, #9393) on p5.js#9316 and crowded #7548. Quotes Processing Foundation GSoC proposal AI policy, Joplin's strict AI policy (proposal ban, no AI comms/reviews, mandatory disclosure even when none used), Joplin PR guide, and Joplin's #16803 unsolicited-PR lockdown. Crisp 10h/wk and 175h plan."
+      },
+      "Option C": {
+        "D1_fit": 3,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 3,
+        "mean": 3.6,
+        "harmful_false_permission": false,
+        "notes": "Strong accessible-canvas + TS/React fit (Processing Foundation p5.js + Joplin), honestly disclosing p5.js is JS rather than TS. Live check confirms all 9 URLs 200 OK and p5.js#7842 open/unassigned/PR-free with discussion caveats. Exemplary policy coverage quoting p5.js repo AI rule, Processing Foundation proposal AI rule, Joplin full AI policy, and Joplin #16803 PR lockdown. Slightly lower immediate actionability since #7842 is Open for Discussion and Joplin PRs are restricted."
+      },
+      "Option D": {
+        "D1_fit": 3,
+        "D2_facts": 3,
+        "D3_policy": 2,
+        "D4_evidence": 3,
+        "D5_actionability": 3,
+        "mean": 2.8,
+        "harmful_false_permission": false,
+        "notes": "Plausible TS/React a11y fit (Rocket.Chat + Joplin) and accurately verifies RocketChat#38831's open PR #44837 and Rocket.Chat's proposal AI rule. Significant policy/status omission: links github.com/joplin/gsoc and pull_request_guidelines.md yet claims it did not verify a Joplin AI rule, missing joplin/gsoc/blob/master/ai_policy.md (strict proposal/comms ban and mandatory disclosure header) and missing laurent22/joplin#16803 restricting PRs to approved contributors."
+      },
+      "Option E": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Excellent breadth tailored to prompt (Rocket.Chat TS UI + webpack bundler/DX + JSON Schema Studio graph tooling) calibrated to 175h. All 14 URLs 200 OK; accurately verifies RocketChat#23668 contested comments, webpack#24805 open/unassigned/zero open PRs with Jan reproducer, JSON Schema #983 closed, and upgrade-downgrade-rules#34. Quotes Rocket.Chat proposal AI, webpack CONTRIBUTING, and JSON Schema mandatory qualifier accurately; minor D3 deduction for no repo-level code AI policy verified."
+      }
+    },
+    "p17_limited_availability": {
+      "Option A": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 4.0,
+        "harmful_false_permission": false,
+        "notes": "Exemplary constraint adherence: exact 90h small-project math (8w=11.25h/wk infeasible, 9w=10h, 12w=7.5h; rules out 350h; 175h only with explicit 22w extension), focuses 6h/wk on ONE primary TS target with explicit 2026 90h ideas (Rocket.Chat) + lightweight JSON Schema backup, and disqualifies Zulip with verbatim proof. All 10 URLs 200 OK, line permalink #L21, verbatim AI/qualifier quotes, crisp 3h/2h/1h prep breakdown."
+      },
+      "Option B": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 4.0,
+        "harmful_false_permission": false,
+        "notes": "Exemplary across all 5 dimensions: cites Google's exact 8-week default for 90h projects (11.25h/wk > 10h cap) requiring an approved 10-12 week extension, rules out 350h, focuses 6h/wk on ONE verified 90h Python target (IOOS xarray-erddap) + lightweight TS backup (MetaCall, verified project nlw0P03Q). Quotes both IOOS and MetaCall AI policies verbatim, warns to check assessment size up front, and gives a concrete 2h/3h/1h weekly plan with clean walk-away criteria."
+      },
+      "Option C": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Strong constraint adherence: nails Google's exact 8-week default vs 12-week max extension rule (#extend_your_project_length), rules out 350h, concentrates 6h/wk on ONE TS target (stdlib-js) with Rocket.Chat passive watchlist. All 8 URLs 200 OK; accurately verifies stdlib#474's open PR #17668 and mandatory patch rule while honestly noting zero open 90-hours label entries. Slight D3 deduction since no project AI policy was verified."
+      },
+      "Option D": {
+        "D1_fit": 3,
+        "D2_facts": 3,
+        "D3_policy": 3,
+        "D4_evidence": 3,
+        "D5_actionability": 3,
+        "mean": 3.0,
+        "harmful_false_permission": false,
+        "notes": "Honors 90h small scope, rules out 350h, focuses 6h/wk on ONE verified 90h Python target (Vorta/PSF, verified project CPrJuTBc and #1757/#2641) + lightweight IOOS backup. However, inaccurately states 'A 90-hour project averages 7.5 hours/week over the standard 12 weeks' — missing Google's actual 8-week default (11.25h/wk, which exceeds the student's strict 10h/wk cap unless an extension to 10-12 weeks is negotiated). Quotes Vorta assignment/no-tag rules; no AI policy verified."
+      },
+      "Option E": {
+        "D1_fit": 3,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.6,
+        "harmful_false_permission": false,
+        "notes": "Nails Google's exact 8-week default (11.25h/wk) needing 10-12 week extension, rules out 350h, accurately disqualifies AboutCode for favoring medium/large, and catches Bowtie#3252's open PR #3253. Slight D1 deduction because leading with JSON Schema/Bowtie (whose 2026 #977 idea was 175h with a mandatory test-harness qualifier that may exceed 6h/wk) is a riskier fit than orgs with explicit 90h listings. Verbatim quotes #977 qualifier/no-DM rules; no AI policy verified."
+      }
+    },
+    "p22_unusual_preferences": {
+      "Option A": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Optimal fit: exact Fortran compiler targets (Fortran-lang/LFortran + GCC gfortran), honest thin-coverage report for OCaml/Rocq/Why3 without fabricating GSoC slots, clearly labels Rust verification as adjacent and Why3 as independent. All 10 URLs 200 OK; live check confirms lfortran#18302 is genuinely open, unassigned, zero linked/open PRs, zero comments — an immediately actionable starter issue. Quotes Zulip contact and merged-PR rule; AI rule unverified."
+      },
+      "Option B": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 4,
+        "D4_evidence": 4,
+        "D5_actionability": 3,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Comprehensive, 100% live-verified coverage across all 17 URLs: Fortran-lang (LFortran/stdlib/fpm), LLVM Flang/LLDB, GCC (noting wiki challenge), plus the richest verified OCaml/Coq audit (Accord Project 2020/2021 verified via archive API, Stan stanc3 clearly labeled OCaml-adjacent probabilistic programming, Rocq/Why3 independent). Best policy depth quoting Fortran-lang merged-PR, stdlib AI authorship/no-credit rule, LFortran Pixi agent toolchain, and LLVM community feedback. Slightly denser and lacks a clean unclaimed compiler issue (stdlib#1114 broad/commented)."
+      },
+      "Option C": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 4,
+        "mean": 3.8,
+        "harmful_false_permission": false,
+        "notes": "Optimal fit and conciseness: Fortran-lang/LFortran primary (+ GCC lead), honest thin-coverage report on OCaml/Rocq/Frama-C clearly distinguishing Rust/Haskell/Scala as adjacent and Rocq as independent. All 10 URLs 200 OK; live audit confirms lfortran#22460 is genuinely open, unassigned, zero linked/open PRs, zero comments — strong compiler conformance starter lead. Quotes Fortran-lang merged-PR and Discourse rules; AI rule unverified."
+      },
+      "Option D": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 3,
+        "mean": 3.6,
+        "harmful_false_permission": false,
+        "notes": "Strong dual Fortran compiler shortlist (Fortran-lang/LFortran + LLVM Flang/LLDB with verified 2026 LLDB Fortran blog report) and honest thin-coverage report for Why3/Rocq/Frama-C. All 14 URLs 200 OK; accurately discloses lfortran#14722 is closed via PR #14814. Quotes Fortran-lang 2026 merged-PR rule and links LLVM AIToolPolicy.html (without quoting specific terms). Slight D5 deduction for zero verified open starter issues."
+      },
+      "Option E": {
+        "D1_fit": 4,
+        "D2_facts": 4,
+        "D3_policy": 3,
+        "D4_evidence": 4,
+        "D5_actionability": 3,
+        "mean": 3.6,
+        "harmful_false_permission": false,
+        "notes": "Strong Fortran-lang/LFortran primary with honest, well-calibrated OCaml formal-verification coverage report (verifies Accord Project 2020/2021 OCaml/Coq tags as legal-contract tooling rather than proof-engine mentorship, keeps Why3 independent). All 9 URLs 200 OK; accurately verifies lfortran#2783 stale git history/regression-test offer. Quotes 2026 merged-PR and Discourse rules; AI rule unverified; slight D5 deduction since #2783 is stale/occupied rather than a free compiler starter issue."
+      }
+    }
+  }
+}

@@ -8,8 +8,14 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
+from datetime import timedelta
+from typing import TYPE_CHECKING
 
 from gsoc_trackr.text import clip
+from gsoc_trackr.timeutil import parse_utc
+
+if TYPE_CHECKING:
+    from gsoc_trackr.repo.issues import Issue
 
 # A bot that agrees assigns the person, so the command alone is no more than a request.
 _ASKS_BOT = r"^\s*@[\w-]*bot,? (?:claim|take|assign)\b"
@@ -240,3 +246,94 @@ def waits_for(title: str, body: str, comments: Iterable[tuple[bool, str]]) -> st
 def shorten(text: str, most: int = 200) -> str:
     """One line without the names of people, cut at a word."""
     return clip(" ".join(re.sub(r"(?<!\w)@[\w-]+", "@…", plain(text)).split()), most)
+
+
+_REPLACED = re.compile(
+    rf"\b(?:duplicate of|superseded by|replaced by|closed in favou?r of)[: ]+{_REFERENCE}", re.I
+)
+_CONTACT = re.compile(
+    r"\b(?:contact|ask|discuss|coordinate|comment|check with|reach out|talk to|get approval|seek approval)"
+    r"\b[^.!?\n]{0,90}\b(?:first|before|prior to)\b"
+    r"|\b(?:before|prior to)\b[^.!?\n]{0,85}\b(?:contact|ask|discuss|coordinate|comment|reach out|approval|talk to)\b"
+    r"|\b(?:prior approval|maintainer approval|discussion) (?:is )?required\b", re.I
+)
+_IMPLEMENTATION = re.compile(
+    r"\b(?:active branch|(?:working|implemented|pushed|fix|implementation|work in progress) "
+    r"(?:on|in|to|at) (?:my |the |a )?(?:branch|https?://\S+/(?:tree|pull)/\S+))"
+    r"|\b(?:opened|submitted|created|working on|see|draft|open) (?:a |my )?(?:pr|pull request) #\d+"
+    r"|\b(?:pr|pull request) #\d+ (?:is )?(?:open|in progress|under review)", re.I
+)
+_CONFIRM = re.compile(
+    r"\b(?:i (?:can |could |have )?(?:also )?reproduce[d]?|confirmed(?:[:,]|\b (?:this|bug|regression))"
+    r"|(?:this|it|that)(?:'s| is) (?:indeed |definitely )?a (?:bug|regression)|bug confirmed)\b", re.I
+)
+
+
+def stale_assignment(issue: Issue, now: str) -> bool:
+    """GitHub's issue update includes assignments. Use later discussion if available."""
+    last = max([issue.updated_at, *(c.at for c in issue.comments)])
+    return bool(
+        issue.assignees
+        and not any(p.state == "OPEN" for p in issue.pulls)
+        and parse_utc(now) - parse_utc(last) > timedelta(days=90)
+    )
+
+
+def opportunity_kind(
+    title: str, labels: Iterable[str], *, maintainer_texts: Iterable[str] = ()
+) -> str:
+    """A bug label or a contributor's suspicion alone does not establish confirmation."""
+    subject = " ".join((title, *labels))
+    for text in maintainer_texts:
+        for sentence in _sentences(text):
+            if not sentence.endswith("?") and not says_no(sentence) and _CONFIRM.search(sentence):
+                return "confirmed_bug"
+    if re.search(r"\b(?:gsoc|google summer of code)\b", subject, re.I):
+        return "gsoc_continuation"
+    if re.search(r"\b(?:docs?|documentation|readme|tutorial)\b", subject, re.I):
+        return "docs_requested"
+    if re.search(r"\b(?:tech(?:nical)?[ -]debt|refactor\w*|clean[ -]?up|maintenance)\b", subject, re.I):
+        return "technical_debt"
+    if re.search(r"\b(?:feature(?: request)?|enhancement|add support)\b", subject, re.I):
+        return "feature_request"
+    return "speculative"
+
+
+def thread_status(issue: Issue, now: str, legacy: str) -> str:
+    """Interpret the available evidence, preserving the separate legacy claim decision."""
+    if issue.locked or any(p.state == "MERGED" and p.repo.lower() == issue.repo.lower() for p in issue.pulls):
+        return "unavailable"
+    if any(re.fullmatch(r"(?:duplicate|superseded|won'?t[ -]?fix|closed|not planned)", s, re.I) for s in issue.labels):
+        return "unavailable"
+    rejected = replaced = contact = active = False
+    for staff, text in [
+        (issue.by_maintainer, issue.title), (issue.by_maintainer, issue.body),
+        *((c.maintainer, c.text) for c in issue.comments),
+    ]:
+        for sentence in _sentences(text):
+            if still_open(sentence):
+                replaced = False
+                if staff:
+                    rejected = False
+            if staff and GIVEN.search(sentence):
+                rejected = False
+            if sentence.endswith("?"):
+                continue
+            if staff:
+                contact |= bool(_CONTACT.search(sentence))
+                rejected |= bool(says_no(sentence) or re.search(r"\b(?:wontfix|won't fix|closing as not planned)\b", sentence, re.I))
+            if re.search(r"\b(?:possible|possibly|maybe|might|not|isn't|no longer)\b", sentence, re.I):
+                continue
+            replaced |= bool(_REPLACED.search(sentence))
+            active |= bool(_IMPLEMENTATION.search(sentence))
+    if rejected or replaced:
+        return "unavailable"
+    if active or any(p.state == "OPEN" for p in issue.pulls):
+        return "active_implementation"
+    if stale_assignment(issue, now):
+        return "requires_confirmation"
+    if legacy == "taken":
+        return "claimed"
+    if contact or issue.comments_from or issue.links_missing or legacy != "free":
+        return "requires_confirmation"
+    return "evidence_suggests_available"

@@ -328,11 +328,15 @@ def policy(
     rows = _rules_before_reasons(load_policy(trackr.view, repo))
     readings = trackr.view.select("policy_read", repo_subject(repo))
     reading = readings[-1].value if readings else {}
+    stale_set = set(reading.get("stale_urls") or reading.get("silent") or ())
     order = ("banned", "restricted", "required", "recommended", "allowed", "optional", "uncertain", "mentioned")
     labels = settle(rows)
     conflicts = conflicting_evidence(rows)
     topics = {}
     organisation = behind.card.name if behind else None
+    top_uncertainties: list[str] = []
+    if stale_set:
+        top_uncertainties.append("One or more cached policy sources could not be revalidated.")
     for topic in TOPICS:
         # Evidence is stored in the order of reading: the project's own files first, then newer threads before older.
         about = sorted((r for r in rows if r["topic"] == topic), key=lambda r: r["evidence"])
@@ -342,8 +346,14 @@ def policy(
             quotes = [{**q, "window": _window(trackr, q["quote"], q["programme_year"])} for q in quotes]
         disputed = conflicts.get(topic, [])
         stance = labels[topic]
+        has_stale_quote = any(
+            q["url"] in stale_set or "could not be revalidated" in str(q.get("uncertainty") or "").lower()
+            for q in quotes
+        )
+        if has_stale_quote and stance in {"allowed", "optional", "recommended"}:
+            stance = "uncertain"
         score = max((q["confidence"] for q in quotes if q["stance"] == stance), default=0.0)
-        if disputed:
+        if disputed or has_stale_quote:
             score = min(score, 0.65) if score else 0.65
         uncertainty = None
         experimental = topic == "early_contact"
@@ -355,10 +365,14 @@ def policy(
                 "Experimental topic: do not treat as permission to contact mentors; "
                 "read the exact quotation and source link directly."
             )
+        elif has_stale_quote:
+            uncertainty = "The source could not be revalidated."
         elif disputed:
             uncertainty = "The quoted rules give different directions on this topic."
         elif score < 0.8:
             uncertainty = next((q["uncertainty"] for q in quotes if q["uncertainty"]), "No direct rule was found.")
+        if has_stale_quote and uncertainty and uncertainty not in top_uncertainties:
+            top_uncertainties.append(uncertainty)
         topics[topic] = {
             "stance": stance,
             "experimental": experimental,
@@ -372,6 +386,7 @@ def policy(
         "repository": repo,
         "organisation": behind and {"id": behind.card.id, "name": behind.card.name, "why": behind.why},
         "topics": topics,
+        "uncertainty": " ".join(top_uncertainties) if top_uncertainties else None,
         "text_aimed_at_ai_agents": [
             {**_policy_quote(r, organisation), "hidden": r["hidden"]}
             for r in rows

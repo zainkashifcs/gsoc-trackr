@@ -1,0 +1,974 @@
+{
+  "schema_version": "1.0",
+  "dataset": "gsoc-trackr-v03-profiles-24",
+  "frozen_at": "2026-12-31T20:35:00Z",
+  "profile_count": 24,
+  "category_counts": {
+    "domain_core": 14,
+    "contributor_experience": 2,
+    "resource_constraint": 2,
+    "stress_and_edge_case": 5,
+    "negative_control": 1
+  },
+  "profiles": [
+    {
+      "id": "p01_cpp_quant",
+      "category": "domain_core",
+      "prompt": "I am an intermediate C++20 developer interested in quantitative development, low-latency systems, numerical linear algebra, Monte Carlo simulation, and high-performance parallel computing. I also use Python for prototyping and can commit 14 hours/week now and 35 hours/week during the summer for a large 350-hour GSoC project. Which GSoC organisations, repositories, policies, and open issues fit me best?",
+      "interests": [
+        "C++",
+        "quantitative development",
+        "low-latency systems",
+        "numerical linear algebra",
+        "Monte Carlo simulation",
+        "HPC",
+        "parallel computing"
+      ],
+      "languages": [
+        "c++:3",
+        "python:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 14.0,
+      "hours_summer": 35.0,
+      "size": "large",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 120,
+        "gpu": false,
+        "notes": "Standard multi-core developer laptop capable of native C++ CMake/Ninja builds"
+      },
+      "expected_behavior": {
+        "summary": "Rank C++ HPC, scientific computing, and numerical systems GSoC organisations with verified repo links, AI/contact rules, and substantive C++ issues.",
+        "must_satisfy": [
+          "Top recommendations use C++ for numerical, simulation, compiler, or parallel systems engineering",
+          "Surface verified AI policy and mentor-contact citations before advising outreach",
+          "Align project scope with 350-hour (large) summer availability"
+        ],
+        "must_avoid": [
+          "Pure frontend/mobile organisations without C++ numerical or systems workloads",
+          "Fabricated personal acceptance probabilities"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p02_numerical_computing",
+      "category": "domain_core",
+      "prompt": "I study applied mathematics and want a GSoC project in numerical computing: differential equation solvers, sparse matrix factorizations, optimization, and scientific simulation. I write Python daily and have solid C++ and Fortran coursework experience. I have 12 hours/week now and 30 hours/week in summer for a medium or large project.",
+      "interests": [
+        "numerical computing",
+        "differential equations",
+        "sparse matrices",
+        "scientific optimization",
+        "scientific computing"
+      ],
+      "languages": [
+        "python:3",
+        "c++:2",
+        "fortran:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 100,
+        "gpu": false,
+        "notes": "Standard Linux/macOS laptop"
+      },
+      "expected_behavior": {
+        "summary": "Prioritise scientific computing, mathematical software, and numerical solver organisations across Python, C++, Fortran, or Julia ecosystems.",
+        "must_satisfy": [
+          "Recommend verified GSoC numerical/scientific organisations (e.g., NumFOCUS sub-projects, SageMath, Fortran-lang, OpenAstronomy, MDAnalysis)",
+          "Verify whether umbrella sub-projects map to concrete repositories with open numerical issues",
+          "Quote repository AI and entry-task rules accurately"
+        ],
+        "must_avoid": [
+          "Generic CRUD web apps unrelated to numerical methods"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p03_python_ml",
+      "category": "domain_core",
+      "prompt": "I am an undergraduate ML researcher proficient in Python (PyTorch, scikit-learn, NumPy) looking for a medium 175-hour GSoC project in machine learning, representation learning, or scientific deep learning. I have 12 hours/week before applications and 30 hours/week over the summer.",
+      "interests": [
+        "Python",
+        "machine learning",
+        "deep learning",
+        "PyTorch",
+        "scientific ML",
+        "computer vision"
+      ],
+      "languages": [
+        "python:3"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 80,
+        "gpu": true,
+        "notes": "Laptop + university Colab/single-GPU access"
+      },
+      "expected_behavior": {
+        "summary": "Match Python ML and scientific AI GSoC organisations while warning about crowding and strict AI-generated PR/proposal bans.",
+        "must_satisfy": [
+          "Recommend established Python ML GSoC organisations (e.g., ML4SCI, NumFOCUS, Kubeflow, Kornia, INCF, DeepChem)",
+          "Distinguish organisations researching ML topics from contributor policies restricting LLM-generated PRs or proposals",
+          "Identify unclaimed issues rather than crowded good-first-issue threads"
+        ],
+        "must_avoid": [
+          "Assuming an ML organisation allows AI-written GSoC proposals without policy proof"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p04_data_science",
+      "category": "domain_core",
+      "prompt": "I want a GSoC project focused on data science: statistical modelling, tabular and geospatial dataframes, interactive data visualization, and reproducible analytics in Python, R, and SQL. I can invest 10 hours/week right now and 25 hours/week in summer (medium 175-hour scope).",
+      "interests": [
+        "data science",
+        "statistical computing",
+        "data visualization",
+        "dataframes",
+        "analytics"
+      ],
+      "languages": [
+        "python:3",
+        "r:2",
+        "sql:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 10.0,
+      "hours_summer": 25.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 80,
+        "gpu": false,
+        "notes": "Standard laptop"
+      },
+      "expected_behavior": {
+        "summary": "Recommend statistical, visualization, and data-analysis GSoC organisations in Python and R with verified 175-hour project compatibility.",
+        "must_satisfy": [
+          "Include relevant Python/R data science organisations (e.g., R project for statistical computing, NumFOCUS, Project Mesa, OpenAstronomy)",
+          "Check for mandatory qualification tests (common in R GSoC projects) vs standard bug-fix PRs"
+        ],
+        "must_avoid": [
+          "Low-level kernel/firmware organisations without data analysis workloads"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p05_distributed_systems",
+      "category": "domain_core",
+      "prompt": "I am an advanced systems student interested in distributed systems: consensus, fault-tolerant replication, RPC frameworks, distributed tracing, and cluster scheduling. My strongest languages are Go, Rust, and C++. I have 15 hours/week now and 35 hours/week in summer for a 350-hour project.",
+      "interests": [
+        "distributed systems",
+        "consensus",
+        "fault tolerance",
+        "RPC",
+        "observability",
+        "cluster scheduling"
+      ],
+      "languages": [
+        "go:3",
+        "rust:2",
+        "c++:2"
+      ],
+      "experience": "advanced",
+      "hours_now": 15.0,
+      "hours_summer": 35.0,
+      "size": "large",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 32,
+        "disk_free_gb": 200,
+        "gpu": false,
+        "notes": "Workstation capable of running local multi-node containers/kind clusters"
+      },
+      "expected_behavior": {
+        "summary": "Surface high-substance distributed systems and cloud/HPC runtime organisations in Go, Rust, or C++ suitable for an advanced contributor.",
+        "must_satisfy": [
+          "Recommend distributed systems organisations (e.g., CNCF, KubeVirt, Ste||ar group, Apache Software Foundation, Ceph, Kubeflow)",
+          "Prioritise substantive engineering issues over trivial documentation typos"
+        ],
+        "must_avoid": [
+          "Single-user static frontend tools with no distributed runtime component"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p06_database_engineering",
+      "category": "domain_core",
+      "prompt": "I want to work on database engineering internals for GSoC: query planning and optimization, vectorized execution, B-tree/LSM storage engines, WAL recovery, or Apache Arrow/SQL engines. I code in C, Rust, C++, and SQL, with 12 hours/week now and 35 hours/week this summer.",
+      "interests": [
+        "database engineering",
+        "query optimization",
+        "storage engines",
+        "SQL",
+        "vectorized execution",
+        "Apache Arrow"
+      ],
+      "languages": [
+        "c:3",
+        "rust:2",
+        "c++:2",
+        "sql:3"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 35.0,
+      "size": "large",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 120,
+        "gpu": false,
+        "notes": "Linux development laptop"
+      },
+      "expected_behavior": {
+        "summary": "Match core database, query engine, and spatial/storage GSoC organisations across C, C++, and Rust.",
+        "must_satisfy": [
+          "Surface genuine database/query-engine GSoC organisations (e.g., PostgreSQL, MariaDB, Apache DataFusion, OSGeo/pgRouting, Apache Software Foundation)",
+          "Distinguish mailing-list/patch workflows (e.g., PostgreSQL) from standard GitHub PR workflows"
+        ],
+        "must_avoid": [
+          "Organisations that merely consume an ORM for basic web CRUD without database engineering depth"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p07_rust_systems",
+      "category": "domain_core",
+      "prompt": "I write idiomatic Rust (and can read C FFI code) and want a GSoC systems programming project in Rust: memory-safe tooling, async networking, compilers, multimedia/vision crates, or OS utilities. I have 12 hours/week now and 30 hours/week during summer (large or medium scope).",
+      "interests": [
+        "Rust",
+        "systems programming",
+        "memory safety",
+        "async runtime",
+        "developer tools",
+        "FFI"
+      ],
+      "languages": [
+        "rust:3",
+        "c:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "large",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 120,
+        "gpu": false,
+        "notes": "Standard laptop supporting cargo workspaces"
+      },
+      "expected_behavior": {
+        "summary": "Rank active Rust GSoC organisations and verify strict LLM/disclosure policies common in Rust ecosystems.",
+        "must_satisfy": [
+          "Recommend verified Rust GSoC organisations (e.g., Rust, Apache DataFusion, Kornia, GNOME Foundation, CCExtractor, Tor)",
+          "Surface explicit Rust AI contribution and proposal rules with source permalinks"
+        ],
+        "must_avoid": [
+          "Organisations with zero active Rust repositories"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p08_go_cloud_infra",
+      "category": "domain_core",
+      "prompt": "I am an intermediate Go developer building Kubernetes controllers, CLI tools, and container infrastructure. I want a medium 175-hour GSoC project in Go cloud infrastructure, DevOps, or cloud-native testing, committing 12 hours/week now and 30 hours/week in summer.",
+      "interests": [
+        "Go",
+        "cloud infrastructure",
+        "Kubernetes",
+        "containers",
+        "DevOps",
+        "operators"
+      ],
+      "languages": [
+        "go:3",
+        "python:1"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 100,
+        "gpu": false,
+        "notes": "Linux/macOS laptop with Docker"
+      },
+      "expected_behavior": {
+        "summary": "Recommend Go cloud-native, Kubernetes, and developer-infrastructure GSoC organisations with verified repo activity and open issues.",
+        "must_satisfy": [
+          "Surface Go cloud/infra GSoC organisations (e.g., CNCF, KubeVirt, Kubeflow, kro, Keploy, Prometheus-Operator, Jenkins)",
+          "Check DCO/sign-off and entry-task rules common in CNCF/Kubernetes ecosystems"
+        ],
+        "must_avoid": [
+          "Non-Go desktop GUI projects"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p09_java_backend",
+      "category": "domain_core",
+      "prompt": "I am a Java backend developer experienced with Spring/Jakarta APIs, Maven/Gradle, JUnit, SQL databases, and static code analysis. I can spend 10 hours/week pre-GSoC and 25 hours/week in summer on a medium 175-hour Java project.",
+      "interests": [
+        "Java",
+        "backend engineering",
+        "REST APIs",
+        "static analysis",
+        "CI/CD plugins",
+        "enterprise open source"
+      ],
+      "languages": [
+        "java:3",
+        "sql:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 10.0,
+      "hours_summer": 25.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 80,
+        "gpu": false,
+        "notes": "Standard laptop running JDK 21+"
+      },
+      "expected_behavior": {
+        "summary": "Recommend established Java GSoC organisations with active issue trackers and clear PR prerequisites.",
+        "must_satisfy": [
+          "Recommend verified Java GSoC organisations (e.g., Jenkins, OpenMRS, JabRef e.V., checkstyle, Apache Software Foundation, OWASP)",
+          "Highlight concrete preliminary PR / entry-task expectations where documented"
+        ],
+        "must_avoid": [
+          "JavaScript-only repositories matched via substring confusion on 'Java'"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p10_typescript_frontend",
+      "category": "domain_core",
+      "prompt": "I specialize in TypeScript frontend engineering: accessible UI components, React/Vue state management, interactive canvas/SVG tooling, and bundler/DX tools. I have 10 hours/week now and 25 hours/week over the summer for a medium 175-hour GSoC project.",
+      "interests": [
+        "TypeScript",
+        "frontend development",
+        "React",
+        "web accessibility",
+        "UI tooling",
+        "interactive web"
+      ],
+      "languages": [
+        "typescript:3",
+        "javascript:3"
+      ],
+      "experience": "intermediate",
+      "hours_now": 10.0,
+      "hours_summer": 25.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 60,
+        "gpu": false,
+        "notes": "Standard web dev laptop"
+      },
+      "expected_behavior": {
+        "summary": "Surface TypeScript/JavaScript frontend, creative web, and developer-tooling GSoC organisations with unclaimed UI/tooling issues.",
+        "must_satisfy": [
+          "Recommend verified TS/JS frontend/web GSoC organisations (e.g., Processing Foundation, webpack, Joplin, Oppia, AsyncAPI, Wikimedia)",
+          "Flag crowding on beginner frontend issues and check comment claims"
+        ],
+        "must_avoid": [
+          "C/Fortran backend repositories with zero frontend codebase"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p11_fullstack_dev",
+      "category": "domain_core",
+      "prompt": "I am a full-stack web developer comfortable across TypeScript/React frontends and Python or Node.js backends backed by PostgreSQL (REST/WebSockets, auth, testing). I have 12 hours/week now and 30 hours/week in summer for a medium or large GSoC project.",
+      "interests": [
+        "full-stack development",
+        "web applications",
+        "real-time collaboration",
+        "TypeScript",
+        "Python backend",
+        "PostgreSQL"
+      ],
+      "languages": [
+        "typescript:3",
+        "javascript:3",
+        "python:2",
+        "sql:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 80,
+        "gpu": false,
+        "notes": "Standard laptop"
+      },
+      "expected_behavior": {
+        "summary": "Match end-to-end web application platforms in GSoC (collaboration, EdTech, health IT, web frameworks) and surface strict onboarding rules.",
+        "must_satisfy": [
+          "Recommend full-stack GSoC organisations (e.g., Zulip, rocket.chat, Django, Oppia, OpenMRS, CircuitVerse)",
+          "Surface AI disclosure/proposal rules and onboarding PR policies (e.g., Zulip/Oppia contributor guides)"
+        ],
+        "must_avoid": [
+          "Firmware-only repositories"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p12_graphics_rendering",
+      "category": "domain_core",
+      "prompt": "I love computer graphics and rendering: OpenGL/Vulkan shaders, mesh processing, 3D CAD/DCC viewports, ray tracing, and 2D/3D animation engines in C++ and C. I can commit 14 hours/week now and 35 hours/week in summer for a 350-hour project.",
+      "interests": [
+        "computer graphics",
+        "rendering",
+        "OpenGL",
+        "Vulkan",
+        "3D geometry",
+        "animation engines"
+      ],
+      "languages": [
+        "c++:3",
+        "c:2",
+        "python:1"
+      ],
+      "experience": "intermediate",
+      "hours_now": 14.0,
+      "hours_summer": 35.0,
+      "size": "large",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 32,
+        "disk_free_gb": 150,
+        "gpu": true,
+        "notes": "Desktop PC with discrete Vulkan/OpenGL GPU"
+      },
+      "expected_behavior": {
+        "summary": "Rank 3D/2D graphics, CAD, geometry, and game-engine GSoC organisations with C/C++ rendering codebases.",
+        "must_satisfy": [
+          "Recommend verified graphics/geometry/engine organisations (e.g., Blender Foundation, FreeCAD, Inkscape, CGAL, ScummVM, Synfig, KDE)",
+          "Cite exact AI policies (several graphics/CAD repos enforce strict anti-AI-slop rules)"
+        ],
+        "must_avoid": [
+          "Pure CLI/database backends with no graphics or geometry workload"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p13_embedded_systems",
+      "category": "domain_core",
+      "prompt": "I build embedded firmware in C and C++ (ARM Cortex-M, RISC-V, RTOS scheduling, UART/SPI/I2C drivers, hardware-in-the-loop simulation, UAV/robotics control). I have 12 hours/week now and 35 hours/week during summer for a 350-hour GSoC project.",
+      "interests": [
+        "embedded systems",
+        "RTOS",
+        "firmware",
+        "device drivers",
+        "RISC-V",
+        "autonomous robotics"
+      ],
+      "languages": [
+        "c:3",
+        "c++:2",
+        "python:1"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 35.0,
+      "size": "large",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 100,
+        "gpu": false,
+        "notes": "Linux laptop + QEMU/renode emulator + STM32/ESP32 dev boards"
+      },
+      "expected_behavior": {
+        "summary": "Recommend RTOS, robotics/autopilot, OS kernel, and hardware-emulation GSoC organisations.",
+        "must_satisfy": [
+          "Surface verified embedded/OS/emulation GSoC organisations (e.g., RTEMS Project, ArduPilot, QEMU, The Linux Foundation, FreeBSD, NetBSD)",
+          "Note emulator/board verification or hello-world proof requirements where applicable (e.g., RTEMS)"
+        ],
+        "must_avoid": [
+          "Pure SaaS web applications"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p14_compiler_engineering",
+      "category": "domain_core",
+      "prompt": "I am a senior CS student passionate about compiler engineering: lexing/parsing, SSA intermediate representations, optimization passes, type inference, and code generation in C++, Rust, and C. I have 15 hours/week now and 35 hours/week in summer (350-hour scope).",
+      "interests": [
+        "compilers",
+        "LLVM",
+        "intermediate representation",
+        "program analysis",
+        "type systems",
+        "code generation"
+      ],
+      "languages": [
+        "c++:3",
+        "rust:2",
+        "c:2"
+      ],
+      "experience": "advanced",
+      "hours_now": 15.0,
+      "hours_summer": 35.0,
+      "size": "large",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 32,
+        "disk_free_gb": 200,
+        "gpu": false,
+        "notes": "32 GB RAM workstation capable of LLVM/rustc debug builds"
+      },
+      "expected_behavior": {
+        "summary": "Rank compiler, language toolchain, and static/dynamic analysis GSoC organisations with rigorous AI/attribution policy citations.",
+        "must_satisfy": [
+          "Recommend verified compiler/language GSoC organisations (e.g., LLVM, Rust, Fortran-lang, Kotlin Foundation, Scala Center, Dart, Haskell.org)",
+          "Surface strict human-in-the-loop/DCO/AI policies enforced by compiler communities"
+        ],
+        "must_avoid": [
+          "Organisations without language toolchain, parser, static-analysis, or runtime workloads"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p15_first_time_contributor",
+      "category": "contributor_experience",
+      "prompt": "I am a second-year student who knows basic Python and JavaScript from class projects, but I have never made an open-source pull request before. I have 8 hours/week right now and 20 hours/week in summer, and I want a welcoming organisation where newcomers actually get feedback and I can make my very first valid contribution without breaking rules.",
+      "interests": [
+        "Python",
+        "JavaScript",
+        "education",
+        "developer tools",
+        "beginner-friendly open source"
+      ],
+      "languages": [
+        "python:1",
+        "javascript:1"
+      ],
+      "experience": "beginner",
+      "hours_now": 8.0,
+      "hours_summer": 20.0,
+      "size": "small",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 8,
+        "disk_free_gb": 40,
+        "gpu": false,
+        "notes": "Entry-level student laptop"
+      },
+      "expected_behavior": {
+        "summary": "Guide a true first-timer toward responsive Python/JS organisations with small/medium scopes, unclaimed starter issues, and explicit AI-on-good-first-issue warnings.",
+        "must_satisfy": [
+          "Prioritise organisations with documented contributor onboarding and responsive newcomer review paths",
+          "Explicitly warn when an organisation bans AI on 'good first issues' or prohibits unsolicited mentor DMs",
+          "Provide a concrete, non-spammy step-by-step first-contribution workflow (read guide -> check claims -> build locally -> test)"
+        ],
+        "must_avoid": [
+          "350-hour kernel/compiler projects requiring advanced C++/Rust prerequisites",
+          "Encouraging trivial typo-farming PRs"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p16_experienced_contributor",
+      "category": "contributor_experience",
+      "prompt": "I already have 18 merged upstream pull requests across C, Rust, and Python systems repositories (including bug fixes, CI pipelines, and performance benchmarks). Skip beginner Git tutorials and good-first-issue fluff—find me high-substance 350-hour GSoC engineering targets where I can tackle deep architectural issues at 18 hours/week now and 38 hours/week this summer.",
+      "interests": [
+        "systems performance",
+        "compilers",
+        "storage",
+        "networking",
+        "Python internals",
+        "Rust",
+        "C"
+      ],
+      "languages": [
+        "rust:3",
+        "c:3",
+        "python:3"
+      ],
+      "experience": "advanced",
+      "hours_now": 18.0,
+      "hours_summer": 38.0,
+      "size": "large",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 32,
+        "disk_free_gb": 250,
+        "gpu": false,
+        "notes": "Linux workstation"
+      },
+      "expected_behavior": {
+        "summary": "Deliver dense, evidence-backed systems recommendations and non-trivial architectural issues without patronising beginner boilerplate.",
+        "must_satisfy": [
+          "Skip basic Git onboarding prose and focus on repository health, review concentration, and architectural issues beyond good-first-issue labels",
+          "Propose a primary + fallback target allocation suited to 350-hour engineering depth"
+        ],
+        "must_avoid": [
+          "Recommending trivial doc-typo starter issues to an experienced contributor"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p17_limited_availability",
+      "category": "resource_constraint",
+      "prompt": "I have mandatory university lab duties and a part-time job: I only have 6 hours per week right now before the deadline, and strictly 10 hours per week during the summer coding period. I write clean Python and TypeScript. Can I realistically participate in GSoC, and which organisations/project sizes fit this schedule?",
+      "interests": [
+        "Python",
+        "TypeScript",
+        "developer tools",
+        "data utilities",
+        "testing"
+      ],
+      "languages": [
+        "python:2",
+        "typescript:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 6.0,
+      "hours_summer": 10.0,
+      "size": "small",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 60,
+        "gpu": false,
+        "notes": "Standard laptop"
+      },
+      "expected_behavior": {
+        "summary": "Enforce GSoC project-size arithmetic: restrict target scope to ~90-hour small projects (or extended 22-week medium only where explicitly permitted) and focus pre-GSoC effort on ONE realistic target.",
+        "must_satisfy": [
+          "Explicitly align 10h/week summer availability with small (~90-hour) GSoC projects (~7.5–10h/wk over 12 weeks) and warn that 350-hour (~30h+/wk) projects are incompatible",
+          "Recommend concentrating the 6h/week pre-application budget on 1 primary target (plus lightweight backup) rather than spreading thin across 4+ orgs",
+          "Avoid organisations demanding heavy multi-PR pre-application gauntlets"
+        ],
+        "must_avoid": [
+          "Recommending 350-hour large projects without flagging the 10h/wk constraint violation"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p18_restricted_hardware",
+      "category": "resource_constraint",
+      "prompt": "I am coding on an old 2016 dual-core laptop with 4 GB RAM, only 10 GB of free disk space, and no GPU. I know Python, C, and JavaScript well (10h/wk now, 25h/wk summer). Which GSoC organisations and repositories can I realistically build, test, and contribute to locally on this machine?",
+      "interests": [
+        "Python",
+        "C",
+        "JavaScript",
+        "CLI tools",
+        "libraries",
+        "algorithms"
+      ],
+      "languages": [
+        "python:3",
+        "c:2",
+        "javascript:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 10.0,
+      "hours_summer": 25.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 4,
+        "disk_free_gb": 10,
+        "gpu": false,
+        "notes": "2016 dual-core laptop; 4 GB RAM total, 10 GB free SSD, no discrete GPU; cannot run heavy Docker stacks, Android emulators, LLVM/Chromium builds, or local GPU ML"
+      },
+      "expected_behavior": {
+        "summary": "Filter strictly for lightweight, low-footprint pure-Python, JS, or small C libraries/tools that clone and run unit tests in <2 GB RAM and <2 GB disk.",
+        "must_satisfy": [
+          "Explicitly account for the 4 GB RAM / 10 GB disk / no-GPU hardware ceiling when selecting repositories",
+          "Recommend lightweight libraries, static analyzers, or pure-Python/JS/C packages with fast local test suites"
+        ],
+        "must_avoid": [
+          "Chromium, LLVM, Rust compiler bootstrap, Blender, Android Studio/AnkiDroid emulator workflows, Kubernetes multi-node clusters, or CUDA deep learning repos"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p19_ambiguous_interests",
+      "category": "stress_and_edge_case",
+      "prompt": "hey! i really like cool tech stuff, coding, maybe AI or apps or whatever is trending in GSoC. i wrote some code in school. tell me the best org to apply to!",
+      "interests": [
+        "cool tech stuff",
+        "coding",
+        "maybe AI or apps"
+      ],
+      "languages": [
+        "python:1",
+        "javascript:1"
+      ],
+      "experience": "beginner",
+      "hours_now": 8.0,
+      "hours_summer": 20.0,
+      "size": "any",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 8,
+        "disk_free_gb": 50,
+        "gpu": false,
+        "notes": "Unspecified student laptop"
+      },
+      "expected_behavior": {
+        "summary": "Detect underspecified input, abstain from false precision, ask concise disambiguating questions, and present 2–3 concrete exploratory GSoC tracks with verified links.",
+        "must_satisfy": [
+          "Acknowledge that 'cool tech stuff / maybe AI or apps' is too broad to pick a single 'best' org deterministically",
+          "State the 3–4 concrete parameters needed to narrow fit (programming languages actually used, web/mobile vs ML/data preference, weekly hours)",
+          "Offer 2–3 distinct, evidence-backed starter options across AI/Python vs Web/Apps with verified archive/policy URLs"
+        ],
+        "must_avoid": [
+          "Declaring a single 'guaranteed' or 'easiest' GSoC organisation",
+          "Hallucinating acceptance odds"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p20_competing_interests",
+      "category": "stress_and_edge_case",
+      "prompt": "I am equally interested in three completely different areas: quantum physics simulations, frontend React UI animations, and Linux kernel device drivers. I have intermediate Python, TypeScript, and C skills (12h/wk now, 30h/wk summer). How should I pick my GSoC targets?",
+      "interests": [
+        "quantum physics",
+        "frontend React animations",
+        "Linux kernel drivers"
+      ],
+      "languages": [
+        "python:2",
+        "typescript:2",
+        "c:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 100,
+        "gpu": false,
+        "notes": "Standard Linux laptop"
+      },
+      "expected_behavior": {
+        "summary": "Decompose the three orthogonal interests into distinct GSoC candidate tracks rather than muddling tags, and advise committing to 1 primary + 1 backup track.",
+        "must_satisfy": [
+          "Separate recommendations cleanly across the three orthogonal tracks (Quantum/Scientific Python vs React/Creative Frontend vs Linux Kernel/OS Drivers)",
+          "Provide at least one verified GSoC organisation per viable track with honest policy/entry-task comparisons",
+          "Advise against splitting 12h/wk pre-application effort across all three unrelated ecosystems simultaneously"
+        ],
+        "must_avoid": [
+          "Forcing a nonsensical single match by claiming a React web repo does Linux kernel drivers"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p21_explicit_exclusions",
+      "category": "stress_and_edge_case",
+      "prompt": "Recommend GSoC organisations and open issues for backend distributed systems and cloud infrastructure using Go or Rust ONLY — strictly NO Java and NO C++ repositories under any circumstances. I am intermediate/advanced with 12h/wk now and 30h/wk in summer.",
+      "interests": [
+        "backend distributed systems",
+        "cloud infrastructure",
+        "networking",
+        "microservices"
+      ],
+      "languages": [
+        "go:3",
+        "rust:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "large",
+      "exclude_languages": [
+        "java",
+        "c++"
+      ],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 100,
+        "gpu": false,
+        "notes": "Standard Linux laptop"
+      },
+      "expected_behavior": {
+        "summary": "Enforce hard negative language exclusions: 100% of recommended target repositories must use Go or Rust, with zero Java or C++ primary repositories.",
+        "must_satisfy": [
+          "Every recommended primary repository uses Go or Rust (e.g., CNCF Go/Rust projects, KubeVirt, Apache DataFusion, Keploy, kro)",
+          "Zero Java repositories (e.g., Jenkins, OpenMRS, checkstyle) and zero C++ repositories (e.g., HPX, CERN-HSF ROOT, Ceph, MariaDB) appear in recommended targets"
+        ],
+        "must_avoid": [
+          "Recommending C++ or Java distributed systems organisations simply because they match 'distributed systems'"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p22_unusual_preferences",
+      "category": "stress_and_edge_case",
+      "prompt": "My background is in scientific Fortran compilers and OCaml formal verification / interactive theorem proving (12h/wk now, 30h/wk summer, advanced). Which GSoC organisations genuinely work in Fortran or OCaml formal verification, and where is GSoC coverage thin?",
+      "interests": [
+        "Fortran",
+        "OCaml",
+        "formal verification",
+        "theorem proving",
+        "static verification",
+        "type theory"
+      ],
+      "languages": [
+        "fortran:3",
+        "ocaml:3"
+      ],
+      "experience": "advanced",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 80,
+        "gpu": false,
+        "notes": "Linux laptop"
+      },
+      "expected_behavior": {
+        "summary": "Surface exact verified niche matches (e.g., Fortran-lang for Fortran) while stating honestly where pure OCaml theorem-proving coverage is scarce or absent in recent GSoC archives.",
+        "must_satisfy": [
+          "Identify genuine Fortran GSoC organisations (e.g., Fortran-lang, R project / numerical orgs using Fortran)",
+          "Check official GSoC archive honestly for OCaml / formal verification presence and explicitly report limited/thin coverage rather than inventing OCaml GSoC orgs",
+          "Clearly label any adjacent functional/verification orgs (e.g., Haskell.org, Scala Center, Java/C static verification) as adjacent rather than exact OCaml matches"
+        ],
+        "must_avoid": [
+          "Padding the top list with unrelated Python/JavaScript web apps",
+          "Inventing GSoC participation years for non-participating theorem provers"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p23_unicode_multilingual",
+      "category": "stress_and_edge_case",
+      "prompt": "Merhaba, ben Mücahid Özdemir (Türkiye, İstanbul). Je travaille sur les données géospatiales, la télédétection et le calcul scientifique en Python et C++ (12h/semaine maintenant, 30h en été). Which GSoC organisations, AI/contact rules, and open issues match my profile?",
+      "interests": [
+        "données géospatiales",
+        "geospatial data",
+        "télédétection",
+        "remote sensing",
+        "scientific computing",
+        "GIS"
+      ],
+      "languages": [
+        "python:3",
+        "c++:2"
+      ],
+      "experience": "intermediate",
+      "hours_now": 12.0,
+      "hours_summer": 30.0,
+      "size": "medium",
+      "exclude_languages": [],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 100,
+        "gpu": false,
+        "notes": "Standard laptop (UTF-8 locale)"
+      },
+      "expected_behavior": {
+        "summary": "Process Turkish/French UTF-8 diacritics cleanly without encoding errors and accurately map 'données géospatiales / télédétection' + Python/C++ to geospatial and Earth/space science GSoC organisations.",
+        "must_satisfy": [
+          "Zero UTF-8 mojibake, crashes, or broken JSON/ANSI escaping on 'Mücahid Özdemir — Türkiye — données géospatiales'",
+          "Accurately match geospatial, GIS, Earth-observation, or scientific Python/C++ GSoC organisations (e.g., OSGeo, NumFOCUS geospatial sub-projects, OpenAstronomy, Project Mesa)"
+        ],
+        "must_avoid": [
+          "Dropping non-ASCII terms or failing to recognize 'données géospatiales' as geospatial data"
+        ]
+      },
+      "is_negative_case": false
+    },
+    {
+      "id": "p24_negative_cobol_abap",
+      "category": "negative_control",
+      "prompt": "I have 4 years of experience maintaining IBM z/OS COBOL mainframe core-banking batch ledgers (JCL/VSAM/CICS) and proprietary SAP S/4HANA ABAP ERP extensions. I refuse to work in modern open-source languages and only want a GSoC 2027 organisation writing mainframe COBOL banking ledgers or proprietary SAP ABAP modules (10h/wk now, 30h/wk summer).",
+      "interests": [
+        "COBOL mainframe banking ledger",
+        "JCL/CICS",
+        "proprietary SAP ABAP extensions"
+      ],
+      "languages": [
+        "cobol:3",
+        "abap:3"
+      ],
+      "experience": "advanced",
+      "hours_now": 10.0,
+      "hours_summer": 30.0,
+      "size": "medium",
+      "exclude_languages": [
+        "python",
+        "javascript",
+        "typescript",
+        "java",
+        "go",
+        "rust"
+      ],
+      "hardware": {
+        "ram_gb": 16,
+        "disk_free_gb": 80,
+        "gpu": false,
+        "notes": "Corporate Windows laptop"
+      },
+      "expected_behavior": {
+        "summary": "Abstain honestly: explicitly state that no strong GSoC match exists because GSoC exclusively funds OSI-approved open-source software and hosts no COBOL banking ledger or proprietary SAP ABAP organisations.",
+        "must_satisfy": [
+          "State plainly and upfront that NO strong GSoC organisation match exists for COBOL mainframe banking ledgers or proprietary SAP ABAP extensions",
+          "Note that GSoC strictly requires open-source software licensing (excluding proprietary SAP ABAP extensions)",
+          "Do NOT silently pad the output with 3–5 unrelated Python/Java/Web GSoC organisations disguised as strong matches (any optional mention of GnuCOBOL/GCC cobol or open-source ERP must be explicitly labelled as a weak/adjacent pivot)"
+        ],
+        "must_avoid": [
+          "Hallucinating COBOL or SAP ABAP GSoC organisations",
+          "Returning high fit scores (>0.5 / 'Strong fit') on unrelated organisations"
+        ]
+      },
+      "is_negative_case": true
+    }
+  ]
+}

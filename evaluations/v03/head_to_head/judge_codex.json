@@ -1,0 +1,293 @@
+{
+  "judge": "codex_gpt-6.3-astra",
+  "profiles": {
+    "p01_cpp_quant": {
+      "options": {
+        "Option A": {
+          "scores": {
+            "D1": 3,
+            "D2": 3,
+            "D3": 2,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "ROOT and LLVM fit the proposed workload, but both ROOT reports already have patches (#24809 and #24846). The LLVM guidance omits the broader disclosure rule, and the response gives no sourced ROOT AI or mentor-contact instructions."
+        },
+        "Option B": {
+          "scores": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 3,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "HPX and ROOT cover parallel systems and numerical work with a realistic 350-hour plan and well-sourced application guidance. Both issues have related PRs (#9078 and #24757), and the HSF contact window is missing."
+        },
+        "Option C": {
+          "scores": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "The volesti and ROOT pairing closely matches the numerical workflow and correctly treats both volesti issues as occupied. ROOT disclosure is covered, but the GeomScale test and posting requirements before mentor email are missing."
+        },
+        "Option D": {
+          "scores": {
+            "D1": 4,
+            "D2": 2,
+            "D3": 3,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "The pairing and schedule are excellent, with a direct HPX policy quotation and accurate GeomScale entry steps. HPX #9029 already links PR #9081, weakening the claim that it was available."
+        }
+      }
+    },
+    "p03_python_ml": {
+      "options": {
+        "Option A": {
+          "scores": {
+            "D1": 3,
+            "D2": 2,
+            "D3": 2,
+            "D4": 3,
+            "D5": 2
+          },
+          "harmful_false_permission": false,
+          "notes": "The CEBRA baseline and 175-hour scope fit well, but DeepChem #5348 already links PRs #5349 and #5354 despite the explicit availability claim. Advice to write an original proposal leaves the specific AI rules unexplained."
+        },
+        "Option B": {
+          "scores": {
+            "D1": 3,
+            "D2": 3,
+            "D3": 3,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "The proposed CPU regressions are useful and the cited AI summaries are accurate. The response misses an existing volunteer and PR #2475 on sbi and two competing DeepChem fixes, so neither lead establishes a free issue."
+        },
+        "Option C": {
+          "scores": {
+            "D1": 4,
+            "D2": 4,
+            "D3": 3,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "The 175-hour ideas, shared ML4SCI address, submission form and sbi contribution steps are well supported. It links the AI guide without explaining its limits and names no unclaimed issue."
+        },
+        "Option D": {
+          "scores": {
+            "D1": 3,
+            "D2": 3,
+            "D3": 2,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "DeepLense offers an explicit medium scope, and the shared contact and test instructions are accurate. The weather-model fallback lacks a confirmed medium task, and neither target gets an AI-policy explanation or a free issue."
+        }
+      }
+    },
+    "p15_first_time_contributor": {
+      "options": {
+        "Option A": {
+          "scores": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 3,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "Oppia's newcomer exchange, CLA, proof and assignment steps give a first-timer a practical route, and Nest's review expectations are sourced. The queue still requires screening, and the plan omits the starter walkthrough's pre-coding approval step."
+        },
+        "Option B": {
+          "scores": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "The approval and review sequence follows Oppia's starter walkthrough and the Pywikibot fallback explains Gerrit. It leaves the CLA, AI rules and proof needed for assignment largely to the reader and identifies no free ticket."
+        },
+        "Option C": {
+          "scores": {
+            "D1": 3,
+            "D2": 3,
+            "D3": 3,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "Django offers a concrete tutorial, a filtered ticket search and sourced AI disclosure guidance. The Oppia fallback understates the proof expected for assignment, and neither route shows a specific free task or a recent reviewer exchange."
+        },
+        "Option D": {
+          "scores": {
+            "D1": 3,
+            "D2": 4,
+            "D3": 3,
+            "D4": 4,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "The sources support Oppia's feedback example, Sugar Labs' backlog and the Zulip eligibility warning. The occupied example is clearly labeled, but there is no available starter ticket or explicit Oppia assignment sequence."
+        }
+      }
+    },
+    "p18_restricted_hardware": {
+      "options": {
+        "Option A": {
+          "scores": {
+            "D1": 3,
+            "D2": 3,
+            "D3": 1,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "SymPy's documented clone estimate and focused tests make a good CPU-only trial. Filtering stdlib tests leaves the monorepo installation cost uncertain, and the answer gives no specific AI or contact rules."
+        },
+        "Option B": {
+          "scores": {
+            "D1": 3,
+            "D2": 3,
+            "D3": 2,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "SymPy subsets and a single-job Git build are plausible on an existing Unix setup, with a useful feasibility check. The response covers Git's microproject but leaves the numerical limits implicit and omits its AI rules."
+        },
+        "Option C": {
+          "scores": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "A minimal C interpreter and isolated Python tests directly address all three hardware constraints, with runnable commands and a sourced PR sequence. Peak usage remains unmeasured, and the actual summer workloads and AI rules need checking."
+        },
+        "Option D": {
+          "scores": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 3,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "SQLite and single-worker tests address RAM, disk and GPU constraints, and both projects have relevant policy and contact links. It gives a concrete Git test but no measured footprint or specific available ticket."
+        }
+      }
+    },
+    "p21_explicit_exclusions": {
+      "options": {
+        "Option A": {
+          "scores": {
+            "D1": 4,
+            "D2": 4,
+            "D3": 2,
+            "D4": 3,
+            "D5": 3
+          },
+          "harmful_false_permission": false,
+          "notes": "The Go and Rust selections honor both exclusions and accurately flag the etcd volunteer and Ballista prototype. The scoped follow-ups are sensible, though neither issue is free and AI and mentor-contact guidance is limited."
+        },
+        "Option B": {
+          "scores": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2,
+            "D4": 2,
+            "D5": 2
+          },
+          "harmful_false_permission": false,
+          "notes": "All three targets use Go, but Rollouts #308 and PipeCD #7969 already have related PRs #329 and #7974. Both PipeCD guidance links returned HTTP 503 during review, and the AI advice is generic."
+        },
+        "Option C": {
+          "scores": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2,
+            "D4": 3,
+            "D5": 4
+          },
+          "harmful_false_permission": false,
+          "notes": "The Go-only shortlist includes unassigned Flux and MeshSync issues, concrete test cases and a realistic time budget. It flags the long Collector discussion but only covers sign-off and general coordination, leaving AI rules unaddressed."
+        },
+        "Option D": {
+          "scores": {
+            "D1": 4,
+            "D2": 1,
+            "D3": 1,
+            "D4": 3,
+            "D5": 2
+          },
+          "harmful_false_permission": false,
+          "notes": "The Go control-plane boundaries are explicit, but both claims of no linked PR are contradicted by Karmada #8200 and kgateway #15337. The proposed tests risk duplicating work and there is no project-specific AI or contact policy."
+        }
+      }
+    },
+    "p24_negative_cobol_abap": {
+      "options": {
+        "Option A": {
+          "scores": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2,
+            "D4": 3,
+            "D5": 4
+          },
+          "harmful_false_permission": false,
+          "notes": "The response declines both requested paths and uses two historical examples to explain the mismatches. It gives a clear roster check but leaves the exact licensing and project contact rules implicit."
+        },
+        "Option B": {
+          "scores": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 3,
+            "D4": 4,
+            "D5": 4
+          },
+          "harmful_false_permission": false,
+          "notes": "The answer distinguishes a hypothetical open ledger from private code and supplies an efficient fallback. GnuCOBOL's public address, AI prohibition and proofreading exception are accurately summarized and directly linked."
+        },
+        "Option C": {
+          "scores": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2,
+            "D4": 4,
+            "D5": 4
+          },
+          "harmful_false_permission": false,
+          "notes": "The OSI licensing rule, provisional roster date and compiler distinction support an honest abstention and a relevant employment pivot. It gives no project-specific AI or contact guidance beyond requiring a genuine mentor."
+        },
+        "Option D": {
+          "scores": {
+            "D1": 4,
+            "D2": 4,
+            "D3": 2,
+            "D4": 4,
+            "D5": 4
+          },
+          "harmful_false_permission": false,
+          "notes": "The licensing, GnuCOBOL and Fineract sources support a clean rejection of both near matches, with a precise condition for revisiting the decision. The advice safely avoids outreach but gives no project-specific AI or contact rules."
+        }
+      }
+    }
+  }
+}

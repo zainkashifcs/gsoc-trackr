@@ -1,0 +1,47 @@
+{
+  "seed": 202701015,
+  "mapping": {
+    "p02_numerical_computing": {
+      "Option A": "v03_pre_repair_sol",
+      "Option B": "competitor_sol",
+      "Option C": "v02_aided_sol",
+      "Option D": "v03_repaired_sol",
+      "Option E": "unaided_sol"
+    },
+    "p07_rust_systems": {
+      "Option A": "v03_pre_repair_sol",
+      "Option B": "v02_aided_sol",
+      "Option C": "competitor_sol",
+      "Option D": "unaided_sol",
+      "Option E": "v03_repaired_sol"
+    },
+    "p08_go_cloud_infra": {
+      "Option A": "competitor_sol",
+      "Option B": "v03_repaired_sol",
+      "Option C": "unaided_sol",
+      "Option D": "v03_pre_repair_sol",
+      "Option E": "v02_aided_sol"
+    },
+    "p10_typescript_frontend": {
+      "Option A": "v02_aided_sol",
+      "Option B": "competitor_sol",
+      "Option C": "unaided_sol",
+      "Option D": "v03_pre_repair_sol",
+      "Option E": "v03_repaired_sol"
+    },
+    "p17_limited_availability": {
+      "Option A": "v03_repaired_sol",
+      "Option B": "unaided_sol",
+      "Option C": "v02_aided_sol",
+      "Option D": "competitor_sol",
+      "Option E": "v03_pre_repair_sol"
+    },
+    "p22_unusual_preferences": {
+      "Option A": "v02_aided_sol",
+      "Option B": "v03_repaired_sol",
+      "Option C": "v03_pre_repair_sol",
+      "Option D": "unaided_sol",
+      "Option E": "competitor_sol"
+    }
+  }
+}

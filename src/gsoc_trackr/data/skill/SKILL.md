@@ -7,7 +7,7 @@ description: Evidence-backed help with Google Summer of Code (GSoC). Use it when
 
 `gsoc-trackr` is a command line tool that reads Google's archive of GSoC (2009 to 2026) and live repositories. It only reads. Comments, claims and pull requests are for the person to write.
 
-It counts, finds the right pages and finds issues that nobody holds. It does not understand a project. Use it to find where to look, then open the few pages that decide the answer. In a test, agents with this tool opened fewer project pages than agents without it, and their advice was judged worse.
+It counts, finds the right pages, checks contributor policies and open-PR conflicts in one call, and surfaces exact quotes with links. It does not replace reading primary sources. Use `recommend` once to ground your shortlist in the official archive and verified repository links, then open the linked ideas page, issue threads, and any flagged policy gap directly. Do not chain redundant CLI calls or skip opening the primary pages.
 
 ## Start
 
@@ -17,7 +17,8 @@ If MCP tools (`gsoc_recommend`, `gsoc_forecast`, ...) are available, start with 
 
 | The person asks | Run |
 |---|---|
-| Where should I apply? | `recommend --interests "topics"` (fast tokenless default). Add `--deep` with a read-only token for GraphQL newcomer metrics and comment-thread checks (bounded by `--seconds`, default 100s) |
+| Where should I apply? | `recommend --interests "topics"` (inline queries default to `standard`: archive ranking plus a bounded 12s tokenless network pass checking repo docs, `owner/.github`, the ideas page, and recent open-PR issue conflicts; explicit `--profile` with a token defaults to `deep`; `--depth instant` stays strictly local/cached; `--exclude-languages`/`--exclude-orgs` enforce hard exclusions). Add `--depth deep` (or `--deep`) with a read-only token for GraphQL newcomer metrics and paged comment-thread checks |
+| What if my profile changed? | `whatif --interests "topics" --add-language "rust" --exclude-languages "java"` to see exact rank shifts |
 | Will X take part next year? | `forecast "X" "Y"` |
 | What is X like? | `org "X"`, `themes "X"`, `subprojects "X"` |
 | How are newcomers treated here? | `repo owner/name` or `repo gitlab.com/group/name`, `heatmap owner/a owner/b` |
@@ -44,8 +45,8 @@ Levels are 1 (learning), 2 (comfortable) and 3 (strong). `uses_ai` is `none`, `h
 
 ## Check before you answer
 
-1. **Open the organisation's newest GSoC page**, which the output links. Look for a task before applying, an earliest date for contact, a chat that needs an invitation and a word about the coming year. Trackr quotes such sentences where it finds them. If it finds none, that proves nothing. If the page and Trackr disagree, the page is right.
-2. **Open the thread of every issue you name.** `free` means no assignee, no open pull request and no claim in 60 days. The thread also shows whether maintainers still want it and whether somebody is about to start.
+1. **Use `recommend` once, then open the linked primary pages.** `standard` mode already checks top repository docs, `owner/.github`, and the linked ideas page for AI/contact rules, and flags `[UNK] Policy: none stated` when nothing was found. Open the newest ideas page (and run `policy owner/name` or read the repo docs directly only if a policy gap matters). If the live page and Trackr disagree, the live page is right.
+2. **Open the thread of every issue you name.** `standard` mode warns when a recent open PR already references an issue, and `deep` mode scans comments too, but you must still verify the live thread for older PRs, maintainer comments, or informal claims before calling an issue free.
 3. **Go through every condition the person gave**, and say how the advice meets it or that you could not check it. Do the sums: 350 hours in 12 weeks are 29 hours a week.
 4. **Make the first week fit.** With ten hours, one project built with its tests running is a full week. LLVM, ROOT or a browser can take a laptop many hours to build, so name a smaller part.
 
@@ -55,7 +56,7 @@ Levels are 1 (learning), 2 (comfortable) and 3 (strong). `uses_ai` is `none`, `h
 - Leave out forecasts, stipends and plans that nobody asked for.
 - Say a chance in words with the record behind it: "very likely, because 97% of 70 earlier cases like it took part the next year". It is the chance that the *organisation* takes part. Nothing published says how one person's chance of being accepted differs, so give none.
 - Link the original page next to each fact. The numbers in square brackets only mean something on this computer.
-- Quote a rule word for word and say whose it is. The labels (`banned`, `restricted`, ...) come from a program that was right in 29 of 40 cases. In an umbrella organisation such as NumFOCUS or CERN-HSF, a rule on one project's page holds for that project.
+- Quote a rule word for word, name its applicability (`GSoC page`, `org-wide`, `repo`, or `subproject`), and link the source. Treat stance labels (`banned`, `restricted`, ...) as reading aids and rely on the verbatim quotation; early-contact rules are experimental and quote-only. In an umbrella organisation such as NumFOCUS or CERN-HSF, a rule on one subproject's page applies to that subproject, not the whole umbrella.
 - Put the project's own guide before general advice. Google tells newcomers to talk to a project before the first pull request, and some projects say when or how.
 - Say what was not measured. "Not stated" does not mean allowed, and "3 of 4 merged" is no 75% merge rate.
 

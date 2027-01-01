@@ -34,6 +34,7 @@ class AsOfView:
         *,
         prefix: str | None = None,
         include_unverified: bool = False,
+        year_from: int | None = None,
     ) -> list[Evidence]:
         clauses = [VISIBLE_SQL, "e.predicate = :predicate"]
         if subject is not None:
@@ -42,11 +43,14 @@ class AsOfView:
             clauses.append("e.subject >= :prefix AND e.subject < :prefix_end")
         if not include_unverified:
             clauses.append("e.status = 'verified'")
+        if year_from is not None:
+            clauses.append("json_extract(e.value, '$.year') >= :year_from")
         return self.__query(
             " AND ".join(clauses),
             {
                 "as_of": self.__as_of,
                 "predicate": predicate,
+                "year_from": year_from,
                 "subject": subject,
                 "prefix": prefix,
                 "prefix_end": None if prefix is None else prefix + "\U0010ffff",

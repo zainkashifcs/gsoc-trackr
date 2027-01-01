@@ -10,7 +10,7 @@ from typing import Any
 from urllib.parse import quote, unquote, urldefrag
 
 from gsoc_trackr.net import Client, FetchError
-from gsoc_trackr.net.client import Response, urllib_transport
+from gsoc_trackr.net.client import OutOfTimeError, Response, urllib_transport
 from gsoc_trackr.net.together import side_by_side
 from gsoc_trackr.repo.forums import categories, guidance
 from gsoc_trackr.repo.gitlab import read_files
@@ -33,17 +33,33 @@ from gsoc_trackr.repo.pages import DAY, Document, is_listing, is_silent, read
 from gsoc_trackr.repo.passages import Passage, passages_of
 from gsoc_trackr.repo.policy import (
     Finding,
+    classify_ai_mode,
     conflicting_evidence,
     is_agent_trap,
     mentions_ai,
     read_policy,
     settle,
+    source_authority,
 )
 from gsoc_trackr.store import AsOfView, Evidence, EvidenceStore
 from gsoc_trackr.timeutil import to_utc
 
 # Raised whenever the same page may give other rows than before. Older readings are then done again.
-METHOD = "policy-rules/8"
+METHOD = "policy-rules/10"
+_RAW_FALLBACK_PATHS = (
+    "AI_POLICY.md",
+    "AI.md",
+    "AI_USAGE.md",
+    "AI-GUIDELINES.md",
+    "GENERATIVE_AI.md",
+    "CONTRIBUTING.md",
+    ".github/CONTRIBUTING.md",
+    ".github/AI_POLICY.md",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "PULL_REQUEST_TEMPLATE.md",
+    "docs/CONTRIBUTING.md",
+    "GSOC.md",
+)
 FOREVER = "9999-12-31T00:00:00Z"
 MAX_FILES = 24
 MAX_PER_KIND = 8
@@ -52,22 +68,34 @@ _TEXT = r"(?:\.(?:md|markdown|rst|txt|adoc|html?))?"
 _WANTED = (
     re.compile(
         r"(?:^|/)[^/]*(?:(?<![a-z])ai|llm|generative|genai)(?![a-z])[^/]*"
-        rf"(?:polic|guidelines|guidance|usage|use\b|using|tools\b|contribut|rules|disclos)[^/]*$"
-        rf"|(?:^|/)(?:gen[ _-]?ai|llm)[^/]*$|(?:^|/)ai{_TEXT}$"
+        rf"(?:polic|guidelines|guidance|usage|use\b|using|tools\b|contribut|rules|disclos|assist|generat|slop|content|ethic|statement|disclaimer)[^/]*$"
+        rf"|(?:^|/)(?:gen(?:erative)?[ _-]?ai|llm)[^/]*$|(?:^|/)ai{_TEXT}$"
         r"|(?:^|/)(?:docs|documentation)/.*/ai[^/]*$|(?:^|/)(?:docs|documentation)/ai[^/]*$",
         re.I,
     ),
     re.compile(rf"(?:^|/)(?:agents|claude|gemini|copilot-instructions){_TEXT}$", re.I),
     re.compile(
         rf"(?:^|/)contribut(?:e|ing|ion)s?(?:[-_ .][^/]*)?{_TEXT}$|(?:^|/)submitting[-_ ]?patches{_TEXT}$"
-        rf"|(?:^|/)contribut(?:e|ing|ion)s?/(?:index|readme|general[^/]*|guid[^/]*|polic[^/]*){_TEXT}$",
+        rf"|(?:^|/)contribut(?:e|ing|ion)s?/(?:index|readme|general[^/]*|guid[^/]*|polic[^/]*){_TEXT}$"
+        rf"|(?:^|/)(?:contributor|newcomer)[-_ ]?guid\w*{_TEXT}$",
         re.I,
     ),
-    re.compile(r"(?:^|/)[^/]*(?:gsoc|summer[-_ ]?of[-_ ]?code)[^/]*$", re.I),
-    re.compile(r"(?:^|/)pull_request_template[^/]*(?:/[^/]+)?$", re.I),
+    re.compile(
+        r"(?:^|/)[^/]*(?:gsoc|summer[-_ ]?of[-_ ]?code)[^/]*$"
+        r"|(?:^|/)(?:gsoc|summer[-_ ]?of[-_ ]?code)(?:[-_ ]\d{2,4})?/(?:[^/]+/)?"
+        rf"(?:readme|index|guid[^/]*|polic[^/]*|proposal[^/]*|apply[^/]*|applicant[^/]*|contribut[^/]*|faq[^/]*|rules?[^/]*|ideas?[^/]*|newcomer[^/]*){_TEXT}$"
+        rf"|(?:^|/)proposal[-_ ]?(?:guid\w*|template|polic\w*){_TEXT}$",
+        re.I,
+    ),
+    re.compile(
+        r"(?:^|/)pull_request_template[^/]*(?:/[^/]+)?$|(?:^|/)merge_request_templates?/[^/]+$",
+        re.I,
+    ),
     re.compile(rf"(?:^|/)code[-_ ]of[-_ ]conduct{_TEXT}$", re.I),
     re.compile(
-        rf"(?:^|/)(?:developer[-_ ]?polic(?:y|ies)|code[-_ ]?review|hacking|developing){_TEXT}$", re.I
+        rf"(?:^|/)(?:developer[-_ ]?(?:polic(?:y|ies)|guid\w*)|code[-_ ]?review|hacking|developing|development"
+        rf"|good[-_ ]?first[-_ ]?issues?|first[-_ ]?contribution){_TEXT}$",
+        re.I,
     ),
 )
 _READABLE = re.compile(r"\.(?:md|markdown|rst|txt|adoc|html?)$|/[^./]+$|^[^./]+$", re.I)
@@ -139,13 +167,20 @@ def repository_documents(client: Client, repo: str, *, max_age: float = DAY) -> 
             return []
     owner, name = split_name(repo)
     api = f"https://api.github.com/repos/{owner}/{name}"
+    paths: list[str]
+    tree_client = client if client.authenticated else client.with_retries(0)
     try:
-        reply = client.get(f"{api}/git/trees/HEAD?recursive=1", max_age=max_age, ok=(200, 404, 409))
-    except FetchError:
-        return []
-    if reply.status != 200:
-        return []
-    paths = candidate_paths(e["path"] for e in reply.json()["tree"] if e["type"] == "blob")
+        reply = tree_client.get(f"{api}/git/trees/HEAD?recursive=1", max_age=max_age, ok=(200, 403, 404, 409, 429))
+    except (FetchError, OutOfTimeError):
+        paths = list(_RAW_FALLBACK_PATHS)
+    else:
+        if reply.status == 200:
+            paths = candidate_paths(e["path"] for e in reply.json()["tree"] if e["type"] == "blob")
+        elif reply.status in (403, 429):
+            # Tokenless GitHub REST rate limit: fall back immediately to zero-quota raw.githubusercontent.com probes.
+            paths = list(_RAW_FALLBACK_PATHS)
+        else:
+            return []
     plain = f"https://raw.githubusercontent.com/{owner}/{name}/HEAD"
     shown = f"https://github.com/{owner}/{name}/blob/HEAD"
 
@@ -165,9 +200,9 @@ def repository_documents(client: Client, repo: str, *, max_age: float = DAY) -> 
 
 def _passages(document: Document) -> list[Passage]:
     passages = passages_of(document.body, "text/html" if document.is_html else "", document.path or "")
-    if not re.search(r"pull_request_template", document.path or "", re.I):
+    if not re.search(r"(?:pull|merge)_request_template", document.path or "", re.I):
         return passages
-    # Whoever opens a pull request sees the comments of its template. That is where the instructions are.
+    # Whoever opens a pull/merge request sees the comments of its template. That is where the instructions are.
     return [replace(p, hidden=False) if not is_agent_trap(p) else p for p in passages]
 
 
@@ -274,8 +309,16 @@ def _about(client: Client, repo: str, max_age: float) -> dict | None:
     """What GitHub says about a repository, or None if it has no such public one."""
     if elsewhere(repo):
         return {}
-    reply = client.get(f"https://api.github.com/repos/{repo}", max_age=max_age, ok=(200, 404, 451))
-    return reply.json() if reply.status == 200 else None
+    about_client = client if client.authenticated else client.with_retries(0)
+    try:
+        reply = about_client.get(f"https://api.github.com/repos/{repo}", max_age=max_age, ok=(200, 403, 404, 429, 451))
+    except (FetchError, OutOfTimeError):
+        return {}
+    if reply.status == 200:
+        return reply.json()
+    if reply.status in (403, 429):
+        return {}
+    return None
 
 
 def _site_of(about: dict | None) -> str | None:
@@ -327,6 +370,25 @@ def _pinned_discussions(client: Client, repo: str, max_age: float) -> list[Docum
         return None
 
 
+def _gsoc_links(url: str, body: str, place: Place) -> list[str]:
+    """Own-project links to GSoC contributor guides or landing pages from READMEs and homepages."""
+    wanted: list[str] = []
+    here = url.partition("#")[0]
+    for text, address, _ in links(url, body):
+        clean = address.partition("#")[0]
+        if clean == here or not place.owns(clean) or _REPORTS.search(clean):
+            continue
+        if re.search(r"\.(?:png|jpe?g|svg|gif|pdf|zip|gz|mp4|webm)$", clean, re.I):
+            continue
+        if (_ABOUT_GSOC.search(clean) or _ABOUT_GSOC.search(text)) and not re.search(
+            r"/(?:issues|pull|pulls|commit|commits|releases|tags|actions)(?:/|$)", clean, re.I
+        ):
+            wanted.append(clean)
+    newest = max((written_for(a) for a in (url, *wanted) if written_for(a)), default="")
+    filtered = [a for a in dict.fromkeys(wanted) if written_for(a) in ("", newest)]
+    return filtered[:MAX_ADVICE]
+
+
 def project_documents(
     client: Client, repo: str, *, pages: Iterable[str] = (), home: str | None = None, max_age: float = DAY
 ) -> tuple[list[Document], list[Document], list[Document]]:
@@ -360,12 +422,16 @@ def project_documents(
     place = place_of(repo, [site], gsoc=pages)
     known = [*own, *shared, *extra]
     kinds = [
-        (advice_links, MAX_ADVICE, known),
+        (advice_links, MAX_ADVICE, [*known, *front]),
         (guide_links, MAX_GUIDES, known),
         (front_links, MAX_FROM_FRONT, front),
+        (_gsoc_links, MAX_ADVICE, [*own, *shared, *front]),
     ]
-    extra += _follow(client, place, kinds, max_age)
-    extra += _from_the_forum(client, extra, place, max_age)
+    followed = _follow(client, place, kinds, max_age)
+    extra += followed
+    if followed:
+        extra += _follow(client, place, [(advice_links, MAX_ADVICE, followed)], max_age)
+    extra += _from_the_forum(client, [*own, *shared, *extra], place, max_age)
     extra += _follow(client, place, [(policy_links, MAX_POLICIES, [*own, *shared, *extra, *front])], max_age)
     return own, shared, list({d.url: d for d in extra}.values())
 
@@ -525,9 +591,12 @@ def _finding_value(document: Document, finding: Finding, repo: str, organisation
         uncertainty = "The wording leaves the rule undecided."
     elif finding.quote.rstrip("*_ ").endswith(":"):
         uncertainty = "The quote introduces a list and depends on the surrounding text."
+    source_tier, source_weight = source_authority(document.url)
+    score = 0.65 if uncertainty else source_weight
     return {
         "topic": finding.topic,
         "stance": finding.stance,
+        "ai_mode": classify_ai_mode(finding.topic, finding.stance, finding.quote),
         "heading": finding.heading,
         "line": finding.line,
         "hidden": finding.hidden,
@@ -538,9 +607,11 @@ def _finding_value(document: Document, finding: Finding, repo: str, organisation
         "organisation": organisation,
         "repository": repo,
         "programme_year": _programme_year(document.url, finding.heading),
-        "confidence": 0.65 if uncertainty else 0.92,
+        "source_tier": source_tier,
+        "source_weight": source_weight,
+        "confidence": score,
         "uncertainty": uncertainty,
-        "rule_confidence": 0.65 if uncertainty else 0.92,
+        "rule_confidence": score,
         "rule_uncertainty": uncertainty,
         "conflicts": [],
     }

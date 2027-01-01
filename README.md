@@ -1,4 +1,4 @@
-
+<img src="assets/icon.svg" width="64" height="64" alt="GSoC Trackr icon">
 
 # GSoC Trackr
 
@@ -35,22 +35,24 @@ gsoc-trackr recommend --interests "Rust, compilers, systems" --deep
 ## Core commands
 
 ```bash
-gsoc-trackr recommend --interests "TypeScript, web, education"   # fast default (no token needed)
-gsoc-trackr recommend --interests "C++, HPC" --deep              # opt-in GraphQL cohort and claim checks (--seconds 100)
-gsoc-trackr recommend --interests "Java, databases" -v           # full prose instead of compact summary
-gsoc-trackr org "CERN-HSF"                                       # participation history, 2027 forecast, past projects
-gsoc-trackr forecast "LLVM" "CERN-HSF" "Ste||ar group"           # return probabilities with 80% intervals
-gsoc-trackr repo TheHPXProject/hpx                               # newcomer merge/answer rates and behavioural alerts
-gsoc-trackr policy root-project/root                             # quoted AI rules, contact windows, entry tasks
-gsoc-trackr issues TheHPXProject/hpx                             # open issues ranked by engineering substance
-gsoc-trackr structure TheHPXProject/hpx --allow-clone --timeout 120  # opt-in bounded shallow clone for code-tree analysis
-gsoc-trackr target "Ste||ar group" --repo TheHPXProject/hpx      # track a target organisation
-gsoc-trackr plan                                                 # hour split across targets with fallbacks
-gsoc-trackr advice                                               # keep, hedge, or switch based on fresh signals
-gsoc-trackr evidence 123                                         # inspect raw source, valid_at, and observed_at
+gsoc-trackr recommend --interests "TypeScript, web, education"                  # bounded standard checks (default, no token)
+gsoc-trackr recommend --interests "C++, quant, HPC" --exclude-languages "java" --depth instant  # sub-second warm local ranking
+gsoc-trackr recommend --interests "C++, HPC" --depth deep                       # opt-in GraphQL cohort and paged thread checks (--seconds 100)
+gsoc-trackr whatif --interests "C++, quant, HPC" --add-language "rust" --drop-top  # counterfactual rank shifts
+gsoc-trackr recommend --interests "Java, databases" -v                          # full prose instead of compact summary
+gsoc-trackr org "CERN-HSF"                                                      # participation history, 2027 forecast, past projects
+gsoc-trackr forecast "LLVM" "CERN-HSF" "Ste||ar group"                          # return probabilities with 80% intervals
+gsoc-trackr repo TheHPXProject/hpx                                              # newcomer merge/answer rates and behavioural alerts
+gsoc-trackr policy root-project/root                                            # quoted AI rules, contact windows, entry tasks
+gsoc-trackr issues TheHPXProject/hpx                                            # open issues ranked by engineering substance
+gsoc-trackr structure TheHPXProject/hpx --allow-clone --timeout 120             # opt-in bounded shallow clone for code-tree analysis
+gsoc-trackr target "Ste||ar group" --repo TheHPXProject/hpx                     # track a target organisation
+gsoc-trackr plan                                                                # hour split across targets with fallbacks
+gsoc-trackr advice                                                              # keep, hedge, or switch based on fresh signals
+gsoc-trackr evidence 123                                                        # inspect raw source, valid_at, and observed_at
 ```
 
-Run `gsoc-trackr --help` for all 31 commands. Add `--json` on any command for machine-readable output without ANSI escapes, or `--no-color` for plain text. See [examples/choosing-an-organisation.md](examples/choosing-an-organisation.md) for a full worked run.
+Run `gsoc-trackr --help` for all 32 commands. Add `--json` on any command for machine-readable output without ANSI escapes, or `--no-color` for plain text. See [examples/choosing-an-organisation.md](examples/choosing-an-organisation.md) for a full worked run.
 
 ## Why Trackr instead of manual research
 
@@ -84,26 +86,24 @@ Data: [judging](benchmarks/results/agent-judging-2026-12-27T084525Z.json), [fore
 
 <!-- end -->
 
-### Separate post-benchmark evaluations (v0.2.0rc1)
+### Separate post-benchmark evaluations (v0.2.0rc1 and v0.3.0rc1)
 
-The frozen historical benchmarks in the table above stand unchanged. Separate evaluations for `0.2.0rc1` keep real-world measurements, synthetic simulations, and small directional checks strictly distinct:
+The frozen historical benchmarks in the table above stand unchanged. Separate evaluations keep real-world measurements, synthetic simulations, and small directional checks strictly distinct:
 
-**Real-world measurements**
-- **Context efficiency (`evaluations/mcp-2026-12/REPORT.md`)**: measured offline on the 8 saved repaired-baseline `recommend` captures, progressive `summary` rendering reduced mean output from 8,264 characters (3,118 estimated tokens) to 2,758 characters (1,079 estimated tokens), a 66.6% character reduction and 65.4% token reduction while preserving organisation names, policy bans, and URLs.
-- **Cold and warm onboarding (`evaluations/eval-2026-12/profiles_result.json`)**: clean zero-dependency Linux (WSL 2 Ubuntu 24.04) first-use onboarding finished in 11.28 s cold and 2.47 s warm without a token or systemd. Across 8 diverse contributor profiles on native Windows 11, cold modern archive bootstrap took 15.85 s and warm `recommend --fast` averaged **5.99 s** (range 4.24 s to 10.22 s).
+**Real-world measurements (`0.3.0rc1`)**
+- **Hybrid retrieval and 24-profile deterministic benchmark (`evaluations/ir-v03/REPORT.md`, `evaluations/v03/BENCH_24_REPORT.md`)**: `hybrid_rrf` beat `v0.2` TF-IDF by +3.12% Top-5 on 2023 to 2024 design queries (`57.08%` vs `53.96%`) and held Top-5 parity (`59.34%` vs `59.53%`) with higher Top-1 (`35.50%` vs `35.08%`) on 2025 to 2026 exact archive topic tags. Across 24 frozen profiles (`limit = 3`, zero token), `v0.3` cut mean CLI wall time from `6.299 s` (`v0.2`) to **`3.313 s`** (`instant`) and **`3.379 s`** (`standard`), lowered mean summary tokens from `1,009.2` to `812.9` (`instant`) and `922.3` (`standard`, `24/24 <= 1,200`), passed `24/24` hard language exclusions (vs `23/24`), and abstained cleanly on the COBOL/ABAP negative control (`1/1` vs `0/1`).
+- **Warm SQLite latency and cross-platform onboarding (`evaluations/perf-v03/REPORT.md`)**: in-process warm `instant` runs averaged **`0.188 s`** (max `0.242 s`, 32x faster than `v0.2.0rc1` at `5.99 s`), and bounded `standard` averaged **`1.263 s`**. On clean zero-dependency Linux (WSL 2 Ubuntu 24.04, Python 3.12, no token, no systemd), cold `recommend --depth standard` finished in `23.48 s` and warm `instant` over 9p finished in `4.24 s`.
+- **Blind 12-organisation held-out policy evaluation v2 (`evaluations/v03/POLICY_V2_REPORT.md`)**: on 12 unseen organisations disjoint from all 26 earlier benchmark and v1 organisations, `policy-rules/9` reached **75.0% exact accuracy (45/60)** on AI policies (83.8% precision, 86.1% recall, 100% recall on `code` and `pull_request_text`, **0 harmful false permissions**), up from `68.8%` on the v1 held-out set but still below the 85% target. Experimental `early_contact` (`16.7%`, 6/12 safe abstentions) and `entry_task` (`25.0%`) produced 0 false permissions and never emit actionable permissions or dates when `not judged`.
+- **Repository mapping v2 and statistical challenger audit (`evaluations/mapping-v03/REPORT.md`, `evaluations/stats-v03/REPORT.md`)**: comparable retrospective mapping reached 48.2% Top-1 (66.1% Top-5), while strict prospective 2024 to 2026 mapping reached 23.6% Top-1 (0/656 confident, stays `experimental`). All three statistical challengers were rejected in favour of simpler champions (`radar-v2` at `0.1557` Brier beat three Empirical-Bayes challengers, issue lifetime survival had 0 longitudinal snapshots, and deterministic `allocation.py` had `0.000%` regret vs Monte Carlo at 10.6x speed).
 - **Speed against competitors (`evaluations/speed-2026-12/speed-2026-12-29T210343Z.json`)**: in an unattended 7-run benchmark across five non-GitHub operations on 29 December 2026 (two GitHub-token operations omitted), Trackr started in 38 ms (vs 314 ms warm for `git-into-gsoc` and 40 ms for `contrib-scout`), ran warm organisation lookups in 0.21 s, participation history in 0.22 s, and MCP tool discovery in 0.09 s.
-- **Blind 16-organisation held-out policy evaluation (`evaluations/heldout-2026-12/REPORT.md`)**: AI policies reached 68.8% exact accuracy (55/80) with 94.7% detection precision and 0 harmful false permissions (below the 85% target). Early mentor contact reached 37.5% (6/16) with 5 false permissions before the safety guard was added. Early contact now never emits an actionable permission label (`not judged`), prioritising exact quotations and authoritative permalinks.
-- **Repository mapping (`evaluations/mapping-2026-12/REPORT.md`)**: comparable retrospective mapping reached 47.8% top-1 (80.2% on the confident 37.1% subset), while strict prospective zero-leakage mapping on 656 projects (2024 to 2026) reached 22.9% top-1 with 0 of 656 marked confident (below the 75% target). Unlinked repository guesses are demoted to `experimental` and kept separate from verified `code_url` counts.
-- **Participation forecasts (`benchmarks/results/`)**: backtested on 2022 to 2026 with no measurable edge over the best two-feature logistic baseline on returning organisations. Frozen 2027 forecasts will be scored when Google publishes the 2027 list on 18 February 2027.
 
-**Synthetic simulation vs real-world behavioural change detection (`evaluations/signals-2026-12/REPORT.md`)**
-- *Synthetic simulation (200 paired runs)*: adding the one-sided Fisher exact test for 24-hour unmerged closures (`closed_unmerged_24h`) raised 30-day detection of simulated rejection spikes from 0% to 79.5% at 1.5 newcomers/week and 7.5% to 98.5% at 3 newcomers/week, with null false-positive change between 0.0 and +1.5 percentage points.
-- *Real-world check*: the historical LFortran 2026-10-14 shift still had too few post-change pull requests to alert within 30 days (watch fired at day 52). Across 14 real repositories, the detector added 0 alerts on 13 repositories and +1 on `opencv/opencv`.
+**Blinded multi-arm evaluations (losses and wins reported together)**
+- *Fresh five-arm held-out dual-judge evaluation (`evaluations/v03-repair/head_to_head/HEAD_TO_HEAD_5ARM.md`, benchmarked at commit `4ba8c95`, followed by security hardening through `ff4b728`)*: across 6 fresh disjoint profiles (`p02`, `p07`, `p08`, `p10`, `p17`, `p22`) on `gpt-6.2-sol` with equal 12-action research budgets, scored blind by two cross-provider Gemini judges (`gemini-4-neon` and `gemini-4-hydrogen`, 150 ratings, `kappa_w = 0.658`, `Agree_+-1 = 100.0%`, 0 harmful false permissions), repaired `v0.3` (`4ba8c95`) ranked first at **`3.867 / 4`** (`D2 Facts = 4.00`, `D3 Policy = 3.83`, `D4 Evidence = 4.00`), beating unaided AI (`3.283 / 4`, `+0.583`, 95% CI `[+0.167, +1.083]`, `5W-1T-0L`), pre-repair `v0.3` (`3.633 / 4`, `+0.233`), the `gsocorganizations.dev` / `git-into-gsoc` public discovery workflow (`3.583 / 4`, `+0.283`), and `v0.2` (`3.733 / 4`, `+0.133`), while trailing `v0.2` (`3.92`) on `D5 Actionability` (`3.67`). A focused regression check between `4ba8c95` and final hardened commit `ff4b728` confirmed `0/12` ranking or repository diffs and 1 conservative safety tightening (blocking a cross-subproject 1-hop `code: allowed` leak on `p02_numerical_computing` in favour of explicit uncertainty).
+- *Earlier six-profile, four-arm dual-judge evaluation (`evaluations/v03/head_to_head/HEAD_TO_HEAD_V03.md`, pre-repair `0.3.0rc1`)*: preserved on record (`3.13 / 4` vs `3.40 / 4` unaided, `3.28 / 4` `v0.2`, `3.10 / 4` `git-into-gsoc` workflow, `D3 Policy = 2.00` before `standard`-mode automatic policy verification).
+- *Four-profile single-judge check (`evaluations/eval-2026-12/REPORT.md`, `0.2.0rc1`)*: `gemini-4-carbon` aided by `0.2.0rc1` scored **3.40 / 4 vs 2.80 / 4 unaided** (4 of 4 profiles, judged by `gpt-6.3-astra`), while taking more time and producing longer prose.
+- *Synthetic simulation vs real-world behavioural change detection (`evaluations/signals-2026-12/REPORT.md`)*: in 200 paired synthetic simulations, `closed_unmerged_24h` raised 30-day rejection-spike detection from 0% to 79.5% (1.5 newcomers/week) and 7.5% to 98.5% (3/week) with 0.0 to +1.5 pp null FPR change. On real repositories, LFortran's 2026-10-14 shift still had too few post-change PRs to alert within 30 days (watch fired at day 52), and 13 of 14 real repositories had 0 extra alerts (+1 on `opencv/opencv`).
 
-**Small directional four-profile evaluation (`evaluations/eval-2026-12/REPORT.md`)**
-- Separate from the frozen 12-task Claude benchmark (where Trackr lost 2.60/4 vs 3.22/4), 4 diverse student profiles were answered by `gemini-4-carbon` unaided vs aided by Trackr `0.2.0rc1` (zero GitHub token) and scored blind by GPT Codex (`gpt-6.3-astra`). Trackr-aided answers scored **3.40/4 vs 2.80/4 unaided** (4 of 4 profiles, +1.75 on verifiable evidence and +1.00 on correctness, -0.25 on relevance), while taking more tool calls, longer wall-clock time, and longer prose. Four profiles with one judge is directional only and supports no general superiority claim.
-
-See [docs/STATUS.md](docs/STATUS.md) for feature maturity and [docs/COMPETITORS.md](docs/COMPETITORS.md) for the observed comparison of 22 existing tools.
+See [docs/STATUS.md](docs/STATUS.md) for feature maturity, [docs/HUMAN_EVAL.md](docs/HUMAN_EVAL.md) for the real-student beta protocol, and [docs/COMPETITORS.md](docs/COMPETITORS.md) plus [evaluations/v03/COMPETITORS_2026_V03.md](evaluations/v03/COMPETITORS_2026_V03.md) for observed comparisons of existing tools.
 
 ## Agent and MCP integration
 

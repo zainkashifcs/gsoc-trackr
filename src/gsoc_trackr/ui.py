@@ -160,13 +160,18 @@ class Terminal:
             return text
         lines = []
         for original in text.split("\n"):
+            in_data = False
             for line in wrap_line(original, self.columns):
                 if self.color:
-                    line = self._decorate(line, heading=bool(line and (not lines or not lines[-1])))
+                    line, in_data = self._decorate(
+                        line,
+                        heading=bool(line and not in_data and (not lines or not lines[-1])),
+                        in_data=in_data,
+                    )
                 lines.append(line)
         return "\n".join(lines)
 
-    def _decorate(self, line: str, *, heading: bool) -> str:
+    def _decorate(self, line: str, *, heading: bool, in_data: bool = False) -> tuple[str, bool]:
         def link(match: re.Match[str]) -> str:
             matched = match[0]
             url = matched.rstrip(".,;)]")
@@ -174,25 +179,50 @@ class Terminal:
             label = url if _cells(url) <= max_label + 1 else f"{url[:max_label]}…"
             return _style(self.link(url, label), "36") + matched[len(url):]
 
-        if heading and not _URL.search(line) and not _MARKS.search(line) and not _DATA_SPAN.search(line):
-            return _style(line, "1")
+        if (
+            heading
+            and not in_data
+            and "⟦" not in line
+            and "⟧" not in line
+            and not _URL.search(line)
+            and not _MARKS.search(line)
+        ):
+            return _style(line, "1"), False
 
-        # Never colorize badges or create clickable OSC-8 links inside untrusted ⟦data: ...⟧ spans.
-        parts = _DATA_SPAN.split(line)
+        # Never colorize badges or create clickable OSC-8 links inside untrusted ⟦data: ...⟧ spans,
+        # including spans that wrap across multiple terminal lines.
         styled: list[str] = []
-        for idx, segment in enumerate(parts):
-            if idx % 2 == 1:
-                styled.append(segment)
+        pos = 0
+        at_start = True
+        while pos < len(line):
+            if in_data:
+                end = line.find("⟧", pos)
+                if end == -1:
+                    styled.append(line[pos:])
+                    pos = len(line)
+                else:
+                    styled.append(line[pos : end + 1])
+                    pos = end + 1
+                    in_data = False
+                at_start = False
                 continue
-            if idx == 0:
-                segment = _LABEL.sub(
-                    lambda m: m[1] + _style(m[2], "2" if m[2] in ("Read:", "Freshness:") else "36"),
-                    segment,
-                )
-            segment = _MARKS.sub(lambda m: _style(m[0], _BADGES[m[0]]), segment)
-            segment = _URL.sub(link, segment)
-            styled.append(segment)
-        return "".join(styled)
+            start = line.find("⟦data:", pos)
+            chunk = line[pos:] if start == -1 else line[pos:start]
+            if chunk:
+                if at_start:
+                    chunk = _LABEL.sub(
+                        lambda m: m[1] + _style(m[2], "2" if m[2] in ("Read:", "Freshness:") else "36"),
+                        chunk,
+                    )
+                chunk = _MARKS.sub(lambda m: _style(m[0], _BADGES[m[0]]), chunk)
+                chunk = _URL.sub(link, chunk)
+                styled.append(chunk)
+            if start == -1:
+                break
+            in_data = True
+            pos = start
+            at_start = False
+        return "".join(styled), in_data
 
     def progress(self, message: str, stream: TextIO) -> None:
         prefix = _style("Working", "2") if self.color else "Working"
